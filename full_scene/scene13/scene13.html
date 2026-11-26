@@ -13,7 +13,7 @@
 html,body{width:100%;height:100%;overflow:hidden;background:#000}
 body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ivory)}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse at 50% 42%,#172027 0,#080d11 52%,#020304 100%)}
-#ambient{position:absolute;inset:-120px;background:radial-gradient(ellipse at 72% 25%,rgba(30,74,103,.24),transparent 42%),radial-gradient(ellipse at 20% 82%,rgba(177,130,68,.15),transparent 40%);filter:blur(65px);pointer-events:none}
+#ambient{position:absolute;inset:-120px;background:radial-gradient(ellipse at 72% 25%,rgba(30,74,103,.24),transparent 42%),radial-gradient(ellipse at 20% 82%,rgba(177,130,68,.15),transparent 40%);filter:blur(65px) saturate(.82);pointer-events:none}
 #vignette{position:absolute;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse at center,transparent 28%,rgba(0,0,0,.25) 72%,rgba(0,0,0,.82) 100%)}
 .section{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity,transform}
 #opening{z-index:3}
@@ -41,6 +41,13 @@ body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ivory)}
 .myear{font:26px Arial,sans-serif;letter-spacing:.13em;color:var(--gold2);direction:ltr}
 .mdesc{font:13px Tahoma,Arial,sans-serif;color:rgba(255,255,255,.8);margin-top:8px}
 #rail-years{position:absolute;left:210px;right:210px;top:817px;display:flex;justify-content:space-between;direction:ltr;color:rgba(241,215,166,.62);font:13px Arial,sans-serif;letter-spacing:.08em}
+#club-journey{position:absolute;left:210px;right:210px;top:850px;height:150px;display:flex;justify-content:space-between;align-items:flex-start;direction:ltr;pointer-events:none}
+.club-stop{width:150px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:rgba(242,238,231,.88);font:12px/1.45 Tahoma,Arial,sans-serif}
+.club-logo{width:82px;height:82px;display:block;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(229,182,106,.12))}
+.club-logo.juve{filter:brightness(0) invert(1) drop-shadow(0 5px 12px rgba(0,0,0,.55))}
+.club-stop span{white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.club-stop small{font:10px Arial,sans-serif;letter-spacing:.05em;color:rgba(241,215,166,.72)}
+@media(max-height:700px){#club-journey{top:845px}.club-logo{width:68px;height:68px}}
 #rail-dot{position:absolute;top:777px;left:210px;width:16px;height:16px;border-radius:50%;background:var(--gold2);box-shadow:0 0 22px rgba(229,182,106,.8);transform:translateX(-50%)}
 #reflection{z-index:8;background:radial-gradient(ellipse at 50% 46%,rgba(229,182,106,.11),transparent 58%)}
 #reflection .line{position:absolute;left:360px;right:360px;top:250px;height:1px;background:linear-gradient(90deg,transparent,rgba(229,182,106,.55),transparent)}
@@ -69,7 +76,7 @@ body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ivory)}
 #loading{position:absolute;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);font:13px Arial,sans-serif;letter-spacing:.2em;color:var(--gold);opacity:0;pointer-events:none}
 #loading.show{opacity:1}
 #grain,#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#grain{z-index:42;opacity:.065;mix-blend-mode:screen}#dust{z-index:43;opacity:.65}
+#grain{z-index:42;opacity:.025;mix-blend-mode:overlay}#dust{z-index:43;opacity:.18}
 #cursor{position:absolute;z-index:70;width:12px;height:12px;border:1px solid rgba(241,215,166,.8);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 15px rgba(229,182,106,.3)}
 #stage.scene-ended #caption{opacity:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -82,7 +89,7 @@ body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ivory)}
   <img class="open-photo" src="../../assets/1.jpg" alt="Cristiano Ronaldo holding a phone in the opening photograph">
   <div class="open-shade"></div>
   <div class="open-copy"><div class="eyebrow">THE JOURNEY · 2003 — 2026</div><div class="open-title">رجعنا<br>لنفس الصورة…</div><div class="open-sub">لكن المرة دي، وإحنا عارفين الحكاية اللي وراها.</div></div>
-  <div class="date-tag">15 OCTOBER 2026 · THE BEGINNING / THE END</div>
+  <div class="date-tag">2003 — 2026 · THE JOURNEY</div>
  </section>
  <section id="montage" class="section">
   <div class="montage-heading"><div class="small">A LIFE IN MOMENTS</div><h2>رحلة عبر السنين</h2><p>من أول ظهور موثّق… لحد الصورة اللي بدأت منها الحكاية</p></div>
@@ -99,6 +106,14 @@ body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ivory)}
   </div>
   <div id="rail"><div id="rail-progress"></div></div><div id="rail-dot"></div>
   <div id="rail-years"><span>2003</span><span>2012</span><span>2014</span><span>2016</span><span>2017</span><span>2018</span><span>2021</span><span>2022</span><span>2026</span></div>
+  <div id="club-journey" aria-label="مسار الأندية عبر مسيرة رونالدو">
+   <div class="club-stop"><img class="club-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/2250.png" alt="الشعار الرسمي لنادي سبورتينغ لشبونة" loading="eager"><span>سبورتينغ لشبونة</span><small>2002–03</small></div>
+   <div class="club-stop"><img class="club-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/360.png" alt="الشعار الرسمي لنادي مانشستر يونايتد" loading="eager"><span>مانشستر يونايتد</span><small>2003–09</small></div>
+   <div class="club-stop"><img class="club-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/86.png" alt="الشعار الرسمي لنادي ريال مدريد" loading="eager"><span>ريال مدريد</span><small>2009–18</small></div>
+   <div class="club-stop"><img class="club-logo juve" src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg" alt="الشعار الرسمي لنادي يوفنتوس" loading="eager"><span>يوفنتوس</span><small>2018–21</small></div>
+   <div class="club-stop"><img class="club-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/360.png" alt="الشعار الرسمي لنادي مانشستر يونايتد" loading="eager"><span>مانشستر يونايتد</span><small>2021–22</small></div>
+   <div class="club-stop"><img class="club-logo" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Nassr_FC_Logo.svg" alt="الشعار الرسمي الجديد لنادي النصر" loading="eager"><span>النصر</span><small>2023–</small></div>
+  </div>
  </section>
  <section id="reflection" class="section">
   <div class="line"></div><div class="reflection-text">ما كناش بنتفرج<br>على <span class="gold">قائمة موبايلات</span> وبس…</div>
@@ -153,6 +168,7 @@ function render(t){
  const openPhoto=$('.open-photo');openPhoto.style.transform=`scale(${1.025+.035*smooth(t/7)}) translateY(${-10*smooth(t/7)}px)`;openPhoto.style.filter=`brightness(${.9+.1*smooth(t/3)})`;
  const mIn=smooth((t-6.5)/.7),mOut=1-smooth((t-40.5)/.7);showSection($('#montage'),mIn*mOut);
  const mp=clamp((t-6.8)/(41.2-6.8));$('#rail-progress').style.width=`${mp*100}%`;$('#rail-dot').style.left=`${210+1500*mp}px`;
+ if(window.__scene13Audio){const sc=window.__scene13Audio;sc.clubCueTimes.forEach((at,i)=>{if(t>=at&&sc.lastClubCue<i){sc.lastClubCue=i;sc.clubWhoosh()}})}
  const cards=[...document.querySelectorAll('.mcard')],active=Math.min(8,Math.floor(mp*9));
  cards.forEach((c,i)=>{c.classList.toggle('active',i===active);c.style.opacity=(i===active?'1':(Math.abs(i-active)===1?'.48':'.22'))});
  const rIn=smooth((t-22.5)/.45),rOut=1-smooth((t-37.5)/.45);showSection($('#reflection'),rIn*rOut);
@@ -171,9 +187,13 @@ function startScore(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   const ctx=new AC(),master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+  // Short transition swells; the narration WAV remains untouched.
+  const fx=ctx.createGain();fx.gain.value=muted?0:.18;fx.connect(ctx.destination);
+  const clubCueTimes=[8.5,15.0,21.5,28.0,34.0,39.0];let lastClubCue=-1;
+  function clubWhoosh(){const now=ctx.currentTime,d=.42,n=Math.floor(ctx.sampleRate*d),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++){const env=Math.sin(Math.PI*i/n);data[i]=(Math.random()*2-1)*env*.28}const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buf;f.type='lowpass';f.frequency.setValueAtTime(1800,now);f.frequency.exponentialRampToValueAtTime(380,now+d);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.075,now+.08);g.gain.exponentialRampToValueAtTime(.0001,now+d);src.connect(f);f.connect(g);g.connect(fx);src.start(now);src.stop(now+d)}
+  window.__scene13Audio={ctx,master,fx,clubCueTimes,clubWhoosh,lastClubCue};
   const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=460;filter.Q.value=.55;filter.connect(master);
   [55,82.41,110,164.81].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[.23,.12,.07,.025][i];o.connect(g);g.connect(filter);o.start()});
-  window.__scene13Audio={ctx,master};
  }catch(e){}
 }
 async function begin(){
@@ -192,12 +212,12 @@ addEventListener('keydown',e=>{
  else if(e.code==='KeyR'){if(window.parent!==window)window.parent.postMessage({type:'CR7_FULL_RESET'},'*');else resetScene()}
  else if(e.code==='KeyF'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
  else if(e.code==='KeyC'){showCaptions=!showCaptions;document.body.classList.toggle('cc',showCaptions);if(running)render(audio.currentTime)}
- else if(e.code==='KeyM'){muted=!muted;audio.volume=muted?0:1;if(window.__scene13Audio)window.__scene13Audio.master.gain.setTargetAtTime(muted?0:.035,window.__scene13Audio.ctx.currentTime,.08);if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted},'*')}
+ else if(e.code==='KeyM'){muted=!muted;audio.volume=muted?0:1;if(window.__scene13Audio){window.__scene13Audio.master.gain.setTargetAtTime(muted?0:.035,window.__scene13Audio.ctx.currentTime,.08);window.__scene13Audio.fx.gain.setTargetAtTime(muted?0:.18,window.__scene13Audio.ctx.currentTime,.08);}if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted},'*')}
 });
 addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_FULL_RESET')resetScene();else if(d.type==='CR7_MUTE'){muted=!!d.muted;audio.volume=muted?0:1;if(window.__scene13Audio)window.__scene13Audio.master.gain.setTargetAtTime(muted?0:.035,window.__scene13Audio.ctx.currentTime,.08)}});
 const cursor=$('#cursor');addEventListener('pointermove',e=>{const s=Math.min(innerWidth/1920,innerHeight/1080);cursor.style.left=`${(e.clientX-(innerWidth-1920*s)/2)/s}px`;cursor.style.top=`${(e.clientY-(innerHeight-1080*s)/2)/s}px`});
 const gx=$('#grain').getContext('2d'),dx=$('#dust').getContext('2d');let lastGrain=0;
-const particles=Array.from({length:70},()=>({x:Math.random()*1920,y:Math.random()*1080,r:.5+Math.random()*2,vx:(Math.random()-.4)*.25,vy:-.03-Math.random()*.18,a:.05+Math.random()*.2}));
+const particles=Array.from({length:30},()=>({x:Math.random()*1920,y:Math.random()*1080,r:.5+Math.random()*2,vx:(Math.random()-.4)*.25,vy:-.03-Math.random()*.18,a:.025+Math.random()*.08}));
 (function atmosphere(now){if(now-lastGrain>90){lastGrain=now;const im=gx.createImageData(480,270),d=im.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(im,0,0)}dx.clearRect(0,0,1920,1080);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=1085;p.x=Math.random()*1920}if(p.x>1925)p.x=-5;dx.fillStyle=`rgba(255,226,180,${p.a})`;dx.shadowBlur=12;dx.shadowColor='rgba(255,226,180,.3)';dx.beginPath();dx.arc(p.x,p.y,p.r,0,Math.PI*2);dx.fill()});requestAnimationFrame(atmosphere)})(0);
 document.querySelectorAll('.mcard img').forEach(img=>img.addEventListener('error',()=>{img.style.opacity='.08';img.parentElement.style.background='linear-gradient(145deg,#1b2a31,#080b0e)'}));
 resetScene();if(params.get('autoplay')==='1')begin();

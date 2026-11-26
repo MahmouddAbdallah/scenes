@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,400 +8,1291 @@
   <title>CR7 — Scene 11 | Carrington · 25 October 2022</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
   <style>
-    :root{
-      --gold:#e5b66a;--gold-soft:#f1d7a6;--ivory:#f1ebe0;--muted:#b9ab92;
-      --ink:#05080b;--line:rgba(229,182,106,.28);--red:#c51e32;--red-deep:#7e1424;
+    :root {
+      --gold: #e5b66a;
+      --gold-soft: #f1d7a6;
+      --ivory: #f1ebe0;
+      --muted: #b9ab92;
+      --ink: #05080b;
+      --line: rgba(229, 182, 106, .28);
+      --red: #c51e32;
+      --red-deep: #7e1424;
     }
-    *{box-sizing:border-box;margin:0;padding:0;cursor:none!important}
-    html,body{width:100%;height:100%;overflow:hidden;background:#000}
-    body{font-family:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;color:var(--ivory)}
-    #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse at 72% 28%,#1a2429 0,#0a1014 48%,#030507 100%)}
-    #ambient{position:absolute;inset:-140px;opacity:.72;filter:blur(86px);background:radial-gradient(ellipse at 78% 25%,rgba(194,29,51,.20),transparent 34%),radial-gradient(ellipse at 14% 82%,rgba(184,139,79,.16),transparent 39%);pointer-events:none}
-    #scene-light{position:absolute;inset:0;z-index:64;pointer-events:none;background:radial-gradient(ellipse 820px 580px at 50% 45%,rgba(229,182,106,.08),transparent 72%),radial-gradient(ellipse 680px 480px at 88% 5%,rgba(180,24,48,.08),transparent 72%);mix-blend-mode:screen;opacity:.9}
-    #vignette{position:absolute;inset:0;z-index:66;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 18%,rgba(0,0,0,.23) 64%,rgba(0,0,0,.88) 100%)}
-    .section{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity,filter,transform}
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      cursor: none !important
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', 'Didot', 'Bodoni 72', Georgia, serif;
+      color: var(--ivory)
+    }
+
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background: radial-gradient(ellipse at 72% 28%, #182126 0, #090e11 50%, #020304 100%)
+    }
+
+    /* Scene 02 reference: restrained teal-black base, muted amber highlights, no red wash. */
+    #ambient {
+      position: absolute;
+      inset: -140px;
+      opacity: .46;
+      filter: blur(86px);
+      background: radial-gradient(ellipse at 78% 25%, rgba(93, 137, 144, .12), transparent 34%), radial-gradient(ellipse at 14% 82%, rgba(184, 139, 79, .11), transparent 39%);
+      pointer-events: none
+    }
+
+    #scene-light {
+      position: absolute;
+      inset: 0;
+      z-index: 64;
+      pointer-events: none;
+      background: radial-gradient(ellipse 820px 580px at 50% 45%, rgba(229, 182, 106, .055), transparent 72%), radial-gradient(ellipse 680px 480px at 88% 5%, rgba(110, 145, 148, .035), transparent 72%);
+      mix-blend-mode: screen;
+      opacity: .48
+    }
+
+    #vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 66;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 46%, transparent 18%, rgba(0, 0, 0, .18) 64%, rgba(0, 0, 0, .76) 100%)
+    }
+
+    .section {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, filter, transform
+    }
 
     /* 2021 → 2022 */
-    #year-scene{z-index:8}
-    .kicker{position:absolute;top:132px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.68);font:12px Arial,sans-serif;letter-spacing:.48em}
-    #year-subtitle{position:absolute;top:196px;left:0;width:100%;text-align:center;direction:rtl;color:rgba(239,231,216,.86);font:27px Tahoma,'Segoe UI',sans-serif}
-    #year-window{position:absolute;left:0;top:268px;width:100%;height:310px;overflow:hidden;direction:ltr}
-    .year-value{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:300 276px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:#f1eadf;text-shadow:0 0 75px rgba(229,182,106,.12);will-change:opacity,transform,filter}
-    #year-2021{color:rgba(241,215,166,.92);text-shadow:0 0 40px rgba(229,182,106,.32),0 0 110px rgba(229,182,106,.14)}
-    #year-2022{color:#f5efe5;text-shadow:0 0 42px rgba(229,182,106,.40),0 0 120px rgba(229,182,106,.18)}
-    #year-rail{position:absolute;left:390px;top:650px;width:1140px;height:2px;background:linear-gradient(90deg,transparent,rgba(229,182,106,.27),transparent)}
-    #year-progress{height:100%;width:0;background:linear-gradient(90deg,#946b37,#f0cf91);box-shadow:0 0 17px rgba(229,182,106,.55)}
-    #year-points{position:absolute;left:390px;top:637px;width:1140px;display:flex;justify-content:space-between;direction:ltr}
-    .year-point{position:relative;width:13px;height:13px;border:1px solid rgba(229,182,106,.65);border-radius:50%;background:#080c0e}
-    .year-point:after{content:attr(data-year);position:absolute;top:24px;left:50%;transform:translateX(-50%);white-space:nowrap;color:rgba(218,201,169,.56);font:17px Arial,sans-serif}
-    .year-point.active{background:var(--gold-soft);box-shadow:0 0 22px rgba(229,182,106,.75);transform:scale(1.42)}
-    #year-sweep{position:absolute;top:0;left:0;width:5px;height:100%;opacity:0;filter:blur(1px);background:linear-gradient(180deg,transparent,rgba(241,215,166,.68),transparent);box-shadow:0 0 32px rgba(229,182,106,.38)}
-    #date-stamp{position:absolute;top:735px;left:0;width:100%;text-align:center;direction:ltr;color:var(--gold-soft);font:500 23px Arial,sans-serif;letter-spacing:.32em;opacity:0;text-shadow:0 0 25px rgba(229,182,106,.28)}
-    #year-foot{position:absolute;top:826px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(218,201,169,.42);font:10px Arial,sans-serif;letter-spacing:.31em}
+    #year-scene {
+      z-index: 8
+    }
+
+    .kicker {
+      position: absolute;
+      top: 132px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .68);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .48em
+    }
+
+    #year-subtitle {
+      position: absolute;
+      top: 196px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: rtl;
+      color: rgba(239, 231, 216, .86);
+      font: 27px Tahoma, 'Segoe UI', sans-serif
+    }
+
+    #year-window {
+      position: absolute;
+      left: 0;
+      top: 268px;
+      width: 100%;
+      height: 310px;
+      overflow: hidden;
+      direction: ltr
+    }
+
+    .year-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 300 276px/1 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -.055em;
+      font-variant-numeric: tabular-nums;
+      color: #f1eadf;
+      text-shadow: 0 0 75px rgba(229, 182, 106, .12);
+      will-change: opacity, transform, filter
+    }
+
+    #year-2021 {
+      color: rgba(241, 215, 166, .92);
+      text-shadow: 0 0 40px rgba(229, 182, 106, .32), 0 0 110px rgba(229, 182, 106, .14)
+    }
+
+    #year-2022 {
+      color: #f5efe5;
+      text-shadow: 0 0 42px rgba(229, 182, 106, .40), 0 0 120px rgba(229, 182, 106, .18)
+    }
+
+    #year-rail {
+      position: absolute;
+      left: 390px;
+      top: 650px;
+      width: 1140px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .27), transparent)
+    }
+
+    #year-progress {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #946b37, #f0cf91);
+      box-shadow: 0 0 17px rgba(229, 182, 106, .55)
+    }
+
+    #year-points {
+      position: absolute;
+      left: 390px;
+      top: 637px;
+      width: 1140px;
+      display: flex;
+      justify-content: space-between;
+      direction: ltr
+    }
+
+    .year-point {
+      position: relative;
+      width: 13px;
+      height: 13px;
+      border: 1px solid rgba(229, 182, 106, .65);
+      border-radius: 50%;
+      background: #080c0e
+    }
+
+    .year-point:after {
+      content: attr(data-year);
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      color: rgba(218, 201, 169, .56);
+      font: 17px Arial, sans-serif
+    }
+
+    .year-point.active {
+      background: var(--gold-soft);
+      box-shadow: 0 0 22px rgba(229, 182, 106, .75);
+      transform: scale(1.42)
+    }
+
+    #year-sweep {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      opacity: 0;
+      filter: blur(1px);
+      background: linear-gradient(180deg, transparent, rgba(241, 215, 166, .68), transparent);
+      box-shadow: 0 0 32px rgba(229, 182, 106, .38)
+    }
+
+    #date-stamp {
+      position: absolute;
+      top: 720px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: var(--gold-soft);
+      font: 500 25px Arial, sans-serif;
+      letter-spacing: .24em;
+      opacity: 0;
+      text-shadow: 0 0 16px rgba(229, 182, 106, .18)
+    }
+
+    #year-foot {
+      position: absolute;
+      top: 818px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(218, 201, 169, .24);
+      font: 9px Arial, sans-serif;
+      letter-spacing: .28em
+    }
 
     /* Schematic Manchester-area map. The route is intentionally illustrative, not a verified route. */
-    #map-scene{z-index:14}
-    #map-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,8,.26),rgba(3,6,8,.08) 48%,rgba(3,6,8,.42)),radial-gradient(ellipse at 55% 48%,transparent 12%,rgba(2,5,7,.52) 80%)}
-    #map-heading{position:absolute;top:103px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.72);font:12px Arial,sans-serif;letter-spacing:.44em}
-    #map-subheading{position:absolute;top:156px;left:0;width:100%;text-align:center;direction:ltr;color:#f2eadc;font:300 42px 'Cormorant Garamond',Georgia,serif;letter-spacing:.09em}
-    #map-art{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-    .map-road{fill:none;stroke:rgba(174,184,180,.15);stroke-width:3;stroke-linecap:round}
-    .map-road.major{stroke:rgba(198,184,153,.22);stroke-width:6}
-    .map-road.minor{stroke:rgba(174,184,180,.10);stroke-width:2}
-    .map-water{fill:none;stroke:rgba(77,133,142,.18);stroke-width:18;stroke-linecap:round}
-    .map-label{fill:rgba(236,226,208,.42);font:16px Arial,sans-serif;letter-spacing:4px}
-    #route-path{fill:none;stroke:rgba(229,182,106,.95);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px rgba(229,182,106,.62))}
-    #route-underlay{fill:none;stroke:rgba(229,182,106,.12);stroke-width:19;stroke-linecap:round}
-    #car-marker{filter:drop-shadow(0 0 18px rgba(229,182,106,.65))}
-    #car-marker .car-shell{fill:#f2d9a8;stroke:#4d3a22;stroke-width:3}
-    #car-marker .car-glass{fill:#26343a;stroke:#b99152;stroke-width:2}
-    #destination-pulse{fill:none;stroke:rgba(229,182,106,.8);stroke-width:4;transform-origin:1460px 470px}
-    #destination-core{fill:#f1d7a6;stroke:#9d6c2c;stroke-width:5;filter:drop-shadow(0 0 20px rgba(229,182,106,.75))}
-    #destination-crest{position:absolute;left:1394px;top:294px;width:132px;height:150px;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.65));opacity:0}
-    #destination-label{position:absolute;left:1195px;top:520px;width:530px;text-align:center;direction:ltr;opacity:0}
-    #destination-label strong{display:block;color:#f5ebd8;font:600 21px Arial,sans-serif;letter-spacing:.17em}
-    #destination-label span{display:block;margin-top:12px;color:var(--gold-soft);font:11px Arial,sans-serif;letter-spacing:.29em}
-    #map-origin-label{position:absolute;left:238px;top:735px;color:rgba(235,226,208,.56);font:11px Arial,sans-serif;letter-spacing:.23em;direction:ltr}
-    #map-note{position:absolute;top:895px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(218,201,169,.42);font:10px Arial,sans-serif;letter-spacing:.23em}
+    #map-scene {
+      z-index: 14
+    }
+
+    #map-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(3, 6, 8, .26), rgba(3, 6, 8, .08) 48%, rgba(3, 6, 8, .42)), radial-gradient(ellipse at 55% 48%, transparent 12%, rgba(2, 5, 7, .52) 80%)
+    }
+
+    #map-heading {
+      position: absolute;
+      top: 103px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .72);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .44em
+    }
+
+    #map-subheading {
+      position: absolute;
+      top: 156px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: #f2eadc;
+      font: 300 42px 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .09em
+    }
+
+    #map-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .66
+    }
+
+    .map-road {
+      fill: none;
+      stroke: rgba(174, 184, 180, .10);
+      stroke-width: 3;
+      stroke-linecap: round
+    }
+
+    .map-road.major {
+      stroke: rgba(198, 184, 153, .15);
+      stroke-width: 5
+    }
+
+    .map-road.minor {
+      stroke: rgba(174, 184, 180, .055);
+      stroke-width: 2
+    }
+
+    .map-water {
+      fill: none;
+      stroke: rgba(77, 133, 142, .12);
+      stroke-width: 15;
+      stroke-linecap: round
+    }
+
+    .map-label {
+      fill: rgba(236, 226, 208, .30);
+      font: 15px Arial, sans-serif;
+      letter-spacing: 4px
+    }
+
+    #route-path {
+      fill: none;
+      stroke: rgba(229, 182, 106, .90);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px rgba(229, 182, 106, .38))
+    }
+
+    #route-underlay {
+      fill: none;
+      stroke: rgba(229, 182, 106, .09);
+      stroke-width: 15;
+      stroke-linecap: round
+    }
+
+    #car-marker {
+      filter: drop-shadow(0 0 18px rgba(229, 182, 106, .65))
+    }
+
+    #car-marker .car-shell {
+      fill: #f2d9a8;
+      stroke: #4d3a22;
+      stroke-width: 3
+    }
+
+    #car-marker .car-glass {
+      fill: #26343a;
+      stroke: #b99152;
+      stroke-width: 2
+    }
+
+    #destination-pulse {
+      fill: none;
+      stroke: rgba(229, 182, 106, .8);
+      stroke-width: 4;
+      transform-origin: 1460px 470px
+    }
+
+    #destination-core {
+      fill: #f1d7a6;
+      stroke: #9d6c2c;
+      stroke-width: 5;
+      filter: drop-shadow(0 0 20px rgba(229, 182, 106, .75))
+    }
+
+    #destination-crest {
+      position: absolute;
+      left: 1394px;
+      top: 294px;
+      width: 132px;
+      height: 150px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .65));
+      opacity: 0
+    }
+
+    #destination-label {
+      position: absolute;
+      left: 1195px;
+      top: 520px;
+      width: 530px;
+      text-align: center;
+      direction: ltr;
+      opacity: 0
+    }
+
+    #destination-label strong {
+      display: block;
+      color: #f5ebd8;
+      font: 600 21px Arial, sans-serif;
+      letter-spacing: .17em
+    }
+
+    #destination-label span {
+      display: block;
+      margin-top: 12px;
+      color: var(--gold-soft);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .29em
+    }
+
+    #map-origin-label {
+      position: absolute;
+      left: 238px;
+      top: 735px;
+      color: rgba(235, 226, 208, .56);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .23em;
+      direction: ltr
+    }
+
+    #map-note {
+      position: absolute;
+      top: 895px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(218, 201, 169, .42);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .23em
+    }
 
     /* Original editorial photograph. The source URL is kept intact; no phone image is substituted. */
-    #photo-scene{z-index:20}
-    #photo-backdrop{position:absolute;inset:-60px;background-position:center;background-size:cover;filter:blur(44px) brightness(.23) saturate(.72);opacity:0;transform:scale(1.12)}
-    #photo-wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,10,.75),rgba(4,7,10,.10) 50%,rgba(4,7,10,.78)),radial-gradient(ellipse at 50% 45%,rgba(229,182,106,.09),transparent 60%)}
-    #photo-heading{position:absolute;top:68px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.7);font:11px Arial,sans-serif;letter-spacing:.38em}
-    #photo-frame{position:absolute;left:340px;top:138px;width:1240px;height:826px;overflow:hidden;border:1px solid rgba(229,182,106,.36);border-radius:7px;background:rgba(8,11,13,.8);box-shadow:0 30px 95px rgba(0,0,0,.62),0 0 42px rgba(229,182,106,.08);opacity:0;transform:scale(.985);clip-path:inset(0 100% 0 0)}
-    #main-photo{display:block;width:100%;height:100%;object-fit:contain;background:#090c0e;transform:scale(1.01);transform-origin:72% 66%;filter:contrast(1.02) saturate(.92);transition:filter .35s}
-    #photo-frame.phone-active #main-photo{filter:contrast(1.02) saturate(.78) blur(1.2px)}
-    #photo-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:50px;text-align:center;background:linear-gradient(135deg,#10171b,#05080b)}
-    #photo-fallback strong{font:15px Arial,sans-serif;letter-spacing:.2em;color:var(--gold-soft)}
-    #photo-fallback span{max-width:760px;font:18px Tahoma,sans-serif;line-height:1.8;color:rgba(241,235,224,.66)}
-    #photo-frame.image-error #photo-fallback{display:flex}
-    #photo-frame.image-error #main-photo{display:none}
-    #photo-credit{position:absolute;bottom:15px;right:18px;direction:ltr;color:rgba(255,255,255,.65);font:9px Arial,sans-serif;letter-spacing:.17em;text-shadow:0 2px 8px #000}
-    #photo-date{position:absolute;top:968px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.78);font:11px Arial,sans-serif;letter-spacing:.27em;opacity:0}
-    #phone-target{position:absolute;left:72%;top:66%;width:122px;height:122px;border:2px solid rgba(241,215,166,.94);border-radius:50%;transform:translate(-50%,-50%) scale(.65);opacity:0;box-shadow:0 0 0 10px rgba(229,182,106,.08),0 0 28px rgba(229,182,106,.55),inset 0 0 22px rgba(229,182,106,.16)}
-    #phone-target:before,#phone-target:after{content:'';position:absolute;background:rgba(241,215,166,.9)}
-    #phone-target:before{left:50%;top:-18px;width:1px;height:158px}
-    #phone-target:after{top:50%;left:-18px;width:158px;height:1px}
-    #phone-window{position:absolute;left:1120px;top:582px;width:450px;height:300px;overflow:hidden;border:1px solid rgba(229,182,106,.72);border-radius:5px;box-shadow:0 12px 40px rgba(0,0,0,.68),0 0 28px rgba(229,182,106,.15);opacity:0;transform:translateY(16px) scale(.96);background:#090d10}
-    #phone-window:before{content:'';position:absolute;inset:0;z-index:2;border:7px solid rgba(5,8,11,.24);pointer-events:none}
-    #phone-crop{position:absolute;inset:0;background-repeat:no-repeat;background-size:320% auto;background-position:77% 67%;filter:contrast(1.06) saturate(.9)}
-    #phone-window-label{position:absolute;left:1120px;top:895px;width:450px;text-align:center;direction:ltr;color:var(--gold-soft);font:9px Arial,sans-serif;letter-spacing:.22em;opacity:0}
-    #phone-name{position:absolute;left:0;top:910px;width:100%;text-align:center;direction:ltr;color:#f4ead8;font:500 25px Arial,sans-serif;letter-spacing:.15em;opacity:0;text-shadow:0 2px 20px rgba(0,0,0,.8)}
-    #phone-disclaimer{position:absolute;left:0;top:950px;width:100%;text-align:center;direction:ltr;color:rgba(235,224,203,.54);font:9px Arial,sans-serif;letter-spacing:.21em;opacity:0}
-    #estimate-card{position:absolute;left:660px;top:760px;width:600px;padding:24px 30px 22px;text-align:center;direction:ltr;border:1px solid rgba(229,182,106,.45);background:linear-gradient(135deg,rgba(10,14,17,.94),rgba(20,18,15,.92));box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 35px rgba(229,182,106,.08);opacity:0;transform:translateY(18px)}
-    #estimate-card strong{display:block;color:#f4ead8;font:500 28px Arial,sans-serif;letter-spacing:.12em}
-    #estimate-card span{display:block;margin-top:11px;color:rgba(241,215,166,.7);font:9px Arial,sans-serif;letter-spacing:.22em}
+    #photo-scene {
+      z-index: 20
+    }
+
+    #photo-backdrop {
+      position: absolute;
+      inset: -60px;
+      background-position: center;
+      background-size: cover;
+      filter: blur(38px) brightness(.25) saturate(.68);
+      opacity: 0;
+      transform: scale(1.10)
+    }
+
+    #photo-wash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(4, 7, 10, .75), rgba(4, 7, 10, .10) 50%, rgba(4, 7, 10, .78)), radial-gradient(ellipse at 50% 45%, rgba(229, 182, 106, .09), transparent 60%)
+    }
+
+    #photo-heading {
+      position: absolute;
+      top: 68px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .7);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .38em
+    }
+
+    #photo-frame {
+      position: absolute;
+      left: 340px;
+      top: 138px;
+      width: 1240px;
+      height: 826px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 182, 106, .26);
+      border-radius: 6px;
+      background: rgba(8, 11, 13, .8);
+      box-shadow: 0 24px 76px rgba(0, 0, 0, .54), 0 0 28px rgba(229, 182, 106, .05);
+      opacity: 0;
+      transform: scale(.985);
+      clip-path: inset(0 100% 0 0)
+    }
+
+    #main-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #090c0e;
+      transform: scale(1.01);
+      transform-origin: 66.5% 61.5%;
+      filter: contrast(1.01) saturate(.94);
+      transition: filter .35s
+    }
+
+    /* Keep the source photograph clear; focus is made by the matched target and detail crop, not blur. */
+    #photo-frame.phone-active #main-photo {
+      filter: contrast(1.04) saturate(.84) brightness(.92)
+    }
+
+    #photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 18px;
+      padding: 50px;
+      text-align: center;
+      background: linear-gradient(135deg, #10171b, #05080b)
+    }
+
+    #photo-fallback strong {
+      font: 15px Arial, sans-serif;
+      letter-spacing: .2em;
+      color: var(--gold-soft)
+    }
+
+    #photo-fallback span {
+      max-width: 760px;
+      font: 18px Tahoma, sans-serif;
+      line-height: 1.8;
+      color: rgba(241, 235, 224, .66)
+    }
+
+    #photo-frame.image-error #photo-fallback {
+      display: flex
+    }
+
+    #photo-frame.image-error #main-photo {
+      display: none
+    }
+
+    #photo-credit {
+      position: absolute;
+      bottom: 15px;
+      right: 18px;
+      direction: ltr;
+      color: rgba(255, 255, 255, .65);
+      font: 9px Arial, sans-serif;
+      letter-spacing: .17em;
+      text-shadow: 0 2px 8px #000
+    }
+
+    #photo-date {
+      position: absolute;
+      top: 968px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .78);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .27em;
+      opacity: 0
+    }
+
+    /* One portrait-shaped lock-on box, aligned with the matching detail crop. */
+    #phone-target {
+      position: absolute;
+      left: 66.5%;
+      top: 61.5%;
+      width: 112px;
+      height: 172px;
+      border: 1.5px solid rgba(241, 215, 166, .90);
+      border-radius: 8px;
+      transform: translate(-50%, -50%) scale(.78);
+      opacity: 0;
+      box-shadow: 0 0 0 5px rgba(229, 182, 106, .045), 0 0 18px rgba(229, 182, 106, .26), inset 0 0 12px rgba(229, 182, 106, .08)
+    }
+
+    #phone-window {
+      position: absolute;
+      left: 1120px;
+      top: 582px;
+      width: 450px;
+      height: 300px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 182, 106, .50);
+      border-radius: 5px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .58), 0 0 18px rgba(229, 182, 106, .09);
+      opacity: 0;
+      transform: translateY(12px) scale(.98);
+      background: #090d10
+    }
+
+    #phone-window:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border: 5px solid rgba(5, 8, 11, .20);
+      pointer-events: none
+    }
+
+    #phone-crop {
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-size: 650% auto;
+      background-position: 50% 30%;
+      filter: contrast(1.04) saturate(.94)
+    }
+
+    #phone-window-label {
+      position: absolute;
+      left: 1120px;
+      top: 895px;
+      width: 450px;
+      text-align: center;
+      direction: ltr;
+      color: var(--gold-soft);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .13em;
+      opacity: 0
+    }
 
     /* Release-year versus photograph-date chronology */
-    #timeline-scene{z-index:28}
-    #timeline-wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,10,.72),rgba(4,7,10,.86)),radial-gradient(ellipse at 50% 48%,rgba(229,182,106,.12),transparent 62%)}
-    #timeline-kicker{position:absolute;top:110px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.69);font:12px Arial,sans-serif;letter-spacing:.45em}
-    #timeline-title{position:absolute;top:178px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(239,231,216,.88);font:300 36px 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em}
-    #timeline-rail{position:absolute;left:370px;top:562px;width:1180px;height:2px;background:linear-gradient(90deg,transparent,rgba(229,182,106,.34),transparent)}
-    #timeline-progress{width:0;height:100%;background:linear-gradient(90deg,#946b37,#f0cf91);box-shadow:0 0 17px rgba(229,182,106,.55)}
-    #timeline-marker{position:absolute;top:555px;left:370px;width:15px;height:15px;border-radius:50%;background:var(--gold-soft);box-shadow:0 0 22px rgba(229,182,106,.75);transform:translateX(-50%)}
-    .timeline-point{position:absolute;top:554px;width:15px;height:15px;border:1px solid rgba(229,182,106,.7);border-radius:50%;background:#080c0e}
-    #point-2021{left:370px}#point-2022{left:1550px}
-    .timeline-date{position:absolute;top:328px;width:540px;text-align:center;direction:ltr;opacity:0}
-    #date-2021{left:110px}#date-2022{right:110px}
-    .timeline-year{font:300 158px/1 'Cormorant Garamond',Georgia,serif;color:#f3eadb;text-shadow:0 0 45px rgba(229,182,106,.15)}
-    #date-2021 .timeline-year{color:var(--gold-soft)}
-    .timeline-label{margin-top:22px;color:rgba(239,231,216,.76);font:13px Arial,sans-serif;letter-spacing:.21em}
-    #date-2022 .timeline-label.date{margin-top:12px;color:var(--gold-soft);font-size:11px;letter-spacing:.18em}
-    #timeline-bottom{position:absolute;top:685px;left:0;width:100%;text-align:center;direction:ltr;color:#ffe0a0;font:600 19px Arial,sans-serif;letter-spacing:.26em;text-shadow:0 0 26px rgba(229,182,106,.26);opacity:0}
-    #timeline-note{position:absolute;top:774px;left:0;width:100%;text-align:center;direction:rtl;color:rgba(236,226,208,.56);font:19px Tahoma,'Segoe UI',sans-serif;opacity:0}
-    #timeline-foot{position:absolute;top:875px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(218,201,169,.4);font:10px Arial,sans-serif;letter-spacing:.31em;opacity:0}
+    #timeline-scene {
+      z-index: 28
+    }
+
+    #timeline-wash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 7, 10, .72), rgba(4, 7, 10, .86)), radial-gradient(ellipse at 50% 48%, rgba(229, 182, 106, .12), transparent 62%)
+    }
+
+    #timeline-kicker {
+      position: absolute;
+      top: 110px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .69);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .45em
+    }
+
+    #timeline-title {
+      position: absolute;
+      top: 178px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(239, 231, 216, .88);
+      font: 300 36px 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .08em
+    }
+
+    #timeline-rail {
+      position: absolute;
+      left: 370px;
+      top: 562px;
+      width: 1180px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .34), transparent)
+    }
+
+    #timeline-progress {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #946b37, #f0cf91);
+      box-shadow: 0 0 17px rgba(229, 182, 106, .55)
+    }
+
+    #timeline-marker {
+      position: absolute;
+      top: 555px;
+      left: 370px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 22px rgba(229, 182, 106, .75);
+      transform: translateX(-50%)
+    }
+
+    .timeline-point {
+      position: absolute;
+      top: 554px;
+      width: 15px;
+      height: 15px;
+      border: 1px solid rgba(229, 182, 106, .7);
+      border-radius: 50%;
+      background: #080c0e
+    }
+
+    #point-2021 {
+      left: 370px
+    }
+
+    #point-2022 {
+      left: 1550px
+    }
+
+    .timeline-date {
+      position: absolute;
+      top: 328px;
+      width: 540px;
+      text-align: center;
+      direction: ltr;
+      opacity: 0
+    }
+
+    #date-2021 {
+      left: 110px
+    }
+
+    #date-2022 {
+      right: 110px
+    }
+
+    .timeline-year {
+      font: 300 158px/1 'Cormorant Garamond', Georgia, serif;
+      color: #f3eadb;
+      text-shadow: 0 0 45px rgba(229, 182, 106, .15)
+    }
+
+    #date-2021 .timeline-year {
+      color: var(--gold-soft)
+    }
+
+    .timeline-label {
+      margin-top: 22px;
+      color: rgba(239, 231, 216, .76);
+      font: 13px Arial, sans-serif;
+      letter-spacing: .21em
+    }
+
+    #date-2022 .timeline-label.date {
+      margin-top: 12px;
+      color: var(--gold-soft);
+      font-size: 11px;
+      letter-spacing: .18em
+    }
+
+    #timeline-bottom {
+      position: absolute;
+      top: 685px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: #ffe0a0;
+      font: 600 19px Arial, sans-serif;
+      letter-spacing: .26em;
+      text-shadow: 0 0 26px rgba(229, 182, 106, .26);
+      opacity: 0
+    }
+
+    #timeline-note {
+      position: absolute;
+      top: 774px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: rtl;
+      color: rgba(236, 226, 208, .56);
+      font: 19px Tahoma, 'Segoe UI', sans-serif;
+      opacity: 0
+    }
+
+    #timeline-foot {
+      position: absolute;
+      top: 875px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(218, 201, 169, .4);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .31em;
+      opacity: 0
+    }
 
     /* Careful, non-official identification note and return to the full photograph. */
-    #ending-scene{z-index:40}
-    #ending-photo{position:absolute;inset:0;background-position:center;background-size:contain;background-repeat:no-repeat;opacity:.18;filter:blur(2px) brightness(.42)}
-    #ending-wash{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,10,12,.55),rgba(2,4,6,.91) 72%)}
-    #ending-card{position:absolute;left:490px;top:360px;width:940px;padding:42px 54px;border:1px solid rgba(229,182,106,.38);background:linear-gradient(135deg,rgba(8,12,15,.92),rgba(16,15,13,.88));text-align:center;direction:ltr;box-shadow:0 24px 75px rgba(0,0,0,.5);opacity:0;transform:translateY(18px)}
-    #ending-card strong{display:block;color:#f5ead7;font:500 24px Arial,sans-serif;letter-spacing:.19em}
-    #ending-card span{display:block;margin-top:17px;color:rgba(241,215,166,.6);font:10px Arial,sans-serif;letter-spacing:.24em}
-    #ending-mark{position:absolute;left:0;bottom:85px;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.55);font:10px Arial,sans-serif;letter-spacing:.35em;opacity:0}
+    #ending-scene {
+      z-index: 40
+    }
 
-    #caption{position:absolute;left:190px;bottom:74px;width:1540px;min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;direction:rtl;font:25px/1.65 Tahoma,'Segoe UI',sans-serif;color:#f7f0e4;text-shadow:0 2px 16px #000,0 0 32px #000;opacity:0;transform:translateY(10px);transition:opacity .18s,transform .18s;z-index:80;pointer-events:none}
-    body.cc #caption.show{opacity:1;transform:translateY(0)}
-    #keyhint{position:absolute;left:0;bottom:22px;width:100%;text-align:center;direction:ltr;color:rgba(241,235,224,.38);font:10px Arial,sans-serif;letter-spacing:.12em;z-index:82;pointer-events:none}
-    #keyhint b{color:rgba(229,182,106,.9);font-weight:600}
-    #final-mark{position:absolute;left:0;bottom:49px;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.74);font:10px Arial,sans-serif;letter-spacing:.34em;opacity:0;z-index:81;text-shadow:0 2px 16px #000}
-    #loading{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;background:#05080b;color:rgba(241,215,166,.78);font:12px Arial,sans-serif;letter-spacing:.17em;opacity:0;pointer-events:none;transition:opacity .2s}
-    #loading.show{opacity:1;pointer-events:auto}
-    #loading:before{content:'';width:42px;height:42px;border:1px solid rgba(229,182,106,.25);border-top-color:var(--gold-soft);border-radius:50%;animation:spin 1.1s linear infinite}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    #grain,#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
-    #grain{opacity:.09;image-rendering:pixelated}#dust{opacity:.3}
-    @keyframes pulse{0%,100%{opacity:.5;transform:scale(.78)}50%{opacity:1;transform:scale(1.22)}}
-    @media(max-width:900px){#caption{left:70px;width:1780px;font-size:22px}}
+    #ending-photo {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: .18;
+      filter: blur(2px) brightness(.42)
+    }
+
+    #ending-wash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(7, 10, 12, .55), rgba(2, 4, 6, .91) 72%)
+    }
+
+    #ending-card {
+      position: absolute;
+      left: 490px;
+      top: 360px;
+      width: 940px;
+      padding: 42px 54px;
+      border: 1px solid rgba(229, 182, 106, .38);
+      background: linear-gradient(135deg, rgba(8, 12, 15, .92), rgba(16, 15, 13, .88));
+      text-align: center;
+      direction: ltr;
+      box-shadow: 0 24px 75px rgba(0, 0, 0, .5);
+      opacity: 0;
+      transform: translateY(18px)
+    }
+
+    #ending-card strong {
+      display: block;
+      color: #f5ead7;
+      font: 500 24px Arial, sans-serif;
+      letter-spacing: .19em
+    }
+
+    #ending-card span {
+      display: block;
+      margin-top: 17px;
+      color: rgba(241, 215, 166, .6);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .24em
+    }
+
+    #ending-mark {
+      position: absolute;
+      left: 0;
+      bottom: 85px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .55);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .35em;
+      opacity: 0
+    }
+
+    #caption {
+      position: absolute;
+      left: 190px;
+      bottom: 74px;
+      width: 1540px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      direction: rtl;
+      font: 25px/1.65 Tahoma, 'Segoe UI', sans-serif;
+      color: #f7f0e4;
+      text-shadow: 0 2px 16px #000, 0 0 32px #000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .18s, transform .18s;
+      z-index: 80;
+      pointer-events: none
+    }
+
+    body.cc #caption.show {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    #keyhint {
+      position: absolute;
+      left: 0;
+      bottom: 22px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 235, 224, .38);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .12em;
+      z-index: 82;
+      pointer-events: none
+    }
+
+    #keyhint b {
+      color: rgba(229, 182, 106, .9);
+      font-weight: 600
+    }
+
+    #final-mark {
+      position: absolute;
+      left: 0;
+      bottom: 49px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .74);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .34em;
+      opacity: 0;
+      z-index: 81;
+      text-shadow: 0 2px 16px #000
+    }
+
+    #loading {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 13px;
+      background: #05080b;
+      color: rgba(241, 215, 166, .78);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .17em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s
+    }
+
+    #loading.show {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    #loading:before {
+      content: '';
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(229, 182, 106, .25);
+      border-top-color: var(--gold-soft);
+      border-radius: 50%;
+      animation: spin 1.1s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    #grain,
+    #dust {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70
+    }
+
+    /* Much cleaner finish: a whisper of texture, with the floating specks almost removed. */
+    #grain {
+      opacity: .026;
+      image-rendering: pixelated;
+      mix-blend-mode: soft-light
+    }
+
+    #dust {
+      opacity: .075
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: .5;
+        transform: scale(.78)
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.22)
+      }
+    }
+
+    @media(max-width:900px) {
+      #caption {
+        left: 70px;
+        width: 1780px;
+        font-size: 22px
+      }
+    }
   </style>
 </head>
+
 <body>
-<div id="stage">
-  <div id="ambient"></div>
+  <div id="stage">
+    <div id="ambient"></div>
 
-  <section id="year-scene" class="section" aria-label="2021 to 2022 time transition">
-    <div class="kicker">A JOURNEY THROUGH TIME · CHAPTER 11</div>
-    <div id="year-subtitle">وننتقل الآن إلى فصل جديد في حكاية رونالدو</div>
-    <div id="year-window">
-      <div id="year-2021" class="year-value">2021</div>
-      <div id="year-2022" class="year-value">2022</div>
-    </div>
-    <div id="year-rail"><div id="year-progress"></div></div>
-    <div id="year-points"><i class="year-point active" data-year="2021"></i><i class="year-point" data-year="2022"></i></div>
-    <div id="year-sweep"></div>
-    <div id="date-stamp">25 OCTOBER 2022</div>
-    <div id="year-foot">2021 — 2022 · A NEW CHAPTER</div>
-  </section>
+    <section id="year-scene" class="section" aria-label="2021 to 2022 time transition">
+      <div class="kicker">A JOURNEY THROUGH TIME · CHAPTER 11</div>
+      <div id="year-subtitle">وننتقل الآن إلى فصل جديد في حكاية رونالدو</div>
+      <div id="year-window">
+        <div id="year-2021" class="year-value">2021</div>
+        <div id="year-2022" class="year-value">2022</div>
+      </div>
+      <div id="year-rail">
+        <div id="year-progress"></div>
+      </div>
+      <div id="year-points"><i class="year-point active" data-year="2021"></i><i class="year-point"
+          data-year="2022"></i></div>
+      <div id="year-sweep"></div>
+      <div id="date-stamp">25 OCTOBER 2022</div>
+      <div id="year-foot">2021 — 2022 · A NEW CHAPTER</div>
+    </section>
 
-  <section id="map-scene" class="section" aria-label="Illustrative map journey to Carrington">
-    <div id="map-heading">MANCHESTER AREA · EDITORIAL MAP SEQUENCE</div>
-    <div id="map-subheading">THE JOURNEY TO CARRINGTON</div>
-    <svg id="map-art" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="mapRouteGradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#966a35"/><stop offset="1" stop-color="#ffe2a7"/></linearGradient>
-        <pattern id="mapGrid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="rgba(160,175,170,.045)" stroke-width="1"/></pattern>
-      </defs>
-      <rect width="1920" height="1080" fill="url(#mapGrid)"/>
-      <path class="map-water" d="M-80 790 C220 710 280 840 490 804 S840 710 1060 776 1340 870 1540 785 1780 725 2010 775"/>
-      <path class="map-road major" d="M-50 220 C280 290 420 170 720 250 S1130 360 1450 235 1710 170 1980 250"/>
-      <path class="map-road major" d="M170 -50 C260 210 390 340 520 520 S760 820 850 1130"/>
-      <path class="map-road major" d="M1280 -40 C1200 180 1270 390 1390 570 S1600 830 1660 1120"/>
-      <path class="map-road" d="M-40 430 C260 390 420 460 670 420 S1020 430 1210 490 1590 520 1960 420"/>
-      <path class="map-road" d="M-20 590 C250 560 450 630 640 590 S1020 580 1240 650 1560 700 1960 620"/>
-      <path class="map-road" d="M-30 930 C250 880 450 920 690 860 S1050 810 1260 900 1640 980 1980 880"/>
-      <path class="map-road minor" d="M360 -30 C480 170 560 310 720 430 S930 700 1030 1100"/>
-      <path class="map-road minor" d="M980 -60 C900 190 980 350 1080 510 S1210 760 1140 1130"/>
-      <path class="map-road minor" d="M1570 -50 C1480 170 1490 330 1580 490 S1750 740 1840 1080"/>
-      <path class="map-road minor" d="M-50 130 C280 90 520 150 760 110 S1260 120 1510 80 1810 70 1970 120"/>
-      <path class="map-road minor" d="M-30 730 C230 700 460 760 680 720 S1050 700 1280 760 1630 820 1980 740"/>
-      <path class="map-road minor" d="M220 1080 C320 850 370 720 450 590 S660 310 690 -30"/>
-      <path class="map-road minor" d="M1040 1080 C980 900 890 760 900 600 S940 330 1050 -40"/>
-      <path class="map-road minor" d="M1740 1080 C1660 880 1580 690 1530 560 S1450 280 1510 -50"/>
-      <text class="map-label" x="370" y="332">MANCHESTER</text>
-      <text class="map-label" x="1150" y="760">TRAFFORD</text>
-      <text class="map-label" x="1450" y="215">CARRINGTON AREA</text>
-      <path id="route-underlay" d="M410 690 C565 640 680 700 830 635 S1080 510 1190 555 1340 510 1460 470"/>
-      <path id="route-path" d="M410 690 C565 640 680 700 830 635 S1080 510 1190 555 1340 510 1460 470"/>
-      <g id="car-marker" transform="translate(410 690)">
-        <rect class="car-shell" x="-33" y="-15" width="66" height="30" rx="9"/>
-        <path class="car-glass" d="M-19 -12 L-10 -25 H13 L23 -12Z"/>
-        <circle cx="-20" cy="16" r="6" fill="#171b1e" stroke="#c49b5d" stroke-width="2"/><circle cx="20" cy="16" r="6" fill="#171b1e" stroke="#c49b5d" stroke-width="2"/>
-        <path d="M-31 0H31" stroke="#b58a4d" stroke-width="2"/>
-      </g>
-      <circle id="destination-pulse" cx="1460" cy="470" r="52"/>
-      <circle id="destination-core" cx="1460" cy="470" r="15"/>
-    </svg>
-    <img id="destination-crest" src="https://contentfulproxy.stadion.io/unzgbvss5tuy/5GFoxbOTd249o0VhuZNczI/cde0cb3a7b895c6a99f2796433232819/TONAL_CREST_Black%C3%83___3x-png.png?f=center&amp;fit=pad&amp;fm=webp&amp;h=512&amp;w=512" alt="Manchester United crest" onerror="this.onerror=null;this.src='./assets/manutd-crest-fallback.svg'">
-    <div id="destination-label"><strong>CARRINGTON TRAINING COMPLEX</strong><span>MANCHESTER UNITED</span></div>
-    <div id="map-origin-label">JOURNEY INDICATOR · START POINT NOT SPECIFIED</div>
-    <div id="map-note">SCHEMATIC ROUTE · NOT A GPS TRACK OR HISTORICALLY VERIFIED ROAD ROUTE</div>
-  </section>
+    <section id="map-scene" class="section" aria-label="Illustrative map journey to Carrington">
+      <div id="map-heading">MANCHESTER AREA · EDITORIAL MAP SEQUENCE</div>
+      <div id="map-subheading">THE JOURNEY TO CARRINGTON</div>
+      <svg id="map-art" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="mapRouteGradient" x1="0" y1="1" x2="1" y2="0">
+            <stop stop-color="#966a35" />
+            <stop offset="1" stop-color="#ffe2a7" />
+          </linearGradient>
+          <pattern id="mapGrid" width="72" height="72" patternUnits="userSpaceOnUse">
+            <path d="M72 0H0V72" fill="none" stroke="rgba(160,175,170,.022)" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#mapGrid)" />
+        <path class="map-water"
+          d="M-80 790 C220 710 280 840 490 804 S840 710 1060 776 1340 870 1540 785 1780 725 2010 775" />
+        <path class="map-road major" d="M-50 220 C280 290 420 170 720 250 S1130 360 1450 235 1710 170 1980 250" />
+        <path class="map-road major" d="M170 -50 C260 210 390 340 520 520 S760 820 850 1130" />
+        <path class="map-road major" d="M1280 -40 C1200 180 1270 390 1390 570 S1600 830 1660 1120" />
+        <path class="map-road" d="M-40 430 C260 390 420 460 670 420 S1020 430 1210 490 1590 520 1960 420" />
+        <path class="map-road" d="M-20 590 C250 560 450 630 640 590 S1020 580 1240 650 1560 700 1960 620" />
+        <path class="map-road" d="M-30 930 C250 880 450 920 690 860 S1050 810 1260 900 1640 980 1980 880" />
+        <path class="map-road minor" d="M360 -30 C480 170 560 310 720 430 S930 700 1030 1100" />
+        <path class="map-road minor" d="M980 -60 C900 190 980 350 1080 510 S1210 760 1140 1130" />
+        <path class="map-road minor" d="M1570 -50 C1480 170 1490 330 1580 490 S1750 740 1840 1080" />
+        <path class="map-road minor" d="M-50 130 C280 90 520 150 760 110 S1260 120 1510 80 1810 70 1970 120" />
+        <path class="map-road minor" d="M-30 730 C230 700 460 760 680 720 S1050 700 1280 760 1630 820 1980 740" />
+        <path class="map-road minor" d="M220 1080 C320 850 370 720 450 590 S660 310 690 -30" />
+        <path class="map-road minor" d="M1040 1080 C980 900 890 760 900 600 S940 330 1050 -40" />
+        <path class="map-road minor" d="M1740 1080 C1660 880 1580 690 1530 560 S1450 280 1510 -50" />
+        <text class="map-label" x="370" y="332">MANCHESTER</text>
+        <text class="map-label" x="1150" y="760">TRAFFORD</text>
+        <text class="map-label" x="1450" y="215">CARRINGTON AREA</text>
+        <path id="route-underlay" d="M410 690 C565 640 680 700 830 635 S1080 510 1190 555 1340 510 1460 470" />
+        <path id="route-path" d="M410 690 C565 640 680 700 830 635 S1080 510 1190 555 1340 510 1460 470" />
+        <g id="car-marker" transform="translate(410 690)">
+          <rect class="car-shell" x="-33" y="-15" width="66" height="30" rx="9" />
+          <path class="car-glass" d="M-19 -12 L-10 -25 H13 L23 -12Z" />
+          <circle cx="-20" cy="16" r="6" fill="#171b1e" stroke="#c49b5d" stroke-width="2" />
+          <circle cx="20" cy="16" r="6" fill="#171b1e" stroke="#c49b5d" stroke-width="2" />
+          <path d="M-31 0H31" stroke="#b58a4d" stroke-width="2" />
+        </g>
+        <circle id="destination-pulse" cx="1460" cy="470" r="52" />
+        <circle id="destination-core" cx="1460" cy="470" r="15" />
+      </svg>
+      <img id="destination-crest"
+        src="https://contentfulproxy.stadion.io/unzgbvss5tuy/5GFoxbOTd249o0VhuZNczI/cde0cb3a7b895c6a99f2796433232819/TONAL_CREST_Black%C3%83___3x-png.png?f=center&amp;fit=pad&amp;fm=webp&amp;h=512&amp;w=512"
+        alt="Manchester United crest" onerror="this.onerror=null;this.src='./assets/manutd-crest-fallback.svg'">
+      <div id="destination-label"><strong>CARRINGTON TRAINING COMPLEX</strong><span>MANCHESTER UNITED</span></div>
+      <div id="map-origin-label">JOURNEY INDICATOR · START POINT NOT SPECIFIED</div>
+      <div id="map-note">SCHEMATIC ROUTE · NOT A GPS TRACK OR HISTORICALLY VERIFIED ROAD ROUTE</div>
+    </section>
 
-  <section id="photo-scene" class="section" aria-label="Original photograph from 25 October 2022">
-    <div id="photo-backdrop"></div><div id="photo-wash"></div>
-    <div id="photo-heading">THE ORIGINAL EDITORIAL PHOTOGRAPH · 25 OCTOBER 2022</div>
-    <div id="photo-frame">
-      <img id="main-photo" alt="Original editorial photograph of Cristiano Ronaldo inside his vehicle, 25 October 2022">
-      <div id="photo-fallback"><strong>ORIGINAL PHOTOGRAPH NOT AVAILABLE</strong><span>The original source image is loaded directly from its published image URL. Connect to the internet and reload this scene. No replacement photograph is used.</span></div>
-      <div id="phone-target"></div>
-      <div id="photo-credit">EDITORIAL IMAGE · CHECK REUSE RIGHTS</div>
-    </div>
-    <div id="phone-window"><div id="phone-crop"></div></div>
-    <div id="phone-window-label">DETAIL CROP FROM THE SAME ORIGINAL PHOTOGRAPH</div>
-    <div id="photo-date">25 OCTOBER 2022</div>
-    <div id="phone-name">iPhone 13 Pro Max</div>
-    <div id="phone-disclaimer">JOURNALISTIC ESTIMATE · UNCONFIRMED</div>
-    <div id="estimate-card"><strong>iPhone 13 Pro Max</strong><span>JOURNALISTIC ESTIMATE · UNCONFIRMED</span></div>
-  </section>
+    <section id="photo-scene" class="section" aria-label="Original photograph from 25 October 2022">
+      <div id="photo-backdrop"></div>
+      <div id="photo-wash"></div>
+      <div id="photo-heading">THE ORIGINAL EDITORIAL PHOTOGRAPH · 25 OCTOBER 2022</div>
+      <div id="photo-frame">
+        <img id="main-photo"
+          alt="Original editorial photograph of Cristiano Ronaldo inside his vehicle, 25 October 2022">
+        <div id="photo-fallback"><strong>ORIGINAL PHOTOGRAPH NOT AVAILABLE</strong><span>The original source image is
+            loaded directly from its published image URL. Connect to the internet and reload this scene. No replacement
+            photograph is used.</span></div>
+        <div id="phone-target"></div>
+        <div id="photo-credit">EDITORIAL IMAGE · CHECK REUSE RIGHTS</div>
+      </div>
+      <div id="phone-window">
+        <div id="phone-crop"></div>
+      </div>
+      <div id="phone-window-label">iPHONE 13 PRO MAX · EDITORIAL ESTIMATE · UNCONFIRMED</div>
+      <div id="photo-date">25 OCTOBER 2022</div>
+    </section>
 
-  <section id="timeline-scene" class="section" aria-label="Phone release year versus photograph date">
-    <div id="timeline-wash"></div>
-    <div id="timeline-kicker">HISTORICAL COMPARISON</div>
-    <div id="timeline-title">PHONE RELEASE YEAR VS. PHOTOGRAPH DATE</div>
-    <div id="date-2021" class="timeline-date"><div class="timeline-year">2021</div><div class="timeline-label">PHONE RELEASE YEAR</div></div>
-    <div id="date-2022" class="timeline-date"><div class="timeline-year">2022</div><div class="timeline-label">PHOTOGRAPH DATE</div><div class="timeline-label date">25 OCTOBER 2022</div></div>
-    <div id="timeline-rail"><div id="timeline-progress"></div></div>
-    <i id="point-2021" class="timeline-point"></i><i id="point-2022" class="timeline-point"></i>
-    <div id="timeline-marker"></div>
-    <div id="timeline-bottom">PHONE RELEASE YEAR ≠ PHOTOGRAPH DATE</div>
-    <div id="timeline-note">الهاتف صدر في 2021، بينما التُقطت الصورة في 25 أكتوبر 2022</div>
-    <div id="timeline-foot">HISTORICAL CONTEXT · MODEL IDENTIFICATION REMAINS UNCONFIRMED</div>
-  </section>
+    <section id="timeline-scene" class="section" aria-label="Phone release year versus photograph date">
+      <div id="timeline-wash"></div>
+      <div id="timeline-kicker">HISTORICAL COMPARISON</div>
+      <div id="timeline-title">PHONE RELEASE YEAR VS. PHOTOGRAPH DATE</div>
+      <div id="date-2021" class="timeline-date">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-label">PHONE RELEASE YEAR</div>
+      </div>
+      <div id="date-2022" class="timeline-date">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-label">PHOTOGRAPH DATE</div>
+        <div class="timeline-label date">25 OCTOBER 2022</div>
+      </div>
+      <div id="timeline-rail">
+        <div id="timeline-progress"></div>
+      </div>
+      <i id="point-2021" class="timeline-point"></i><i id="point-2022" class="timeline-point"></i>
+      <div id="timeline-marker"></div>
+      <div id="timeline-bottom">PHONE RELEASE YEAR ≠ PHOTOGRAPH DATE</div>
+      <div id="timeline-note">الهاتف صدر في 2021، بينما التُقطت الصورة في 25 أكتوبر 2022</div>
+      <div id="timeline-foot">HISTORICAL CONTEXT · MODEL IDENTIFICATION REMAINS UNCONFIRMED</div>
+    </section>
 
-  <section id="ending-scene" class="section" aria-label="Final identification disclaimer">
-    <div id="ending-photo"></div><div id="ending-wash"></div>
-    <div id="ending-card"><strong>IDENTIFICATION NOT OFFICIALLY CONFIRMED</strong><span>EDITORIAL ESTIMATE ONLY · NO OFFICIAL STATEMENT FROM CRISTIANO RONALDO</span></div>
-    <div id="ending-mark">SCENE 11 · 25 OCTOBER 2022</div>
-  </section>
+    <section id="ending-scene" class="section" aria-label="Final identification disclaimer">
+      <div id="ending-photo"></div>
+      <div id="ending-wash"></div>
+      <div id="ending-card"><strong>IDENTIFICATION NOT OFFICIALLY CONFIRMED</strong><span>EDITORIAL ESTIMATE ONLY · NO
+          OFFICIAL STATEMENT FROM CRISTIANO RONALDO</span></div>
+      <div id="ending-mark">SCENE 11 · 25 OCTOBER 2022</div>
+    </section>
 
-  <div id="scene-light"></div><div id="vignette"></div>
-  <canvas id="grain" width="480" height="270"></canvas><canvas id="dust" width="960" height="540"></canvas>
-  <div id="caption"></div>
-  <div id="keyhint"><b>ENTER</b> PLAY · <b>R</b> RESTART · <b>F</b> FULLSCREEN · <b>C</b> CAPTIONS · <b>M</b> MUTE</div>
+    <div id="scene-light"></div>
+    <div id="vignette"></div>
+    <canvas id="grain" width="480" height="270"></canvas><canvas id="dust" width="960" height="540"></canvas>
+    <div id="caption"></div>
+  </div>
   <div id="final-mark">CRISTIANO RONALDO · CARRINGTON · 2022</div>
   <div id="loading">PREPARING ORIGINAL AUDIO</div>
-</div>
-<audio id="voice" src="./scene11.wav" preload="auto"></audio>
-<script>
-  'use strict';
-  const $ = selector => document.querySelector(selector);
-  const stage = $('#stage'), audio = $('#voice'), caption = $('#caption');
-  const params = new URLSearchParams(location.search);
-  const PHOTO_URL = 'https://cdn.tgdd.vn/Files/2022/10/29/1482160/screenshot2022-10-29at11-04-18-jpg_1280x852-800-resize.jpg';
-  const DURATION_FALLBACK = 44.51;
+  </div>
+  <audio id="voice" src="./scene11.wav" preload="auto"></audio>
+  <script>
+    'use strict';
+    const $ = selector => document.querySelector(selector);
+    const stage = $('#stage'), audio = $('#voice'), caption = $('#caption');
+    const params = new URLSearchParams(location.search);
+    const PHOTO_URL = 'https://cdn.tgdd.vn/Files/2022/10/29/1482160/screenshot2022-10-29at11-04-18-jpg_1280x852-800-resize.jpg';
+    const DURATION_FALLBACK = 44.51;
+    // Shared alignment anchor for the dashboard-mounted phone: target, image zoom and detail crop.
+    const PHONE_ANCHOR = { x: 0.665, y: 0.615 };
 
-  /*
-   * Synchronization map: all visuals are evaluated against audio.currentTime.
-   * These are initial cue estimates based on the supplied 44.51 s narration and
-   * the verbal events specified in the brief. Fine-tune the cue values below
-   * against the final spoken waveform if frame-accurate phrase boundaries are needed.
-   * The WAV itself is never trimmed, re-encoded, stretched, or modified.
-   */
-  const CUES = {
-    yearStart: 0.00, yearFlipStart: 0.62, yearFlipEnd: 2.55, dateStamp: 3.10, yearEnd: 5.55,
-    mapStart: 5.15, mapRouteStart: 5.82, mapArrival: 10.65, mapEnd: 12.25,
-    photoStart: 11.55, photoFull: 12.55, phoneFocus: 17.35, phoneName: 21.45,
-    phoneFocusEnd: 26.75, estimateEnd: 27.60, photoEnd: 31.05,
-    timelineStart: 27.65, timeline2021: 28.55, timeline2022: 33.05, timelineSettle: 36.75,
-    endingStart: 38.15, endingCard: 38.75, returnPhoto: 41.10, fadeStart: 44.00
-  };
-  const CAPTIONS = [
-    [28.55, 32.70, 'الموبايل ده نزل سنة 2021...'],
-    [33.05, 37.80, 'لكن ظهوره في اللقطة كان سنة 2022.']
-  ];
-  let running = false, showCaptions = false, muted = params.get('muted') === '1', raf = 0, lastCaption = -1, beginQueued = false, playRequest = 0;
-  let photoLoaded = false, photoFailed = false;
-  const photo = $('#main-photo'), photoFrame = $('#photo-frame');
-  const route = $('#route-path'), car = $('#car-marker');
-  const routeLength = route.getTotalLength();
-  route.style.strokeDasharray = String(routeLength);
-  route.style.strokeDashoffset = String(routeLength);
+    /*
+     * Synchronization map: all visuals are evaluated against audio.currentTime.
+     * These are initial cue estimates based on the supplied 44.51 s narration and
+     * the verbal events specified in the brief. Fine-tune the cue values below
+     * against the final spoken waveform if frame-accurate phrase boundaries are needed.
+     * The WAV itself is never trimmed, re-encoded, stretched, or modified.
+     */
+    const CUES = {
+      yearStart: 0.00, yearFlipStart: 0.62, yearFlipEnd: 2.55, dateStamp: 3.10, yearEnd: 5.55,
+      mapStart: 5.15, mapRouteStart: 5.82, mapArrival: 10.65, mapEnd: 12.25,
+      photoStart: 11.55, photoFull: 12.55, phoneFocus: 17.35, phoneName: 21.45,
+      phoneFocusEnd: 26.75, estimateEnd: 27.60, photoEnd: 31.05,
+      timelineStart: 27.65, timeline2021: 28.55, timeline2022: 33.05, timelineSettle: 36.75,
+      endingStart: 38.15, endingCard: 38.75, returnPhoto: 41.10, fadeStart: 44.00
+    };
+    const CAPTIONS = [
+      [28.55, 32.70, 'الموبايل ده نزل سنة 2021...'],
+      [33.05, 37.80, 'لكن ظهوره في اللقطة كان سنة 2022.']
+    ];
+    let running = false, showCaptions = false, muted = params.get('muted') === '1', raf = 0, lastCaption = -1, beginQueued = false, playRequest = 0;
+    let photoLoaded = false, photoFailed = false;
+    const photo = $('#main-photo'), photoFrame = $('#photo-frame');
+    const route = $('#route-path'), car = $('#car-marker');
+    const routeLength = route.getTotalLength();
+    route.style.strokeDasharray = String(routeLength);
+    route.style.strokeDashoffset = String(routeLength);
 
-  const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
-  const smooth = p => { p = clamp(p); return p * p * (3 - 2 * p) };
-  const easeOut = p => { p = clamp(p); return 1 - Math.pow(1 - p, 3) };
-  const lerp = (a, b, p) => a + (b - a) * p;
-  const setOpacity = (el, value) => { el.style.opacity = String(clamp(value)) };
-  function fitStage(){const scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*scale)/2}px,${(innerHeight-1080*scale)/2}px) scale(${scale})`}
-  addEventListener('resize',fitStage);fitStage();audio.volume=muted?0:1;
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const smooth = p => { p = clamp(p); return p * p * (3 - 2 * p) };
+    const easeOut = p => { p = clamp(p); return 1 - Math.pow(1 - p, 3) };
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const setOpacity = (el, value) => { el.style.opacity = String(clamp(value)) };
+    function fitStage() { const scale = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * scale) / 2}px,${(innerHeight - 1080 * scale) / 2}px) scale(${scale})` }
+    addEventListener('resize', fitStage); fitStage(); audio.volume = muted ? 0 : 1;
 
-  function preparePhoto(){
-    const backdrop=$('#photo-backdrop'), crop=$('#phone-crop'), endingPhoto=$('#ending-photo');
-    backdrop.style.backgroundImage=`url("${PHOTO_URL}")`;
-    crop.style.backgroundImage=`url("${PHOTO_URL}")`;
-    endingPhoto.style.backgroundImage=`url("${PHOTO_URL}")`;
-    photo.onload=()=>{photoLoaded=true;photoFailed=false;photoFrame.classList.remove('image-error')};
-    photo.onerror=()=>{photoFailed=true;photoLoaded=false;photoFrame.classList.add('image-error')};
-    photo.referrerPolicy='no-referrer';photo.decoding='async';photo.src=PHOTO_URL;
-  }
-  preparePhoto();
-  audio.addEventListener('error',()=>{$('#loading').textContent='SCENE 11 AUDIO COULD NOT BE LOADED';$('#loading').classList.add('show')});
+    function preparePhoto() {
+      const backdrop = $('#photo-backdrop'), crop = $('#phone-crop'), endingPhoto = $('#ending-photo');
+      const target = $('#phone-target');
+      target.style.left = `${PHONE_ANCHOR.x * 100}%`; target.style.top = `${PHONE_ANCHOR.y * 100}%`;
+      photo.style.transformOrigin = `${PHONE_ANCHOR.x * 100}% ${PHONE_ANCHOR.y * 100}%`;
+      backdrop.style.backgroundImage = `url("${PHOTO_URL}")`;
+      crop.style.backgroundImage = `url("${PHOTO_URL}")`;
+      endingPhoto.style.backgroundImage = `url("${PHOTO_URL}")`;
+      photo.onload = () => { photoLoaded = true; photoFailed = false; photoFrame.classList.remove('image-error') };
+      photo.onerror = () => { photoFailed = true; photoLoaded = false; photoFrame.classList.add('image-error') };
+      photo.referrerPolicy = 'no-referrer'; photo.decoding = 'async'; photo.src = PHOTO_URL;
+    }
+    preparePhoto();
+    audio.addEventListener('error', () => { $('#loading').textContent = 'SCENE 11 AUDIO COULD NOT BE LOADED'; $('#loading').classList.add('show') });
 
-  function renderYear(t){
-    const visible=t>=CUES.yearStart&&t<CUES.yearEnd;
-    const enter=smooth((t-CUES.yearStart)/.32),leave=1-smooth((t-(CUES.yearEnd-.22))/.22);
-    setOpacity($('#year-scene'),visible?enter*leave:0);
-    const flip=smooth((t-CUES.yearFlipStart)/(CUES.yearFlipEnd-CUES.yearFlipStart));
-    const old=$('#year-2021'),next=$('#year-2022');
-    old.style.opacity=String(1-flip);old.style.transform=`translate3d(0,${-52*flip}px,0) scale(${1-.035*flip})`;old.style.filter=`blur(${8*flip}px)`;
-    next.style.opacity=String(flip);next.style.transform=`translate3d(0,${42*(1-flip)}px,0) scale(${.965+.035*flip})`;next.style.filter=`blur(${8*(1-flip)}px)`;
-    const progress=smooth((t-CUES.yearStart)/(CUES.yearEnd-CUES.yearStart));$('#year-progress').style.width=`${progress*100}%`;
-    document.querySelectorAll('#year-points .year-point').forEach((p,i)=>p.classList.toggle('active',i===(progress>.62?1:0)));
-    const sp=clamp((t-CUES.yearFlipStart)/.5),sweep=$('#year-sweep');sweep.style.opacity=String(.68*Math.sin(Math.PI*sp));sweep.style.left=`${lerp(390,1530,sp)}px`;
-    const stamp=smooth((t-CUES.dateStamp)/.38);setOpacity($('#date-stamp'),stamp*(1-smooth((t-(CUES.yearEnd-.5))/.4)));
-  }
-  function renderMap(t){
-    const visible=t>=CUES.mapStart&&t<CUES.mapEnd;
-    const enter=smooth((t-CUES.mapStart)/.55),leave=1-smooth((t-(CUES.mapEnd-.45))/.45);
-    setOpacity($('#map-scene'),visible?enter*leave:0);
-    const p=easeOut((t-CUES.mapRouteStart)/(CUES.mapArrival-CUES.mapRouteStart));
-    route.style.strokeDashoffset=String(routeLength*(1-p));
-    const point=route.getPointAtLength(routeLength*p),next=route.getPointAtLength(Math.min(routeLength,routeLength*p+2));
-    const angle=Math.atan2(next.y-point.y,next.x-point.x)*180/Math.PI;
-    car.setAttribute('transform',`translate(${point.x} ${point.y}) rotate(${angle})`);
-    const arrival=smooth((t-CUES.mapArrival)/.48);
-    setOpacity($('#destination-crest'),arrival);setOpacity($('#destination-label'),arrival);
-    const pulse=$('#destination-pulse');pulse.style.opacity=String(arrival*(.46+.32*Math.sin(Math.max(0,t-CUES.mapArrival)*3.4)));pulse.setAttribute('r',String(lerp(48,76,smooth((t-CUES.mapArrival)/1.0))));
-  }
-  function renderPhoto(t){
-    const start=CUES.photoStart,end=CUES.photoEnd,present=t>=start&&t<end;
-    const reveal=smooth((t-start)/(CUES.photoFull-start));
-    const fade=present?reveal*(1-smooth((t-(end-.45))/.45)):0;
-    setOpacity($('#photo-scene'),fade);setOpacity($('#photo-backdrop'),fade*.76);
-    photoFrame.style.opacity=String(fade);photoFrame.style.clipPath=`inset(0 ${100*(1-reveal)}% 0 0)`;
-    const motion=clamp((t-start)/7.5);photo.style.transform=`scale(${1.01+.025*motion}) translate3d(${-4*motion}px,${-2*motion}px,0)`;
-    $('#photo-backdrop').style.transform=`scale(${1.08+.05*motion})`;
-    const date=smooth((t-CUES.photoFull-.12)/.38);setOpacity($('#photo-date'),date*(1-smooth((t-(end-.65))/.45)));
-    const focusIn=smooth((t-CUES.phoneFocus)/.45),focusOut=smooth((t-CUES.phoneFocusEnd)/.45),focus=focusIn*(1-focusOut);
-    photoFrame.classList.toggle('phone-active',focus>.12);
-    photo.style.transformOrigin='72% 66%';photo.style.transform=`scale(${1.01+.025*motion+.075*focus}) translate3d(${-4*motion-2*focus}px,${-2*motion-1*focus}px,0)`;
-    const target=$('#phone-target');setOpacity(target,focus);target.style.transform=`translate(-50%,-50%) scale(${lerp(.75,1.08,focus)})`;
-    setOpacity($('#phone-window'),focus);$('#phone-window').style.transform=`translateY(${lerp(18,0,focusIn)+8*focusOut}px) scale(${.96+.04*focusIn})`;
-    setOpacity($('#phone-window-label'),focus);
-    const name=smooth((t-CUES.phoneName)/.42)*(1-smooth((t-(end-.85))/.5));
-    setOpacity($('#phone-name'),name);setOpacity($('#phone-disclaimer'),name);
-    const card=smooth((t-(CUES.phoneName+.25))/.48)*(1-smooth((t-(CUES.estimateEnd-.42))/.42));
-    setOpacity($('#estimate-card'),card);$('#estimate-card').style.transform=`translateY(${lerp(18,0,smooth((t-(CUES.phoneName+.25))/.48))}px)`;
-  }
-  function renderTimeline(t){
-    const start=CUES.timelineStart,end=CUES.endingStart;
-    const visible=t>=start&&t<end;
-    const enter=smooth((t-start)/.62),leave=1-smooth((t-(end-.5))/.5);
-    setOpacity($('#timeline-scene'),visible?enter*leave:0);
-    const y21=smooth((t-CUES.timeline2021)/.4);setOpacity($('#date-2021'),y21);
-    const y22=smooth((t-CUES.timeline2022)/.42);setOpacity($('#date-2022'),y22);
-    const p=smooth((t-CUES.timeline2022)/(CUES.timelineSettle-CUES.timeline2022));
-    $('#timeline-progress').style.width=`${p*100}%`;
-    $('#timeline-marker').style.left=`${lerp(370,1550,p)}px`;
-    setOpacity($('#timeline-bottom'),smooth((t-(CUES.timeline2022+.2))/.45));
-    setOpacity($('#timeline-note'),smooth((t-CUES.timelineSettle)/.5));
-    setOpacity($('#timeline-foot'),smooth((t-CUES.timelineSettle+.15)/.5));
-  }
-  function renderEnding(t){
-    const visible=t>=CUES.endingStart;
-    const enter=smooth((t-CUES.endingStart)/.5);
-    setOpacity($('#ending-scene'),visible?enter:0);
-    setOpacity($('#ending-card'),smooth((t-CUES.endingCard)/.5));
-    setOpacity($('#ending-mark'),smooth((t-CUES.returnPhoto)/.5));
-    const photoReturn=smooth((t-CUES.returnPhoto)/.6);
-    $('#ending-photo').style.opacity=String(lerp(.10,.28,photoReturn));
-    const fade=smooth((t-CUES.fadeStart)/.48);
-    $('#ending-wash').style.background=`rgba(0,0,0,${lerp(.55,1,fade)})`;
-  }
-  function updateCaption(t){
-    let index=-1;for(let i=0;i<CAPTIONS.length;i++){const[a,b]=CAPTIONS[i];if(t>=a&&t<b){index=i;break}}
-    if(index!==lastCaption){lastCaption=index;caption.classList.remove('show');caption.textContent='';if(index>=0)caption.textContent=CAPTIONS[index][2]}
-    if(showCaptions&&index>=0)caption.classList.add('show');else caption.classList.remove('show');
-  }
-  function render(t){renderYear(t);renderMap(t);renderPhoto(t);renderTimeline(t);renderEnding(t);updateCaption(t);const end=Number.isFinite(audio.duration)?audio.duration:DURATION_FALLBACK;setOpacity($('#final-mark'),t>=end-.06?1:0)}
-  function tick(){if(!running)return;render(audio.currentTime);raf=requestAnimationFrame(tick)}
-  async function begin(){
-    if(running||beginQueued)return;if(audio.ended)resetScene();beginQueued=true;const requestId=++playRequest;$('#loading').classList.add('show');
-    if(audio.readyState<2){await new Promise(resolve=>{const done=()=>{audio.removeEventListener('canplay',done);audio.removeEventListener('error',done);resolve()};audio.addEventListener('canplay',done,{once:true});audio.addEventListener('error',done,{once:true});audio.load()})}
-    if(requestId!==playRequest)return;beginQueued=false;$('#loading').classList.remove('show');audio.currentTime=0;lastCaption=-1;stage.classList.remove('scene-ended');render(0);audio.volume=muted?0:1;
-    try{await audio.play()}catch(error){console.error('Could not play scene11.wav',error)}
-  }
-  audio.addEventListener('playing',()=>{if(!running){running=true;tick()}});
-  audio.addEventListener('pause',()=>{if(running){running=false;cancelAnimationFrame(raf);render(audio.currentTime)}});
-  audio.addEventListener('ended',()=>{running=false;cancelAnimationFrame(raf);const end=Number.isFinite(audio.duration)?audio.duration:DURATION_FALLBACK;render(end);stage.classList.add('scene-ended');if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'11'},'*')});
-  function resetScene(){running=false;beginQueued=false;playRequest++;cancelAnimationFrame(raf);audio.pause();try{audio.currentTime=0}catch{}lastCaption=-1;showCaptions=false;document.body.classList.remove('cc');stage.classList.remove('scene-ended');render(0);caption.textContent='';caption.classList.remove('show');audio.volume=muted?0:1}
-  addEventListener('keydown',event=>{
-    if(event.code==='Enter'||event.code==='NumpadEnter'){event.preventDefault();if(!event.repeat)begin()}
-    else if(event.code==='KeyR'){if(window.parent!==window)window.parent.postMessage({type:'CR7_FULL_RESET'},'*');else resetScene()}
-    else if(event.code==='KeyF'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
-    else if(event.code==='KeyC'){showCaptions=!showCaptions;document.body.classList.toggle('cc',showCaptions);if(showCaptions&&running)updateCaption(audio.currentTime)}
-    else if(event.code==='KeyM'){muted=!muted;audio.volume=muted?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted},'*')}
-  });
-  addEventListener('message',event=>{const data=event.data||{};if(data.type==='CR7_FULL_RESET')resetScene();else if(data.type==='CR7_MUTE'){muted=!!data.muted;audio.volume=muted?0:1}});
+    function renderYear(t) {
+      const visible = t >= CUES.yearStart && t < CUES.yearEnd;
+      const enter = smooth((t - CUES.yearStart) / .32), leave = 1 - smooth((t - (CUES.yearEnd - .22)) / .22);
+      setOpacity($('#year-scene'), visible ? enter * leave : 0);
+      const flip = smooth((t - CUES.yearFlipStart) / (CUES.yearFlipEnd - CUES.yearFlipStart));
+      const old = $('#year-2021'), next = $('#year-2022');
+      old.style.opacity = String(1 - flip); old.style.transform = `translate3d(0,${-52 * flip}px,0) scale(${1 - .035 * flip})`; old.style.filter = `blur(${8 * flip}px)`;
+      next.style.opacity = String(flip); next.style.transform = `translate3d(0,${42 * (1 - flip)}px,0) scale(${.965 + .035 * flip})`; next.style.filter = `blur(${8 * (1 - flip)}px)`;
+      const progress = smooth((t - CUES.yearStart) / (CUES.yearEnd - CUES.yearStart)); $('#year-progress').style.width = `${progress * 100}%`;
+      document.querySelectorAll('#year-points .year-point').forEach((p, i) => p.classList.toggle('active', i === (progress > .62 ? 1 : 0)));
+      const sp = clamp((t - CUES.yearFlipStart) / .5), sweep = $('#year-sweep'); sweep.style.opacity = String(.68 * Math.sin(Math.PI * sp)); sweep.style.left = `${lerp(390, 1530, sp)}px`;
+      const stamp = smooth((t - CUES.dateStamp) / .38); setOpacity($('#date-stamp'), stamp * (1 - smooth((t - (CUES.yearEnd - .5)) / .4)));
+    }
+    function renderMap(t) {
+      const visible = t >= CUES.mapStart && t < CUES.mapEnd;
+      const enter = smooth((t - CUES.mapStart) / .55), leave = 1 - smooth((t - (CUES.mapEnd - .45)) / .45);
+      setOpacity($('#map-scene'), visible ? enter * leave : 0);
+      const p = easeOut((t - CUES.mapRouteStart) / (CUES.mapArrival - CUES.mapRouteStart));
+      route.style.strokeDashoffset = String(routeLength * (1 - p));
+      const point = route.getPointAtLength(routeLength * p), next = route.getPointAtLength(Math.min(routeLength, routeLength * p + 2));
+      const angle = Math.atan2(next.y - point.y, next.x - point.x) * 180 / Math.PI;
+      car.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle})`);
+      const arrival = smooth((t - CUES.mapArrival) / .48);
+      setOpacity($('#destination-crest'), arrival); setOpacity($('#destination-label'), arrival);
+      const pulse = $('#destination-pulse'); pulse.style.opacity = String(arrival * (.46 + .32 * Math.sin(Math.max(0, t - CUES.mapArrival) * 3.4))); pulse.setAttribute('r', String(lerp(48, 76, smooth((t - CUES.mapArrival) / 1.0))));
+    }
+    function renderPhoto(t) {
+      const start = CUES.photoStart, end = CUES.photoEnd, present = t >= start && t < end;
+      const reveal = smooth((t - start) / (CUES.photoFull - start));
+      const fade = present ? reveal * (1 - smooth((t - (end - .45)) / .45)) : 0;
+      setOpacity($('#photo-scene'), fade); setOpacity($('#photo-backdrop'), fade * .76);
+      photoFrame.style.opacity = String(fade); photoFrame.style.clipPath = `inset(0 ${100 * (1 - reveal)}% 0 0)`;
+      const motion = clamp((t - start) / 7.5); photo.style.transform = `scale(${1.01 + .025 * motion}) translate3d(${-4 * motion}px,${-2 * motion}px,0)`;
+      $('#photo-backdrop').style.transform = `scale(${1.08 + .05 * motion})`;
+      const date = smooth((t - CUES.photoFull - .12) / .38); setOpacity($('#photo-date'), date * (1 - smooth((t - (end - .65)) / .45)));
+      const focusIn = smooth((t - CUES.phoneFocus) / .45), focusOut = smooth((t - CUES.phoneFocusEnd) / .45), focus = focusIn * (1 - focusOut);
+      photoFrame.classList.toggle('phone-active', focus > .12);
+      photo.style.transformOrigin = `${PHONE_ANCHOR.x * 100}% ${PHONE_ANCHOR.y * 100}%`;
+      photo.style.transform = `scale(${1.01 + .025 * motion + .065 * focus}) translate3d(${-4 * motion - 2 * focus}px,${-2 * motion - 1 * focus}px,0)`;
+      const target = $('#phone-target'); setOpacity(target, focus); target.style.transform = `translate(-50%,-50%) scale(${lerp(.82, 1, focus)})`;
+      setOpacity($('#phone-window'), focus); $('#phone-window').style.transform = `translateY(${lerp(12, 0, focusIn) + 5 * focusOut}px) scale(${.98 + .02 * focusIn})`;
+      setOpacity($('#phone-window-label'), focus);
+    }
+    function renderTimeline(t) {
+      const start = CUES.timelineStart, end = CUES.endingStart;
+      const visible = t >= start && t < end;
+      const enter = smooth((t - start) / .62), leave = 1 - smooth((t - (end - .5)) / .5);
+      setOpacity($('#timeline-scene'), visible ? enter * leave : 0);
+      const y21 = smooth((t - CUES.timeline2021) / .4); setOpacity($('#date-2021'), y21);
+      const y22 = smooth((t - CUES.timeline2022) / .42); setOpacity($('#date-2022'), y22);
+      const p = smooth((t - CUES.timeline2022) / (CUES.timelineSettle - CUES.timeline2022));
+      $('#timeline-progress').style.width = `${p * 100}%`;
+      $('#timeline-marker').style.left = `${lerp(370, 1550, p)}px`;
+      setOpacity($('#timeline-bottom'), smooth((t - (CUES.timeline2022 + .2)) / .45));
+      setOpacity($('#timeline-note'), smooth((t - CUES.timelineSettle) / .5));
+      setOpacity($('#timeline-foot'), smooth((t - CUES.timelineSettle + .15) / .5));
+    }
+    function renderEnding(t) {
+      const visible = t >= CUES.endingStart;
+      const enter = smooth((t - CUES.endingStart) / .5);
+      setOpacity($('#ending-scene'), visible ? enter : 0);
+      setOpacity($('#ending-card'), smooth((t - CUES.endingCard) / .5));
+      setOpacity($('#ending-mark'), smooth((t - CUES.returnPhoto) / .5));
+      const photoReturn = smooth((t - CUES.returnPhoto) / .6);
+      $('#ending-photo').style.opacity = String(lerp(.10, .28, photoReturn));
+      const fade = smooth((t - CUES.fadeStart) / .48);
+      $('#ending-wash').style.background = `rgba(0,0,0,${lerp(.55, 1, fade)})`;
+    }
+    function updateCaption(t) {
+      let index = -1; for (let i = 0; i < CAPTIONS.length; i++) { const [a, b] = CAPTIONS[i]; if (t >= a && t < b) { index = i; break } }
+      if (index !== lastCaption) { lastCaption = index; caption.classList.remove('show'); caption.textContent = ''; if (index >= 0) caption.textContent = CAPTIONS[index][2] }
+      if (showCaptions && index >= 0) caption.classList.add('show'); else caption.classList.remove('show');
+    }
+    /* Subtle WebAudio accents, in the same style as Scenes 01–04. They sit under
+       the untouched narration WAV and are muted together with it via M. */
+    let AC = null, nextSfx = 0;
+    const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+    function tone(f0, f1, d, g, at = 0, type = 'sine', att = .05) {
+      if (muted) return; const c = ac(), t = c.currentTime + at, o = c.createOscillator(), v = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + att); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .05);
+    }
+    function noise(d, g, f0, f1, at = 0, swell = .5) {
+      if (muted) return; const c = ac(), t = c.currentTime + at, n = Math.max(1, Math.floor(c.sampleRate * d)), b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0);
+      for (let i = 0; i < n; i++)a[i] = Math.random() * 2 - 1; const s = c.createBufferSource(); s.buffer = b;
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d);
+      const v = c.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + d * swell); v.gain.linearRampToValueAtTime(.0001, t + d);
+      s.connect(f).connect(v).connect(c.destination); s.start(t);
+    }
+    const ticks = (times, g = .026) => times.forEach(at => noise(.045, g, 3600, 6800, at, .2));
+    const SFX = [
+      [0.55, () => { tone(55, 62, 2.8, .055, 0, 'sine', 1.0); noise(1.6, .018, 350, 1100, 0, .7) }],
+      [3.10, () => { tone(740, 988, .95, .026, 0, 'sine', .02); tone(988, 1175, .78, .018, .12, 'sine', .02); ticks([.08], .022) }],
+      [5.82, () => { noise(1.8, .028, 420, 2500, 0, .62) }],
+      [12.55, () => { noise(.22, .045, 2200, 5200, 0, .12); tone(74, 48, .72, .075, .02, 'sine', .02) }],
+      [17.35, () => { tone(740, 880, .52, .028, 0, 'sine', .01); ticks([.02, .17], .022) }],
+      [27.70, () => { noise(1.35, .022, 520, 2300, 0, .72) }],
+      [38.15, () => { tone(55, 42, 1.9, .075, 0, 'sine', .08); noise(1.7, .022, 350, 1500, 0, .78) }]
+    ];
+    function pumpSfx(t) { while (nextSfx < SFX.length && t >= SFX[nextSfx][0]) { if (!muted) SFX[nextSfx][1](); nextSfx++ } }
 
-  const grain=$('#grain'),gx=grain.getContext('2d'),dust=$('#dust'),dx=dust.getContext('2d');
-  const particles=Array.from({length:72},()=>({x:Math.random()*960,y:Math.random()*540,r:.45+Math.random()*1.6,vx:(Math.random()-.38)*.18,vy:-.025-Math.random()*.17,a:.06+Math.random()*.22}));
-  let lastGrain=0;(function atmosphere(now){if(now-lastGrain>84){lastGrain=now;const image=gx.createImageData(480,270),data=image.data;for(let i=0;i<data.length;i+=4){const v=Math.random()*255;data[i]=data[i+1]=data[i+2]=v;data[i+3]=255}gx.putImageData(image,0,0)}dx.clearRect(0,0,960,540);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<-6){p.y=546;p.x=Math.random()*960}if(p.x>966)p.x=-6;const glow=dx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);glow.addColorStop(0,`rgba(255,226,180,${p.a})`);glow.addColorStop(1,'rgba(255,226,180,0)');dx.fillStyle=glow;dx.beginPath();dx.arc(p.x,p.y,p.r*3,0,Math.PI*2);dx.fill()});requestAnimationFrame(atmosphere)})(0);
-  resetScene();if(params.get('autoplay')==='1')begin();
-</script>
+    function render(t) { renderYear(t); renderMap(t); renderPhoto(t); renderTimeline(t); renderEnding(t); updateCaption(t); const end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK; setOpacity($('#final-mark'), t >= end - .06 ? 1 : 0) }
+    function tick() { if (!running) return; const t = audio.currentTime; pumpSfx(t); render(t); raf = requestAnimationFrame(tick) }
+    async function begin() {
+      if (running || beginQueued) return; if (audio.ended) resetScene(); beginQueued = true; const requestId = ++playRequest; $('#loading').classList.add('show');
+      if (audio.readyState < 2) { await new Promise(resolve => { const done = () => { audio.removeEventListener('canplay', done); audio.removeEventListener('error', done); resolve() }; audio.addEventListener('canplay', done, { once: true }); audio.addEventListener('error', done, { once: true }); audio.load() }) }
+      if (requestId !== playRequest) return; beginQueued = false; $('#loading').classList.remove('show'); audio.currentTime = 0; lastCaption = -1; nextSfx = 0; stage.classList.remove('scene-ended'); render(0); audio.volume = muted ? 0 : 1;
+      try { await ac().resume(); await audio.play() } catch (error) { console.error('Could not play scene11.wav', error) }
+    }
+    audio.addEventListener('playing', () => { if (!running) { running = true; tick() } });
+    audio.addEventListener('pause', () => { if (running) { running = false; cancelAnimationFrame(raf); render(audio.currentTime) } });
+    audio.addEventListener('ended', () => { running = false; cancelAnimationFrame(raf); const end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK; render(end); stage.classList.add('scene-ended'); if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '11' }, '*') });
+    function resetScene() { running = false; beginQueued = false; playRequest++; cancelAnimationFrame(raf); audio.pause(); try { audio.currentTime = 0 } catch { } nextSfx = 0; lastCaption = -1; showCaptions = false; document.body.classList.remove('cc'); stage.classList.remove('scene-ended'); render(0); caption.textContent = ''; caption.classList.remove('show'); audio.volume = muted ? 0 : 1 }
+    addEventListener('keydown', event => {
+      if (event.code === 'Enter' || event.code === 'NumpadEnter') { event.preventDefault(); if (!event.repeat) begin() }
+      else if (event.code === 'KeyR') { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_FULL_RESET' }, '*'); else resetScene() }
+      else if (event.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) }
+      else if (event.code === 'KeyC') { showCaptions = !showCaptions; document.body.classList.toggle('cc', showCaptions); if (showCaptions && running) updateCaption(audio.currentTime) }
+      else if (event.code === 'KeyM') { muted = !muted; audio.volume = muted ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*') }
+    });
+    addEventListener('message', event => { const data = event.data || {}; if (data.type === 'CR7_FULL_RESET') resetScene(); else if (data.type === 'CR7_MUTE') { muted = !!data.muted; audio.volume = muted ? 0 : 1 } });
+
+    const grain = $('#grain'), gx = grain.getContext('2d'), dust = $('#dust'), dx = dust.getContext('2d');
+    const particles = Array.from({ length: 24 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .35 + Math.random() * .85, vx: (Math.random() - .38) * .12, vy: -.018 - Math.random() * .11, a: .035 + Math.random() * .09 }));
+    let lastGrain = 0; (function atmosphere(now) { if (now - lastGrain > 84) { lastGrain = now; const image = gx.createImageData(480, 270), data = image.data; for (let i = 0; i < data.length; i += 4) { const v = Math.random() * 255; data[i] = data[i + 1] = data[i + 2] = v; data[i + 3] = 255 } gx.putImageData(image, 0, 0) } dx.clearRect(0, 0, 960, 540); particles.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -6) { p.y = 546; p.x = Math.random() * 960 } if (p.x > 966) p.x = -6; const glow = dx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3); glow.addColorStop(0, `rgba(255,226,180,${p.a})`); glow.addColorStop(1, 'rgba(255,226,180,0)'); dx.fillStyle = glow; dx.beginPath(); dx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); dx.fill() }); requestAnimationFrame(atmosphere) })(0);
+    resetScene(); if (params.get('autoplay') === '1') begin();
+  </script>
 </body>
+
 </html>

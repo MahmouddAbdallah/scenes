@@ -17,7 +17,7 @@
       --ivory: #f1ebe0;
       --muted: #b9ab92;
       --ink: #05080b;
-      --line: rgba(229, 182, 106, .28);
+      --line: rgba(229, 182, 106, .18);
       --blue: #12336c;
       --yellow: #f4cf19;
     }
@@ -223,8 +223,8 @@
       text-align: center;
       direction: ltr;
       color: var(--gold-soft);
-      font: 500 25px Arial, sans-serif;
-      letter-spacing: .32em;
+      font: 500 24px Arial, sans-serif;
+      letter-spacing: .24em;
       opacity: 0;
       text-shadow: 0 0 25px rgba(229, 182, 106, .28)
     }
@@ -482,8 +482,8 @@
       border: 1px solid rgba(229, 182, 106, .72);
       border-radius: 5px;
       background-color: #0a0e10;
-      background-size: 265% auto;
-      background-position: 65.5% 87%;
+      background-size: 450% auto;
+      background-position: 70% 100%;
       box-shadow: 0 0 30px rgba(229, 182, 106, .12);
     }
 
@@ -566,7 +566,7 @@
       width: 100%;
       height: 100%;
       z-index: 68;
-      opacity: .055;
+      opacity: .018;
       mix-blend-mode: screen;
       pointer-events: none
     }
@@ -577,7 +577,7 @@
       width: 100%;
       height: 100%;
       z-index: 69;
-      opacity: .32;
+      opacity: .075;
       pointer-events: none
     }
 
@@ -749,6 +749,35 @@
       phoneFocus: 17.03, phoneFocusEnd: 22.58,
       unknownCard: 22.58, sourceLine: 25.03, finalMark: 28.72
     };
+
+    /* Subtle synthesized accents, synchronized to visual cues. The narration WAV is untouched. */
+    let AC = null, nextSfx = 0;
+    const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+    function tone(f0, f1, d, g, at = 0, type = 'sine', att = .04) {
+      if (muted) return;
+      const c = ac(), t = c.currentTime + at, o = c.createOscillator(), v = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
+      v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + att); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .04);
+    }
+    function noise(d, g, f0, f1) {
+      if (muted) return;
+      const c = ac(), t = c.currentTime, n = Math.max(1, Math.floor(c.sampleRate * d));
+      const b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0);
+      for (let i = 0; i < n; i++) a[i] = Math.random() * 2 - 1;
+      const src = c.createBufferSource(); src.buffer = b;
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8;
+      f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d);
+      const v = c.createGain(); v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + d * .35); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      src.connect(f).connect(v).connect(c.destination); src.start(t); src.stop(t + d + .03);
+    }
+    const SFX = [
+      [3.10, () => { tone(880, 880, .85, .025, 0, 'sine', .01); tone(1320, 1320, .72, .012, .04, 'sine', .01); }],
+      [10.48, () => { noise(1.35, .025, 500, 2600); tone(110, 165, 1.8, .025, 0, 'sine', .6); }],
+      [17.03, () => { noise(.8, .018, 1200, 3600); tone(740, 740, .72, .018, .03, 'sine', .01); }],
+      [22.58, () => { tone(62, 42, .65, .12, 0, 'sine', .01); }],
+      [28.72, () => { noise(1.5, .035, 350, 3200); tone(110, 220, 1.8, .025, 0, 'sine', .8); }]
+    ];
     const CAPTIONS = [
       [0.48, 4.60, 'وفي 13 فبراير 2026، ظهرت صورة أحدث...'],
       [4.80, 7.31, 'من حساب نادي النصر.'],
@@ -880,7 +909,7 @@
     }
 
     function render(t) { renderYear(t); renderPhoto(t); updateCaption(t); }
-    function tick() { if (!running) return; render(audio.currentTime); raf = requestAnimationFrame(tick); }
+    function tick() { if (!running) return; const t = audio.currentTime; render(t); while (nextSfx < SFX.length && t >= SFX[nextSfx][0]) { if (!muted) SFX[nextSfx][1](); nextSfx++; } raf = requestAnimationFrame(tick); }
 
     async function begin() {
       if (running || beginQueued) return;
@@ -904,6 +933,8 @@
       beginQueued = false;
       $('#loading').classList.remove('show');
       audio.currentTime = 0;
+      nextSfx = 0;
+      try { await ac().resume(); } catch { }
       lastCaption = -1;
       stage.classList.remove('scene-ended');
       render(0);
@@ -927,6 +958,7 @@
       running = false; beginQueued = false; playRequest++;
       cancelAnimationFrame(raf); audio.pause();
       try { audio.currentTime = 0; } catch { }
+      nextSfx = 0;
       lastCaption = -1; showCaptions = false;
       document.body.classList.remove('cc');
       stage.classList.remove('scene-ended');
@@ -939,12 +971,12 @@
       else if (event.code === 'KeyR') { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_FULL_RESET' }, '*'); else resetScene(); }
       else if (event.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }); }
       else if (event.code === 'KeyC') { showCaptions = !showCaptions; document.body.classList.toggle('cc', showCaptions); if (showCaptions && running) updateCaption(audio.currentTime); }
-      else if (event.code === 'KeyM') { muted = !muted; audio.volume = muted ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*'); }
+      else if (event.code === 'KeyM') { muted = !muted; audio.volume = muted ? 0 : 1; try { if (muted && AC) AC.suspend(); else if (running) ac().resume(); } catch { } if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*'); }
     });
     addEventListener('message', event => {
       const data = event.data || {};
       if (data.type === 'CR7_FULL_RESET') resetScene();
-      else if (data.type === 'CR7_MUTE') { muted = !!data.muted; audio.volume = muted ? 0 : 1; }
+      else if (data.type === 'CR7_MUTE') { muted = !!data.muted; audio.volume = muted ? 0 : 1; if (muted) { try { if (AC) AC.suspend(); } catch { } } else if (running) { try { ac().resume(); } catch { } } }
     });
 
     const grain = $('#grain'), gx = grain.getContext('2d'), dust = $('#dust'), dx = dust.getContext('2d');

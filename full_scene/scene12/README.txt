@@ -13,3 +13,10 @@ SCENE 12 — 13 FEBRUARY 2026 · AL NASSR / A BOLA
 - Confirm the image and trademark permissions required for public or commercial distribution. The editorial image is credited by A Bola to Al Nassr/X; the newspaper and club marks may also be protected marks.
 - Scene 11 transitions automatically to Scene 12, and Scene 12 now transitions automatically to the closing Scene 13 when its original WAV ends.
 - The shared controls remain available: Enter starts, R restarts the full documentary, F toggles fullscreen, C toggles Arabic captions, and M mutes/unmutes.
+
+
+EDIT PASS — SCENE 12 ONLY
+- Reduced visible grain and dust overlays for a cleaner image, using Scene 02 as the visual cleanliness reference.
+- Refined the opening date stamp typography/spacing while retaining the factual date: 13 FEBRUARY 2026.
+- Added restrained synthesized sound accents at the date, photo reveal, phone-focus, and closing beats, aligned to the original WAV timeline. The narration WAV remains byte-for-byte unchanged; M mutes the added accents along with scene audio.
+- No other scene files are included in this update package.
