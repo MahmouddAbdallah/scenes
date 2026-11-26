@@ -111,34 +111,10 @@
       z-index: 8
     }
 
-    #year-kicker {
-      position: absolute;
-      top: 174px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .72);
-      font: 12px Arial, sans-serif;
-      letter-spacing: .46em
-    }
-
-    #year-subtitle {
-      position: absolute;
-      top: 244px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: rtl;
-      color: rgba(239, 231, 216, .86);
-      font: 25px Tahoma, 'Segoe UI', sans-serif;
-      letter-spacing: 0
-    }
-
     #year-window {
       position: absolute;
       left: 0;
-      top: 310px;
+      top: 300px;
       width: 100%;
       height: 286px;
       overflow: hidden;
@@ -171,59 +147,6 @@
       text-shadow: 0 0 42px rgba(229, 182, 106, .35), 0 0 120px rgba(229, 182, 106, .18)
     }
 
-    #year-rail {
-      position: absolute;
-      left: 390px;
-      top: 703px;
-      width: 1140px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .28), transparent)
-    }
-
-    #year-progress {
-      position: relative;
-      width: 0;
-      height: 100%;
-      background: linear-gradient(90deg, #946b37, #f0cf91);
-      box-shadow: 0 0 17px rgba(229, 182, 106, .55)
-    }
-
-    #year-points {
-      position: absolute;
-      left: 390px;
-      top: 690px;
-      width: 1140px;
-      display: flex;
-      justify-content: space-between;
-      direction: ltr
-    }
-
-    .year-point {
-      position: relative;
-      width: 13px;
-      height: 13px;
-      border: 1px solid rgba(229, 182, 106, .65);
-      border-radius: 50%;
-      background: #080c0e
-    }
-
-    .year-point:after {
-      content: attr(data-year);
-      position: absolute;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      white-space: nowrap;
-      color: rgba(218, 201, 169, .56);
-      font: 17px Arial, sans-serif
-    }
-
-    .year-point.active {
-      background: var(--gold-soft);
-      box-shadow: 0 0 22px rgba(229, 182, 106, .75);
-      transform: scale(1.42)
-    }
-
     #year-sweep {
       position: absolute;
       top: 0;
@@ -236,18 +159,19 @@
       box-shadow: 0 0 32px rgba(229, 182, 106, .38)
     }
 
+    /* Date line: same weight as Scene 02's date block (large, spaced, gold). */
     #date-stamp {
       position: absolute;
-      top: 786px;
+      top: 640px;
       left: 0;
       width: 100%;
       text-align: center;
       direction: ltr;
       color: var(--gold-soft);
-      font: 16px Arial, sans-serif;
+      font: 500 56px/1 'Cormorant Garamond', Georgia, serif;
       letter-spacing: .34em;
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(14px);
       text-shadow: 0 2px 18px #000;
       will-change: opacity, transform
     }
@@ -256,24 +180,15 @@
     #date-stamp:after {
       content: '';
       display: inline-block;
-      width: 78px;
+      width: 110px;
       height: 1px;
       vertical-align: middle;
       background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .55));
-      margin: 0 23px
+      margin: 0 34px
     }
 
-    #year-foot {
-      position: absolute;
-      top: 850px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(229, 182, 106, .48);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .38em;
-      opacity: 0
+    #date-stamp:after {
+      transform: scaleX(-1)
     }
 
     /* Match card: scoreline and Ronaldo's two goals are distinct, factual beats. */
@@ -318,31 +233,19 @@
 
     #score-top {
       position: absolute;
-      top: 42px;
+      top: 44px;
       left: 0;
       width: 100%;
       text-align: center;
       direction: ltr;
-      color: rgba(241, 215, 166, .72);
-      font: 11px Arial, sans-serif;
+      color: rgba(241, 215, 166, .78);
+      font: 18px Arial, sans-serif;
       letter-spacing: .34em
-    }
-
-    #match-date {
-      position: absolute;
-      top: 70px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(238, 231, 219, .5);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .22em
     }
 
     #teams {
       position: absolute;
-      top: 128px;
+      top: 112px;
       left: 90px;
       width: 1000px;
       height: 176px;
@@ -353,7 +256,7 @@
     }
 
     .team {
-      width: 340px;
+      width: 330px;
       display: flex;
       align-items: center;
       gap: 23px
@@ -385,24 +288,17 @@
     }
 
     .team-name {
-      max-width: 235px;
+      max-width: 245px;
       color: #f2ebdf;
-      font: 600 17px/1.35 Arial, sans-serif;
-      letter-spacing: .13em
+      font: 600 22px/1.35 Arial, sans-serif;
+      letter-spacing: .12em
     }
 
-    .team-sub {
-      margin-top: 8px;
-      color: rgba(239, 229, 211, .42);
-      font: 9px Arial, sans-serif;
-      letter-spacing: .21em
-    }
-
+    /* In the flex row between the two teams (was absolutely positioned with card-relative
+       coordinates inside #teams, so it sat off-centre and on top of the goal pills). */
     #scoreline {
-      position: absolute;
-      left: 405px;
-      top: 134px;
-      width: 370px;
+      position: relative;
+      flex: 0 0 300px;
       height: 156px;
       display: flex;
       align-items: center;
@@ -413,7 +309,7 @@
 
     .score-number {
       color: #f4ede2;
-      font: 300 112px/1 'Cormorant Garamond', Georgia, serif;
+      font: 300 132px/1 'Cormorant Garamond', Georgia, serif;
       font-variant-numeric: tabular-nums;
       text-shadow: 0 0 36px rgba(229, 182, 106, .14)
     }
@@ -425,28 +321,16 @@
 
     #goals-divider {
       position: absolute;
-      top: 328px;
+      top: 312px;
       left: 90px;
       width: 1000px;
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .28), transparent)
     }
 
-    #ronaldo-line {
-      position: absolute;
-      top: 358px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .75);
-      font: 11px Arial, sans-serif;
-      letter-spacing: .27em
-    }
-
     #goal-pills {
       position: absolute;
-      top: 390px;
+      top: 340px;
       left: 0;
       width: 100%;
       display: flex;
@@ -458,8 +342,8 @@
 
     .goal-pill {
       position: relative;
-      min-width: 205px;
-      padding: 14px 22px 13px;
+      min-width: 250px;
+      padding: 16px 26px 15px;
       text-align: center;
       border: 1px solid rgba(229, 182, 106, .31);
       background: linear-gradient(100deg, rgba(229, 182, 106, .075), rgba(229, 182, 106, .018));
@@ -471,16 +355,16 @@
     .goal-pill strong {
       display: block;
       color: #f5eee3;
-      font: 500 24px 'Cormorant Garamond', Georgia, serif;
+      font: 500 36px 'Cormorant Garamond', Georgia, serif;
       letter-spacing: .05em
     }
 
     .goal-pill small {
       display: block;
-      margin-top: 4px;
-      color: rgba(229, 182, 106, .70);
-      font: 9px Arial, sans-serif;
-      letter-spacing: .18em
+      margin-top: 6px;
+      color: rgba(229, 182, 106, .78);
+      font: 14px Arial, sans-serif;
+      letter-spacing: .16em
     }
 
     #goal-84 {
@@ -501,13 +385,13 @@
     #injury-note {
       position: absolute;
       left: 0;
-      top: 471px;
+      top: 466px;
       width: 100%;
       text-align: center;
       direction: ltr;
-      color: rgba(240, 205, 190, .76);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .17em;
+      color: rgba(240, 205, 190, .82);
+      font: 17px Arial, sans-serif;
+      letter-spacing: .15em;
       opacity: 0;
       transform: translateY(8px);
       will-change: opacity, transform
@@ -639,19 +523,6 @@
       border-width: 0 2px 2px 0
     }
 
-    #photo-label {
-      position: absolute;
-      left: 30px;
-      top: 26px;
-      z-index: 9;
-      direction: ltr;
-      color: rgba(241, 215, 166, .83);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .23em;
-      text-shadow: 0 2px 12px #000;
-      opacity: 0
-    }
-
     #photo-credit {
       position: absolute;
       right: 30px;
@@ -665,7 +536,6 @@
       opacity: 0
     }
 
-    #photo-frame.image-error #photo-label,
     #photo-frame.image-error #photo-credit {
       opacity: 0 !important
     }
@@ -673,10 +543,12 @@
     #phone-focus {
       position: absolute;
       z-index: 25;
-      left: 180px;
-      top: 442px;
-      width: 350px;
+      left: 70px;
+      top: 440px;
+      width: 370px;
       padding: 16px 20px 17px;
+      direction: ltr;
+      text-align: left;
       border-left: 1px solid rgba(229, 182, 106, .7);
       background: linear-gradient(90deg, rgba(4, 8, 11, .84), rgba(4, 8, 11, .18), transparent);
       opacity: 0;
@@ -684,19 +556,11 @@
       will-change: opacity, transform
     }
 
-    #phone-focus small {
-      display: block;
-      color: rgba(229, 182, 106, .78);
-      font: 9px Arial, sans-serif;
-      letter-spacing: .2em;
-      margin-bottom: 8px
-    }
-
     #phone-focus strong {
       display: block;
       color: #f1eadf;
-      font: 16px Arial, sans-serif;
-      letter-spacing: .075em;
+      font: 26px/1.4 Arial, sans-serif;
+      letter-spacing: .06em;
       font-weight: 500
     }
 
@@ -721,49 +585,17 @@
       background: rgba(241, 215, 166, .65)
     }
 
-    #viral-tag {
-      position: absolute;
-      right: 170px;
-      top: 220px;
-      z-index: 26;
-      padding: 13px 19px;
-      border-top: 1px solid rgba(229, 182, 106, .58);
-      border-bottom: 1px solid rgba(229, 182, 106, .22);
-      direction: ltr;
-      text-align: right;
-      color: rgba(241, 215, 166, .88);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .22em;
-      opacity: 0;
-      transform: translateX(26px);
-      will-change: opacity, transform
-    }
-
-    #viral-tag:before {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: -1px;
-      width: 48px;
-      height: 1px;
-      background: var(--gold-soft)
-    }
-
-    #viral-tag span {
-      display: block;
-      margin-top: 6px;
-      color: rgba(242, 235, 224, .64);
-      font-size: 9px;
-      letter-spacing: .14em
-    }
-
+    /* Closing statement sits in the left gutter (same slot as the phone callout, which has faded by then),
+       so it never covers the photograph. */
     #closing-note {
       position: absolute;
-      left: 180px;
-      bottom: 157px;
+      left: 70px;
+      top: 440px;
       z-index: 27;
-      min-width: 610px;
-      padding: 18px 24px 19px;
+      width: 370px;
+      padding: 16px 20px 17px;
+      direction: ltr;
+      text-align: left;
       border-left: 1px solid rgba(229, 182, 106, .62);
       background: linear-gradient(90deg, rgba(4, 8, 11, .88), rgba(4, 8, 11, .36), transparent);
       opacity: 0;
@@ -771,41 +603,36 @@
       will-change: opacity, transform
     }
 
-    #closing-note small {
-      display: block;
-      margin-bottom: 7px;
-      color: rgba(229, 182, 106, .78);
-      font: 9px Arial, sans-serif;
-      letter-spacing: .2em
-    }
-
     #closing-note strong {
       display: block;
       color: #f2ebdf;
-      font: 17px Arial, sans-serif;
+      font: 26px/1.4 Arial, sans-serif;
       font-weight: 500;
-      letter-spacing: .065em
+      letter-spacing: .06em
     }
 
     #closing-note em {
       display: block;
-      margin-top: 7px;
-      color: rgba(236, 223, 199, .58);
-      font: 10px Arial, sans-serif;
+      margin-top: 12px;
+      color: rgba(236, 223, 199, .68);
+      font: 15px/1.6 Arial, sans-serif;
       font-style: normal;
-      letter-spacing: .14em
+      letter-spacing: .1em;
+      opacity: 0;
+      transform: translateY(8px);
+      will-change: opacity, transform
     }
 
     #caption {
       position: absolute;
-      left: 125px;
-      top: 938px;
-      width: 1670px;
+      left: 160px;
+      top: 934px;
+      width: 1600px;
       min-height: 66px;
       padding: 0 28px;
       text-align: center;
       direction: rtl;
-      font: 26px/1.55 Tahoma, 'Segoe UI', sans-serif;
+      font: 40px/1.6 Tahoma, 'Segoe UI', sans-serif;
       color: #f4eddf;
       text-shadow: 0 2px 16px #000, 0 0 6px #000;
       opacity: 0;
@@ -816,40 +643,6 @@
 
     body.cc #caption.show {
       opacity: 1
-    }
-
-    #keyhint {
-      position: absolute;
-      left: 0;
-      bottom: 24px;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(236, 224, 203, .48);
-      font: 11px Arial, sans-serif;
-      letter-spacing: .1em;
-      z-index: 65;
-      pointer-events: none
-    }
-
-    #keyhint b {
-      color: rgba(229, 182, 106, .9);
-      font-weight: 600
-    }
-
-    #final-mark {
-      position: absolute;
-      left: 0;
-      bottom: 48px;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .78);
-      font: 11px Arial, sans-serif;
-      letter-spacing: .34em;
-      opacity: 0;
-      z-index: 61;
-      text-shadow: 0 2px 16px #000
     }
 
     #loading {
@@ -890,48 +683,30 @@
         transform: rotate(360deg)
       }
     }
-
-    @media(max-width:900px) {
-      #caption {
-        left: 70px;
-        width: 1780px;
-        font-size: 22px
-      }
-    }
   </style>
 </head>
 
 <body>
   <div id="stage">
     <div id="ambient"></div>
-    <section id="year-scene" class="section" aria-label="Transition from 2017 to 2018">
-      <div id="year-kicker">A JOURNEY THROUGH TIME · CHAPTER 09</div>
-      <div id="year-subtitle">وفي يناير 2018… موقف مختلف عن كل الصور</div>
+    <section id="year-scene" class="section" aria-label="January 2018">
       <div id="year-window">
         <div id="year-2017" class="year-value">2017</div>
         <div id="year-2018" class="year-value">2018</div>
       </div>
-      <div id="year-rail">
-        <div id="year-progress"></div>
-      </div>
-      <div id="year-points"><i class="year-point active" data-year="2017"></i><i class="year-point"
-          data-year="2018"></i></div>
       <div id="year-sweep"></div>
-      <div id="date-stamp">21 JAN 2018</div>
-      <div id="year-foot">2017 — 2018 · A DIFFERENT MOMENT</div>
+      <div id="date-stamp">21 JANUARY</div>
     </section>
 
     <section id="score-scene" class="section" aria-label="Real Madrid 7, Deportivo La Coruña 1">
       <div id="score-aura"></div>
       <div id="score-card">
         <div id="score-top">LA LIGA · MATCHDAY 20</div>
-        <div id="match-date">21 JAN 2018 · SANTIAGO BERNABÉU</div>
         <div id="teams">
           <div class="team home">
             <div class="team-mark" aria-hidden="true">RM</div>
             <div>
               <div class="team-name">REAL MADRID</div>
-              <div class="team-sub">HOME</div>
             </div>
           </div>
           <div id="scoreline"><span id="home-score" class="score-number">7</span><span id="score-dash">—</span><span
@@ -939,16 +714,14 @@
           <div class="team away">
             <div>
               <div class="team-name">DEPORTIVO<br>LA CORUÑA</div>
-              <div class="team-sub">AWAY</div>
             </div>
             <div class="team-mark" aria-hidden="true">DÉP</div>
           </div>
         </div>
         <div id="goals-divider"></div>
-        <div id="ronaldo-line">CRISTIANO RONALDO · TWO GOALS</div>
         <div id="goal-pills">
-          <div id="goal-78" class="goal-pill"><strong>78′</strong><small>5 — 1 · RONALDO</small></div>
-          <div id="goal-84" class="goal-pill"><strong>84′</strong><small>6 — 1 · RONALDO</small></div>
+          <div id="goal-78" class="goal-pill"><strong>78′</strong><small>RONALDO · 5 — 1</small></div>
+          <div id="goal-84" class="goal-pill"><strong>84′</strong><small>RONALDO · 6 — 1</small></div>
         </div>
         <div id="injury-note">THE INJURY HAPPENED WHILE SCORING HIS SECOND GOAL</div>
       </div>
@@ -967,21 +740,16 @@
         <div class="photo-corner tr"></div>
         <div class="photo-corner bl"></div>
         <div class="photo-corner br"></div>
-        <div id="photo-label">21 JAN 2018 · ORIGINAL EDITORIAL PHOTOGRAPH</div>
         <div id="photo-credit">TMZ / GETTY IMAGES</div>
       </div>
-      <div id="phone-focus"><small>THE KEY DETAIL</small><strong><span id="phone-glyph" aria-hidden="true"></span>A TEAM
-          MEDIC'S PHONE</strong></div>
-      <div id="viral-tag">A WIDELY SHARED MOMENT<span>AN UNUSUAL POST-MATCH IMAGE</span></div>
-      <div id="closing-note"><small>THE FACT THAT MATTERS</small><strong>THE PHONE BELONGED TO A TEAM
-          MEDIC</strong><em>MODEL UNIDENTIFIED · RONALDO'S OWNERSHIP NOT ESTABLISHED</em></div>
+      <div id="phone-focus"><strong><span id="phone-glyph" aria-hidden="true"></span>A TEAM MEDIC'S PHONE</strong></div>
+      <div id="closing-note"><strong>THE PHONE BELONGED TO A TEAM MEDIC</strong><em>MODEL UNIDENTIFIED · RONALDO'S OWNERSHIP NOT ESTABLISHED</em></div>
     </section>
 
     <div id="scene-light"></div>
     <div id="vignette"></div>
     <canvas id="grain" width="480" height="270"></canvas><canvas id="dust" width="960" height="540"></canvas>
     <div id="caption"></div>
-    <div id="final-mark">21 JAN 2018 · TEAM MEDIC'S PHONE · MODEL UNKNOWN</div>
     <div id="loading">PREPARING ORIGINAL AUDIO &amp; VISUALS</div>
   </div>
   <audio id="voice" src="./scene09.wav" preload="auto"></audio>
@@ -994,16 +762,18 @@
     const PHOTO_URL = 'https://imagez.tmz.com/image/8d/o/2018/01/21/8d5819578cfe568bb3af00569bb3b88e_md.jpg';
     const DURATION_FALLBACK = 33.42;
 
-    /* Cue boundaries follow the supplied WAV's speech groups and measured pauses. */
+    /* Cue boundaries follow the supplied WAV's speech groups and measured pauses.
+       Year flip is finished by 1.15s so "2018" is on screen while the narrator says it;
+       the date line lands in the pause that follows (1.94 – 2.34s). */
     const CUES = {
-      yearStart: 0.00, yearFlipStart: 0.48, yearFlipEnd: 2.72,
-      dateStart: 2.85, yearEnd: 6.18,
+      yearStart: 0.00, yearFlipStart: 0.35, yearFlipEnd: 1.15,
+      dateStart: 1.95, yearEnd: 6.18,
       scoreStart: 6.18, scoreEnd: 14.95,
       goal78: 7.65, goal84: 9.55, injuryNote: 10.25,
       photoStart: 13.58, photoFull: 15.05,
       phoneFocus: 15.28, phoneFocusEnd: 20.55,
-      viralStart: 20.72, viralEnd: 25.35,
-      closingStart: 26.30, closingSettle: 28.10
+      pushStart: 20.72, pushEnd: 25.35,
+      closingStart: 26.30, evidenceStart: 29.94
     };
 
     const CAPTIONS = [
@@ -1014,7 +784,8 @@
       [13.70, 14.90, 'وبعد ما خرج من الملعب،'],
       [15.30, 19.60, 'استخدم موبايل واحد من أفراد الطاقم الطبي عشان يشوف الإصابة.'],
       [20.70, 25.40, 'الصورة انتشرت جدًا؛ لأنها لقطة عفوية وغير معتادة بعد ماتش كبير.'],
-      [26.30, Infinity, 'بس مهم نوضح إن الموبايل ده كان مع طبيب الفريق، ومفيش دليل إنه ملك رونالدو أو نعرف موديله.']
+      [26.00, 29.80, 'بس مهم نوضح إن الموبايل ده كان مع طبيب الفريق،'],
+      [29.92, Infinity, 'ومفيش دليل إنه ملك رونالدو أو نعرف موديله.']
     ];
 
     let running = false, showCaptions = false, muted = params.get('muted') === '1';
@@ -1026,6 +797,44 @@
     const easeOut = p => { p = clamp(p); return 1 - Math.pow(1 - p, 3) };
     const lerp = (a, b, p) => a + (b - a) * p;
     const setOpacity = (element, value) => { element.style.opacity = String(clamp(value)); };
+
+    /* Synthesized atmosphere — the same tone()/noise() helpers and levels used in Scenes 01–04.
+       Separate from scene09.wav (the narration file is never touched); M mutes it. */
+    let AC = null;
+    const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+    function tone(f0, f1, d, g, at = 0, type = 'sine', att = .05) {
+      if (muted) return; const c = ac(), t = c.currentTime + at, o = c.createOscillator(), v = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + att); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .05);
+    }
+    function noise(d, g, f0, f1, at = 0, swell = .5) {
+      if (muted) return; const c = ac(), t = c.currentTime + at, n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0);
+      for (let i = 0; i < n; i++) a[i] = Math.random() * 2 - 1; const s = c.createBufferSource(); s.buffer = b;
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d);
+      const v = c.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + d * swell); v.gain.linearRampToValueAtTime(0, t + d);
+      s.connect(f).connect(v).connect(c.destination); s.start(t);
+    }
+    const ticks = (list, g = .05) => list.forEach(a => noise(.05, g, 3500, 7000, a, .2));
+
+    /* [time in wav, sound] — each cue is locked to a visual beat or a narration group above. */
+    const SFX = [
+      [0.00, () => { tone(52, 60, 5.2, .12, 0, 'sine', 1.8); noise(4.4, .04, 300, 1000, 0, .6) }],                       /* low bed: time passing */
+      [0.35, () => { noise(1.0, .06, 400, 2800, 0, .6) }],                                                                /* 2017 → 2018 flip */
+      [1.15, () => { tone(988, 988, 1.4, .035, 0, 'sine', .01); ticks([0], .05) }],                                       /* 2018 lands */
+      [1.95, () => { ticks([0, .1, .2], .045); tone(1480, 1480, 1.4, .025, .05, 'sine', .01); tone(62, 38, .5, .3, 0, 'sine', .01) }], /* 21 JANUARY */
+      [6.18, () => { noise(3, .07, 300, 2400, 0, .7); tone(80, 50, 1.5, .3, .15, 'sine', .02); ticks([.7, .8, .9], .04) }], /* match card + stadium swell */
+      [7.65, () => { tone(740, 740, 1.1, .04, 0, 'sine', .01); ticks([0], .05) }],                                        /* 78′ */
+      [9.55, () => { tone(988, 988, 1.2, .04, 0, 'sine', .01); ticks([0], .05) }],                                        /* 84′ */
+      [10.25, () => { tone(70, 44, .9, .3, 0, 'sine', .02); noise(1.2, .04, 500, 1600, 0, .5) }],                         /* the injury: low and subdued */
+      [13.58, () => { tone(70, 44, .9, .3, 0, 'sine', .02); noise(1.8, .07, 350, 3000, 0, .5); noise(.06, .09, 2500, 6000, .05, .1); noise(.07, .08, 2200, 5200, .16, .1) }], /* photo reveal + shutter */
+      [15.28, () => { noise(1.0, .05, 500, 3600, 0, .8); tone(1480, 1480, 1.4, .03, .1, 'sine', .01); ticks([.45], .04) }], /* the phone: lock-on */
+      [20.72, () => { noise(2.4, .05, 300, 1800, 0, .7); tone(110, 165, 3, .03, 0, 'sine', 1.2) }],                       /* photo spreads: slow push */
+      [26.30, () => { tone(587, 587, .9, .03, 0, 'sine', .01); ticks([0], .04) }],                                        /* the fact that matters */
+      [29.94, () => { tone(494, 494, .9, .03, 0, 'sine', .01); ticks([0], .04) }],                                        /* no proof of ownership */
+      [32.90, () => { tone(62, 34, 1.5, .4, 0, 'sine', .01); tone(988, 988, 1.6, .03, .1, 'sine', .01); noise(1.6, .04, 300, 1800, .1, .8) }] /* closing */
+    ];
+    let nextSfx = 0;
 
     function fitStage() {
       const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
@@ -1059,16 +868,13 @@
       next.style.opacity = String(flip);
       next.style.transform = `translate3d(0,${42 * (1 - flip)}px,0) scale(${.965 + .035 * flip})`;
       next.style.filter = `blur(${9 * (1 - flip)}px)`;
-      const progress = smooth((t - CUES.yearStart) / (CUES.yearEnd - CUES.yearStart));
-      $('#year-progress').style.width = `${progress * 100}%`;
-      document.querySelectorAll('.year-point').forEach((point, index) => point.classList.toggle('active', index === (progress > .72 ? 1 : 0)));
-      const sweep = $('#year-sweep'), sweepP = clamp((t - CUES.yearStart) / (CUES.yearEnd - CUES.yearStart));
-      sweep.style.opacity = String(.18 + .48 * Math.sin(Math.PI * sweepP));
+      /* one light sweep, only during the flip */
+      const sweep = $('#year-sweep'), sweepP = clamp((t - (CUES.yearFlipStart - .05)) / (CUES.yearFlipEnd - CUES.yearFlipStart + .3));
+      sweep.style.opacity = String(.55 * Math.sin(Math.PI * sweepP));
       sweep.style.transform = `translateX(${lerp(-20, 1940, sweepP)}px)`;
-      const dateP = smooth((t - CUES.dateStart) / .48);
+      const dateP = smooth((t - CUES.dateStart) / .5);
       setOpacity($('#date-stamp'), dateP);
-      $('#date-stamp').style.transform = `translateY(${12 * (1 - dateP)}px)`;
-      setOpacity($('#year-foot'), dateP * .72);
+      $('#date-stamp').style.transform = `translateY(${14 * (1 - dateP)}px)`;
     }
 
     function renderScore(t) {
@@ -1102,28 +908,27 @@
       const frame = $('#photo-frame');
       frame.style.opacity = String(photoAlpha);
       frame.style.clipPath = `inset(0 ${100 * (1 - reveal)}% 0 0)`;
-      const viral = smooth((t - CUES.viralStart) / (CUES.viralEnd - CUES.viralStart));
+      const push = smooth((t - CUES.pushStart) / (CUES.pushEnd - CUES.pushStart));
       const closing = smooth((t - CUES.closingStart) / (DURATION_FALLBACK - CUES.closingStart));
       let scale = 1.012 - .012 * smooth((t - CUES.photoStart) / 4.2);
-      scale += .024 * viral;
+      scale += .024 * push;
       scale -= .014 * closing;
       frame.style.transform = `scale(${.99 + .01 * reveal})`;
-      photo.style.transform = `scale(${scale}) translate3d(${lerp(0, -7, viral)}px,${lerp(0, -2, viral)}px,0)`;
-      photo.style.filter = `contrast(1.025) brightness(${.92 + .035 * viral - .015 * closing})`;
-      $('#photo-backdrop').style.transform = `scale(${1.1 + .035 * viral})`;
-      const meta = smooth((t - CUES.photoFull - .12) / .46);
-      setOpacity($('#photo-label'), photoFailed ? 0 : meta); setOpacity($('#photo-credit'), photoFailed ? 0 : meta);
+      photo.style.transform = `scale(${scale}) translate3d(${lerp(0, -7, push)}px,${lerp(0, -2, push)}px,0)`;
+      photo.style.filter = `contrast(1.025) brightness(${.92 + .035 * push - .015 * closing})`;
+      $('#photo-backdrop').style.transform = `scale(${1.1 + .035 * push})`;
+      setOpacity($('#photo-credit'), photoFailed ? 0 : smooth((t - CUES.photoFull - .12) / .46));
+      /* phone callout (15.3 – 20.9) and closing statement (26.3 →) share the left gutter, never at the same time */
       const focusIn = smooth((t - CUES.phoneFocus) / .42);
       const focusOut = smooth((t - CUES.phoneFocusEnd) / .4);
-      const focusAlpha = focusIn * (1 - focusOut) * (1 - closing * .35);
-      setOpacity($('#phone-focus'), focusAlpha);
+      setOpacity($('#phone-focus'), focusIn * (1 - focusOut));
       $('#phone-focus').style.transform = `translateX(${lerp(-20, 0, focusIn) + 10 * focusOut}px)`;
-      const viralIn = smooth((t - CUES.viralStart) / .42), viralOut = 1 - smooth((t - CUES.viralEnd - .3) / .32);
-      setOpacity($('#viral-tag'), viralIn * viralOut);
-      $('#viral-tag').style.transform = `translateX(${lerp(26, 0, viralIn)}px)`;
       const closeIn = smooth((t - CUES.closingStart) / .65);
       setOpacity($('#closing-note'), closeIn);
       $('#closing-note').style.transform = `translateY(${lerp(14, 0, closeIn)}px)`;
+      const evidence = smooth((t - CUES.evidenceStart) / .5), em = $('#closing-note em');
+      setOpacity(em, evidence);
+      em.style.transform = `translateY(${8 * (1 - evidence)}px)`;
     }
 
     function updateCaption(t) {
@@ -1140,10 +945,12 @@
 
     function render(t) {
       renderYear(t); renderScore(t); renderPhoto(t); updateCaption(t);
-      const end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK;
-      setOpacity($('#final-mark'), t >= end - .06 ? 1 : 0);
     }
-    function tick() { if (!running) return; render(audio.currentTime); raf = requestAnimationFrame(tick) }
+    function tick() {
+      if (!running) return; const t = audio.currentTime; render(t);
+      while (nextSfx < SFX.length && t >= SFX[nextSfx][0]) { if (!muted) SFX[nextSfx][1](); nextSfx++ }
+      raf = requestAnimationFrame(tick)
+    }
 
     async function begin() {
       if (running || beginQueued) return;
@@ -1158,7 +965,8 @@
       }
       if (requestId !== playRequest) return;
       beginQueued = false; $('#loading').classList.remove('show');
-      audio.currentTime = 0; lastCaption = -1; stage.classList.remove('scene-ended');
+      try { ac().resume() } catch (e) { }
+      audio.currentTime = 0; nextSfx = 0; lastCaption = -1; stage.classList.remove('scene-ended');
       render(0); audio.volume = muted ? 0 : 1;
       try { await audio.play() } catch (error) { console.error('Could not play scene09.wav', error) }
     }
@@ -1174,7 +982,7 @@
     function resetScene() {
       running = false; beginQueued = false; playRequest++; cancelAnimationFrame(raf); audio.pause();
       try { audio.currentTime = 0 } catch { }
-      lastCaption = -1; showCaptions = false; document.body.classList.remove('cc');
+      nextSfx = 0; lastCaption = -1; showCaptions = false; document.body.classList.remove('cc');
       stage.classList.remove('scene-ended'); render(0); caption.textContent = ''; caption.classList.remove('show'); audio.volume = muted ? 0 : 1;
     }
 

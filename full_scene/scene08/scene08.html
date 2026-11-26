@@ -726,7 +726,37 @@
         (() => {
             'use strict';
             const $ = id => document.getElementById(id), E = { year: $('year'), brand: $('brandScene'), shoot: $('shoot'), phone: $('phoneScene'), clarify: $('clarify'), crewL: $('crewL'), crewR: $('crewR'), photo: $('photo'), flash: $('flash'), meta: $('meta'), hud: $('cameraHud'), dual: $('dualTag'), cap: $('cap'), hint: $('playHint'), voice: $('voice') };
-            let started = false, ended = false, muted = false, debugTime = null, lastFlash = -1;
+            const params = new URLSearchParams(location.search);
+            let started = false, ended = false, muted = params.get('muted') === '1', debugTime = null, lastFlash = -1;
+            E.voice.muted = muted;
+
+            /* ---------- synthesized sound effects (same toolkit as Scenes 01-04; the voice-over WAV is untouched; M mutes) ---------- */
+            let AC = null, nextSfx = 0;
+            const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+            function tone(f0, f1, d, g, at = 0, type = 'sine', att = .05) { if (muted) return; const c = ac(), t = c.currentTime + at, o = c.createOscillator(), v = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + att); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .05) }
+            function noise(d, g, f0, f1, at = 0, swell = .5) { if (muted) return; const c = ac(), t = c.currentTime + at, n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0); for (let i = 0; i < n; i++)a[i] = Math.random() * 2 - 1; const s = c.createBufferSource(); s.buffer = b; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); const v = c.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + d * swell); v.gain.linearRampToValueAtTime(0, t + d); s.connect(f).connect(v).connect(c.destination); s.start(t) }
+            const ticks = (list, g = .05) => list.forEach(a => noise(.05, g, 3500, 7000, a, .2));
+            /* camera shutter: two quick mechanical clicks; extra frames make a short motor-drive burst */
+            const shutter = (frames = 1) => () => { for (let i = 0; i < frames; i++) { const a = i * .13; noise(.05, .09, 2500, 6000, a, .1); noise(.06, .07, 1800, 4800, a + .08, .1) } tone(2400, 4200, .7, .012, .25, 'sine', .3) };
+            /* [time in wav, sound] — each cue sits on a visual event or a pause in the narration */
+            const SFX = [
+                [0.10, () => { noise(1.6, .05, 300, 2200, 0, .8); tone(55, 62, 2.4, .1, 0, 'sine', .8) }],                                                  /* 2016 → 2017 fade-in */
+                [1.30, () => { tone(880, 880, .6, .025, 0, 'sine', .01); ticks([0], .04) }],                                                                 /* 2017 settles */
+                [3.25, () => { noise(1.2, .06, 400, 3000, 0, .85); tone(70, 44, .9, .28, .8, 'sine', .02); tone(988, 988, 1.4, .03, .85, 'sine', .01); tone(1480, 1480, 1.2, .018, .9, 'sine', .01) }], /* nubia brand lands */
+                [4.60, () => { ticks([0, .12, .24], .04); tone(740, 740, .9, .028, .3, 'sine', .01) }],                                                      /* 30 March 2017 */
+                [7.55, () => { noise(1.6, .07, 350, 3800, 0, .85); tone(110, 330, 1.4, .03, 0, 'sine', .8); tone(66, 42, .9, .3, 1.05, 'sine', .02) }],      /* swell into the photo session */
+                [10.80, () => { noise(2.6, .03, 200, 900, 0, .5); tone(1480, 1480, .1, .03, .55, 'sine', .005); tone(1760, 1760, .12, .035, .95, 'sine', .005) }], /* crew + studio hum, focus beep, focus lock */
+                [12.10, shutter(1)],                                                                                                                         /* flash 1 */
+                [15.40, shutter(1)],                                                                                                                         /* flash 2 */
+                [19.20, shutter(2)],                                                                                                                         /* flash 3 */
+                [22.10, shutter(3)],                                                                                                                         /* flash 4 */
+                [22.50, () => { noise(1.3, .06, 500, 3600, 0, .8); tone(62, 38, .8, .36, .5, 'sine', .01); tone(1480, 1480, 1.6, .03, .55, 'sine', .01) }],  /* phone reveal */
+                [24.20, () => { tone(1760, 1760, .1, .035, 0, 'sine', .005); tone(1760, 1760, .1, .035, .22, 'sine', .005) }],                               /* dual-camera double beep */
+                [25.20, () => { tone(587, 587, .9, .03, 0, 'sine', .01); ticks([0], .04) }],                                                                 /* 6 April unveiling */
+                [27.00, () => { tone(330, 277, 2, .04, 0, 'sine', .02); tone(46, 32, 1.6, .33, .05, 'sine', .02) }],                                         /* clarification lands */
+                [28.80, () => { noise(3.6, .04, 300, 1600, 0, .8); tone(110, 165, 3.6, .03, 0, 'sine', 1.6) }]                                              /* closing swell */
+            ];
+            function fireSfx(t) { while (nextSfx < SFX.length && t >= SFX[nextSfx][0]) { if (!muted && t - SFX[nextSfx][0] < .6) SFX[nextSfx][1](); nextSfx++ } }
             function fit() { let s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${s})`; $('stage').style.left = ((innerWidth - 1920 * s) / 2) + 'px'; $('stage').style.top = ((innerHeight - 1080 * s) / 2) + 'px' }
             addEventListener('resize', fit); fit();
             const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v) }, mix = (a, b, t) => a + (b - a) * t;
@@ -767,16 +797,19 @@
                 const t = debugTime == null ? (started ? E.voice.currentTime : 0) : debugTime;
                 if (started && !ended && E.voice.ended) { ended = true; E.cap.textContent = ''; fade(E.cap, 0); render(E.voice.duration || 32.82) }
                 else render(t);
+                if (started && !ended && !E.voice.paused && debugTime == null) fireSfx(t);
                 if (now - grainTick > 85) { grainTick = now; let im = gx.createImageData(480, 270), d = im.data; for (let i = 0; i < d.length; i += 4) { let v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255 } gx.putImageData(im, 0, 0) }
                 dx.clearRect(0, 0, 960, 540); particles.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -5) { p.y = 545; p.x = Math.random() * 960 } let g = dx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3); g.addColorStop(0, `rgba(255,226,180,${p.a})`); g.addColorStop(1, 'rgba(255,226,180,0)'); dx.fillStyle = g; dx.beginPath(); dx.arc(p.x, p.y, p.r * 3, 0, 6.3); dx.fill() });
                 requestAnimationFrame(frame)
             }
             requestAnimationFrame(frame);
-            function start() { if (started && !E.voice.paused) return; started = true; ended = false; document.body.classList.add('started'); E.voice.currentTime = 0; E.voice.play().catch(e => console.error('Audio playback failed', e)) }
-            function reset() { E.voice.pause(); E.voice.currentTime = 0; started = false; ended = false; debugTime = null; document.body.classList.remove('started'); render(0) }
-            addEventListener('keydown', e => { if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) start() } else if (e.code === 'KeyR') { reset() } else if (e.code === 'KeyM') { muted = !muted; E.voice.muted = muted } else if (e.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) } else if (e.code === 'KeyC') { document.body.classList.toggle('captions-off'); E.cap.style.display = document.body.classList.contains('captions-off') ? 'none' : 'block' } });
-            E.voice.addEventListener('ended', () => { ended = true; render(E.voice.duration || 32.82) });
+            function start(automatic = false) { if (started && !E.voice.paused) return; started = true; ended = false; nextSfx = 0; document.body.classList.add('started'); try { ac().resume() } catch (e) { } E.voice.currentTime = 0; E.voice.play().catch(e => { console.error('Audio playback failed', e); if (automatic) { started = false; document.body.classList.remove('started') } }) }
+            function reset() { E.voice.pause(); E.voice.currentTime = 0; started = false; ended = false; nextSfx = 0; debugTime = null; document.body.classList.remove('started'); render(0) }
+            addEventListener('message', e => { const d = e.data || {}; if (d.type === 'CR7_FULL_RESET') reset(); else if (d.type === 'CR7_MUTE') { muted = !!d.muted; E.voice.muted = muted } });
+            addEventListener('keydown', e => { if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) start() } else if (e.code === 'KeyR') { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_FULL_RESET' }, '*'); else reset() } else if (e.code === 'KeyM') { muted = !muted; E.voice.muted = muted; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*') } else if (e.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) } else if (e.code === 'KeyC') { document.body.classList.toggle('captions-off'); E.cap.style.display = document.body.classList.contains('captions-off') ? 'none' : 'block' } });
+            E.voice.addEventListener('ended', () => { ended = true; render(E.voice.duration || 32.82); if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '08' }, '*') });
             window.__seek = v => { debugTime = v };
+            if (params.get('autoplay') === '1') setTimeout(() => start(true), 320);
         })();
     </script>
 </body>

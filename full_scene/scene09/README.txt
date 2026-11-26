@@ -10,6 +10,20 @@ Run:
 3. Press Enter to play. Press C for Arabic captions, M to mute, F for fullscreen, and R to restart the full documentary (or reset the scene when standalone).
 4. The scene accepts ?autoplay=1&muted=0 when embedded in full_scene.html.
 
+Sound effects (added):
+- Synthesized in the page with the same tone()/noise() helpers and levels as Scenes 01-04; no audio file is added or changed.
+- Cues are fired from audio.currentTime (SFX table in scene09.html): low bed, 2017 -> 2018 flip, date line, match card, 78' / 84' goals, injury note, photo reveal + shutter, phone lock-on, slow push, closing statement, final swell.
+- M mutes them together with the narration.
+
+Opening date:
+- The 2017 -> 2018 flip now finishes by 1.15 s, so "2018" is on screen while the narrator says it; "21 JANUARY" lands in the pause right after (1.95 s).
+- Removed the small kicker/subtitle/foot/timeline-dots text; the Arabic line is now only the C-key caption.
+
+Clean-up (Scene 02 as reference: few elements, large type):
+- Score card: removed HOME/AWAY, date/venue line and "CRISTIANO RONALDO - TWO GOALS" label; fixed the 7-1 scoreline, which sat off-centre on top of the goal pills.
+- Photo: removed the top-left label, the "widely shared" tag and the duplicate bottom mark. The phone callout and the closing statement use the left gutter (one at a time) instead of covering the photo. The TMZ / GETTY credit stays.
+- Captions are larger (40 px, like Scene 02) and the last one is split in two to match the narration.
+
 Audio and timing:
 - scene09.wav is played directly from this folder. It is not trimmed, re-encoded, replaced, or speed-adjusted.
 - Visual states and Arabic captions are evaluated from audio.currentTime in requestAnimationFrame; there is no independent scene timeline.
