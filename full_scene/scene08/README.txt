@@ -1,18 +1,35 @@
-CR7 — Scene 08 | Nubia Z17 Mini
+CR7 — SCENE 08 | Nubia Z17 Mini
+================================
 
-This folder contains Scene 08 only:
-- scene08.html — standalone scene implementation
-- scene08.wav — original supplied narration, copied byte-for-byte without editing or re-encoding
-- assets/nubia-2017.svg — historic Nubia red-roundel logo treatment for the 2017 chapter
+Standalone implementation:
+- scene08.html — synchronized cinematic scene
+- scene08.wav — original supplied narration, preserved byte-for-byte
+- assets/nubia-2017.svg — Nubia brand mark
 
-Run:
-1. Keep this folder structure intact.
-2. Open scene08.html in a modern browser, preferably through a local web server.
-3. Press Enter to play. Press C for captions, M to mute, F for fullscreen, and R to restart (or reset the full documentary when embedded in the main controller).
-4. The scene accepts ?autoplay=1&muted=0 when embedded in full_scene.html.
+Playback:
+- Open scene08.html in a modern desktop browser (preferably via a local web server).
+- Press Enter to start the original narration and the visual timeline together.
+- R resets, F toggles fullscreen, M toggles mute, C toggles Arabic captions.
+- No visible playback controls are placed under the scene.
 
-The primary Ronaldo photograph URL is the exact GSMArena image supplied in the brief. If that host does not respond, the scene tries the same promotional photograph from the original social post; it does not substitute an unrelated Ronaldo or phone image.
+Visual sequence:
+- Cinematic 2016 → 2017 year transition.
+- Nubia brand / campaign identity with 30 March 2017.
+- The exact GSMArena promotional photograph URL is used for the Ronaldo photo session.
+- Peripheral photographer silhouettes, camera rigs and restrained shutter flashes create a busy studio-photo atmosphere without replacing or altering the source photograph.
+- nubia Z17 mini model reveal, dual-camera emphasis and 6 April 2017 unveiling date.
+- Closing clarification: promotional campaign appearance does not establish personal ownership.
 
-The audio-led cue points are mapped to the WAV's detected speech groups and clear pause boundaries. The main timeline, year change, brand entrance, logo/date relocation, photograph reveal, official date, dual-camera emphasis, and final clarification are all evaluated from audio.currentTime inside requestAnimationFrame.
+Audio:
+- scene08.wav is loaded directly and is not trimmed, re-encoded, replaced or speed-adjusted.
+- Visual timing and Arabic captions are driven by audio.currentTime.
+- Scene holds its final frame when narration ends.
 
-To integrate this scene into a full documentary, the parent controller must route Scene 07's ended message to scene08/scene08.html?autoplay=1 and preserve Scene 08's final frame on its ended message. That controller file is intentionally not included because this delivery is Scene 08 only.
+Fact/source reference:
+- GSMArena, 30 March 2017:
+  https://www.gsmarena.com/cristiano_ronaldo_teases_the_zte_nubia_z17_mini_ahead_of_its_april_6_unveiling-news-24293.php
+- GSMArena, 6 April 2017:
+  https://www.gsmarena.com/dual_camera_zte_nubia_z17_mini_is_official_with_dual_camera-news-24411.php
+
+Image rights:
+- The promotional photograph is externally loaded from GSMArena's image CDN. Confirm permissions/licensing before public or commercial distribution.

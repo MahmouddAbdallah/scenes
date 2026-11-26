@@ -14,11 +14,14 @@ PLAYBACK / REVIEW
 - Press Enter to play / pause immediately (the centre play symbol is also clickable).
 - Press Space to play / pause when the page itself has focus.
 - Press R to restart, F for fullscreen, and C to toggle phrase-synced Arabic captions.
+- Press M to mute / unmute the narration and the sound effects together (synchronised with the documentary player).
+- `?autoplay=1` starts the scene automatically and the scene tells the documentary player when it ends, so full_scene.html moves on to Scene 08.
 
 AUDIO SYNCHRONIZATION
 - `scene07.wav` is the original, unchanged narration.
 - Its `currentTime` is the single master clock for every visual transition, map animation, photo dissolve, and title reveal.
-- No extra music, voice processing, sound effects, trimming, or replacement audio has been added.
+- No extra music, voice processing, trimming, or replacement audio has been added.
+- Synthesized sound effects (WebAudio, same toolkit and style as Scenes 01-06) play underneath the narration: low time-passing bed, 2014 → 2016 ticks and chime, swell + hit on the training-camp slate, flag tick, camera flash + shutter on the photo reveal, map-card whoosh, route-trace tone and Paris pin ping, warm shimmer on the trophy photo, pull-back + soft thud on the return to the original photo, a model-not-identified tone, and a closing note. They are generated in code, separate from the WAV, and each cue is timed from `voice.currentTime`.
 - The visual cues are mapped to the supplied narration text and the pauses in the supplied WAV.
 
 VISUAL CUE MAP
@@ -38,7 +41,7 @@ VISUAL CUE MAP
 STYLE
 - Follows Scene 02's warm archival palette, restrained gold typography, soft vignetting, gentle camera movement, subtle dust and grain.
 - The map is deliberately placed beside the main photograph, not over it.
-- The flash is visual only; no shutter sound is mixed over the narration.
+- The flash now has a matching soft shutter click (cue at 9.92s).
 
 IMAGE / RIGHTS NOTES
 - The supplied project identifies `4.jpg` as the AFP / Getty image dated 7 July 2016 and marked rights-managed / editorial use only.

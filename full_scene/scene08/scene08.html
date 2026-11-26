@@ -1,959 +1,784 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#05080b">
-  <title>CR7 — Scene 08 | Nubia Z17 Mini</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
-  <link rel="preload" as="image" href="./assets/nubia-2017.svg" type="image/svg+xml">
-  <style>
-    :root {
-      --gold: #e5b66a;
-      --gold-soft: #f1d7a6;
-      --ivory: #f1ebe0;
-      --muted: #b9ab92;
-      --red: #d71932;
-      --ink: #05080b;
-      --line: rgba(229, 182, 106, .28)
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      cursor: none !important
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000
-    }
-
-    body {
-      font-family: 'Cormorant Garamond', 'Didot', 'Bodoni 72', Georgia, serif;
-      color: var(--ivory)
-    }
-
-    #stage {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
-      transform-origin: 0 0;
-      background: radial-gradient(ellipse at 73% 34%, #1b2a30 0, #0b1115 48%, #030507 100%)
-    }
-
-    #ambient {
-      position: absolute;
-      inset: -130px;
-      opacity: .7;
-      filter: blur(82px);
-      background: radial-gradient(ellipse at 75% 26%, rgba(176, 123, 66, .22), transparent 34%), radial-gradient(ellipse at 13% 80%, rgba(36, 99, 111, .16), transparent 39%)
-    }
-
-    #scene-light {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(ellipse 780px 610px at 72% 37%, rgba(224, 170, 99, .09), transparent 72%), radial-gradient(ellipse 700px 500px at 12% 100%, rgba(69, 130, 142, .08), transparent 70%);
-      mix-blend-mode: screen;
-      opacity: .85;
-      z-index: 35
-    }
-
-    #vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 36;
-      pointer-events: none;
-      background: radial-gradient(ellipse at 50% 46%, transparent 20%, rgba(0, 0, 0, .22) 65%, rgba(0, 0, 0, .86) 100%)
-    }
-
-    #grain,
-    #dust {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 50
-    }
-
-    #grain {
-      opacity: .105;
-      image-rendering: pixelated
-    }
-
-    #dust {
-      opacity: .38
-    }
-
-    .section {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-      will-change: opacity, filter, transform
-    }
-
-    #timeline-scene {
-      z-index: 5
-    }
-
-    #timeline-kicker {
-      position: absolute;
-      top: 190px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .7);
-      font: 13px Arial, sans-serif;
-      letter-spacing: .46em
-    }
-
-    #timeline-sub {
-      position: absolute;
-      top: 255px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: rtl;
-      color: rgba(239, 231, 216, .86);
-      font: 25px Tahoma, 'Segoe UI', sans-serif
-    }
-
-    #year-window {
-      position: absolute;
-      left: 0;
-      top: 332px;
-      width: 100%;
-      height: 270px;
-      overflow: hidden;
-      direction: ltr
-    }
-
-    .year-value {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font: 300 252px/1 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: -.055em;
-      font-variant-numeric: tabular-nums;
-      color: #f1eadf;
-      text-shadow: 0 0 75px rgba(229, 182, 106, .12);
-      will-change: opacity, transform, filter
-    }
-
-    #year-2017 {
-      color: var(--gold-soft);
-      text-shadow: 0 0 36px rgba(229, 182, 106, .42), 0 0 115px rgba(229, 182, 106, .18)
-    }
-
-    #timeline-rail {
-      position: absolute;
-      left: 390px;
-      top: 720px;
-      width: 1140px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .28), transparent)
-    }
-
-    #timeline-progress {
-      position: relative;
-      height: 100%;
-      width: 0;
-      background: linear-gradient(90deg, #946b37, #f0cf91);
-      box-shadow: 0 0 17px rgba(229, 182, 106, .55)
-    }
-
-    #timeline-progress:after {
-      content: '';
-      position: absolute;
-      right: -5px;
-      top: -4px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--gold-soft);
-      box-shadow: 0 0 19px rgba(229, 182, 106, .8)
-    }
-
-    #timeline-points {
-      position: absolute;
-      left: 390px;
-      top: 707px;
-      width: 1140px;
-      display: flex;
-      justify-content: space-between;
-      direction: ltr
-    }
-
-    .timeline-point {
-      position: relative;
-      width: 13px;
-      height: 13px;
-      border: 1px solid rgba(229, 182, 106, .65);
-      border-radius: 50%;
-      background: #080c0e
-    }
-
-    .timeline-point:after {
-      content: attr(data-year);
-      position: absolute;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      white-space: nowrap;
-      color: rgba(218, 201, 169, .55);
-      font: 17px Arial, sans-serif
-    }
-
-    .timeline-point.active {
-      background: var(--gold-soft);
-      box-shadow: 0 0 22px rgba(229, 182, 106, .75);
-      transform: scale(1.45)
-    }
-
-    #timeline-sweep {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 5px;
-      height: 100%;
-      opacity: 0;
-      background: linear-gradient(180deg, transparent, rgba(241, 215, 166, .7), transparent);
-      filter: blur(1px);
-      box-shadow: 0 0 32px rgba(229, 182, 106, .38)
-    }
-
-    #timeline-foot {
-      position: absolute;
-      top: 795px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(229, 182, 106, .58);
-      font: 12px Arial, sans-serif;
-      letter-spacing: .36em
-    }
-
-    /* Historic Nubia lockup: one grouped element, moved by the audio clock. */
-    #brand-scene {
-      z-index: 15
-    }
-
-    #brand-aura {
-      position: absolute;
-      left: 50%;
-      top: 47%;
-      width: 820px;
-      height: 620px;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(ellipse, rgba(229, 182, 106, .12), rgba(215, 25, 50, .055) 38%, transparent 70%);
-      filter: blur(30px)
-    }
-
-    #brand-lockup {
-      position: absolute;
-      left: 50%;
-      top: 47.5%;
-      width: 500px;
-      text-align: center;
-      direction: ltr;
-      transform: translate(-50%, -50%);
-      transform-origin: center center;
-      will-change: transform, opacity, filter
-    }
-
-    #brand-logo {
-      display: block;
-      width: 300px;
-      height: 300px;
-      object-fit: contain;
-      margin: 0 auto 20px;
-      filter: drop-shadow(0 18px 42px rgba(0, 0, 0, .48)) drop-shadow(0 0 24px rgba(215, 25, 50, .18))
-    }
-
-    #brand-date {
-      position: relative;
-      padding-top: 18px;
-      color: rgba(241, 215, 166, .86);
-      font: 13px Arial, sans-serif;
-      letter-spacing: .34em;
-      text-shadow: 0 2px 20px #000
-    }
-
-    #brand-date:before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: 0;
-      width: 112px;
-      height: 1px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .72), transparent)
-    }
-
-    #brand-caption {
-      position: absolute;
-      left: 0;
-      top: calc(47.5% + 230px);
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .5);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .28em
-    }
-
-    /* Original GSMArena photograph. object-fit:contain preserves the source ratio. */
-    #photo-scene {
-      z-index: 10
-    }
-
-    #photo-frame {
-      position: absolute;
-      left: 285px;
-      top: 76px;
-      width: 1290px;
-      height: 912px;
-      overflow: hidden;
-      isolation: isolate;
-      background: #070a0d;
-      border: 1px solid rgba(229, 182, 106, .30);
-      box-shadow: 0 42px 118px rgba(0, 0, 0, .68), 0 0 90px rgba(229, 182, 106, .075);
-      clip-path: inset(0 100% 0 0);
-      opacity: 0;
-      will-change: clip-path, opacity, transform
-    }
-
-    #ronaldo-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      object-position: center;
-      filter: grayscale(1) contrast(1.045) brightness(.93);
-      transform: scale(1.035);
-      will-change: transform, filter
-    }
-
-    #photo-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(3, 6, 8, .06), transparent 45%, rgba(3, 6, 8, .20)), radial-gradient(ellipse at 50% 48%, transparent 43%, rgba(0, 0, 0, .26) 100%);
-    }
-
-    #photo-sheen {
-      position: absolute;
-      z-index: 3;
-      inset: -10% auto -10% -55%;
-      width: 28%;
-      opacity: 0;
-      pointer-events: none;
-      background: linear-gradient(90deg, transparent, rgba(241, 215, 166, .15), transparent);
-      filter: blur(2px);
-      transform: skewX(-15deg)
-    }
-
-    #photo-frame.image-error #photo-fallback {
-      opacity: 1
-    }
-
-    #photo-fallback {
-      position: absolute;
-      inset: 0;
-      z-index: 7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 16px;
-      text-align: center;
-      padding: 40px;
-      opacity: 0;
-      background: radial-gradient(ellipse at center, rgba(229, 182, 106, .08), transparent 60%), #080c0f;
-      color: rgba(241, 215, 166, .68);
-      font: 13px/1.8 Arial, sans-serif;
-      letter-spacing: .08em;
-      pointer-events: none
-    }
-
-    #photo-fallback strong {
-      font-size: 18px;
-      color: #eee6d8;
-      letter-spacing: .12em
-    }
-
-    .photo-corner {
-      position: absolute;
-      width: 52px;
-      height: 52px;
-      z-index: 8;
-      border-color: rgba(241, 215, 166, .72);
-      border-style: solid;
-      pointer-events: none
-    }
-
-    .tl {
-      top: 0;
-      left: 0;
-      border-width: 2px 0 0 2px
-    }
-
-    .tr {
-      top: 0;
-      right: 0;
-      border-width: 2px 2px 0 0
-    }
-
-    .bl {
-      bottom: 0;
-      left: 0;
-      border-width: 0 0 2px 2px
-    }
-
-    .br {
-      bottom: 0;
-      right: 0;
-      border-width: 0 2px 2px 0
-    }
-
-    #photo-label {
-      position: absolute;
-      left: 32px;
-      top: 27px;
-      z-index: 9;
-      direction: ltr;
-      color: rgba(241, 215, 166, .82);
-      font: 11px Arial, sans-serif;
-      letter-spacing: .23em;
-      text-shadow: 0 2px 12px #000;
-      opacity: 0
-    }
-
-    #photo-credit {
-      position: absolute;
-      right: 32px;
-      bottom: 26px;
-      z-index: 9;
-      direction: ltr;
-      color: rgba(235, 222, 199, .55);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .16em;
-      text-shadow: 0 2px 12px #000;
-      opacity: 0
-    }
-
-    #photo-frame.image-error #photo-label,
-    #photo-frame.image-error #photo-credit {
-      opacity: 0
-    }
-
-    #brand-scene.moved {
-      z-index: 22
-    }
-
-    #date-official {
-      position: absolute;
-      left: 105px;
-      top: 86px;
-      z-index: 18;
-      direction: ltr;
-      text-align: left;
-      color: rgba(241, 215, 166, .9);
-      font: 12px Arial, sans-serif;
-      letter-spacing: .23em;
-      text-shadow: 0 2px 18px #000;
-      opacity: 0;
-      transform: translateY(8px);
-      will-change: opacity, transform
-    }
-
-    #date-official:before {
-      content: '';
-      display: inline-block;
-      width: 32px;
-      height: 1px;
-      margin: 0 13px 4px 0;
-      background: linear-gradient(90deg, var(--gold), transparent)
-    }
-
-    #dual-note {
-      position: absolute;
-      left: 104px;
-      bottom: 175px;
-      z-index: 19;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      direction: ltr;
-      text-align: left;
-      padding: 14px 22px 14px 18px;
-      border-left: 1px solid rgba(229, 182, 106, .64);
-      background: linear-gradient(90deg, rgba(4, 8, 11, .82), rgba(4, 8, 11, .28), transparent);
-      opacity: 0;
-      transform: translateY(12px);
-      will-change: opacity, transform
-    }
-
-    #dual-icon {
-      width: 46px;
-      height: 32px;
-      position: relative;
-      opacity: .8
-    }
-
-    #dual-icon:before,
-    #dual-icon:after {
-      content: '';
-      position: absolute;
-      top: 5px;
-      width: 19px;
-      height: 19px;
-      border: 1px solid rgba(241, 215, 166, .75);
-      border-radius: 50%;
-      box-shadow: 0 0 12px rgba(229, 182, 106, .2)
-    }
-
-    #dual-icon:before {
-      left: 1px
-    }
-
-    #dual-icon:after {
-      left: 23px
-    }
-
-    #dual-copy small {
-      display: block;
-      color: rgba(229, 182, 106, .75);
-      font: 9px Arial, sans-serif;
-      letter-spacing: .2em;
-      margin-bottom: 5px
-    }
-
-    #dual-copy strong {
-      display: block;
-      color: #f0e9dd;
-      font: 17px Arial, sans-serif;
-      letter-spacing: .1em;
-      font-weight: 500
-    }
-
-    #caution {
-      position: absolute;
-      left: 50%;
-      top: 790px;
-      z-index: 30;
-      min-width: 760px;
-      max-width: 1050px;
-      padding: 18px 28px;
-      transform: translate(-50%, 10px);
-      text-align: center;
-      direction: ltr;
-      border: 1px solid rgba(229, 182, 106, .34);
-      background: linear-gradient(100deg, rgba(3, 6, 8, .84), rgba(7, 11, 14, .78));
-      box-shadow: 0 22px 70px rgba(0, 0, 0, .38);
-      opacity: 0;
-      will-change: opacity, transform, filter
-    }
-
-    #caution:before,
-    #caution:after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 70px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .48))
-    }
-
-    #caution:before {
-      left: 16px
-    }
-
-    #caution:after {
-      right: 16px;
-      transform: scaleX(-1)
-    }
-
-    #caution-label {
-      color: var(--gold-soft);
-      font: 11px Arial, sans-serif;
-      letter-spacing: .19em;
-      white-space: nowrap
-    }
-
-    #caption {
-      position: absolute;
-      left: 125px;
-      top: 929px;
-      width: 1670px;
-      min-height: 66px;
-      padding: 0 28px;
-      text-align: center;
-      direction: rtl;
-      font: 26px/1.55 Tahoma, 'Segoe UI', sans-serif;
-      color: #f4eddf;
-      text-shadow: 0 2px 16px #000, 0 0 6px #000;
-      opacity: 0;
-      transition: opacity .22s ease;
-      pointer-events: none;
-      z-index: 60
-    }
-
-    body.cc #caption.show {
-      opacity: 1
-    }
-
-    #keyhint {
-      position: absolute;
-      left: 0;
-      bottom: 24px;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(236, 224, 203, .48);
-      font: 11px Arial, sans-serif;
-      letter-spacing: .1em;
-      z-index: 65;
-      pointer-events: none
-    }
-
-    #keyhint b {
-      color: rgba(229, 182, 106, .9);
-      font-weight: 600
-    }
-
-    #final-mark {
-      position: absolute;
-      left: 0;
-      bottom: 48px;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .84);
-      font: 12px Arial, sans-serif;
-      letter-spacing: .34em;
-      opacity: 0;
-      z-index: 61;
-      text-shadow: 0 2px 16px #000
-    }
-
-    #loading {
-      position: absolute;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 13px;
-      background: #05080b;
-      color: rgba(241, 215, 166, .78);
-      font: 12px Arial, sans-serif;
-      letter-spacing: .17em;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .2s
-    }
-
-    #loading.show {
-      opacity: 1;
-      pointer-events: auto
-    }
-
-    #loading:before {
-      content: '';
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(229, 182, 106, .25);
-      border-top-color: var(--gold-soft);
-      border-radius: 50%;
-      animation: spin 1.1s linear infinite
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg)
-      }
-    }
-
-    @media(max-width:900px) {
-      #caption {
-        left: 70px;
-        width: 1780px;
-        font-size: 22px
-      }
-    }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CR7 — Scene 08 | Nubia Z17 Mini · 30 March 2017</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+        :root {
+            --gold: #e5b66a;
+            --gold2: #f1d7a6;
+            --ivory: #f1ebe0;
+            --muted: #b9ab92;
+            --ink: #05080b;
+            --red: #c83238
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #030405;
+            color: var(--ivory);
+            cursor: none
+        }
+
+        #stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            transform-origin: 0 0;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 43%, #20201d 0%, #0a0c0d 52%, #030405 100%);
+            font-family: 'Cormorant Garamond', Georgia, serif
+        }
+
+        #grain,
+        #dust {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60
+        }
+
+        #grain {
+            opacity: .075;
+            image-rendering: pixelated
+        }
+
+        #dust {
+            opacity: .3
+        }
+
+        #vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 55;
+            background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, .72) 100%);
+            pointer-events: none
+        }
+
+        #topline {
+            position: absolute;
+            top: 48px;
+            left: 84px;
+            width: 1752px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .5), transparent);
+            z-index: 40
+        }
+
+        #brand {
+            position: absolute;
+            top: 66px;
+            left: 90px;
+            font: 10px Montserrat, sans-serif;
+            letter-spacing: .34em;
+            color: rgba(241, 215, 166, .62);
+            z-index: 40
+        }
+
+        #sceneNo {
+            position: absolute;
+            top: 66px;
+            right: 90px;
+            font: 10px Montserrat, sans-serif;
+            letter-spacing: .3em;
+            color: rgba(241, 215, 166, .5);
+            z-index: 40
+        }
+
+        #bottomLine {
+            position: absolute;
+            bottom: 53px;
+            left: 90px;
+            width: 1740px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .35), transparent);
+            z-index: 40
+        }
+
+        #bottomText {
+            position: absolute;
+            bottom: 29px;
+            left: 90px;
+            font: 9px Montserrat, sans-serif;
+            letter-spacing: .28em;
+            color: rgba(241, 215, 166, .48);
+            z-index: 40
+        }
+
+        #status {
+            position: absolute;
+            bottom: 29px;
+            right: 90px;
+            font: 9px Montserrat, sans-serif;
+            letter-spacing: .25em;
+            color: rgba(241, 215, 166, .48);
+            z-index: 40
+        }
+
+        .layer {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            will-change: opacity, transform, filter
+        }
+
+        #year {
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: radial-gradient(ellipse, rgba(229, 182, 106, .08), transparent 57%)
+        }
+
+        .kicker {
+            font: 11px Montserrat, sans-serif;
+            letter-spacing: .48em;
+            color: rgba(229, 182, 106, .7);
+            margin-bottom: 35px
+        }
+
+        .years {
+            display: flex;
+            align-items: center;
+            gap: 70px;
+            direction: ltr
+        }
+
+        .year {
+            font-size: 190px;
+            line-height: 1;
+            color: rgba(241, 235, 224, .92);
+            font-weight: 500;
+            letter-spacing: -.06em;
+            text-shadow: 0 12px 70px #000
+        }
+
+        .year.old {
+            color: rgba(185, 171, 146, .38)
+        }
+
+        .arrow {
+            font: 42px Montserrat, sans-serif;
+            color: var(--gold);
+            opacity: .8
+        }
+
+        .year-caption {
+            margin-top: 34px;
+            font: 11px Montserrat, sans-serif;
+            letter-spacing: .34em;
+            color: rgba(241, 215, 166, .62)
+        }
+
+        #brandScene {
+            z-index: 8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: radial-gradient(ellipse at 50% 48%, rgba(156, 27, 35, .18), transparent 46%)
+        }
+
+        #nubiaMark {
+            width: 98px;
+            height: 98px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 24px rgba(198, 40, 50, .28));
+            margin-bottom: 25px
+        }
+
+        #brandTitle {
+            font-size: 104px;
+            line-height: 1;
+            color: #f4eee5;
+            letter-spacing: .02em
+        }
+
+        #brandSub {
+            font: 11px Montserrat, sans-serif;
+            letter-spacing: .42em;
+            color: var(--gold2);
+            margin-top: 24px
+        }
+
+        \n#brandArabic {
+            font: 23px Arial, sans-serif;
+            color: rgba(241, 235, 224, .78);
+            margin-top: 18px;
+            direction: rtl;
+            letter-spacing: 0
+        }
+
+        #brandDate {
+            font: 13px Montserrat, sans-serif;
+            letter-spacing: .28em;
+            color: rgba(241, 235, 224, .72);
+            margin-top: 56px
+        }
+
+        #shoot {
+            z-index: 12;
+            background: #050607
+        }
+
+        #shootBg {
+            position: absolute;
+            inset: -35px;
+            background: url('https://fdn.gsmarena.com/imgroot/news/17/03/ronaldo-tease/-728/gsmarena_001.jpg') center 38%/cover no-repeat;
+            filter: blur(24px) brightness(.24) saturate(.7);
+            transform: scale(1.12)
+        }
+
+        #shootShade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0, 0, 0, .86), rgba(0, 0, 0, .2) 45%, rgba(0, 0, 0, .75)), linear-gradient(0deg, rgba(0, 0, 0, .82), transparent 42%, rgba(0, 0, 0, .42))
+        }
+
+        #photoFrame {
+            position: absolute;
+            left: 435px;
+            top: 112px;
+            width: 1050px;
+            height: 790px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(229, 182, 106, .45);
+            box-shadow: 0 30px 100px #000, 0 0 0 12px rgba(229, 182, 106, .035);
+            background: #111
+        }
+
+        #photo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scale(1.035);
+            filter: contrast(1.04) brightness(.9);
+            transition: none
+        }
+
+        #photoFrame:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(90deg, rgba(0, 0, 0, .22), transparent 24%, transparent 76%, rgba(0, 0, 0, .3));
+            pointer-events: none
+        }
+
+        .corner {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-color: var(--gold);
+            border-style: solid;
+            z-index: 5;
+            opacity: .8
+        }
+
+        .c1 {
+            top: 14px;
+            left: 14px;
+            border-width: 1px 0 0 1px
+        }
+
+        .c2 {
+            top: 14px;
+            right: 14px;
+            border-width: 1px 1px 0 0
+        }
+
+        .c3 {
+            bottom: 14px;
+            left: 14px;
+            border-width: 0 0 1px 1px
+        }
+
+        .c4 {
+            bottom: 14px;
+            right: 14px;
+            border-width: 0 1px 1px 0
+        }
+
+        #shootLabel {
+            position: absolute;
+            left: 470px;
+            top: 930px;
+            font: 10px Montserrat, sans-serif;
+            letter-spacing: .32em;
+            color: rgba(241, 215, 166, .7)
+        }
+
+        #shootDate {
+            position: absolute;
+            right: 470px;
+            top: 930px;
+            font: 10px Montserrat, sans-serif;
+            letter-spacing: .28em;
+            color: rgba(241, 215, 166, .7)
+        }
+
+        /* Suggest a real studio crew around the original frame: silhouettes and camera rigs remain peripheral. */
+        .photog {
+            position: absolute;
+            z-index: 8;
+            bottom: -25px;
+            width: 250px;
+            height: 480px;
+            opacity: 0;
+            filter: blur(.2px);
+            transform: translateY(35px)
+        }
+
+        .photog:before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 70px;
+            width: 130px;
+            height: 350px;
+            border-radius: 70px 70px 0 0;
+            background: linear-gradient(90deg, #050607, #17191a 48%, #030405);
+            clip-path: polygon(25% 0, 75% 0, 100% 35%, 85% 100%, 0 100%, 10% 35%)
+        }
+
+        .photog:after {
+            content: "";
+            position: absolute;
+            left: 12px;
+            top: 105px;
+            width: 210px;
+            height: 130px;
+            background: linear-gradient(90deg, #08090a, #202324, #050607);
+            clip-path: polygon(10% 28%, 55% 0, 95% 22%, 100% 72%, 53% 100%, 0 74%)
+        }
+
+        #crewL {
+            left: 0
+        }
+
+        #crewR {
+            right: 0;
+            transform: scaleX(-1) translateY(35px)
+        }
+
+        .cam {
+            position: absolute;
+            left: 12px;
+            top: 80px;
+            width: 125px;
+            height: 85px;
+            background: #111719;
+            border: 3px solid #333b3d;
+            border-radius: 12px;
+            box-shadow: 0 0 0 7px #090b0c
+        }
+
+        .cam:before {
+            content: "";
+            position: absolute;
+            left: 35px;
+            top: 13px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #090b0c 0 28%, #687074 30% 37%, #101416 40% 70%, #050607 72%);
+            border: 2px solid #596064
+        }
+
+        .cam:after {
+            content: "";
+            position: absolute;
+            right: -35px;
+            top: 24px;
+            width: 38px;
+            height: 35px;
+            background: #151a1c;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 90%)
+        }
+
+        #crewR .cam {
+            left: 35px;
+            top: 80px
+        }
+
+        #flash {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            background: #fff;
+            opacity: 0;
+            mix-blend-mode: screen
+        }
+
+        #cameraHud {
+            position: absolute;
+            left: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            color: rgba(241, 215, 166, .55);
+            font: 9px Montserrat, sans-serif;
+            letter-spacing: .22em;
+            line-height: 2.2;
+            opacity: 0
+        }
+
+        #meta {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            text-align: right;
+            opacity: 0
+        }
+
+        #meta .date {
+            font: 10px Montserrat, sans-serif;
+            letter-spacing: .28em;
+            color: var(--gold)
+        }
+
+        #meta .line {
+            font-size: 35px;
+            line-height: 1.1;
+            margin-top: 14px
+        }
+
+        #meta .small {
+            font: 9px Montserrat, sans-serif;
+            letter-spacing: .18em;
+            color: rgba(241, 235, 224, .5);
+            margin-top: 16px
+        }
+
+        #phoneScene {
+            z-index: 18;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 110px;
+            background: radial-gradient(ellipse at 63% 50%, rgba(229, 182, 106, .09), transparent 45%), #07090a
+        }
+
+        #phoneCopy {
+            width: 630px
+        }
+
+        #phoneEyebrow {
+            font: 10px Montserrat, sans-serif;
+            letter-spacing: .38em;
+            color: var(--gold);
+            margin-bottom: 24px
+        }
+
+        #phoneName {
+            font-size: 88px;
+            line-height: .95;
+            color: #f3eee5
+        }
+
+        #phoneModel {
+            font: 13px Montserrat, sans-serif;
+            letter-spacing: .24em;
+            color: var(--gold2);
+            margin-top: 22px
+        }
+
+        #phoneFacts {
+            margin-top: 48px;
+            border-top: 1px solid rgba(229, 182, 106, .3);
+            padding-top: 22px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+
+        .fact b {
+            display: block;
+            font: 10px Montserrat, sans-serif;
+            letter-spacing: .2em;
+            color: var(--gold);
+            margin-bottom: 7px
+        }
+
+        .fact span {
+            font: 15px Montserrat, sans-serif;
+            color: rgba(241, 235, 224, .75)
+        }
+
+        #phoneMock {
+            width: 270px;
+            height: 510px;
+            border-radius: 42px;
+            border: 5px solid #8e9292;
+            background: linear-gradient(120deg, #3a4144, #15191b 40%, #42494c);
+            box-shadow: 0 30px 80px #000, 0 0 55px rgba(229, 182, 106, .08);
+            position: relative;
+            transform: rotate(-7deg)
+        }
+
+        #phoneMock:before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 31px;
+            border: 1px solid #727879;
+            background: linear-gradient(160deg, #171b1e, #060809 60%, #202528)
+        }
+
+        #phoneMock:after {
+            content: "";
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            border: 6px solid #777f81;
+            background: radial-gradient(circle, #090c0d 0 48%, #536066 51% 57%, #101416 60%);
+            box-shadow: 0 0 0 9px rgba(0, 0, 0, .3), 0 100px 0 -29px #252b2e, 0 100px 0 -24px #72797a
+        }
+
+        #phoneMark {
+            position: absolute;
+            bottom: 48px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font: 11px Montserrat, sans-serif;
+            letter-spacing: .3em;
+            color: #bfc4c3;
+            z-index: 3
+        }
+
+        #dualTag {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            font: 10px Montserrat, sans-serif;
+            letter-spacing: .2em;
+            color: var(--gold);
+            opacity: 0
+        }
+
+        #clarify {
+            z-index: 24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: radial-gradient(ellipse, rgba(229, 182, 106, .08), transparent 55%), #050708
+        }
+
+        #clarify .main {
+            font-size: 67px;
+            letter-spacing: .01em;
+            text-align: center
+        }
+
+        #clarify .sub {
+            font: 11px Montserrat, sans-serif;
+            letter-spacing: .35em;
+            color: var(--gold2);
+            margin-top: 30px
+        }
+
+        #clarify .rule {
+            width: 220px;
+            height: 1px;
+            background: var(--gold);
+            opacity: .6;
+            margin: 36px
+        }
+
+        #cap {
+            position: absolute;
+            z-index: 70;
+            bottom: 90px;
+            left: 230px;
+            width: 1460px;
+            text-align: center;
+            font: 25px/1.6 Arial, sans-serif;
+            color: #f5efe5;
+            text-shadow: 0 3px 18px #000;
+            opacity: 0;
+            transition: opacity .25s;
+            direction: rtl;
+            pointer-events: none
+        }
+
+        #playHint {
+            position: absolute;
+            z-index: 100;
+            left: 0;
+            right: 0;
+            bottom: 105px;
+            text-align: center;
+            color: rgba(241, 215, 166, .5);
+            font: 9px Montserrat, sans-serif;
+            letter-spacing: .3em;
+            transition: opacity .4s
+        }
+
+        body.started #playHint {
+            opacity: 0
+        }
+    </style>
 </head>
 
 <body>
-  <div id="stage">
-    <div id="ambient"></div>
-    <section id="timeline-scene" class="section" aria-label="2016 to 2017 timeline">
-      <div id="timeline-kicker">A JOURNEY THROUGH TIME</div>
-      <div id="timeline-sub">وفي سنة 2017… فصل جديد في الحكاية</div>
-      <div id="year-window">
-        <div id="year-2016" class="year-value">2016</div>
-        <div id="year-2017" class="year-value">2017</div>
-      </div>
-      <div id="timeline-rail">
-        <div id="timeline-progress"></div>
-      </div>
-      <div id="timeline-points"><i class="timeline-point active" data-year="2016"></i><i class="timeline-point"
-          data-year="2017"></i></div>
-      <div id="timeline-sweep"></div>
-      <div id="timeline-foot">2016 — 2017 · A NEW CHAPTER</div>
-    </section>
-    <section id="photo-scene" class="section" aria-label="Original Ronaldo Nubia promotional photograph">
-      <div id="photo-frame">
-        <img id="ronaldo-photo"
-          alt="The original black and white Cristiano Ronaldo Nubia Z17 mini promotional photograph"
-          referrerpolicy="no-referrer" decoding="async">
-        <div id="photo-vignette"></div>
-        <div id="photo-sheen"></div>
-        <div id="photo-fallback"><strong>ORIGINAL GSMARENA PHOTOGRAPH</strong><span>The source image could not be
-            loaded. Check your internet connection and reopen Scene 08.</span></div>
-        <div class="photo-corner tl"></div>
-        <div class="photo-corner tr"></div>
-        <div class="photo-corner bl"></div>
-        <div class="photo-corner br"></div>
-        <div id="photo-label">NUBIA PROMOTIONAL PHOTOSHOOT · 30 MAR 2017</div>
-        <div id="photo-credit">ORIGINAL PHOTOGRAPH · GSM ARENA</div>
-      </div>
-      <div id="date-official">06 APR 2017 · OFFICIAL UNVEILING</div>
-      <div id="dual-note">
-        <div id="dual-icon"></div>
-        <div id="dual-copy"><small>CAMERA TEASER</small><strong>DUAL CAMERA</strong></div>
-      </div>
-    </section>
-    <section id="brand-scene" class="section" aria-label="Historic Nubia brand reveal">
-      <div id="brand-aura"></div>
-      <div id="brand-lockup"><img id="brand-logo" src="./assets/nubia-2017.svg" alt="Historic Nubia logo">
-        <div id="brand-date">30 MAR 2017</div>
-      </div>
-      <div id="brand-caption">NUBIA Z17 MINI · 2017</div>
-    </section>
-    <div id="caution">
-      <div id="caution-label">PROMOTIONAL APPEARANCE · NOT PROOF OF PERSONAL OWNERSHIP</div>
+    <div id="stage">
+        <div id="year" class="layer">
+            <div class="kicker">THE PHONE ARCHIVE · CHAPTER 08</div>
+            <div class="years">
+                <div class="year old">2016</div>
+                <div class="arrow">→</div>
+                <div class="year">2017</div>
+            </div>
+            <div class="year-caption">A NEW CHAPTER · A NAME AT LAST</div>
+        </div>
+        <div id="brandScene" class="layer">
+            <img id="nubiaMark" src="assets/nubia-2017.svg" alt="Nubia">
+            <div id="brandTitle">nubia</div>
+            <div id="brandSub">OFFICIAL BRAND AMBASSADOR CAMPAIGN</div>
+            <div id="brandDate">30 MARCH 2017</div>
+        </div>
+        <div id="shoot" class="layer">
+            <div id="shootBg"></div>
+            <div id="shootShade"></div>
+            <div id="crewL" class="photog">
+                <div class="cam"></div>
+            </div>
+            <div id="crewR" class="photog">
+                <div class="cam"></div>
+            </div>
+            <div id="cameraHud">STUDIO SESSION<br>CAM 01 · READY<br>FOCUS LOCKED</div>
+            <div id="meta">
+                <div class="date">30 MARCH 2017</div>
+                <div class="line">THE<br>PHOTO SESSION</div>
+                <div class="small">CRISTIANO RONALDO × NUBIA</div>
+            </div>
+            <div id="photoFrame"><img id="photo"
+                    src="https://fdn.gsmarena.com/imgroot/news/17/03/ronaldo-tease/-728/gsmarena_001.jpg"
+                    alt="Cristiano Ronaldo in the Nubia Z17 Mini promotional photo session"><i class="corner c1"></i><i
+                    class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i></div>
+            <div id="shootLabel">BEHIND THE LENS · PROMOTIONAL SHOOT</div>
+            <div id="shootDate">30 MAR 2017</div>
+            <div id="flash"></div>
+        </div>
+        <div id="phoneScene" class="layer">
+            <div id="phoneMock">
+                <div id="phoneMark">nubia</div>
+            </div>
+            <div id="phoneCopy">
+                <div id="phoneEyebrow">THE DEVICE REVEALED</div>
+                <div id="phoneName">nubia<br>Z17 mini</div>
+                <div id="phoneModel">ZTE · DUAL-CAMERA SMARTPHONE</div>
+                <div id="phoneFacts">
+                    <div class="fact"><b>REAR CAMERA</b><span>13 MP + 13 MP</span></div>
+                    <div class="fact"><b>FRONT CAMERA</b><span>16 MP</span></div>
+                    <div class="fact"><b>DISPLAY</b><span>5.2-inch · Full HD</span></div>
+                    <div class="fact"><b>OFFICIAL UNVEILING</b><span>06 APRIL 2017</span></div>
+                </div>
+            </div>
+            <div id="dualTag">DUAL CAMERA · 13 MP + 13 MP</div>
+        </div>
+        <div id="clarify" class="layer">
+            <div class="main">PROMOTIONAL CAMPAIGN</div>
+            <div class="rule"></div>
+            <div class="sub">NOT CONFIRMATION OF PERSONAL OWNERSHIP</div>
+        </div>
+        <div id="topline"></div>
+        <div id="brand">CRISTIANO RONALDO &nbsp; / &nbsp; THE PHONE ARCHIVE</div>
+        <div id="sceneNo">SCENE 08</div>
+        <div id="bottomLine"></div>
+        <div id="bottomText">NUBIA Z17 MINI &nbsp; · &nbsp; 30 MARCH 2017</div>
+        <div id="status">2017 · PROMOTIONAL APPEARANCE</div>
+        <div id="cap"></div>
+        <div id="playHint">PRESS ENTER TO BEGIN</div>
+        <div id="vignette"></div><canvas id="grain"></canvas><canvas id="dust"></canvas>
     </div>
-    <div id="scene-light"></div>
-    <div id="vignette"></div>
-    <canvas id="grain" width="480" height="270"></canvas><canvas id="dust"></canvas>
-    <div id="caption"></div>
-    <div id="final-mark">NUBIA Z17 MINI · 2017</div>
-    <div id="loading">PREPARING ORIGINAL AUDIO &amp; VISUALS</div>
-  </div>
-  <audio id="voice" src="./scene08.wav" preload="auto"></audio>
-  <script>
-    'use strict';
-    const $ = selector => document.querySelector(selector);
-    const stage = $('#stage'), audio = $('#voice'), caption = $('#caption');
-    const params = new URLSearchParams(location.search);
-    const PHOTO_URLS = [
-      'https://fdn.gsmarena.com/imgroot/news/17/03/ronaldo-tease/-728/gsmarena_001.jpg',
-      'https://pbs.twimg.com/media/C8J6M5tU0AUXgqE.jpg'
-    ];
-    // Cue boundaries were aligned to the distinct speech groups and pauses measured in the supplied WAV.
-    // The WAV itself is used directly and is never decoded/re-encoded/re-timed by the scene.
-    const CUES = {
-      introEnd: 2.16,
-      modelEnd: 3.50,
-      yearStart: 3.56,
-      yearFlipStart: 4.26,
-      yearFlipEnd: 4.96,
-      yearEnd: 7.42,
-      brandStart: 7.48,
-      photoStart: 8.34,
-      lockupMoveStart: 8.55,
-      lockupMoveEnd: 10.12,
-      official: 15.54,
-      dual: 18.62,
-      serious: 23.18,
-      seriousEnd: 25.64
-    };
-    const CAPTIONS = [
-      [0.00, 2.16, 'أخيرًا عندنا اسم موبايل واضح…'],
-      [2.16, 3.50, 'Nubia Z17 Mini'],
-      [3.56, 7.48, 'وفي سنة 2017…'],
-      [7.48, 8.34, '30 مارس 2017'],
-      [8.34, 15.54, 'رونالدو ظهر في جلسة تصوير ترويجية مع نوبيا.'],
-      [15.54, 18.62, 'الإعلان الرسمي عن الهاتف كان يوم 6 أبريل 2017.'],
-      [18.62, 23.18, 'والتركيز في التشويق كان على الكاميرا المزدوجة.'],
-      [23.18, 25.64, 'بس خلي بالنا من نقطة مهمة…'],
-      [25.64, Infinity, 'الظهور ده كان ترويجيًا موثقًا، لكنه مش دليل على إنه كان بيستخدم الهاتف ده بشكل يومي.']
-    ];
-    let running = false, showCaptions = false, muted = params.get('muted') === '1', raf = 0, lastCaption = -1, assetsReady = false, beginQueued = false, playRequest = 0;
-    let photoLoaded = false, assetPromise = null;
-    const photo = $('#ronaldo-photo'), photoFrame = $('#photo-frame'), logo = $('#brand-logo');
-    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
-    const smooth = p => { p = clamp(p); return p * p * (3 - 2 * p) };
-    const easeOut = p => { p = clamp(p); return 1 - Math.pow(1 - p, 3) };
-    const lerp = (a, b, p) => a + (b - a) * p;
-    function spring(p) { p = clamp(p); return 1 - Math.exp(-7.2 * p) * Math.cos(9.5 * p) }
-    function fitStage() { const scale = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * scale) / 2}px,${(innerHeight - 1080 * scale) / 2}px) scale(${scale})` }
-    addEventListener('resize', fitStage); fitStage();
-    audio.volume = muted ? 0 : 1;
-
-    function loadImage(url) { return new Promise(resolve => { const image = new Image(); let settled = false; const finish = ok => { if (settled) return; settled = true; clearTimeout(timer); resolve({ ok, url, image }) }; const timer = setTimeout(() => finish(false), 3500); image.referrerPolicy = 'no-referrer'; image.decoding = 'async'; image.onload = () => finish(true); image.onerror = () => finish(false); image.src = url }) }
-    async function preloadVisuals() {
-      const logoResult = await loadImage('./assets/nubia-2017.svg');
-      if (logoResult.ok) logo.src = logoResult.url;
-      for (const url of PHOTO_URLS) { const result = await loadImage(url); if (result.ok) { photo.src = url; photoLoaded = true; break } }
-      if (!photoLoaded) photoFrame.classList.add('image-error');
-      assetsReady = true;
-    }
-    assetPromise = preloadVisuals();
-    audio.addEventListener('error', () => { console.error('Unable to load the original scene08.wav file.'); $('#loading').textContent = 'SCENE 08 AUDIO COULD NOT BE LOADED'; $('#loading').classList.add('show') });
-
-    function setOpacity(element, value) { element.style.opacity = String(clamp(value)) }
-    function renderTimeline(t) {
-      const visible = t >= CUES.yearStart && t < CUES.brandStart;
-      const reveal = smooth((t - CUES.yearStart) / .34);
-      const leave = 1 - smooth((t - CUES.yearEnd) / .2);
-      const alpha = visible ? reveal * leave : 0;
-      setOpacity($('#timeline-scene'), alpha);
-      const flip = smooth((t - CUES.yearFlipStart) / (CUES.yearFlipEnd - CUES.yearFlipStart));
-      const old = $('#year-2016'), next = $('#year-2017');
-      old.style.opacity = String(1 - flip); old.style.transform = `translate3d(0,${-42 * flip}px,0) scale(${1 - .035 * flip})`; old.style.filter = `blur(${10 * flip}px)`;
-      next.style.opacity = String(flip); next.style.transform = `translate3d(0,${42 * (1 - flip)}px,0) scale(${.965 + .035 * flip})`; next.style.filter = `blur(${10 * (1 - flip)}px)`;
-      const progress = smooth((t - CUES.yearStart) / (CUES.yearEnd - CUES.yearStart));
-      $('#timeline-progress').style.width = `${progress * 100}%`;
-      document.querySelectorAll('.timeline-point').forEach((point, index) => point.classList.toggle('active', index === (progress > .72 ? 1 : 0)));
-      const sweep = $('#timeline-sweep');
-      const sweepP = clamp((t - CUES.yearStart) / (CUES.yearEnd - CUES.yearStart));
-      sweep.style.opacity = String(.22 + .52 * Math.sin(Math.PI * sweepP));
-      sweep.style.transform = `translateX(${lerp(-20, 1940, sweepP)}px)`;
-    }
-    function renderBrand(t) {
-      const visible = t >= CUES.brandStart;
-      const entrance = smooth((t - CUES.brandStart) / .62);
-      const moveP = clamp((t - CUES.lockupMoveStart) / (CUES.lockupMoveEnd - CUES.lockupMoveStart));
-      const travel = spring(moveP);
-      const x = 700 * travel, y = -365 * travel;
-      const scale = 1 - .49 * smooth(moveP);
-      const initialScale = .84 + .16 * entrance;
-      const combinedScale = moveP > 0 ? scale : initialScale;
-      const group = $('#brand-lockup');
-      group.style.opacity = String(visible ? entrance : 0);
-      group.style.filter = `blur(${(1 - entrance) * 10}px)`;
-      group.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,0) scale(${combinedScale})`;
-      const aura = $('#brand-aura'); aura.style.opacity = String(visible ? 1 - .5 * smooth(moveP) : 0); aura.style.transform = `translate(-50%,-50%) scale(${1 + .12 * smooth(moveP)})`;
-      setOpacity($('#brand-caption'), visible && moveP < .55 ? entrance * (1 - smooth(moveP / .55)) : 0);
-      const brand = $('#brand-scene'); brand.style.opacity = visible ? '1' : '0'; brand.style.filter = `blur(${visible ? 0 : 8}px)`;
-      brand.classList.toggle('moved', moveP > .015);
-    }
-    function renderPhoto(t) {
-      const frame = $('#photo-frame');
-      $('#photo-scene').style.opacity = t >= CUES.photoStart ? '1' : '0';
-      const revealP = clamp((t - CUES.photoStart) / 1.42);
-      const reveal = easeOut(revealP);
-      frame.style.opacity = String(reveal);
-      frame.style.clipPath = `inset(0 ${100 * (1 - reveal)}% 0 0)`;
-      frame.style.transform = `scale(${.988 + .012 * smooth(revealP)})`;
-      photo.style.transform = `scale(${1.035 - .035 * smooth((t - CUES.photoStart) / 9)})`;
-      const blur = 5 * (1 - smooth(revealP));
-      const cautionP = smooth((t - CUES.serious) / .3);
-      const recoverP = smooth((t - CUES.seriousEnd) / .45);
-      photo.style.filter = `grayscale(1) contrast(1.045) brightness(${.93 - .13 * cautionP + .13 * recoverP}) blur(${blur}px)`;
-      $('#photo-sheen').style.opacity = String(revealP > .02 && revealP < 1 ? .86 : 0);
-      $('#photo-sheen').style.transform = `translateX(${lerp(-160, 720, revealP)}px) skewX(-15deg)`;
-      const meta = smooth((t - CUES.photoStart - 1.05) / .5);
-      setOpacity($('#photo-label'), meta); setOpacity($('#photo-credit'), meta);
-      const officialP = smooth((t - CUES.official) / .38);
-      setOpacity($('#date-official'), officialP);
-      $('#date-official').style.transform = `translateY(${8 * (1 - officialP)}px)`;
-      const dualP = smooth((t - CUES.dual) / .38);
-      setOpacity($('#dual-note'), dualP);
-      $('#dual-note').style.transform = `translateY(${12 * (1 - dualP)}px)`;
-      const cautionIn = smooth((t - CUES.serious) / .28);
-      const cautionOut = smooth((t - CUES.seriousEnd) / .35);
-      const cautionAlpha = cautionIn * (1 - cautionOut);
-      setOpacity($('#caution'), cautionAlpha);
-      $('#caution').style.transform = `translate(-50%,${lerp(10, 0, cautionIn) - 5 * cautionOut}px)`;
-      $('#caution').style.filter = `blur(${(1 - cautionIn) * 5}px)`;
-    }
-    function updateCaption(t) {
-      let index = -1;
-      for (let i = 0; i < CAPTIONS.length; i++) { if (t >= CAPTIONS[i][0] && t < CAPTIONS[i][1]) { index = i; break } }
-      if (index !== lastCaption) { lastCaption = index; caption.classList.remove('show'); caption.textContent = ''; if (index >= 0) caption.textContent = CAPTIONS[index][2] }
-      if (showCaptions && index >= 0) caption.classList.add('show'); else caption.classList.remove('show');
-    }
-    function render(t) {
-      renderTimeline(t); renderBrand(t); renderPhoto(t); updateCaption(t);
-      setOpacity($('#final-mark'), t >= (Number.isFinite(audio.duration) ? audio.duration : 32.82) - .04 ? 1 : 0);
-    }
-    function tick() { if (!running) return; render(audio.currentTime); raf = requestAnimationFrame(tick) }
-    async function begin() {
-      if (running || beginQueued) return;
-      if (audio.ended) resetScene();
-      beginQueued = true; const requestId = ++playRequest; $('#loading').classList.add('show');
-      await assetPromise;
-      if (requestId !== playRequest) return;
-      if (audio.readyState < 2) { await new Promise(resolve => { const done = () => { audio.removeEventListener('canplay', done); resolve() }; audio.addEventListener('canplay', done, { once: true }); audio.load() }) }
-      if (requestId !== playRequest) return;
-      beginQueued = false; $('#loading').classList.remove('show');
-      audio.currentTime = 0; lastCaption = -1; stage.classList.remove('scene-ended');
-      render(0); audio.volume = muted ? 0 : 1;
-      try { await audio.play() } catch (error) { console.error('Could not play scene08.wav', error) }
-    }
-    audio.addEventListener('playing', () => { if (!running) { running = true; tick() } });
-    audio.addEventListener('pause', () => { if (running) { running = false; cancelAnimationFrame(raf); render(audio.currentTime) } });
-    audio.addEventListener('ended', () => {
-      running = false; cancelAnimationFrame(raf); const end = Number.isFinite(audio.duration) ? audio.duration : 32.82; render(end); stage.classList.add('scene-ended');
-      if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '08' }, '*');
-    });
-    function resetScene() {
-      running = false; beginQueued = false; playRequest++; $('#loading').classList.remove('show'); cancelAnimationFrame(raf); audio.pause(); try { audio.currentTime = 0 } catch { }
-      lastCaption = -1; showCaptions = false; document.body.classList.remove('cc'); stage.classList.remove('scene-ended');
-      $('#photo-frame').classList.remove('image-error'); render(0); caption.textContent = ''; caption.classList.remove('show'); audio.volume = muted ? 0 : 1;
-    }
-    addEventListener('keydown', event => {
-      if (event.code === 'Enter' || event.code === 'NumpadEnter') { event.preventDefault(); if (!event.repeat) begin() }
-      else if (event.code === 'KeyR') { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_FULL_RESET' }, '*'); else resetScene() }
-      else if (event.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) }
-      else if (event.code === 'KeyC') { showCaptions = !showCaptions; document.body.classList.toggle('cc', showCaptions); if (showCaptions && running) updateCaption(audio.currentTime) }
-      else if (event.code === 'KeyM') { muted = !muted; audio.volume = muted ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*') }
-    });
-    addEventListener('message', event => { const data = event.data || {}; if (data.type === 'CR7_FULL_RESET') resetScene(); else if (data.type === 'CR7_MUTE') { muted = !!data.muted; audio.volume = muted ? 0 : 1 } });
-
-    const grain = $('#grain'), gx = grain.getContext('2d'), dust = $('#dust'), dx = dust.getContext('2d');
-    const particles = Array.from({ length: 72 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .45 + Math.random() * 1.6, vx: (Math.random() - .38) * .18, vy: -.025 - Math.random() * .17, a: .07 + Math.random() * .28 }));
-    let lastGrain = 0;
-    (function atmosphere(now) {
-      if (now - lastGrain > 84) { lastGrain = now; const image = gx.createImageData(480, 270), data = image.data; for (let i = 0; i < data.length; i += 4) { const value = Math.random() * 255; data[i] = data[i + 1] = data[i + 2] = value; data[i + 3] = 255 } gx.putImageData(image, 0, 0) }
-      dx.clearRect(0, 0, 960, 540); particles.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -6) { p.y = 546; p.x = Math.random() * 960 } if (p.x > 966) p.x = -6; const glow = dx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3); glow.addColorStop(0, `rgba(255,226,180,${p.a})`); glow.addColorStop(1, 'rgba(255,226,180,0)'); dx.fillStyle = glow; dx.beginPath(); dx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); dx.fill() }); requestAnimationFrame(atmosphere)
-    })(0);
-
-    resetScene();
-    assetPromise.then(() => {
-      if (params.has('preview')) { render(clamp(Number(params.get('preview')) || 0)); return }
-      if (params.get('autoplay') === '1') begin()
-    });
-  </script>
+    <audio id="voice" preload="auto" src="scene08.wav"></audio>
+    <script>
+        (() => {
+            'use strict';
+            const $ = id => document.getElementById(id), E = { year: $('year'), brand: $('brandScene'), shoot: $('shoot'), phone: $('phoneScene'), clarify: $('clarify'), crewL: $('crewL'), crewR: $('crewR'), photo: $('photo'), flash: $('flash'), meta: $('meta'), hud: $('cameraHud'), dual: $('dualTag'), cap: $('cap'), hint: $('playHint'), voice: $('voice') };
+            let started = false, ended = false, muted = false, debugTime = null, lastFlash = -1;
+            function fit() { let s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${s})`; $('stage').style.left = ((innerWidth - 1920 * s) / 2) + 'px'; $('stage').style.top = ((innerHeight - 1080 * s) / 2) + 'px' }
+            addEventListener('resize', fit); fit();
+            const smooth = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v) }, mix = (a, b, t) => a + (b - a) * t;
+            function fade(el, v) { el.style.opacity = Math.max(0, Math.min(1, v)) }
+            function move(el, x, y, s = 1) { el.style.transform = `translate(${x}px,${y}px) scale(${s})` }
+            const CAPS = [
+                [0.15, 3.25, ""],
+                [3.25, 7.7, ""],
+                [7.7, 12.8, ""],
+                [12.8, 17.8, ""],
+                [17.8, 23.6, ""],
+                [23.6, 27.2, ""],
+                [27.2, 32.7, ""]
+            ];
+            function caption(t) { let c = CAPS.find(v => t >= v[0] && t < v[1]); if (c) { E.cap.textContent = c[2]; fade(E.cap, 1) } else fade(E.cap, 0) }
+            function render(t) {
+                const yr = smooth((t - .1) / 1.5) * (1 - smooth((t - 4.0) / 1.0)); fade(E.year, yr);
+                if (t < 4.4) { E.year.style.transform = `scale(${mix(1.02, 1, smooth(t / 4.4))})` }
+                const b = smooth((t - 3.25) / .9) * (1 - smooth((t - 8.2) / .8)); fade(E.brand, b); E.brand.style.transform = `scale(${mix(.96, 1, smooth((t - 3.25) / 1.1))})`;
+                const sh = smooth((t - 7.5) / 1.1) * (1 - smooth((t - 25.0) / 1.0)); fade(E.shoot, sh);
+                const photoScale = mix(1.09, 1.0, smooth((t - 8) / 15)); E.photo.style.transform = `scale(${photoScale})`;
+                const crew = smooth((t - 10.8) / .9) * (1 - smooth((t - 23.6) / 1)); fade(E.crewL, crew * .96); fade(E.crewR, crew * .88);
+                E.crewL.style.transform = `translateY(${mix(38, 0, crew)}px)`; E.crewR.style.transform = `scaleX(-1) translateY(${mix(38, 0, crew)}px)`;
+                fade(E.meta, sh * .88); fade(E.hud, crew * .75);
+                const p = smooth((t - 22.5) / 1.1) * (1 - smooth((t - 28.3) / .8)); fade(E.phone, p); E.phone.style.transform = `scale(${mix(.97, 1, smooth((t - 22.5) / 1.2))})`; fade(E.dual, p);
+                const cl = smooth((t - 27.0) / .8); fade(E.clarify, cl); E.clarify.style.transform = `scale(${mix(1.03, 1, cl)})`;
+                caption(t);
+                // Controlled, sparse studio shutter flashes only while the original shoot image is on screen.
+                const flashTimes = [12.1, 15.4, 19.2, 22.1];
+                let f = 0; for (let i = 0; i < flashTimes.length; i++) { let q = t - flashTimes[i]; if (q >= 0 && q < .16) f = Math.max(f, (1 - q / .16) * .48) }
+                fade(E.flash, f);
+                $('status').textContent = t < 8 ? '2017 · NUBIA' : t < 25 ? '30 MAR 2017 · PHOTO SESSION' : t < 29 ? '06 APR 2017 · OFFICIAL UNVEILING' : 'PROMOTIONAL APPEARANCE';
+            }
+            const gc = $('grain'), gx = gc.getContext('2d'), dc = $('dust'), dx = dc.getContext('2d'); gc.width = 480; gc.height = 270; dc.width = 960; dc.height = 540;
+            const particles = Array.from({ length: 65 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .5 + Math.random() * 1.7, vx: (Math.random() - .5) * .18, vy: -.04 - Math.random() * .2, a: .1 + Math.random() * .3 }));
+            let grainTick = 0;
+            function frame(now) {
+                const t = debugTime == null ? (started ? E.voice.currentTime : 0) : debugTime;
+                if (started && !ended && E.voice.ended) { ended = true; E.cap.textContent = ''; fade(E.cap, 0); render(E.voice.duration || 32.82) }
+                else render(t);
+                if (now - grainTick > 85) { grainTick = now; let im = gx.createImageData(480, 270), d = im.data; for (let i = 0; i < d.length; i += 4) { let v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255 } gx.putImageData(im, 0, 0) }
+                dx.clearRect(0, 0, 960, 540); particles.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -5) { p.y = 545; p.x = Math.random() * 960 } let g = dx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3); g.addColorStop(0, `rgba(255,226,180,${p.a})`); g.addColorStop(1, 'rgba(255,226,180,0)'); dx.fillStyle = g; dx.beginPath(); dx.arc(p.x, p.y, p.r * 3, 0, 6.3); dx.fill() });
+                requestAnimationFrame(frame)
+            }
+            requestAnimationFrame(frame);
+            function start() { if (started && !E.voice.paused) return; started = true; ended = false; document.body.classList.add('started'); E.voice.currentTime = 0; E.voice.play().catch(e => console.error('Audio playback failed', e)) }
+            function reset() { E.voice.pause(); E.voice.currentTime = 0; started = false; ended = false; debugTime = null; document.body.classList.remove('started'); render(0) }
+            addEventListener('keydown', e => { if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) start() } else if (e.code === 'KeyR') { reset() } else if (e.code === 'KeyM') { muted = !muted; E.voice.muted = muted } else if (e.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) } else if (e.code === 'KeyC') { document.body.classList.toggle('captions-off'); E.cap.style.display = document.body.classList.contains('captions-off') ? 'none' : 'block' } });
+            E.voice.addEventListener('ended', () => { ended = true; render(E.voice.duration || 32.82) });
+            window.__seek = v => { debugTime = v };
+        })();
+    </script>
 </body>
 
 </html>

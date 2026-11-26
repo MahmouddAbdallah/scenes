@@ -299,7 +299,9 @@ body.exportMode #playOverlay{display:none!important}
   E.routeLine.style.strokeDashoffset = routeLength;
   E.routeGlow.style.opacity = 0;
 
-  let captionsOn = false;
+  const params = new URLSearchParams(location.search);
+  let captionsOn = false, muted = params.get('muted') === '1';
+  voice.volume = muted ? 0 : 1;
   function set(el,prop,val){ if(el) el.style[prop]=val; }
   function fade(el,op){set(el,'opacity',String(clamp(op)));}
   function scaleFrame(scale, y=0, rotate=0){
@@ -314,6 +316,59 @@ body.exportMode #playOverlay{display:none!important}
     const pt=E.routeLine.getPointAtLength(routeLength*p);
     E.routeDot.setAttribute('cx',pt.x);
     E.routeDot.setAttribute('cy',pt.y);
+  }
+
+  /* ---------- synthesized sound effects (same toolkit as Scenes 01-06; the voice-over WAV is untouched; M mutes) ---------- */
+  let AC = null, nextSfx = 0, lastT = 0;
+  const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+  function tone(f0,f1,d,g,at=0,type='sine',att=.05){
+    if(muted) return;
+    const c=ac(), t=c.currentTime+at, o=c.createOscillator(), v=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+d);
+    v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+att); v.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(v).connect(c.destination); o.start(t); o.stop(t+d+.05);
+  }
+  function noise(d,g,f0,f1,at=0,swell=.5){
+    if(muted) return;
+    const c=ac(), t=c.currentTime+at, n=Math.floor(c.sampleRate*d), b=c.createBuffer(1,n,c.sampleRate), a=b.getChannelData(0);
+    for(let i=0;i<n;i++) a[i]=Math.random()*2-1;
+    const s=c.createBufferSource(); s.buffer=b;
+    const f=c.createBiquadFilter(); f.type='bandpass'; f.Q.value=.8;
+    f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+d);
+    const v=c.createGain(); v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+d*swell); v.gain.linearRampToValueAtTime(0,t+d);
+    s.connect(f).connect(v).connect(c.destination); s.start(t);
+  }
+  const ticks = (list,g=.05) => list.forEach(a => noise(.05,g,3500,7000,a,.2));
+  const shutterSfx = (at=0) => { noise(.06,.09,2500,6000,at,.1); noise(.07,.08,2200,5200,at+.11,.1); };
+  /* [time in wav, sound] — each cue sits on a visual event or a pause in the narration; keep sorted by time */
+  const SFX = [
+    [0.00, () => { tone(52,60,4.2,.12,0,'sine',1.4); noise(4,.04,300,1000,0,.6); }],                                  /* time passing: low bed */
+    [0.40, () => { ticks([0],.05); tone(660,660,.4,.025,0,'sine',.01); }],                                            /* 2014 */
+    [0.85, () => { noise(2.25,.04,500,3200,0,.9); }],                                                                 /* timeline line fills */
+    [1.90, () => { ticks([0],.05); tone(1175,1175,1.2,.04,0,'sine',.01); }],                                          /* 2016 lands */
+    [3.60, () => { noise(1.2,.06,400,3800,0,.85); tone(110,330,1.2,.035,0,'sine',.8); }],                             /* rising swell into the camp slate */
+    [4.30, () => { tone(70,44,.9,.3,0,'sine',.02); noise(1.6,.06,350,3000,0,.5); tone(988,988,1.4,.03,.08,'sine',.01); }], /* TRAINING CAMP hit (pause) */
+    [5.60, () => { tone(740,740,1.1,.035,0,'sine',.01); ticks([0],.05); }],                                           /* Portugal flag */
+    [9.00, () => { noise(.9,.05,400,3000,0,.85); }],                                                                  /* lead-in to the photo (pause) */
+    [9.92, () => { tone(70,44,.9,.3,0,'sine',.02); noise(1.4,.07,350,3000,0,.5); shutterSfx(.05); }],                 /* camera flash + shutter */
+    [14.75,() => { noise(1.0,.045,3500,500,0,.3); ticks([.1],.04); }],                                                /* map card slides in (pause) */
+    [16.25,() => { tone(660,1100,2.5,.02,0,'sine',.4); }],                                                            /* route trace Marcoussis → Paris */
+    [17.95,() => { tone(1480,1480,1.2,.03,0,'sine',.01); ticks([0],.04); }],                                          /* Paris pin lands */
+    [19.40,() => { noise(1.3,.055,500,3400,0,.8); tone(988,988,1.8,.03,.35,'sine',.01); tone(1480,1480,1.4,.018,.4,'sine',.01); }], /* trophy photo: warm shimmer */
+    [22.10,() => { tone(110,165,1.8,.03,0,'sine',.8); noise(1.2,.03,300,1800,0,.9); }],                               /* emotional rise (pause) */
+    [27.30,() => { noise(1.35,.05,3500,500,0,.3); tone(62,34,1.2,.28,.05,'sine',.01); }],                             /* dissolve back to the original photo */
+    [29.55,() => { tone(494,494,.9,.03,0,'sine',.01); ticks([0],.04); }],                                             /* phone model not identified */
+    [31.85,() => { tone(988,988,.9,.025,0,'sine',.01); noise(.35,.03,400,2000,0,.8); }]                               /* closing note */
+  ];
+  function syncSfx(t){
+    // Jumped (restart / seek)? re-find the next cue instead of replaying old ones.
+    if(t < lastT - .25 || t > lastT + 1.0){
+      const i = SFX.findIndex(c => c[0] >= t - .05);
+      nextSfx = i < 0 ? SFX.length : i;
+    }
+    lastT = t;
+    if(voice.paused || voice.ended) return;
+    while(nextSfx < SFX.length && t >= SFX[nextSfx][0]){ if(!muted) SFX[nextSfx][1](); nextSfx++; }
   }
 
   // The original WAV is the master clock. All visual states are derived from currentTime.
@@ -373,7 +428,7 @@ body.exportMode #playOverlay{display:none!important}
     drawRoute(easeInOut((t-16.25)/2.55));
     fade(E.marcPin,1);
 
-    // A single soft photographic flash. No added sound is mixed over the narration.
+    // A single soft photographic flash (its shutter sound is cue 9.92 in SFX).
     const flashPulse = Math.max(0,1-Math.abs(t-10.05)/.24);
     fade(E.flash,flashPulse*.72);
     const shutterP=clamp(1-Math.abs(t-10.05)/.42);
@@ -393,6 +448,7 @@ body.exportMode #playOverlay{display:none!important}
     // The untouched narration remains the master clock for all visual animation.
     const t = Number.isFinite(voice.currentTime) ? voice.currentTime : 0;
     render(t);
+    syncSfx(t);
     requestAnimationFrame(frame);
   }
 
@@ -402,11 +458,12 @@ body.exportMode #playOverlay{display:none!important}
     $('playButton').textContent = voice.ended ? '↻' : '▶';
   }
   function play(){
-    if(voice.ended) voice.currentTime = 0;
+    if(voice.ended){ voice.currentTime = 0; nextSfx = 0; }
+    try{ ac().resume(); }catch(e){}
     voice.play().then(()=>showPlaybackState(true)).catch(()=>showPlaybackState(false));
   }
   function reset(){
-    voice.pause(); voice.currentTime=0;
+    voice.pause(); voice.currentTime=0; nextSfx=0;
     showPlaybackState(false);
   }
   $('playButton').addEventListener('click',()=>voice.paused?play():voice.pause());
@@ -416,7 +473,11 @@ body.exportMode #playOverlay{display:none!important}
       e.preventDefault();
       voice.paused?play():voice.pause();
     }
-    else if(e.code==='KeyR')reset();
+    else if(e.code==='KeyR'){ if(window.parent!==window) window.parent.postMessage({type:'CR7_FULL_RESET'},'*'); else reset(); }
+    else if(e.code==='KeyM'){
+      muted=!muted; voice.volume=muted?0:1;
+      if(window.parent!==window) window.parent.postMessage({type:'CR7_MUTE',muted},'*');
+    }
     else if(e.code==='KeyF'){
       if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
       else document.exitFullscreen?.();
@@ -431,7 +492,11 @@ body.exportMode #playOverlay{display:none!important}
   });
   voice.addEventListener('play',()=>showPlaybackState(true));
   voice.addEventListener('pause',()=>{ if(!voice.ended) showPlaybackState(false); });
-  voice.addEventListener('ended',()=>showPlaybackState(false));
+  voice.addEventListener('ended',()=>{
+    showPlaybackState(false);
+    if(window.parent!==window) window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'07'},'*');
+  });
+  if(params.get('autoplay')==='1') setTimeout(play,320);
   if(location.search.includes('export=1'))document.body.classList.add('exportMode');
 
   // Film grain and slow-moving dust particles, kept subtle like Scene 02.
