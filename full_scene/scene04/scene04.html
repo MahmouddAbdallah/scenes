@@ -166,9 +166,9 @@ const params=new URLSearchParams(location.search);
 const stage=$('#stage'),audio=$('#voice'),caption=$('#caption');
 const archivePhoto=$('#archive-photo'),backgroundPhoto=$('#bg-image');
 let running=false,showCaptions=false,muted=params.get('muted')==='1',nextEvent=0,raf=0,lastCaption=-1;
-const VISUAL_LAG=0.35; // Let the narration lead each major visual cue slightly.
+const VISUAL_LAG=0.10; // Visual cue lands almost exactly on the start of the spoken phrase.
 function updateCameraMotion(t){
-  const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:37.87;
+  const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:39.91;
   const progress=Math.max(0,Math.min(1,t/duration));
   // A restrained, continuous push-in that lasts for the entire voice-over.
   archivePhoto.style.transform=`translate3d(${-10*progress}px,${-3*progress}px,0) scale(${1+0.055*progress})`;
@@ -217,30 +217,43 @@ function updateCaption(t){
   if(showCaptions&&index>=0)caption.classList.add('show');else caption.classList.remove('show');
 }
 
-/* Visual cues follow the supplied 37.870-second voice-over. Each major
-   transition trails its spoken cue by 0.35s, while the photo movement spans
-   the complete narration instead of completing in the opening seconds. */
+/* Cues are anchored to the real speech onsets measured in scene04.wav (39.91 s).
+   Each card/caption changes when its phrase starts, not before:
+     0.34  وبعد أيام قليلة من بداية مشواره مع مانشستر يونايتد
+     5.40  ظهرت صورة أرشيفية مهمة جدًا
+     8.08  يوم 23 أغسطس 2003
+    11.10  قبل مباراة نيوكاسل ومانشستر يونايتد      -> score card
+    14.14  رونالدو كان واقف وبيتكلم في موبايل         -> back to the photo
+    17.08  دي أقدم صورة موثّقة قدرنا نوصل لها
+    20.04  وهو بيستخدم تليفون
+    22.30  لكن الأرشيف ما ذكرش نوع الجهاز ولا موديله
+    26.76  وشكله لوحده مش كفاية عشان نحدد الشركة
+    30.34  عشان كده هنسيب الموديل غير معروف
+    33.76  بدل ما نخمن
+    36.76  ونقدّم التخمين على إنه حقيقة                -> closing card */
+const OPENING={kicker:'THE EARLIEST ARCHIVE WE FOUND',title:'23 AUGUST 2003',ar:'أقدم ظهور موثّق لرونالدو وهو يستخدم هاتفًا',copy:'لقطة أرشيفية قبل مواجهة نيوكاسل ومانشستر يونايتد.',foot:'GETTY IMAGES · MATCHDAY ARCHIVE'};
 const EVENTS=[
-  {at:0.00,type:'story',sweep:true,data:{kicker:'THE EARLIEST ARCHIVE WE FOUND',title:'23 AUGUST 2003',ar:'أقدم ظهور موثّق لرونالدو وهو يستخدم هاتفًا',copy:'لقطة أرشيفية قبل مواجهة نيوكاسل ومانشستر يونايتد.',foot:'GETTY IMAGES · MATCHDAY ARCHIVE'}},
-  {at:6.65+VISUAL_LAG,type:'match',sweep:true},
-  {at:10.20+VISUAL_LAG,type:'story',sweep:true,data:{kicker:'DOCUMENTED PHONE APPEARANCE',title:'THE EARLIEST VERIFIED IMAGE',ar:'دي أقدم صورة موثّقة قدرنا نوصل لها لرونالدو وهو بيستخدم تليفون',copy:'اللقطة تثبت استخدامه لهاتف، لكنها لا تكشف الشركة أو الموديل.',foot:'GETTY IMAGES · EDITORIAL PHOTOGRAPH'}},
-  {at:16.40+VISUAL_LAG,type:'story',sweep:true,data:{kicker:'THE DEVICE CANNOT BE IDENTIFIED',title:'MODEL UNKNOWN',ar:'نوع الهاتف وموديله غير معروفين',copy:'الأرشيف لا يذكر اسم الجهاز، وشكله وحده لا يكفي لتحديد الشركة بثقة.',foot:'NO BRAND OR MODEL CONFIRMED'}},
-  {at:25.80+VISUAL_LAG,type:'story',data:{kicker:'EVIDENCE OVER ASSUMPTION',title:'NO GUESSWORK',ar:'لن نحوّل التخمين إلى معلومة',copy:'سنلتزم بما تُثبته الصورة فقط، ونترك الموديل غير معروف بدل نسبته إلى شركة بلا دليل.',foot:'FACT CHECKED · MODEL UNCONFIRMED'}},
-  {at:32.60+VISUAL_LAG,type:'story',sweep:true,final:true,data:{kicker:'THE ARCHIVE SPEAKS FOR ITSELF',title:'MODEL UNCONFIRMED',ar:'الموديل غير معروف',copy:'هذه هي المعلومة التي يدعمها الأرشيف — دون تخمين.',foot:'23 AUGUST 2003 · CR7 DOCUMENTARY'}}
+  {at:0.00,type:'story',sweep:true,data:OPENING},
+  {at:11.10+VISUAL_LAG,type:'match',sweep:true},
+  {at:14.14+VISUAL_LAG,type:'story',sweep:true,data:OPENING},
+  {at:17.08+VISUAL_LAG,type:'story',sweep:true,data:{kicker:'DOCUMENTED PHONE APPEARANCE',title:'THE EARLIEST VERIFIED IMAGE',ar:'دي أقدم صورة موثّقة قدرنا نوصل لها لرونالدو وهو بيستخدم تليفون',copy:'اللقطة تثبت استخدامه لهاتف، لكنها لا تكشف الشركة أو الموديل.',foot:'GETTY IMAGES · EDITORIAL PHOTOGRAPH'}},
+  {at:22.30+VISUAL_LAG,type:'story',sweep:true,data:{kicker:'THE DEVICE CANNOT BE IDENTIFIED',title:'MODEL UNKNOWN',ar:'نوع الهاتف وموديله غير معروفين',copy:'الأرشيف لا يذكر اسم الجهاز، وشكله وحده لا يكفي لتحديد الشركة بثقة.',foot:'NO BRAND OR MODEL CONFIRMED'}},
+  {at:30.34+VISUAL_LAG,type:'story',data:{kicker:'EVIDENCE OVER ASSUMPTION',title:'NO GUESSWORK',ar:'لن نحوّل التخمين إلى معلومة',copy:'سنلتزم بما تُثبته الصورة فقط، ونترك الموديل غير معروف بدل نسبته إلى شركة بلا دليل.',foot:'FACT CHECKED · MODEL UNCONFIRMED'}},
+  {at:36.76+VISUAL_LAG,type:'story',sweep:true,final:true,data:{kicker:'THE ARCHIVE SPEAKS FOR ITSELF',title:'MODEL UNCONFIRMED',ar:'الموديل غير معروف',copy:'هذه هي المعلومة التي يدعمها الأرشيف — دون تخمين.',foot:'23 AUGUST 2003 · CR7 DOCUMENTARY'}}
 ];
 const CAPTIONS=[
-  [0.00,2.40,'وبعد أيام قليلة من بداية مشواره'],
-  [2.45,4.55,'مع مانشستر يونايتد،'],
-  [5.35,6.55,'ظهرت صورة أرشيفية مهمة جدًا.'],
-  [6.65,9.15,'يوم 23 أغسطس 2003، قبل مباراة نيوكاسل'],
-  [10.20,13.15,'ومانشستر يونايتد، رونالدو كان واقف وبيتكلم في موبايل.'],
-  [13.55,16.00,'دي أقدم صورة موثّقة قدرنا نوصل لها وهو بيستخدم تليفون.'],
-  [16.40,19.35,'لكن الأرشيف ما ذكرش نوع الجهاز ولا موديله،'],
-  [19.35,22.05,'وشكله لوحده مش كفاية'],
-  [22.05,24.85,'عشان نحدد الشركة.'],
-  [25.80,28.75,'عشان كده هنسيب الموديل غير معروف،'],
-  [29.10,31.85,'بدل ما نخمن'],
-  [32.60,37.75,'ونقدّم التخمين على إنه حقيقة.']
+  [0.34,4.42,'وبعد أيام قليلة من بداية مشواره مع مانشستر يونايتد،'],
+  [5.40,7.78,'ظهرت صورة أرشيفية مهمة جدًا.'],
+  [8.08,9.56,'يوم 23 أغسطس 2003،'],
+  [11.10,13.64,'قبل مباراة نيوكاسل ومانشستر يونايتد،'],
+  [14.14,16.52,'رونالدو كان واقف وبيتكلم في موبايل.'],
+  [17.08,19.16,'دي أقدم صورة موثّقة قدرنا نوصل لها'],
+  [20.04,22.02,'وهو بيستخدم تليفون.'],
+  [22.30,25.18,'لكن الأرشيف ما ذكرش نوع الجهاز ولا موديله،'],
+  [26.76,29.70,'وشكله لوحده مش كفاية عشان نحدد الشركة.'],
+  [30.34,32.92,'عشان كده هنسيب الموديل غير معروف،'],
+  [33.76,36.30,'بدل ما نخمن'],
+  [36.76,39.91,'ونقدّم التخمين على إنه حقيقة.']
 ];
 
 function tick(){
@@ -265,7 +278,7 @@ function begin(automatic=false){
 }
 audio.addEventListener('playing',()=>{if(!running){running=true;tick()}});
 audio.addEventListener('ended',()=>{
-  running=false;cancelAnimationFrame(raf);updateCameraMotion(audio.duration||37.87);stage.classList.add('scene-ended');updateCaption(audio.duration||37.87);
+  running=false;cancelAnimationFrame(raf);updateCameraMotion(audio.duration||39.91);stage.classList.add('scene-ended');updateCaption(audio.duration||39.91);
   if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'04'},'*');
 });
 function resetScene(){
