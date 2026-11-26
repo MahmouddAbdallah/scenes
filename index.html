@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>مشروع رونالدو والهواتف عبر السنين — ملف HTML مستقل</title>
+  <style>
+    :root {
+      --bg: #0c1117;
+      --panel: #141d26;
+      --panel2: #192530;
+      --text: #edf2f4;
+      --muted: #9caab4;
+      --gold: #e5b66a;
+      --teal: #7bd0c4;
+      --line: #2a3945;
+      --red: #d47d72;
+      --good: #75c9a3;
+      --shadow: 0 16px 45px #0005
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% -15%, #243544 0, transparent 35%), var(--bg);
+      color: var(--text);
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      line-height: 1.75
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: auto;
+      padding: 24px
+    }
+
+    .hero {
+      padding: 34px 0 24px;
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 24px;
+      align-items: center
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: .08em;
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.25;
+      margin: 10px 0 16px
+    }
+
+    .hero p {
+      color: #b9c5cc;
+      max-width: 780px
+    }
+
+    .hero-stat {
+      background: linear-gradient(145deg, #1b2a34, #121a22);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow)
+    }
+
+    .big {
+      font-size: 42px;
+      color: var(--gold);
+      font-weight: 800;
+      line-height: 1.1
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0 22px
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #1a2731;
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    .btn.primary {
+      background: var(--gold);
+      color: #1b2024;
+      border-color: var(--gold)
+    }
+
+    .btn:hover {
+      filter: brightness(1.08)
+    }
+
+    .notice {
+      background: #2c261b;
+      border: 1px solid #735b33;
+      color: #f6e4c5;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 12px 0 24px
+    }
+
+    .notice strong {
+      color: #ffd78f
+    }
+
+    .timeline {
+      border: 1px solid var(--line);
+      background: #111920;
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 26px;
+      overflow: hidden
+    }
+
+    .timeline-title {
+      color: var(--gold);
+      font-weight: 800;
+      margin: 2px 4px 10px
+    }
+
+    .timeline-track {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 4px 16px;
+      scrollbar-color: #516675 #17232c
+    }
+
+    .milestone {
+      position: relative;
+      flex: 1 0 95px;
+      min-width: 95px;
+      text-align: center;
+      padding: 12px 8px 10px;
+      border: 1px solid #314451;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #1b2a34, #111920)
+    }
+
+    .milestone:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 26px;
+      left: -12px;
+      width: 12px;
+      height: 2px;
+      background: var(--gold)
+    }
+
+    .milestone b {
+      display: block;
+      color: var(--gold);
+      font-size: 17px;
+      direction: ltr
+    }
+
+    .milestone span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+      white-space: nowrap
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px
+    }
+
+    .filter {
+      font-size: 13px;
+      border-radius: 999px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer
+    }
+
+    .filter.active {
+      color: #161d22;
+      background: var(--teal);
+      border-color: var(--teal)
+    }
+
+    .scene-list {
+      display: grid;
+      gap: 16px
+    }
+
+    .scene {
+      background: linear-gradient(145deg, var(--panel), #111820);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow)
+    }
+
+    .scene-head {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 20px;
+      cursor: pointer
+    }
+
+    .time {
+      font-size: 14px;
+      direction: ltr;
+      text-align: center;
+      color: var(--gold);
+      font-weight: 800;
+      background: #2a261f;
+      border-radius: 12px;
+      padding: 8px 5px
+    }
+
+    .scene h2 {
+      font-size: 19px;
+      margin: 0
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      white-space: nowrap
+    }
+
+    .pill.phone {
+      color: #bcece5;
+      border-color: #3a7771;
+      background: #17302e
+    }
+
+    .pill.story {
+      color: #e5c78c;
+      border-color: #80643a;
+      background: #302719
+    }
+
+    .scene-body {
+      display: none;
+      padding: 0 20px 22px;
+      border-top: 1px solid var(--line)
+    }
+
+    .scene.open .scene-body {
+      display: block
+    }
+
+    .scene.open .chev {
+      transform: rotate(180deg)
+    }
+
+    .chev {
+      transition: .2s;
+      color: var(--gold)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding-top: 18px
+    }
+
+    .photo {
+      background: #0d141a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column
+    }
+
+    .photo img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      background: #1b2730
+    }
+
+    .photo .fallback {
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      background: linear-gradient(135deg, #192630, #0c1117)
+    }
+
+    .photo figcaption {
+      padding: 11px 14px;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .photo figcaption a {
+      display: inline-block;
+      margin-top: 5px
+    }
+
+    .details {
+      display: grid;
+      gap: 12px
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid #25323c;
+      font-size: 14px
+    }
+
+    .meta span:first-child {
+      color: var(--muted)
+    }
+
+    .confidence {
+      color: #f3d39a
+    }
+
+    .script {
+      background: #0d151b;
+      border: 1px solid #26343e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px
+    }
+
+    .script h3,
+    .notes h3 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 14px
+    }
+
+    .script p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 2.05
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px
+    }
+
+    .note {
+      background: #16212a;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+      color: #c1cbd1
+    }
+
+    .note h3 {
+      color: var(--teal)
+    }
+
+    .foot {
+      margin: 30px 0 10px;
+      padding: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .sources {
+      background: #111a21;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 22px 0
+    }
+
+    .sources h2 {
+      margin-top: 0;
+      color: var(--gold)
+    }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .src {
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 12px;
+      background: #131e27;
+      font-size: 13px
+    }
+
+    .src small {
+      color: var(--muted);
+      display: block;
+      margin-top: 5px
+    }
+
+    .tag {
+      color: var(--teal);
+      font-weight: bold
+    }
+
+    .script-total {
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    @media(max-width:800px) {
+      .wrap {
+        padding: 15px
+      }
+
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .scene-head {
+        grid-template-columns: 76px 1fr auto;
+        padding: 14px
+      }
+
+      .scene h2 {
+        font-size: 16px
+      }
+
+      .notes,
+      .source-grid {
+        grid-template-columns: 1fr
+      }
+
+      .meta {
+        grid-template-columns: 110px 1fr
+      }
+
+      .photo img {
+        height: 220px
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111
+      }
+
+      .wrap {
+        max-width: none;
+        padding: 0
+      }
+
+      .hero-stat,
+      .toolbar,
+      .filters,
+      .btn {
+        display: none !important
+      }
+
+      .scene,
+      .sources,
+      .timeline {
+        box-shadow: none;
+        background: #fff;
+        color: #111;
+        border: 1px solid #bbb;
+        break-inside: avoid
+      }
+
+      .scene-body {
+        display: block !important
+      }
+
+      .script,
+      .note,
+      .src {
+        background: #fff;
+        color: #111;
+        border: 1px solid #bbb
+      }
+
+      .muted,
+      .sub,
+      .foot,
+      .photo figcaption {
+        color: #444
+      }
+
+      .scene-head {
+        cursor: default
+      }
+
+      .photo img {
+        max-height: 180px
+      }
+
+      .notice {
+        background: #fff;
+        color: #111;
+        border-color: #888
+      }
+
+      .notice strong {
+        color: #111
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">YOUTUBE STORY PROJECT · ملف HTML مستقل · 6:40 MIN</div>
+        <h1>جميع الهواتف التي ظهر كريستيانو رونالدو وهو يستخدمها عبر السنين</h1>
+        <p>مشروع سردي بصري يبدأ من أحدث صورة عُثر عليها، ثم يعود إلى طفولة رونالدو وبداياته، ويتتبع الظهور المصوّر
+          للهواتف زمنيًا مع فصل الحقائق المؤكدة عن الترجيحات.</p>
+        <div class="toolbar"><button class="btn primary" id="copyAll">نسخ السيناريو كاملًا</button><button class="btn"
+            onclick="window.print()">طباعة / حفظ PDF</button><button class="btn" id="expandAll">فتح كل
+            المشاهد</button><button class="btn" id="collapseAll">إغلاق كل المشاهد</button></div>
+      </div>
+      <aside class="hero-stat">
+        <div class="big">2003 → 2026</div>
+        <div class="muted">أقدم وأحدث ظهور مصوّر عُثر عليه في هذا البحث</div>
+        <hr style="border:0;border-top:1px solid #30414c;margin:18px 0">
+        <div style="font-size:14px">13 مشهدًا · 6 دقائق و40 ثانية</div>
+        <div style="font-size:14px;color:#aab8c1">9 محطات زمنية مرتبطة بهواتف + مشاهد سياقية منفصلة للطفولة والبدايات
+        </div>
+      </aside>
+    </header>
+    <div class="notice"><strong>ملاحظة تحقق وحقوق:</strong> موديل هاتف 2003 و2012 و2014 و2016 و2018 ولقطة فبراير 2026
+      غير محدد. Nubia Z17 Mini مثبت في حملة ترويجية، وليس دليلًا على أنه هاتفه الشخصي. ترجيحا iPhone 13 Pro Max وiPhone
+      15 Pro ليسا تأكيدًا رسميًا. كل معاينات الصور مرتبطة بروابط خارجية ولا توجد ملفات صور محلية أو مجلد assets؛ وتُحمّل
+      من مواقعها عند توفرها؛ صور Getty/AFP تتطلب ترخيصًا مناسبًا قبل النشر أو تحقيق الدخل.</div>
+    <div class="timeline" aria-label="الخط الزمني للصور والهواتف">
+      <div class="timeline-title">رحلة عبر السنين</div>
+      <div class="timeline-track" role="list">
+        <div class="milestone" role="listitem"><b>2003</b><span>أول لقطة</span></div>
+        <div class="milestone" role="listitem"><b>2012</b><span>لقطة بالهاتف</span></div>
+        <div class="milestone" role="listitem"><b>2014</b><span>ريال مدريد</span></div>
+        <div class="milestone" role="listitem"><b>2016</b><span>البرتغال</span></div>
+        <div class="milestone" role="listitem"><b>2017</b><span>Nubia</span></div>
+        <div class="milestone" role="listitem"><b>2018</b><span>لقطة طبية</span></div>
+        <div class="milestone" role="listitem"><b>2021</b><span>Huawei</span></div>
+        <div class="milestone" role="listitem"><b>2022</b><span>ترجيح iPhone</span></div>
+        <div class="milestone" role="listitem"><b>2026</b><span>العودة للحاضر</span></div>
+      </div>
+    </div>
+    <div class="filters"><button class="filter active" data-filter="all">كل المشاهد</button><button class="filter"
+        data-filter="phone">صور دليل الهاتف فقط</button><button class="filter" data-filter="story">الطفولة
+        والبدايات</button></div>
+    <section class="scene-list" id="sceneList"></section>
+    <section class="sources">
+      <h2>المصادر الأساسية</h2>
+      <p class="muted">الروابط التالية هي صفحات المصدر الأصلية أو التقارير التي توثق الصورة والسياق. ستجد التفاصيل
+        ودرجات التأكد داخل كل مشهد، وجميع روابط المصادر مدمجة هنا داخل هذه الصفحة، فلا تحتاج إلى ملف إضافي.</p>
+      <div class="source-grid" id="sourceGrid"></div>
+    </section>
+    <footer class="foot">النص الصوتي مكتوب باللهجة المصرية الطبيعية ومناسب للتسجيل البشري أو AI Voice. التوقيتات تقديرية
+      وقابلة للتعديل حسب سرعة الراوي. لا توجد صور AI ولا صور هاتف منفصلة مستخدمة كدليل؛ الصور السياقية لرونالدو الصغير
+      معلّمة بوضوح على أنها ليست دليلًا على الهاتف. افتح المشروع باتصال إنترنت لمعاينة الصور الخارجية.</footer>
+  </div>
+  <script>
+    const scenes = [{ "id": "s01", "start": "00:00", "end": "00:36", "duration": "36 ثانية", "phase": "الانترو / الحاضر", "kind": "phone", "title": "الهاتف الأحدث الذي عثرنا عليه — أكتوبر 2026", "model": "يُرجّح iPhone 15 Pro — غير مؤكد", "appearance": "15 أكتوبر 2026 (تاريخ نشر الصورة على حسابه بحسب التغطية)", "release": "سبتمبر 2023 إذا صحّ الترجيح", "confidence": "متوسط إلى منخفض في الموديل / مرتفع في وجود الهاتف بالصورة", "voice": "بصوا للصورة دي… كريستيانو رونالدو ماسك موبايل في صورة نشرها على حسابه الموثّق على فيسبوك يوم 15 أكتوبر 2026، وكتب عليها: «Back at it». في تغطيات رجّحت إن الموبايل يكون iPhone 15 Pro بسبب شكل الكاميرات اللي ورا، بس خلّينا واضحين: ده ترجيح من شكل الجهاز، مش تأكيد من رونالدو نفسه. واللقطة دي هتكون بداية رحلتنا… رحلة هنرجع فيها أكتر من 23 سنة لورا، ونشوف كريستيانو ظهر مع موبايلات إيه، من أول أيامه لحد النهارده. يلا بينا نرجع بالزمن، ونبدأ من أقدم صورة موثّقة قدرنا نوصل لها!", "visual": "ابدأ بالصورة نفسها على الشاشة، ثم قرّب تدريجيًا على الهاتف في يده. أظهر شريطًا زمنيًا يتراجع من 2026 إلى 2003. لا تعرض صورة هاتف منفصل ولا تكتب اسم iPhone 15 Pro كحقيقة؛ استخدم عبارة «ترجيح صحفي».", "edit": "افتتاح هادئ لمدة ثانية، ثم نبضة موسيقية منخفضة مع ظهور التاريخ. عند جملة «أكثر من ثلاثة وعشرين سنة» استخدم whoosh عكسيًا وانتقال rewind إلى اللون الباهت.", "sfx": "نبضة سينمائية خفيفة، صوت rewind قصير، ثم تصاعد موسيقي.", "image_key": "latest_2026", "source_key": "src_latest_2026", "evidence": true }, { "id": "s02", "start": "00:36", "end": "01:05", "duration": "29 ثانية", "phase": "العودة إلى الطفولة", "kind": "story", "title": "من فونشال… بدأت الحكاية", "model": "لا يوجد هاتف في هذا المشهد", "appearance": "طفولة رونالدو — صور أرشيفية سياقية وليست دليل هاتف", "release": "—", "confidence": "مرتفع للمعلومات الأساسية؛ الصورة الأرشيفية سياقية", "voice": "قبل الاستادات المليانة جمهور، والهتاف، والكاميرات، الحكاية بدأت في فونشال، عاصمة جزيرة ماديرا في البرتغال. كريستيانو اتولد يوم 5 فبراير سنة 1985، وبدأ يلعب كورة مع أندورينيا، وبعدها انتقل لناشيونال. ساعتها محدش كان يقدر يتوقع إن الطفل ده هيبقى واحد من أشهر لاعيبة الكورة في العالم. كل اللي كان واضح وقتها هو حبه الكبير للكرة، وحلمه اللي كان أكبر من المكان اللي بدأ منه.", "visual": "استخدم صورة رونالدو الصغير بقميص ناشيونال كصورة سياقية فقط، مع خريطة بسيطة لماديرا ومؤشر على فونشال. لا تضع هاتفًا بجوار الصورة ولا توحِ بأنها صورة هاتف.", "edit": "ألوان دافئة، تحريك Ken Burns بطيء على الصورة، وظهور تاريخ الميلاد بخط صغير. انتقل من صورة الطفولة إلى صورة Sporting عبر dissolve ناعم.", "sfx": "أجواء ملعب بعيد وأصوات أطفال يلعبون كرة بهدوء.", "image_key": "child_madeira", "source_key": "src_childhood", "evidence": false }, { "id": "s03", "start": "01:05", "end": "01:37", "duration": "32 ثانية", "phase": "الخطوة الكبيرة", "kind": "story", "title": "من ماديرا إلى لشبونة", "model": "لا يوجد هاتف في هذا المشهد", "appearance": "مرحلة Sporting — صورة أرشيفية سياقية", "release": "—", "confidence": "مرتفع", "voice": "ولما كان عنده حوالي 11 سنة، ساب رونالدو جزيرة ماديرا وسافر لشبونة، عشان يقرب خطوة من حلمه. هناك انضم لفرق الناشئين في سبورتينغ، وبدأ يتقدم بسرعة. وهو عنده 15 سنة، اتدرّب مع الفريق الرديف، وبعدها بسنة وصل لتدريبات الفريق الأول. ومن هنا بدأت الأبواب تتفتح: ظهور احترافي، وبعده في أغسطس 2003 أول مباراة ليه مع مانشستر يونايتد، وكمان أول ظهور دولي مع منتخب البرتغال. الحلم بدأ يبقى حقيقة.", "visual": "اعرض لقطة رونالدو الشاب بقميص Sporting في مباراة، مع خط حركة من ماديرا إلى لشبونة. أظهر 11 سنة ثم Sporting ثم 2003.", "edit": "استخدم انتقالًا سريعًا من خريطة الجزيرة إلى لشبونة، ثم freeze-frame قصير على صورة سبورتينغ. اجعل تاريخ 16 أغسطس 2003 نقطة انتقال واضحة إلى المشهد التالي.", "sfx": "صوت انتقال جغرافي ناعم، ثم هتاف مدرجات خافت.", "image_key": "sporting_young", "source_key": "src_uefa_childhood", "evidence": false }, { "id": "s04", "start": "01:37", "end": "02:07", "duration": "30 ثانية", "phase": "أقدم ظهور موثّق", "kind": "phone", "title": "23 أغسطس 2003 — أول لقطة عثرنا عليها", "model": "موديل غير محدد", "appearance": "23 أغسطس 2003 — قبل مباراة نيوكاسل ومانشستر يونايتد", "release": "لا يمكن تحديد سنة إصدار الجهاز من الصورة", "confidence": "مرتفع للصورة والتاريخ / منخفض للموديل", "voice": "وبعد أيام قليلة من بداية مشواره مع مانشستر يونايتد، ظهرت صورة أرشيفية مهمة جدًا. يوم 23 أغسطس 2003، قبل مباراة نيوكاسل ومانشستر يونايتد، رونالدو كان واقف وبيتكلم في موبايل. دي أقدم صورة موثّقة قدرنا نوصل لها وهو بيستخدم تليفون. لكن الأرشيف ما ذكرش نوع الجهاز ولا موديله، وشكله لوحده مش كفاية عشان نحدد الشركة. عشان كده هنسيب الموديل غير معروف، بدل ما نخمن ونقدّم التخمين على إنه حقيقة.", "visual": "اجعل صورة Getty هي المشهد الرئيسي بحجم كبير، وضع التاريخ واسم المباراة أسفلها. أضف تنبيهًا واضحًا: «موديل الهاتف غير مؤكد». لا تستبدلها بصورة هاتف قديم منفصل.", "edit": "تأثير أرشيفي خفيف جدًا، مع ظهور التاريخ كختم صحفي. لا تضف صوت لوحة أزرار أو مؤثرات توحي بموديل بعينه.", "sfx": "صوت كاميرا صحفية قديم، ثم هدير جمهور بعيد.", "image_key": "phone_2003", "source_key": "src_2003", "evidence": true }, { "id": "s05", "start": "02:07", "end": "02:33", "duration": "26 ثانية", "phase": "ريال مدريد وصعود الشهرة", "kind": "phone", "title": "2012 — الهاتف أصبح كاميرا للحظات", "model": "موديل غير محدد", "appearance": "صورة منشورة في 17 مايو 2012؛ تاريخ الالتقاط غير مذكور بالمصدر", "release": "غير معروف", "confidence": "مرتفع لظهور الهاتف / منخفض للموديل والتاريخ الدقيق للالتقاط", "voice": "نقدّم حوالي تسع سنين، ونوصل لـ2012. وقتها رونالدو بقى نجم كبير مع ريال مدريد، واسمه معروف في كل حتة. في صورة نشرتها RTVE، بنشوفه وهو بيستخدم موبايله عشان يلتقط صورة. ودي تفصيلة لطيفة؛ لأن الموبايل هنا مش بس وسيلة للكلام، ده كمان بقى كاميرا في الجيب نقدر نوثّق بيها اللحظات. لكن الصورة ما بتوضحش موديل الجهاز، وكمان تاريخ التقاطها مش معروف. اللي نقدر نثبته إن الصورة اتنشرت يوم 17 مايو 2012.", "visual": "استخدم صورة RTVE الأصلية، ثم اعرض إطارًا زمنيًا مكتوبًا عليه «نُشرت: 17 مايو 2012». ميّز بوضوح بين تاريخ النشر وتاريخ الالتقاط غير المعروف.", "edit": "انتقال dissolve من صورة 2003، ثم حركة zoom إلى الهاتف. يمكن إضافة وميض فلاش بسيط عند كلمة «يلتقط صورة» دون إضافة صورة هاتف أخرى.", "sfx": "نقرة غالق كاميرا واحدة، وموسيقى تتجه إلى إيقاع أكثر حداثة.", "image_key": "phone_2012", "source_key": "src_2012", "evidence": true }, { "id": "s06", "start": "02:33", "end": "03:00", "duration": "27 ثانية", "phase": "سنوات القمة", "kind": "phone", "title": "8 أبريل 2014 — قبل مواجهة دورتموند", "model": "موديل غير محدد", "appearance": "8 أبريل 2014 — قبل إياب ربع نهائي دوري الأبطال", "release": "غير معروف", "confidence": "مرتفع للصورة والتاريخ / منخفض للموديل", "voice": "وفي 8 أبريل 2014، قبل مباراة ريال مدريد وبوروسيا دورتموند في دوري أبطال أوروبا، كاميرا النادي رصدت رونالدو وهو بيستخدم موبايله وبيصور قبل المباراة. في الفترة دي، رونالدو كان بالفعل واحد من أكبر نجوم الكرة الأوروبية، والمنافسة بقت على أعلى مستوى. ومع كده، الصورة بتورّينا لحظة بسيطة من يومه، بعيد عن الملعب والأهداف والاحتفالات. نقدر نأكد إنه كان بيستخدم موبايل، لكن الموديل مش واضح كفاية عشان نحدده.", "visual": "اعرض صورة Getty المنسوبة إلى مصور ريال مدريد، مع بطاقة صغيرة: دورتموند × ريال مدريد، 8 أبريل 2014. احتفظ بموديل الجهاز «غير محدد».", "edit": "حركة push-in بسيطة على الصورة ثم cut على جملة «بعيدًا عن الأهداف والاحتفالات». تجنّب المؤثرات الصاخبة.", "sfx": "صوت ملعب قبل البداية، صفارة بعيدة جدًا.", "image_key": "phone_2014", "source_key": "src_2014", "evidence": true }, { "id": "s07", "start": "03:00", "end": "03:25", "duration": "25 ثانية", "phase": "يورو 2016", "kind": "phone", "title": "7 يوليو 2016 — مع المنتخب البرتغالي", "model": "موديل غير محدد", "appearance": "7 يوليو 2016 — معسكر البرتغال في ماركوسي خلال يورو 2016", "release": "غير معروف", "confidence": "مرتفع للصورة والتاريخ / منخفض للموديل", "voice": "بعدها بسنتين، وتحديدًا يوم 7 يوليو 2016، نروح لمعسكر منتخب البرتغال قبل نهائي يورو 2016. وكالة AFP صوّرت رونالدو وهو باصص في موبايله خلال التدريب في ماركوسي، بالقرب من باريس. وكان وقتها على بُعد أيام من واحدة من أهم لحظات مشواره الدولي. الصورة بتورّينا جانب عادي من يوم لاعب عايش بين التمرين والمباريات، لكن للأسف مش بتوضح نوع الموبايل أو موديله بشكل يسمح لنا نحدده بثقة.", "visual": "استخدم صورة Getty/AFP المؤرخة 7 يوليو 2016، مع شريط يوضح Euro 2016 واسم المكان. لا تكتب iPhone 7؛ لا يوجد دليل كافٍ في هذه الصورة.", "edit": "اعمل انتقالًا ناعمًا على ألوان العلم البرتغالي، ثم ثبّت الصورة لثانيتين أثناء ذكر التاريخ.", "sfx": "هتاف جمهور خافت، مع نبض إيقاعي خفيف.", "image_key": "phone_2016", "source_key": "src_2016", "evidence": true }, { "id": "s08", "start": "03:25", "end": "03:58", "duration": "33 ثانية", "phase": "ظهور تجاري موثّق", "kind": "phone", "title": "2017 — Nubia Z17 Mini", "model": "ZTE nubia Z17 Mini", "appearance": "30 مارس 2017 — صورة ترويجية نشرها رونالدو قبل الإطلاق", "release": "6 أبريل 2017", "confidence": "مرتفع للموديل في الحملة الترويجية؛ لا يثبت أنه هاتفه الشخصي", "voice": "وفي سنة 2017، أخيرًا عندنا اسم موبايل واضح. رونالدو وقتها كان سفير لعلامة Nubia، ويوم 30 مارس نشر صورة من جلسة تصوير للموبايل nubia Z17 Mini، قبل الإعلان الرسمي عنه يوم 6 أبريل. وكتب إنه خلّص التصوير، وإن الكاميرا المزدوجة عجبته. بس خلي بالنا من نقطة مهمة: الصورة دي دليل على مشاركته في حملة ترويجية للموبايل، لكنها مش دليل إن ده كان موبايله الشخصي اللي بيستخدمه كل يوم.", "visual": "اعرض صورة جلسة التصوير بالأبيض والأسود من GSMArena، مع ظهور اسم ZTE nubia Z17 Mini ووسم «ترويج تجاري». أضف تاريخ النشر وتاريخ الإطلاق منفصلين.", "edit": "انتقال بصري أكثر حداثة، مع إبراز اسم الموديل في أسفل الشاشة. لا تستخدم لقطات إعلان بديلة لا يظهر فيها رونالدو.", "sfx": "صوت shutter إلكتروني قصير وانتقال تقني خفيف.", "image_key": "phone_2017_nubia", "source_key": "src_2017", "evidence": true }, { "id": "s09", "start": "03:58", "end": "04:29", "duration": "31 ثانية", "phase": "لحظة إنسانية", "kind": "phone", "title": "21 يناير 2018 — هاتف استعاره من طبيب الفريق", "model": "هاتف طبيب الفريق — الموديل غير معروف", "appearance": "21 يناير 2018 — بعد مباراة ريال مدريد وديبورتيفو", "release": "غير معروف", "confidence": "مرتفع لواقعة الاستخدام / منخفض للموديل؛ الجهاز ليس بالضرورة ملك رونالدو", "voice": "وفي يناير 2018، حصل موقف مختلف عن كل الصور اللي شفناها. بعد ما رونالدو سجّل هدف قدام ديبورتيفو، اتعرّض لجرح قريب من عينه أثناء الالتحام. وبعد ما خرج من الملعب، استخدم موبايل واحد من أفراد الطاقم الطبي عشان يشوف الإصابة. الصورة انتشرت جدًا؛ لأنها لقطة عفوية وغير معتادة بعد ماتش كبير. بس مهم نوضح إن الموبايل ده كان مع طبيب الفريق، ومفيش دليل إنه ملك رونالدو أو نعرف موديله.", "visual": "اعرض لقطة TMZ/ Getty الأصلية، مع تعليق «استعار هاتف الطاقم الطبي». تجنّب إعادة تكبير الجرح أو استخدام مؤثرات صادمة.", "edit": "خفّض الموسيقى أثناء وصف الواقعة، ثم أعد الإيقاع في نهاية المشهد. استخدم انتقال fade لا انتقالًا عنيفًا.", "sfx": "صوت الملعب ينخفض تدريجيًا، ثم يعود بهدوء.", "image_key": "phone_2018", "source_key": "src_2018", "evidence": true }, { "id": "s10", "start": "04:29", "end": "05:01", "duration": "32 ثانية", "phase": "العودة إلى مانشستر", "kind": "phone", "title": "11 سبتمبر 2021 — Huawei Mate 10 Porsche Design", "model": "Huawei Mate 10 Porsche Design", "appearance": "11 سبتمبر 2021 — قبل مباراة نيوكاسل بعد عودته إلى مانشستر يونايتد", "release": "2017", "confidence": "مرتفع بحسب تقرير VnExpress وتحديده للموديل", "voice": "نروح لسنة 2021، ومع رجوع رونالدو لمانشستر يونايتد. يوم 11 سبتمبر، قبل مواجهة نيوكاسل، اتصوّر وهو بيستخدم موبايل بعد ما نزل من أتوبيس الفريق. التقرير الصحفي حدّد الجهاز على إنه Huawei Mate 10 Porsche Design. واللافت هنا إن الموبايل كان نازل أصلًا سنة 2017؛ يعني الصورة اتصورت بعد إصدار الجهاز بحوالي أربع سنين. ودي فرصة نفتكر دايمًا إن تاريخ إصدار الموبايل مش هو بالضرورة تاريخ ظهوره مع رونالدو.", "visual": "اعرض صورة VnExpress/NewsBeezer المرتبطة بالتقرير، ثم بطاقة فيها سطران منفصلان: «إصدار الهاتف: 2017» و«ظهور الصورة: 11 سبتمبر 2021».", "edit": "اعرض التاريخين واحدًا بعد الآخر حتى لا يختلطا. أضف حركة انتقال قصيرة إلى لقطة عودة رونالدو لمانشستر يونايتد إن توفرت لديك لقطة مرخصة.", "sfx": "صوت حافلة فريق خافت ثم موسيقى صاعدة.", "image_key": "phone_2021_huawei", "source_key": "src_2021", "evidence": true }, { "id": "s11", "start": "05:01", "end": "05:34", "duration": "33 ثانية", "phase": "جيل الآيفون", "kind": "phone", "title": "25 أكتوبر 2022 — iPhone 13 Pro Max (ترجيح صحفي)", "model": "iPhone 13 Pro Max — تحديد صحفي مرجّح", "appearance": "25 أكتوبر 2022 — صورة خلال توجهه إلى مركز تدريب كارينغتون", "release": "سبتمبر 2021", "confidence": "متوسط؛ تحديد صحفي من شكل الكاميرات واللون، وليس إعلانًا رسميًا", "voice": "وبعدها بسنة، يوم 25 أكتوبر 2022، المصورين رصدوا موبايل جوه عربية رونالدو وهو في طريقه لمركز تدريب كارينغتون. بعض التغطيات التقنية رجّحت إن الجهاز يكون iPhone 13 Pro Max، اعتمادًا على شكل الكاميرات واللون اللي باين في الصور. الموبايل ده نزل سنة 2021، لكن ظهوره في اللقطة كان سنة 2022. وبرضه لازم نفتكر إن ده ترجيح صحفي، مش تصريح رسمي من رونالدو عن نوع موبايله.", "visual": "استخدم صورة السيارة والهاتف المثبت داخلها من تقرير The Gioi Di Dong. ضع وسم «ترجيح صحفي» بجوار الموديل، ولا تعرضه كحقيقة قاطعة.", "edit": "اعمل crop للصورة بحيث يظهر الهاتف داخل السيارة دون تضخيمه أو رسم تفاصيل غير ظاهرة. ثم اعرض تاريخ الإصدار وتاريخ الصورة على خط زمني.", "sfx": "صوت محرك سيارة منخفض، ثم نقرة انتقال بسيطة.", "image_key": "phone_2022_iphone", "source_key": "src_2022", "evidence": true }, { "id": "s12", "start": "05:34", "end": "05:59", "duration": "25 ثانية", "phase": "العصر الحديث", "kind": "phone", "title": "13 فبراير 2026 — لقطة سفر مع النصر", "model": "موديل غير محدد", "appearance": "13 فبراير 2026 — صورة منشورة مع خبر عودة رونالدو لقائمة النصر", "release": "غير معروف", "confidence": "مرتفع لوجود الهاتف في الصورة / غير معروف للموديل", "voice": "وفي 13 فبراير 2026، ظهرت صورة أحدث من حساب النصر، ونشرتها صحيفة A Bola. رونالدو ظاهر فيها وهو ماسك موبايل خلال تحركه مع الفريق. لكن شكل الجهاز في الصورة مش واضح بالشكل اللي يخلينا نحدد الشركة أو الموديل. فهنكتفي باللي الصورة بتثبته فعلًا: رونالدو ماسك موبايل في الفترة دي، من غير ما ننسب له نوع معيّن من غير دليل.", "visual": "اعرض صورة A Bola المنسوبة إلى Al Nassr/X مع تاريخ النشر، واكتب «الموديل غير محدد». لا تضف شعار شركة هاتف.", "edit": "انتقال سريع من 2022 إلى 2026 مع تحريك الأرقام على شريط زمني. حافظ على الصورة الأصلية دون تعديل تفاصيل الجهاز.", "sfx": "whoosh حديث وخفيف، ثم خفض الموسيقى استعدادًا للنهاية.", "image_key": "phone_2026_feb", "source_key": "src_2026_feb", "evidence": true }, { "id": "s13", "start": "05:59", "end": "06:40", "duration": "41 ثانية", "phase": "العودة إلى الحاضر / الخاتمة", "kind": "phone", "title": "العودة إلى صورة أكتوبر 2026", "model": "يُرجّح iPhone 15 Pro — غير مؤكد", "appearance": "15 أكتوبر 2026 — المنشور الذي بدأنا به", "release": "سبتمبر 2023 إذا صحّ الترجيح", "confidence": "متوسط إلى منخفض في الموديل", "voice": "وكده رجعنا للصورة اللي بدأنا بيها. موبايل حديث في إيد رونالدو، وبعده رحلة طويلة رجعنا فيها لحد سنة 2003. شفنا صور لأجهزة موديلاتها مش معروفة، وشفنا ظهور ترويجي واضح لموبايل Nubia، وكمان صور صحفية فيها ترجيحات لموديلات تانية. لكن في الحقيقة، إحنا ما كناش بنتفرج على قائمة موبايلات وبس؛ إحنا كنا بنتابع سنين من حياة كريستيانو، من شاب لسه بيبدأ في مانشستر، لحد نجم عالمي وقائد في النصر. وكل صورة كانت محطة في الزمن. وعلشان الحكاية تفضل حقيقية، قلنا إيه اللي نعرفه، ووضحنا إيه اللي لسه مجرد ترجيح. ودي كانت رحلة كريستيانو رونالدو مع الموبايلات عبر السنين.", "visual": "ارجع إلى نفس صورة البداية، ثم اعرض timeline كاملًا من 2003 إلى 2026 مع أسماء الأجهزة المؤكدة فقط. اختم بإطار أسود وعنوان الفيديو.", "edit": "أعد موسيقى الانترو لكن بنسخة هادئة ومكتملة. اترك ثانية صمت قبل ظهور العنوان النهائي. ضع المصادر في وصف الفيديو لا فوق الصورة.", "sfx": "عودة الثيمة الموسيقية، ثم fade out نظيف.", "image_key": "latest_2026", "source_key": "src_latest_2026", "evidence": true }];
+    const images = { "latest_2026": { "title": "لقطة في منشور رونالدو على Facebook — 15 أكتوبر 2026", "preview_url": "./assets/1.jpg", "source_url": "https://znews.vn/ronaldo-van-dung-chiec-smartphone-da-hon-3-nam-tuoi-post1689780.html", "license": "معاينة مصدر صحفي؛ أعد التحقق من شروط إعادة النشر. لا تستخدمها كإثبات ملكية الجهاز.", "capture": "تاريخ الالتقاط غير مذكور؛ تاريخ النشر المنسوب للمنشور 15 أكتوبر 2026.", "is_phone_evidence": true }, "child_madeira": { "title": "رونالدو الصغير بقميص ناشيونال — صورة سياقية فقط", "preview_url": "https://img.youm7.com/images/NewsPics/gallery/pics/22016175915908%D8%B5%D9%88%D8%B1%D8%A9-6-..-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88-%D9%88%D8%A3%D8%AD%D9%84%D8%A7%D9%85-%D9%83%D8%A8%D9%8A%D8%B1%D8%A9.jpg", "source_url": "https://www.youm7.com/story/2016/2/1/شاهد-10-صور-نادرة-لكريستيانو-رونالدو/2564730", "license": "صورة أرشيفية منشورة صحفيًا؛ راجع حقوق النشر قبل الاستخدام.", "capture": "تاريخ الالتقاط غير محدد؛ نُشرت ضمن تقرير 1 فبراير 2016.", "is_phone_evidence": false }, "sporting_young": { "title": "رونالدو الشاب مع Sporting — صورة سياقية فقط", "preview_url": "https://www.tudn.com/_next/image?q=75&url=https%3A%2F%2Fst1.uvnimg.com%2F43%2F33%2F26215678417c88e2c09c67e6b897%2FGettyImages-51532736.jpg&w=1280", "source_url": "https://www.tudn.com/mas-deportes/el-sporting-de-lisboa-recuerda-el-debut-profesional-de-cristiano-ronaldo-hace-13-anos", "license": "صورة Getty عبر TUDN؛ تحقق من رخصة الاستخدام.", "capture": "الصورة مرتبطة ببدايات Sporting؛ تاريخ اللقطة التفصيلي يُراجع في المصدر.", "is_phone_evidence": false }, "phone_2003": { "title": "رونالدو على الهاتف قبل مباراة نيوكاسل — Getty Images", "preview_url": "https://media.gettyimages.com/id/1240921844/photo/newcastle-utd-v-man-united.jpg?c=Etnh6YCZRDmLULkMS1iKo1Nvsp1brBzqIHMkpD5ED1Y%3D&k=20&s=594x594&w=gi", "preview_url": "./assets/2.jpg", "license": "Getty Images — Rights-managed / Editorial use only؛ شراء الترخيص ضروري للنشر.", "capture": "23 أغسطس 2003 (تاريخ إنشاء الصورة في Getty).", "is_phone_evidence": true }, "phone_2012": { "title": "رونالدو يلتقط صورة بهاتفه — RTVE / Europa Press", "preview_url": "https://img2.rtve.es/i/?i=https%3A%2F%2Fimg.rtve.es%2Fimagenes%2Fdelantero-portugues-del-real-madrid-cristiano-ronaldo-haciendo-foto-su-telefono-movil%2F1337256852259.jpg&w=1200", "source_url": "https://www.rtve.es/deportes/20120517/cristiano-ronaldo-deportista-mas-popular-redes-sociales/527757.shtml", "license": "حقوق الصورة راجعة إلى صاحبها/وكالة الصورة؛ تحقق من الإذن قبل الاستخدام.", "capture": "تاريخ الالتقاط غير مذكور؛ الصفحة نُشرت 17 مايو 2012.", "is_phone_evidence": true }, "phone_2014": { "title": "رونالدو يلتقط صورة بهاتفه قبل مواجهة دورتموند — Getty Images", "preview_url": "https://media.gettyimages.com/id/483388657/photo/borussia-dortmund-v-real-madrid-uefa-champions-league-quarter-final.jpg?c=FuJEtXDfrp9YvXL3syvmw3MXPIq3NzmFjyLAG5XX0t0%3D&k=20&s=612x612&w=gi", "preview_url": "./assets/3.jpg", "license": "Getty Images / Real Madrid — Rights-managed؛ قيود إقليمية وتجارية مذكورة في صفحة الصورة.", "capture": "8 أبريل 2014 (تاريخ إنشاء الصورة في Getty).", "is_phone_evidence": true }, "phone_2016": { "title": "رونالدو ينظر إلى هاتفه في معسكر البرتغال — Getty/AFP", "preview_url": "https://media.gettyimages.com/id/545301246/photo/fbl-euro-2016-por-training.jpg?c=mkatIUVztszyOIXHtMpY_Sm0eiYIfKZshWiFBtyD8Bo%3D&k=20&s=594x594&w=gi", "preview_url": "./assets/4.jpg", "license": "Getty Images / AFP — Rights-managed / Editorial use only.", "capture": "7 يوليو 2016 (تاريخ إنشاء الصورة في Getty).", "is_phone_evidence": true }, "phone_2017_nubia": { "title": "صورة جلسة تصوير هاتف nubia Z17 Mini — GSMArena", "preview_url": "https://fdn.gsmarena.com/imgroot/news/17/03/ronaldo-tease/-728/gsmarena_001.jpg", "source_url": "https://www.gsmarena.com/cristiano_ronaldo_teases_the_zte_nubia_z17_mini_ahead_of_its_april_6_unveiling-news-24293.php", "license": "صورة منشورة في تقرير تقني عن منشور رونالدو؛ تحقق من حقوق إعادة النشر.", "capture": "تاريخ نشر المنشور 30 مارس 2017؛ تاريخ جلسة التصوير غير محدد بشكل منفصل. الإطلاق 6 أبريل 2017.", "is_phone_evidence": true }, "phone_2018": { "title": "رونالدو يستخدم هاتف طبيب الفريق لفحص إصابته — TMZ / Getty", "preview_url": "https://imagez.tmz.com/image/8d/o/2018/01/21/8d5819578cfe568bb3af00569bb3b88e_md.jpg", "source_url": "https://www.tmz.com/2018/01/21/cristiano-ronaldo-checks-bloody-face-phone-head-injury/", "license": "الصورة منسوبة إلى Getty في تقرير TMZ؛ لا تفترض أنها مجانية.", "capture": "21 يناير 2018 / بعد مباراة ريال مدريد وديبورتيفو.", "is_phone_evidence": true }, "phone_2021_huawei": { "title": "رونالدو مع Huawei Mate 10 Porsche Design — VnExpress / NewsBeezer", "preview_url": "https://vcdn1-sohoa.vnecdn.net/2021/09/27/photo-1-1631369226401170984408-5061-3843-1632733464.jpg?dpr=1&fit=crop&h=0&q=100&s=jgOxqe1-y_Jl4WV8l0VABw&w=1020", "source_url": "https://vnexpress.net/cristiano-ronaldo-dung-smartphone-doi-cu-4362732.html", "license": "صورة صحفية من NewsBeezer عبر VnExpress؛ تحقق من حقوق الصورة قبل الاستخدام.", "capture": "11 سبتمبر 2021؛ نُشر تقرير VnExpress في 28 سبتمبر 2021. إصدار الهاتف 2017.", "is_phone_evidence": true }, "phone_2022_iphone": { "title": "هاتف داخل سيارة رونالدو — iPhone 13 Pro Max بحسب ترجيح صحفي", "preview_url": "https://cdn.tgdd.vn/Files/2022/10/29/1482160/screenshot2022-10-29at11-04-18-jpg_1280x852-800-resize.jpg", "source_url": "https://www.thegioididong.com/tin-tuc/thanh-soi-cong-nghe-ronaldo-doi-smartphone-1482160", "license": "صورة صحفية/وكالة؛ تحقق من حقوق الاستخدام. تحديد iPhone 13 Pro Max ترجيح تحريري لا تصريح من رونالدو.", "capture": "التغطية تقول إن المصورين التقطوا اللقطة 25 أكتوبر 2022؛ نُشر التقرير في 1 يناير 2023. إصدار الهاتف 2021.", "is_phone_evidence": true }, "phone_2026_feb": { "title": "رونالدو ممسكًا بهاتف في صورة منسوبة إلى Al Nassr/X — A Bola", "preview_url": "https://sportal365images.com/process/smp-images-production/abola.pt/13022026/c914be8c-666c-4085-a55f-3911ea1586cf.png?operations=scale%28860%3A574%29", "source_url": "https://www.abola.pt/noticias/regresso-a-vista-ronaldo-de-volta-aos-convocados-do-al-nassr-2026021319420756202", "license": "صورة منشورة في صحيفة A Bola ومنسوبة إلى Al Nassr/X؛ تحقق من حق إعادة النشر.", "capture": "الصفحة مؤرخة 13 فبراير 2026؛ تاريخ التقاط الصورة غير منفصل في النص.", "is_phone_evidence": true } };
+    const srcs = [
+      ['2003 · Getty / Mark Leech', 'https://www.gettyimages.com.au/detail/news-photo/august-2003-fa-premiership-newcastle-united-v-manchester-news-photo/1240921844', 'صورة رونالدو على هاتفه قبل مباراة نيوكاسل ومانشستر يونايتد؛ موديل غير معلوم.'],
+      ['2012 · RTVE / Europa Press', 'https://www.rtve.es/deportes/20120517/cristiano-ronaldo-deportista-mas-popular-redes-sociales/527757.shtml', 'الصورة منشورة 17 مايو 2012؛ تاريخ الالتقاط غير مذكور.'],
+      ['2014 · Getty / Real Madrid', './assets/3.jpg', '8 أبريل 2014 قبل مواجهة دورتموند.'],
+      ['2016 · Getty / AFP', './assets/4.jpg', '7 يوليو 2016 خلال معسكر البرتغال.'],
+      ['2017 · GSMArena / Nubia', 'https://www.gsmarena.com/cristiano_ronaldo_teases_the_zte_nubia_z17_mini_ahead_of_its_april_6_unveiling-news-24293.php', 'حملة ترويجية موثقة لهاتف nubia Z17 Mini.'],
+      ['2018 · TMZ / Getty', 'https://www.tmz.com/2018/01/21/cristiano-ronaldo-checks-bloody-face-phone-head-injury/', 'هاتف طبيب الفريق بعد الإصابة؛ ليس بالضرورة ملك رونالدو.'],
+      ['2021 · VnExpress / NewsBeezer', 'https://vnexpress.net/cristiano-ronaldo-dung-smartphone-doi-cu-4362732.html', 'Huawei Mate 10 Porsche Design؛ صورة 11 سبتمبر 2021.'],
+      ['2022 · The Gioi Di Dong', 'https://www.thegioididong.com/tin-tuc/thanh-soi-cong-nghe-ronaldo-doi-smartphone-1482160', 'ترجيح iPhone 13 Pro Max في أكتوبر 2022.'],
+      ['2026 · A Bola / Al Nassr-X', 'https://www.abola.pt/noticias/regresso-a-vista-ronaldo-de-volta-aos-convocados-do-al-nassr-2026021319420756202', 'لقطة فبراير 2026، الموديل غير معروف.'],
+      ['2026 · Znews / Facebook post screenshot', 'https://znews.vn/ronaldo-van-dung-chiec-smartphone-da-hon-3-nam-tuoi-post1689780.html', 'لقطة منشورة 15 أكتوبر 2026؛ iPhone 15 Pro ترجيح صحفي فقط.']
+    ];
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function makeScene(s) {
+      const img = images[s.image_key];
+      const safeSrc = img.preview_url;
+      return `<article class="scene" data-kind="${s.kind}" id="${s.id}">
+  <div class="scene-head" role="button" tabindex="0" aria-expanded="false"><div class="time">${s.start}–${s.end}</div><div><h2>${esc(s.title)}</h2><div class="sub">${esc(s.phase)} · ${esc(s.duration)}</div></div><div style="display:flex;gap:9px;align-items:center"><span class="pill ${s.kind}">${s.kind === 'phone' ? 'دليل هاتف' : 'سرد زمني'}</span><span class="chev">⌄</span></div></div>
+  <div class="scene-body"><div class="grid"><figure class="photo"><img src="${esc(safeSrc)}" alt="${esc(img.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="fallback" style="display:none">تعذر تحميل المعاينة من المصدر الخارجي.<br>افتح رابط الصورة/المصدر أدناه.</div><figcaption>${esc(img.title)}<br><a href="${esc(img.source_url)}" target="_blank" rel="noopener">فتح المصدر الأصلي ↗</a></figcaption></figure>
+  <div class="details"><div class="meta"><span>الموديل</span><strong>${esc(s.model)}</strong></div><div class="meta"><span>سنة الظهور</span><span>${esc(s.appearance)}</span></div><div class="meta"><span>سنة الإصدار</span><span>${esc(s.release)}</span></div><div class="meta"><span>درجة التأكد</span><span class="confidence">${esc(s.confidence)}</span></div><div class="meta"><span>المصدر</span><a href="${esc(img.source_url)}" target="_blank" rel="noopener">${esc(img.title)}</a></div><div class="meta"><span>ملاحظة حقوق</span><span>${esc(img.license)}</span></div></div></div>
+  <div class="script"><h3>النص الصوتي الكامل · باللهجة المصرية</h3><p>${esc(s.voice)}</p></div>
+  <div class="notes"><div class="note"><h3>الوصف البصري</h3>${esc(s.visual)}</div><div class="note"><h3>تعليمات المونتاج والصوت</h3>${esc(s.edit)}<br><strong>المؤثرات:</strong> ${esc(s.sfx)}</div></div>
+ </div></article>`;
+    }
+    const list = document.getElementById('sceneList');
+    list.innerHTML = scenes.map(makeScene).join('');
+    list.querySelectorAll('.scene-head').forEach(h => { const toggle = () => { const a = h.parentElement; a.classList.toggle('open'); h.setAttribute('aria-expanded', a.classList.contains('open') ? 'true' : 'false') }; h.addEventListener('click', toggle); h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } }) });
+    document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.filter').forEach(x => x.classList.remove('active')); b.classList.add('active'); const f = b.dataset.filter; document.querySelectorAll('.scene').forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.kind !== f)) }));
+    document.getElementById('expandAll').onclick = () => document.querySelectorAll('.scene:not(.hidden)').forEach(c => { c.classList.add('open'); c.querySelector('.scene-head').setAttribute('aria-expanded', 'true') });
+    document.getElementById('collapseAll').onclick = () => document.querySelectorAll('.scene').forEach(c => { c.classList.remove('open'); c.querySelector('.scene-head').setAttribute('aria-expanded', 'false') });
+    document.getElementById('copyAll').onclick = async () => { const t = scenes.map(s => `[${s.start}–${s.end}] ${s.title}\n${s.voice}`).join('\n\n'); try { await navigator.clipboard.writeText(t); document.getElementById('copyAll').textContent = 'تم نسخ السيناريو'; setTimeout(() => document.getElementById('copyAll').textContent = 'نسخ السيناريو كاملًا', 1800) } catch (e) { alert('تعذر النسخ التلقائي. يمكنك تحديد النص من بطاقات المشاهد ونسخه يدويًا.') } };
+    document.getElementById('sourceGrid').innerHTML = srcs.map(s => `<div class="src"><a href="${s[1]}" target="_blank" rel="noopener"><span class="tag">${s[0]}</span></a><small>${s[2]}</small></div>`).join('');
+  </script>
+</body>
+
+</html>

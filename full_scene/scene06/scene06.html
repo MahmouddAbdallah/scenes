@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#05080b">
+  <title>CR7 — Scene 06 | 8 April 2014 · Dortmund</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #e5b66a;
+      --gold-soft: #f1d7a6;
+      --ivory: #f1ebe0;
+      --muted: #b9ab92;
+      --ink: #05080b;
+      --sea: #10232c;
+      --line: rgba(229, 182, 106, .26);
+      --bvb: #f4d500;
+      --rm: #e7e1d5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      cursor: none !important
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', 'Didot', 'Bodoni 72', Georgia, serif;
+      color: var(--ivory)
+    }
+
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background: radial-gradient(ellipse at 72% 42%, #1a282d 0, #0b1115 48%, #030507 100%)
+    }
+
+    .abs {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    #ambient {
+      position: absolute;
+      inset: -110px;
+      opacity: 0;
+      overflow: hidden;
+      filter: blur(66px) brightness(.2) saturate(.62);
+      transition: opacity 2.5s ease
+    }
+
+    #ambient img {
+      width: 2160px;
+      height: 1440px;
+      object-fit: cover;
+      transform: scale(1.12)
+    }
+
+    #stage.photo-active #ambient {
+      opacity: .95
+    }
+
+    #stage.photo-active #ambient img {
+      transform: scale(1.2)
+    }
+
+    #scene-light {
+      opacity: .72;
+      mix-blend-mode: screen;
+      background: radial-gradient(ellipse 760px 590px at 75% 42%, rgba(224, 170, 99, .11), transparent 72%), radial-gradient(ellipse 720px 430px at 10% 100%, rgba(69, 130, 142, .1), transparent 70%)
+    }
+
+    #leak {
+      opacity: .45;
+      mix-blend-mode: screen;
+      background: radial-gradient(ellipse 580px 430px at 96% 4%, rgba(255, 174, 93, .11), transparent 72%), radial-gradient(ellipse 650px 500px at 0 90%, rgba(218, 157, 91, .06), transparent 70%)
+    }
+
+    #vignette {
+      opacity: .96;
+      background: radial-gradient(ellipse at 52% 44%, transparent 20%, rgba(0, 0, 0, .24) 66%, rgba(0, 0, 0, .86) 100%)
+    }
+
+    #light-ribbons {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      opacity: .23;
+      pointer-events: none
+    }
+
+    #light-ribbons:before,
+    #light-ribbons:after {
+      content: "";
+      position: absolute;
+      width: 1100px;
+      height: 1px;
+      left: -260px;
+      top: 280px;
+      transform: rotate(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .28), transparent);
+      filter: blur(1px)
+    }
+
+    #light-ribbons:after {
+      left: 1240px;
+      top: 820px;
+      width: 900px;
+      transform: rotate(-18deg);
+      opacity: .52
+    }
+
+    /* The 2012 → 2014 time jump — deliberately follows Scene 05's rail language. */
+    #timeline-scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      filter: blur(9px);
+      transform: translateY(16px);
+      transition: opacity 1.12s ease, filter 1.2s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    #stage.timeline-active #timeline-scene {
+      opacity: 1;
+      filter: blur(0);
+      transform: none
+    }
+
+    #stage.match-active #timeline-scene {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(-10px)
+    }
+
+    #timeline-kicker {
+      position: absolute;
+      top: 196px;
+      left: 0;
+      width: 100%;
+      direction: ltr;
+      text-align: center;
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: .44em;
+      font-weight: 500
+    }
+
+    #timeline-intro {
+      position: absolute;
+      top: 250px;
+      left: 0;
+      width: 100%;
+      direction: rtl;
+      text-align: center;
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      font-size: 27px;
+      color: #d8cbb4
+    }
+
+    #year-number {
+      position: absolute;
+      top: 315px;
+      left: 0;
+      width: 100%;
+      direction: ltr;
+      text-align: center;
+      font-size: 242px;
+      line-height: 1;
+      font-weight: 300;
+      letter-spacing: -.048em;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 8px 60px rgba(229, 182, 106, .14);
+      transition: color .24s ease, text-shadow .24s ease, transform .24s ease
+    }
+
+    #year-number.tick {
+      animation: yearTick .24s ease both
+    }
+
+    #year-number.final {
+      color: var(--gold-soft);
+      text-shadow: 0 0 30px rgba(229, 182, 106, .38), 0 0 105px rgba(229, 182, 106, .19);
+      transform: scale(1.035)
+    }
+
+    @keyframes yearTick {
+      0% {
+        opacity: .12;
+        filter: blur(10px);
+        transform: translateY(-9px) scale(.98)
+      }
+
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    #timeline-rail {
+      position: absolute;
+      left: 385px;
+      top: 704px;
+      width: 1150px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(229, 182, 106, .08), rgba(229, 182, 106, .34), rgba(229, 182, 106, .08));
+      direction: ltr
+    }
+
+    #timeline-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #946d3b, #f0cf91);
+      box-shadow: 0 0 17px rgba(229, 182, 106, .5);
+      transition: width .1s linear
+    }
+
+    #timeline-progress:after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: -4px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 19px rgba(229, 182, 106, .72)
+    }
+
+    #year-points {
+      position: absolute;
+      left: 385px;
+      top: 688px;
+      width: 1150px;
+      display: flex;
+      justify-content: space-between;
+      direction: ltr
+    }
+
+    .year-point {
+      width: 13px;
+      height: 13px;
+      border: 1px solid rgba(229, 182, 106, .58);
+      border-radius: 50%;
+      background: #080c0e;
+      position: relative;
+      transition: background .24s ease, box-shadow .24s ease, transform .24s ease
+    }
+
+    .year-point:after {
+      content: attr(data-year);
+      position: absolute;
+      left: 50%;
+      top: 25px;
+      transform: translateX(-50%);
+      font-size: 19px;
+      letter-spacing: .05em;
+      color: rgba(218, 201, 169, .56);
+      white-space: nowrap
+    }
+
+    .year-point.done {
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(229, 182, 106, .5)
+    }
+
+    .year-point.current {
+      transform: scale(1.55);
+      background: var(--gold-soft);
+      box-shadow: 0 0 23px rgba(229, 182, 106, .8)
+    }
+
+    #timeline-foot {
+      position: absolute;
+      top: 780px;
+      width: 100%;
+      left: 0;
+      text-align: center;
+      direction: ltr;
+      color: rgba(229, 182, 106, .62);
+      font-size: 13px;
+      letter-spacing: .35em
+    }
+
+    #date-seal {
+      position: absolute;
+      left: 0;
+      top: 845px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      opacity: 0;
+      transform: translateY(15px);
+      filter: blur(5px);
+      transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1), filter .8s ease
+    }
+
+    #stage.date-active #date-seal {
+      opacity: 1;
+      transform: none;
+      filter: blur(0)
+    }
+
+    #date-seal .date-kicker {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: rgba(229, 182, 106, .75);
+      font-size: 13px;
+      letter-spacing: .42em;
+      margin-bottom: 5px
+    }
+
+    #date-seal .date-value {
+      font-size: 36px;
+      letter-spacing: .22em;
+      font-weight: 400;
+      color: var(--gold-soft);
+      text-shadow: 0 0 26px rgba(229, 182, 106, .22)
+    }
+
+    #date-seal .date-rule {
+      width: 260px;
+      height: 1px;
+      margin: 12px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent)
+    }
+
+    /* The match card: team identities, final score and only verified scorers. */
+    #match-scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      filter: blur(14px);
+      transform: scale(.975);
+      transition: opacity .95s ease, filter 1.05s ease, transform 1.05s cubic-bezier(.2, .7, .2, 1);
+      pointer-events: none
+    }
+
+    #stage.match-active #match-scene {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1)
+    }
+
+    #match-aura {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 1450px;
+      height: 730px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse, rgba(229, 182, 106, .085), rgba(69, 130, 142, .04) 45%, transparent 74%);
+      filter: blur(24px)
+    }
+
+    #match-kicker {
+      position: absolute;
+      top: 132px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 14px;
+      letter-spacing: .43em;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .8s ease .08s, transform .8s ease .08s
+    }
+
+    #stage.match-active #match-kicker {
+      opacity: 1;
+      transform: none
+    }
+
+    #match-date {
+      position: absolute;
+      top: 190px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 17px;
+      letter-spacing: .34em;
+      color: rgba(241, 215, 166, .78);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .75s ease .12s, transform .75s ease .12s
+    }
+
+    #stage.match-active #match-date {
+      opacity: 1;
+      transform: none
+    }
+
+    #match-board {
+      position: absolute;
+      left: 230px;
+      top: 275px;
+      width: 1460px;
+      height: 480px;
+      border: 1px solid rgba(229, 182, 106, .22);
+      background: linear-gradient(118deg, rgba(16, 28, 33, .72), rgba(4, 8, 11, .76) 46%, rgba(17, 28, 34, .72));
+      box-shadow: 0 28px 95px rgba(0, 0, 0, .4), inset 0 1px rgba(255, 255, 255, .035);
+      backdrop-filter: blur(7px);
+      overflow: hidden
+    }
+
+    #match-board:before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(229, 182, 106, .085);
+      pointer-events: none
+    }
+
+    #match-board:after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      height: 100%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(229, 182, 106, .18), transparent)
+    }
+
+    #match-board .board-topline {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 210px;
+      height: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+      box-shadow: 0 0 18px rgba(229, 182, 106, .32)
+    }
+
+    #teams-row {
+      position: absolute;
+      left: 0;
+      top: 53px;
+      width: 100%;
+      height: 255px;
+      display: grid;
+      grid-template-columns: 1fr 390px 1fr;
+      align-items: center;
+      direction: ltr
+    }
+
+    .team {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      filter: blur(9px);
+      transform: translateY(18px);
+      transition: opacity .8s ease, filter .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    #stage.match-active .team {
+      opacity: 1;
+      filter: blur(0);
+      transform: none
+    }
+
+    #stage.match-active #team-bvb {
+      transition-delay: .13s
+    }
+
+    #stage.match-active #team-rm {
+      transition-delay: .28s
+    }
+
+    .team-name {
+      direction: ltr;
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 27px;
+      letter-spacing: .17em;
+      font-weight: 500;
+      color: var(--ivory);
+      white-space: nowrap
+    }
+
+    .team-sub {
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: rgba(216, 203, 180, .67);
+      letter-spacing: .03em;
+      margin-top: -10px
+    }
+
+    #bvb-crest {
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 36% 28%, #fff3a0 0, #f4d500 48%, #d1a900 100%);
+      border: 7px solid rgba(0, 0, 0, .82);
+      box-shadow: 0 0 0 2px rgba(244, 213, 0, .72), 0 15px 32px rgba(0, 0, 0, .42), 0 0 46px rgba(244, 213, 0, .14);
+      color: #090a08;
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+      letter-spacing: -.08em;
+      font-size: 36px;
+      direction: ltr;
+      text-shadow: 0 1px rgba(255, 255, 255, .28)
+    }
+
+    #bvb-crest small {
+      font-size: 20px;
+      letter-spacing: .02em;
+      margin-left: 3px
+    }
+
+    #rm-crest {
+      width: 142px;
+      height: 142px;
+      filter: drop-shadow(0 14px 23px rgba(0, 0, 0, .4)) drop-shadow(0 0 28px rgba(229, 182, 106, .13))
+    }
+
+    #score-lockup {
+      position: relative;
+      z-index: 2;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 23px;
+      direction: ltr;
+      opacity: 0;
+      transform: scale(.82);
+      filter: blur(9px);
+      transition: opacity .72s ease, transform .82s cubic-bezier(.18, .82, .22, 1), filter .78s ease
+    }
+
+    #stage.score-active #score-lockup {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0)
+    }
+
+    .score-digit {
+      font-size: 168px;
+      font-weight: 300;
+      line-height: .88;
+      letter-spacing: -.06em;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 4px 55px rgba(229, 182, 106, .1)
+    }
+
+    .score-separator {
+      font-size: 55px;
+      font-weight: 300;
+      color: rgba(229, 182, 106, .55);
+      margin-top: 5px
+    }
+
+    #score-meta {
+      position: absolute;
+      left: 50%;
+      top: 313px;
+      transform: translateX(-50%);
+      direction: ltr;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .34em;
+      color: rgba(229, 182, 106, .62);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .6s ease
+    }
+
+    #stage.score-active #score-meta {
+      opacity: 1
+    }
+
+    #scorers {
+      position: absolute;
+      left: 0;
+      bottom: 42px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      direction: ltr;
+      opacity: 0;
+      transform: translateY(12px);
+      filter: blur(5px);
+      transition: opacity .7s ease, transform .7s ease, filter .7s ease
+    }
+
+    #stage.scorers-active #scorers {
+      opacity: 1;
+      transform: none;
+      filter: blur(0)
+    }
+
+    .scorer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 20px;
+      border: 1px solid rgba(229, 182, 106, .19);
+      background: rgba(4, 7, 9, .38);
+      color: #e9ddc7;
+      font-size: 16px;
+      letter-spacing: .13em;
+      min-width: 230px;
+      justify-content: center
+    }
+
+    .scorer:before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(229, 182, 106, .5)
+    }
+
+    .scorer em {
+      font-style: normal;
+      color: var(--gold-soft);
+      font-size: 17px
+    }
+
+    #match-footer {
+      position: absolute;
+      left: 0;
+      top: 812px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 12px;
+      letter-spacing: .34em;
+      color: rgba(229, 182, 106, .57);
+      opacity: 0;
+      transition: opacity .8s ease .18s
+    }
+
+    #stage.match-active #match-footer {
+      opacity: 1
+    }
+
+    /* Original Getty / Real Madrid still. The source bitmap is never altered or replaced. */
+    #photo-scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(18px) scale(1.01);
+      transition: opacity 1.2s ease, filter 1.25s ease, transform 1.3s cubic-bezier(.2, .7, .2, 1);
+      pointer-events: none
+    }
+
+    #stage.photo-active #photo-scene {
+      opacity: 1;
+      filter: blur(0);
+      transform: none
+    }
+
+    #photo-frame {
+      position: absolute;
+      left: 430px;
+      top: 82px;
+      width: 1352px;
+      height: 908px;
+      padding: 10px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(229, 182, 106, .58), rgba(229, 182, 106, .07));
+      box-shadow: 0 32px 100px rgba(0, 0, 0, .58), 0 0 86px rgba(229, 182, 106, .075);
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateX(24px) scale(1.012);
+      transition: opacity 1.2s ease .05s, filter 1.25s ease .05s, transform 1.35s cubic-bezier(.2, .65, .2, 1)
+    }
+
+    #stage.photo-active #photo-frame {
+      opacity: 1;
+      filter: blur(0);
+      transform: none
+    }
+
+    #photo-frame:before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border: 1px solid rgba(241, 215, 166, .28);
+      pointer-events: none;
+      z-index: 5
+    }
+
+    #photo-viewport {
+      position: absolute;
+      inset: 10px;
+      overflow: hidden;
+      background: #080c0f;
+      isolation: isolate
+    }
+
+    #archive-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform-origin: 0 0;
+      transform: translate3d(0, 0, 0) scale(1);
+      will-change: transform
+    }
+
+    #photo-grading {
+      position: absolute;
+      inset: 10px;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(3, 6, 8, .04), transparent 47%, rgba(3, 6, 8, .17));
+      box-shadow: inset 0 0 75px rgba(0, 0, 0, .18)
+    }
+
+    .photo-corner {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-color: rgba(229, 182, 106, .85);
+      border-style: solid;
+      z-index: 7;
+      pointer-events: none
+    }
+
+    .photo-corner.tl {
+      top: 0;
+      left: 0;
+      border-width: 2px 0 0 2px
+    }
+
+    .photo-corner.tr {
+      top: 0;
+      right: 0;
+      border-width: 2px 2px 0 0
+    }
+
+    .photo-corner.bl {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 2px 2px
+    }
+
+    .photo-corner.br {
+      bottom: 0;
+      right: 0;
+      border-width: 0 2px 2px 0
+    }
+
+    #photo-label {
+      position: absolute;
+      right: 35px;
+      top: 28px;
+      z-index: 8;
+      direction: ltr;
+      text-align: right;
+      color: rgba(241, 215, 166, .86);
+      font-size: 12px;
+      letter-spacing: .26em;
+      text-shadow: 0 2px 9px #000;
+      transition: opacity .7s ease
+    }
+
+    #photo-credit {
+      position: absolute;
+      left: 34px;
+      bottom: 27px;
+      z-index: 8;
+      direction: ltr;
+      text-align: left;
+      color: rgba(235, 222, 199, .76);
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-shadow: 0 2px 9px #000;
+      transition: opacity .7s ease
+    }
+
+    #story-panel {
+      position: absolute;
+      left: 115px;
+      top: 278px;
+      width: 275px;
+      min-height: 400px;
+      direction: ltr;
+      text-align: left;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateX(-18px);
+      transition: opacity .95s ease .18s, filter 1s ease .18s, transform 1s cubic-bezier(.2, .7, .2, 1) .18s
+    }
+
+    #stage.photo-active #story-panel {
+      opacity: 1;
+      filter: blur(0);
+      transform: none
+    }
+
+    #stage.phone-focus #story-panel {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateX(-18px);
+      transition-delay: 0s
+    }
+
+    .story-kicker {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: .31em;
+      line-height: 1.6;
+      margin-bottom: 20px
+    }
+
+    .story-head {
+      font-size: 56px;
+      line-height: .95;
+      letter-spacing: .03em;
+      font-weight: 300;
+      color: var(--ivory);
+      text-shadow: 0 4px 35px #0007
+    }
+
+    .story-ar {
+      direction: rtl;
+      text-align: left;
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      font-size: 20px;
+      line-height: 1.8;
+      color: #d8cbb4;
+      margin-top: 25px
+    }
+
+    .story-rule {
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 27px 0 20px
+    }
+
+    .story-foot {
+      font-size: 11px;
+      line-height: 1.8;
+      color: rgba(229, 182, 106, .62);
+      letter-spacing: .17em
+    }
+
+    .story-state {
+      display: none
+    }
+
+    #stage.photo-active:not(.star-context):not(.phone-focus) #story-intro {
+      display: block
+    }
+
+    #stage.star-context #story-star {
+      display: block
+    }
+
+    #stage.moment-context #story-moment {
+      display: block
+    }
+
+    #stage.star-context #story-intro,
+    #stage.moment-context #story-intro {
+      display: none
+    }
+
+    /* The focus frame is aligned to the phone's real screen position inside the photo viewport. */
+    #phone-brackets {
+      position: absolute;
+      left: 1106px;
+      top: 536px;
+      width: 258px;
+      height: 430px;
+      transform: translate(-50%, -50%) scale(.94);
+      opacity: 0;
+      z-index: 6;
+      pointer-events: none;
+      transition: opacity .72s ease, transform .85s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    #stage.phone-focus #phone-brackets {
+      opacity: .58;
+      transform: translate(-50%, -50%) scale(1)
+    }
+
+    #phone-brackets:before,
+    #phone-brackets:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(var(--gold-soft), var(--gold-soft)) left top/44px 2px no-repeat, linear-gradient(var(--gold-soft), var(--gold-soft)) left top/2px 44px no-repeat, linear-gradient(var(--gold-soft), var(--gold-soft)) right top/44px 2px no-repeat, linear-gradient(var(--gold-soft), var(--gold-soft)) right top/2px 44px no-repeat, linear-gradient(var(--gold-soft), var(--gold-soft)) left bottom/44px 2px no-repeat, linear-gradient(var(--gold-soft), var(--gold-soft)) left bottom/2px 44px no-repeat, linear-gradient(var(--gold-soft), var(--gold-soft)) right bottom/44px 2px no-repeat, linear-gradient(var(--gold-soft), var(--gold-soft)) right bottom/2px 44px no-repeat;
+      filter: drop-shadow(0 0 9px rgba(229, 182, 106, .38))
+    }
+
+    #phone-brackets:after {
+      inset: 10px;
+      opacity: .2;
+      filter: blur(12px)
+    }
+
+    #focus-tag {
+      position: absolute;
+      left: 1106px;
+      top: 785px;
+      width: 440px;
+      transform: translate(-50%, 10px);
+      z-index: 8;
+      direction: ltr;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: .25em;
+      color: var(--gold-soft);
+      text-shadow: 0 2px 12px #000;
+      opacity: 0;
+      transition: opacity .65s ease, transform .65s ease
+    }
+
+    #stage.phone-focus #focus-tag {
+      opacity: .72;
+      transform: translate(-50%, 0)
+    }
+
+    #model-note {
+      position: absolute;
+      left: 50%;
+      bottom: 128px;
+      transform: translate(-50%, 14px);
+      z-index: 9;
+      direction: ltr;
+      text-align: center;
+      min-width: 390px;
+      padding: 13px 24px;
+      border: 1px solid rgba(229, 182, 106, .25);
+      background: linear-gradient(90deg, rgba(5, 8, 11, 0), rgba(5, 8, 11, .75), rgba(5, 8, 11, 0));
+      font-size: 12px;
+      letter-spacing: .31em;
+      color: rgba(241, 215, 166, .86);
+      opacity: 0;
+      filter: blur(5px);
+      transition: opacity .8s ease, transform .8s ease, filter .8s ease
+    }
+
+    #stage.model-note-active #model-note {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      filter: blur(0)
+    }
+
+    #source-mark {
+      position: absolute;
+      right: 100px;
+      bottom: 54px;
+      z-index: 8;
+      direction: ltr;
+      text-align: right;
+      color: rgba(229, 182, 106, .5);
+      font-size: 10px;
+      letter-spacing: .25em;
+      opacity: 0;
+      transition: opacity .8s ease
+    }
+
+    #stage.photo-active #source-mark {
+      opacity: 1
+    }
+
+    #stage.phone-focus #source-mark {
+      opacity: .3
+    }
+
+    #stage.closing #source-mark {
+      opacity: .7
+    }
+
+    #caption {
+      position: absolute;
+      left: 130px;
+      top: 942px;
+      width: 1660px;
+      min-height: 62px;
+      text-align: center;
+      direction: rtl;
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      font-size: 27px;
+      line-height: 1.55;
+      color: #f4eddf;
+      text-shadow: 0 2px 16px #000, 0 0 5px #000;
+      opacity: 0;
+      transition: opacity .4s ease;
+      pointer-events: none;
+      z-index: 20;
+      padding: 0 28px
+    }
+
+    body.cc #caption.show {
+      opacity: 1
+    }
+
+    #keyhint {
+      position: absolute;
+      left: 0;
+      bottom: 25px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: .1em;
+      color: rgba(236, 224, 203, .49);
+      z-index: 24;
+      pointer-events: none
+    }
+
+    #keyhint b {
+      color: rgba(229, 182, 106, .92);
+      font-weight: 600
+    }
+
+    #final-mark {
+      position: absolute;
+      left: 0;
+      bottom: 78px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 13px;
+      letter-spacing: .38em;
+      color: var(--gold-soft);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .8s ease, transform .8s ease;
+      z-index: 21;
+      text-shadow: 0 2px 20px #000
+    }
+
+    #stage.scene-ended #final-mark {
+      opacity: 1;
+      transform: none
+    }
+
+    #sweep {
+      position: absolute;
+      inset: -180px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12
+    }
+
+    #sweep.go {
+      animation: sweepPass 1.35s ease both
+    }
+
+    #sweep i {
+      position: absolute;
+      top: -10%;
+      left: -38%;
+      width: 260px;
+      height: 125%;
+      transform: rotate(17deg);
+      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .07), rgba(255, 239, 205, .19), rgba(229, 182, 106, .06), transparent);
+      filter: blur(10px)
+    }
+
+    #sweep.go i {
+      animation: sweepMove 1.35s cubic-bezier(.15, .7, .2, 1) both
+    }
+
+    @keyframes sweepPass {
+      0% {
+        opacity: 0
+      }
+
+      12% {
+        opacity: 1
+      }
+
+      100% {
+        opacity: 0
+      }
+    }
+
+    @keyframes sweepMove {
+      0% {
+        transform: translateX(0) rotate(17deg)
+      }
+
+      100% {
+        transform: translateX(3000px) rotate(17deg)
+      }
+    }
+
+    .fx {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      opacity: .22;
+      mix-blend-mode: screen;
+      z-index: 15
+    }
+
+    #grain {
+      opacity: .055;
+      mix-blend-mode: overlay;
+      z-index: 16
+    }
+
+    #dust {
+      opacity: .28;
+      z-index: 15
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stage">
+    <div id="ambient"><img src="../../assets/3.jpg" alt=""></div>
+    <div id="scene-light" class="abs"></div>
+    <div id="leak" class="abs"></div>
+    <div id="vignette" class="abs"></div>
+    <div id="light-ribbons"></div>
+
+    <section id="timeline-scene" aria-label="Timeline from 2012 to 2014">
+      <div id="timeline-kicker">A JOURNEY THROUGH TIME</div>
+      <div id="timeline-intro">وبعدها بسنتين… نصل إلى عام 2014</div>
+      <div id="year-number">2012</div>
+      <div id="timeline-rail">
+        <div id="timeline-progress"></div>
+      </div>
+      <div id="year-points">
+        <i class="year-point" data-year="2012"></i>
+        <i class="year-point" data-year="2013"></i>
+        <i class="year-point" data-year="2014"></i>
+      </div>
+      <div id="timeline-foot">2012&nbsp;&nbsp; — &nbsp;&nbsp; 2014 · TWO YEARS LATER</div>
+      <div id="date-seal">
+        <div class="date-kicker">THE DATE THAT CHANGED THE FRAME</div>
+        <div class="date-value">8 APRIL 2014</div>
+        <div class="date-rule"></div>
+      </div>
+    </section>
+
+    <section id="match-scene" aria-label="Borussia Dortmund versus Real Madrid, UEFA Champions League quarter-final">
+      <div id="match-aura"></div>
+      <div id="match-kicker">UEFA CHAMPIONS LEAGUE&nbsp;&nbsp; · &nbsp;&nbsp; QUARTER-FINAL · SECOND LEG</div>
+      <div id="match-date">8 APRIL 2014</div>
+      <div id="match-board">
+        <div class="board-topline"></div>
+        <div id="teams-row">
+          <div class="team" id="team-bvb">
+            <div id="bvb-crest">BVB<small>09</small></div>
+            <div class="team-name">BORUSSIA DORTMUND</div>
+            <div class="team-sub">DORTMUND</div>
+          </div>
+          <div id="score-lockup" aria-label="Borussia Dortmund 2, Real Madrid 0">
+            <span class="score-digit">2</span><span class="score-separator">—</span><span class="score-digit">0</span>
+          </div>
+          <div class="team" id="team-rm">
+            <svg id="rm-crest" viewBox="0 0 160 170" role="img" aria-label="Real Madrid identity mark">
+              <defs>
+                <linearGradient id="rmGold" x1="0" x2="1" y1="0" y2="1">
+                  <stop stop-color="#f5dfad" />
+                  <stop offset=".52" stop-color="#c79a53" />
+                  <stop offset="1" stop-color="#f4dfb1" />
+                </linearGradient>
+              </defs>
+              <path d="M80 6 L144 30 L137 106 Q128 143 80 163 Q32 143 23 106 L16 30 Z" fill="rgba(8,12,15,.78)"
+                stroke="url(#rmGold)" stroke-width="3" />
+              <path d="M80 6 L144 30 L137 106 Q128 143 80 163 Q32 143 23 106 L16 30 Z" fill="none"
+                stroke="rgba(255,255,255,.18)" stroke-width="1"
+                transform="translate(0 5) scale(.91 .91) translate(8 8)" />
+              <path d="M42 55 L118 55 M49 64 L111 64" stroke="url(#rmGold)" stroke-width="2" opacity=".75" />
+              <text x="80" y="105" text-anchor="middle" fill="#eee5d3" font-family="Georgia,serif" font-size="43"
+                font-style="italic" letter-spacing="-8">RM</text>
+              <path d="M58 35 Q80 19 102 35 L97 42 L63 42 Z" fill="url(#rmGold)" />
+              <path d="M67 25 L62 13 L73 18 L80 7 L87 18 L98 13 L93 25" fill="none" stroke="url(#rmGold)"
+                stroke-width="3" stroke-linejoin="round" />
+              <path d="M55 118 Q80 132 105 118" fill="none" stroke="url(#rmGold)" stroke-width="2" opacity=".6" />
+            </svg>
+            <div class="team-name">REAL MADRID</div>
+            <div class="team-sub">MADRID</div>
+          </div>
+        </div>
+        <div id="score-meta">FINAL SCORE</div>
+        <div id="scorers">
+          <div class="scorer">MARCO REUS <em>24′</em></div>
+          <div class="scorer">MARCO REUS <em>37′</em></div>
+        </div>
+      </div>
+      <div id="match-footer">BORUSSIA DORTMUND&nbsp;&nbsp; 2 — 0 &nbsp;&nbsp; REAL MADRID</div>
+    </section>
+
+    <section id="photo-scene" aria-label="Original photograph of Cristiano Ronaldo using his phone before the match">
+      <div id="photo-frame">
+        <div id="photo-viewport">
+          <img id="archive-photo" src="../../assets/3.jpg"
+            alt="الصورة الأصلية لرونالدو وهو يستخدم هاتفه قبل مباراة دورتموند وريال مدريد يوم 8 أبريل 2014">
+        </div>
+        <div id="photo-grading"></div>
+        <div id="photo-label">REAL MADRID ARCHIVE · 08 APR 2014</div>
+        <div id="photo-credit">GETTY IMAGES / REAL MADRID</div>
+        <div class="photo-corner tl"></div>
+        <div class="photo-corner tr"></div>
+        <div class="photo-corner bl"></div>
+        <div class="photo-corner br"></div>
+        <div id="phone-brackets"></div>
+        <div id="focus-tag">ORIGINAL PHONE DETAIL · NO MODEL IDENTIFICATION</div>
+      </div>
+
+      <section id="story-panel" aria-label="Narrative context">
+        <div id="story-intro" class="story-state">
+          <div class="story-kicker">BEFORE KICK-OFF · 08 APR 2014</div>
+          <div class="story-head">A MOMENT<br>BEFORE THE GAME</div>
+          <div class="story-ar">قبل انطلاق المواجهة… لحظة من خلف الكواليس</div>
+          <div class="story-rule"></div>
+          <div class="story-foot">UEFA CHAMPIONS LEAGUE<br>QUARTER-FINAL · DORTMUND</div>
+        </div>
+        <div id="story-star" class="story-state">
+          <div class="story-kicker">AT THE TOP OF EUROPE</div>
+          <div class="story-head">EUROPE'S<br>ELITE</div>
+          <div class="story-ar">كان رونالدو بالفعل بين أكبر نجوم الكرة الأوروبية</div>
+          <div class="story-rule"></div>
+          <div class="story-foot">THE GAME AT ITS HIGHEST LEVEL</div>
+        </div>
+        <div id="story-moment" class="story-state">
+          <div class="story-kicker">AWAY FROM THE STADIUM</div>
+          <div class="story-head">A QUIET<br>DETAIL</div>
+          <div class="story-ar">لحظة بسيطة من يومه… بعيدًا عن الملعب والأهداف والاحتفالات</div>
+          <div class="story-rule"></div>
+          <div class="story-foot">A HUMAN MOMENT · AN ORIGINAL FRAME</div>
+        </div>
+      </section>
+      <div id="model-note">PHONE MODEL · NOT IDENTIFIED</div>
+      <div id="source-mark">ORIGINAL LOCAL IMAGE · GETTY / REAL MADRID · RIGHTS-MANAGED</div>
+    </section>
+
+    <div id="caption"></div>
+    <div id="final-mark">THE STORY CONTINUES · CR7 ARCHIVE</div>
+    <div id="sweep"><i></i></div>
+    <canvas id="dust" class="fx" width="960" height="540"></canvas>
+    <canvas id="grain" class="fx" width="480" height="270"></canvas>
+  </div>
+  <audio id="voice" src="scene06.wav" preload="auto"></audio>
+  <script>
+    'use strict';
+    const $ = selector => document.querySelector(selector);
+    const params = new URLSearchParams(location.search);
+    const stage = $('#stage'), audio = $('#voice'), caption = $('#caption');
+    const archivePhoto = $('#archive-photo');
+    let running = false, showCaptions = false, muted = params.get('muted') === '1', raf = 0, lastCaption = -1, lastYear = -1;
+    let audioContext = null, fxMaster = null;
+    const DURATION_FALLBACK = 41.02;
+    const YEAR_START = .16, YEAR_END = 2.12;
+    const DATE_REVEAL = 1.78, MATCH_START = 2.48, MATCH_END = 5.96;
+    const PHOTO_START = 5.72, STAR_CONTEXT_START = 10.68, STAR_CONTEXT_END = 17.52;
+    /* A single short phone-detail move: approach, brief hold, then return to the full photograph. */
+    const PHONE_PUSH_START = 6.28, PHONE_PUSH_END = 7.86, PHONE_HOLD_END = 8.55, PHONE_PULL_END = 10.55;
+    const PHONE_FOCUS_START = 7.0, PHONE_FOCUS_END = 9.55;
+    const MODEL_NOTE_START = 28.15, MODEL_NOTE_END = 34.15;
+    const FRAME_W = 1332, FRAME_H = 888, PHONE_X = .525, PHONE_Y = .467, MAX_ZOOM = 1.58;
+    const firedSfx = new Set();
+
+    function fit() {
+      const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+      stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+    }
+    addEventListener('resize', fit); fit();
+    audio.volume = muted ? 0 : 1;
+
+    function smooth(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t) }
+    function playSweep() { const el = $('#sweep'); el.classList.remove('go'); void el.offsetWidth; el.classList.add('go') }
+
+    /* Small, original WebAudio accents. They are separate from scene06.wav and
+       are never baked into, trimmed with, or otherwise used to modify that WAV. */
+    function ensureAudioFX() {
+      if (audioContext) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioContext = new Ctx();
+      fxMaster = audioContext.createGain();
+      fxMaster.gain.value = muted ? 0 : .15;
+      fxMaster.connect(audioContext.destination);
+    }
+    function fxTone(freq = 72, duration = .5, volume = .22, type = 'sine') {
+      if (!audioContext || !fxMaster) return;
+      const now = audioContext.currentTime;
+      const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(24, freq * .64), now + duration);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(Math.max(.0002, volume), now + .025);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      osc.connect(gain); gain.connect(fxMaster); osc.start(now); osc.stop(now + duration + .03);
+    }
+    function fxWhoosh(duration = .52, volume = .12) {
+      if (!audioContext || !fxMaster) return;
+      const length = Math.max(1, Math.floor(audioContext.sampleRate * duration));
+      const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate), data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++)data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+      const src = audioContext.createBufferSource(), filter = audioContext.createBiquadFilter(), gain = audioContext.createGain();
+      filter.type = 'highpass'; filter.frequency.value = 460; filter.Q.value = .55;
+      const now = audioContext.currentTime;
+      gain.gain.setValueAtTime(.0001, now); gain.gain.linearRampToValueAtTime(volume, now + duration * .35); gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      src.buffer = buffer; src.connect(filter); filter.connect(gain); gain.connect(fxMaster); src.start(now); src.stop(now + duration);
+    }
+    function fxShutter() {
+      if (!audioContext || !fxMaster) return;
+      const now = audioContext.currentTime, osc = audioContext.createOscillator(), gain = audioContext.createGain();
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(1850, now); osc.frequency.exponentialRampToValueAtTime(420, now + .075);
+      gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.09, now + .006); gain.gain.exponentialRampToValueAtTime(.0001, now + .09);
+      osc.connect(gain); gain.connect(fxMaster); osc.start(now); osc.stop(now + .1);
+    }
+    function fireSfx(key, fn) { if (firedSfx.has(key)) return; firedSfx.add(key); fn() }
+    function syncSfx(t) {
+      if (t >= DATE_REVEAL) fireSfx('date', () => fxTone(68, .72, .18, 'sine'));
+      if (t >= MATCH_START) fireSfx('match', () => fxWhoosh(.62, .09));
+      if (t >= 3.72) fireSfx('score', () => { fxTone(82, .46, .14, 'triangle'); setTimeout(() => fxTone(61, .55, .10, 'sine'), 105) });
+      if (t >= PHOTO_START) fireSfx('photo', () => fxShutter());
+      if (t >= PHONE_PUSH_START) fireSfx('zoom', () => fxWhoosh(.72, .065));
+      if (t >= PHONE_HOLD_END) fireSfx('pullback', () => fxWhoosh(.62, .045));
+      if (t >= MODEL_NOTE_START) fireSfx('model', () => fxTone(54, .78, .075, 'sine'));
+    }
+
+    function setSceneClasses(t) {
+      const timeline = t < 3.22;
+      const match = t >= MATCH_START && t < MATCH_END;
+      const photo = t >= PHOTO_START;
+      stage.classList.toggle('timeline-active', timeline);
+      stage.classList.toggle('date-active', t >= DATE_REVEAL);
+      stage.classList.toggle('match-active', match);
+      stage.classList.toggle('score-active', t >= 3.72 && t < MATCH_END);
+      stage.classList.toggle('scorers-active', t >= 4.35 && t < MATCH_END);
+      stage.classList.toggle('photo-active', photo);
+      stage.classList.toggle('star-context', t >= STAR_CONTEXT_START && t < STAR_CONTEXT_END);
+      stage.classList.toggle('moment-context', t >= STAR_CONTEXT_END && photo);
+      stage.classList.toggle('phone-focus', t >= PHONE_FOCUS_START && t < PHONE_FOCUS_END);
+      stage.classList.toggle('model-note-active', t >= MODEL_NOTE_START && t < MODEL_NOTE_END);
+      stage.classList.toggle('closing', t >= 35 && photo);
+      if (photo && !stage.dataset.photoSeen) { stage.dataset.photoSeen = '1'; playSweep() }
+      if (!photo) delete stage.dataset.photoSeen;
+    }
+    function updateTimeline(t) {
+      const p = smooth((t - YEAR_START) / (YEAR_END - YEAR_START));
+      const index = t < YEAR_START ? 0 : Math.min(2, Math.floor(Math.max(0, (t - YEAR_START) / (YEAR_END - YEAR_START)) * 2.999));
+      const year = 2012 + index;
+      if (year !== lastYear) {
+        lastYear = year;
+        const el = $('#year-number'); el.textContent = String(year);
+        el.classList.remove('tick', 'final'); void el.offsetWidth; el.classList.add('tick');
+        if (year === 2014) el.classList.add('final');
+      }
+      $('#timeline-progress').style.width = `${p * 100}%`;
+      document.querySelectorAll('.year-point').forEach((point, i) => {
+        point.classList.toggle('done', i < index);
+        point.classList.toggle('current', i === index);
+      });
+    }
+    function updatePhotoZoom(t) {
+      let scale = 1, focusWeight = 0;
+
+      /* Establish the complete photograph first; the movement here is intentionally subtle. */
+      if (t >= PHOTO_START && t < PHONE_PUSH_START) {
+        scale = 1 + .035 * smooth((t - PHOTO_START) / (PHONE_PUSH_START - PHOTO_START));
+      }
+      /* One concise push toward the phone, with a readable but not extreme close-up. */
+      else if (t >= PHONE_PUSH_START && t < PHONE_PUSH_END) {
+        const p = smooth((t - PHONE_PUSH_START) / (PHONE_PUSH_END - PHONE_PUSH_START));
+        scale = 1.035 + (MAX_ZOOM - 1.035) * p;
+        focusWeight = p;
+      }
+      /* Hold the detail briefly, then deliberately pull back to the full frame. */
+      else if (t >= PHONE_PUSH_END && t < PHONE_HOLD_END) {
+        scale = MAX_ZOOM; focusWeight = 1;
+      }
+      else if (t >= PHONE_HOLD_END && t < PHONE_PULL_END) {
+        const p = smooth((t - PHONE_HOLD_END) / (PHONE_PULL_END - PHONE_HOLD_END));
+        scale = MAX_ZOOM + (1.02 - MAX_ZOOM) * p;
+        focusWeight = 1 - p;
+      }
+      else if (t >= PHONE_PULL_END) {
+        scale = 1.02;
+        /* Ease back to a neutral wide frame near the end instead of ending on a crop. */
+        if (t >= 35) scale = 1.02 - .02 * smooth((t - 35) / (DURATION_FALLBACK - 35));
+      }
+
+      const anchorX = .5 + (PHONE_X - .5) * focusWeight;
+      const anchorY = .5 + (PHONE_Y - .5) * focusWeight;
+      const drift = smooth((t - PHONE_PULL_END) / (35 - PHONE_PULL_END));
+      const tx = FRAME_W / 2 - (FRAME_W * anchorX * scale) - 4 * drift;
+      const ty = FRAME_H / 2 - (FRAME_H * anchorY * scale) + 2 * drift;
+      archivePhoto.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${scale})`;
+    }
+    function updateCaption(t) {
+      let index = -1;
+      for (let i = 0; i < CAPTIONS.length; i++) { const [a, b] = CAPTIONS[i]; if (t >= a && t < b) { index = i; break } }
+      if (index !== lastCaption) {
+        lastCaption = index; caption.classList.remove('show'); caption.textContent = '';
+        if (index >= 0) { caption.textContent = CAPTIONS[index][2]; if (showCaptions) requestAnimationFrame(() => { if (lastCaption === index && showCaptions) caption.classList.add('show') }) }
+      }
+      if (showCaptions && index >= 0) caption.classList.add('show'); else caption.classList.remove('show');
+    }
+
+    /* Pause-aligned caption cues follow the Scene 06 narration in index.html.
+       The WAV's currentTime is the only master clock for every cue and visual. */
+    const CAPTIONS = [
+      [0.00, 1.72, 'وبعدها بسنتين…'],
+      [1.72, 2.55, 'وفي 8 أبريل 2014،'],
+      [2.55, 5.48, 'قبل مباراة ريال مدريد وبوروسيا دورتموند في دوري أبطال أوروبا.'],
+      [5.88, 10.45, 'كاميرا النادي رصدت رونالدو وهو بيستخدم موبايله وبيصوّر قبل المباراة.'],
+      [10.68, 17.42, 'في الفترة دي، رونالدو كان بالفعل واحد من أكبر نجوم الكرة الأوروبية، والمنافسة بقت على أعلى مستوى.'],
+      [17.70, 24.20, 'ومع كده، الصورة بتورّينا لحظة بسيطة من يومه، بعيد عن الملعب والأهداف والاحتفالات.'],
+      [25.36, 27.78, 'نقدر نأكد إنه كان بيستخدم موبايل،'],
+      [28.20, 33.76, 'لكن الموديل مش واضح كفاية'],
+      [35.00, 40.90, 'عشان نحدده.']
+    ];
+    function tick() {
+      if (!running) return;
+      const t = audio.currentTime;
+      setSceneClasses(t); updateTimeline(t); updatePhotoZoom(t); updateCaption(t); syncSfx(t);
+      if (running) raf = requestAnimationFrame(tick);
+    }
+    function begin(automatic = false) {
+      if (running) return;
+      if (audio.ended) resetScene();
+      audio.currentTime = 0; lastYear = -1; lastCaption = -1; firedSfx.clear();
+      stage.classList.remove('scene-ended'); delete stage.dataset.photoSeen;
+      updateTimeline(0); updatePhotoZoom(0); setSceneClasses(0); updateCaption(0);
+      audio.volume = muted ? 0 : 1;
+      ensureAudioFX();
+      if (audioContext && audioContext.state === 'suspended') audioContext.resume().catch(() => { });
+      if (fxMaster) fxMaster.gain.setTargetAtTime(muted ? 0 : .15, audioContext.currentTime, .03);
+      audio.play().catch(err => {
+        running = false;
+        console.error('Unable to play scene06.wav:', err);
+        if (automatic) $('#keyhint').innerHTML = '<b>ENTER</b> PLAY &nbsp; · &nbsp; <b>R</b> RESTART DOC &nbsp; · &nbsp; <b>F</b> FULLSCREEN &nbsp; · &nbsp; <b>C</b> CAPTIONS &nbsp; · &nbsp; <b>M</b> MUTE';
+      });
+    }
+    audio.addEventListener('playing', () => { if (!running) { running = true; tick() } });
+    audio.addEventListener('ended', () => {
+      running = false; cancelAnimationFrame(raf);
+      const end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK;
+      setSceneClasses(end); updateTimeline(end); updatePhotoZoom(end); updateCaption(end);
+      stage.classList.add('scene-ended');
+      if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '06' }, '*');
+    });
+    function resetScene() {
+      running = false; cancelAnimationFrame(raf); audio.pause();
+      try { audio.currentTime = 0 } catch (e) { }
+      lastYear = -1; lastCaption = -1; firedSfx.clear(); showCaptions = false;
+      stage.className = ''; delete stage.dataset.photoSeen; document.body.classList.remove('cc');
+      $('#year-number').textContent = '2012'; $('#year-number').classList.remove('tick', 'final');
+      $('#timeline-progress').style.width = '0%';
+      document.querySelectorAll('.year-point').forEach((point, i) => { point.classList.toggle('current', i === 0); point.classList.remove('done') });
+      archivePhoto.style.transform = 'translate3d(0,0,0) scale(1)';
+      $('#phone-brackets').style.opacity = '0'; $('#focus-tag').style.opacity = '0';
+      caption.textContent = ''; caption.classList.remove('show'); $('#sweep').classList.remove('go');
+      audio.volume = muted ? 0 : 1;
+      if (fxMaster) fxMaster.gain.setTargetAtTime(muted ? 0 : .15, audioContext.currentTime, .03);
+    }
+    addEventListener('keydown', e => {
+      if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) begin() }
+      else if (e.code === 'KeyR') { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_FULL_RESET' }, '*'); else resetScene() }
+      else if (e.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) }
+      else if (e.code === 'KeyC') { showCaptions = !showCaptions; document.body.classList.toggle('cc', showCaptions); if (showCaptions && running) updateCaption(audio.currentTime) }
+      else if (e.code === 'KeyM') { muted = !muted; audio.volume = muted ? 0 : 1; if (fxMaster && audioContext) fxMaster.gain.setTargetAtTime(muted ? 0 : .15, audioContext.currentTime, .03); if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*') }
+    });
+
+    /* Restrained film grain and drifting dust, matching Scene 05's atmosphere. */
+    const grain = $('#grain'), gx = grain.getContext('2d'), dust = $('#dust'), dx = dust.getContext('2d');
+    const particles = Array.from({ length: 70 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .5 + Math.random() * 1.7, vx: (Math.random() - .35) * .19, vy: -.025 - Math.random() * .19, a: .08 + Math.random() * .3 }));
+    let lastGrain = 0;
+    (function atmosphere(now) {
+      if (now - lastGrain > 82) { lastGrain = now; const im = gx.createImageData(480, 270), d = im.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255 } gx.putImageData(im, 0, 0) }
+      dx.clearRect(0, 0, 960, 540);
+      particles.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -6) { p.y = 546; p.x = Math.random() * 960 } if (p.x > 966) p.x = -6; const g = dx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3); g.addColorStop(0, `rgba(255,226,180,${p.a})`); g.addColorStop(1, 'rgba(255,226,180,0)'); dx.fillStyle = g; dx.beginPath(); dx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); dx.fill() });
+      requestAnimationFrame(atmosphere);
+    })(0);
+    resetScene();
+    if (params.get('autoplay') === '1') setTimeout(() => begin(true), 320);
+  </script>
+</body>
+
+</html>

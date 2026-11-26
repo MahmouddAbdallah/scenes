@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <title>CR7 — Scene 10 | Manchester United Return · 2021</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #e5b66a;
+      --gold-soft: #f1d7a6;
+      --ivory: #f1ebe0;
+      --muted: #b9ab92;
+      --ink: #05080b;
+      --line: rgba(229, 182, 106, .28);
+      --red: #c51e32;
+      --red-deep: #7e1424;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      cursor: none !important
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', 'Didot', 'Bodoni 72', Georgia, serif;
+      color: var(--ivory)
+    }
+
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background: radial-gradient(ellipse at 72% 28%, #1a2429 0, #0a1014 48%, #030507 100%)
+    }
+
+    #ambient {
+      position: absolute;
+      inset: -140px;
+      opacity: .72;
+      filter: blur(86px);
+      background: radial-gradient(ellipse at 78% 25%, rgba(194, 29, 51, .22), transparent 34%), radial-gradient(ellipse at 14% 82%, rgba(184, 139, 79, .16), transparent 39%);
+      pointer-events: none
+    }
+
+    #scene-light {
+      position: absolute;
+      inset: 0;
+      z-index: 34;
+      pointer-events: none;
+      background: radial-gradient(ellipse 820px 580px at 50% 45%, rgba(229, 182, 106, .08), transparent 72%), radial-gradient(ellipse 680px 480px at 88% 5%, rgba(180, 24, 48, .08), transparent 72%);
+      mix-blend-mode: screen;
+      opacity: .9
+    }
+
+    #vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 36;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 46%, transparent 18%, rgba(0, 0, 0, .23) 64%, rgba(0, 0, 0, .88) 100%)
+    }
+
+    .section {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, filter, transform
+    }
+
+    /* Time transition: 2018 → 2021 */
+    #year-scene {
+      z-index: 7
+    }
+
+    .kicker {
+      position: absolute;
+      top: 142px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .68);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .48em
+    }
+
+    #year-subtitle {
+      position: absolute;
+      top: 205px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: rtl;
+      color: rgba(239, 231, 216, .86);
+      font: 27px Tahoma, 'Segoe UI', sans-serif
+    }
+
+    #year-window {
+      position: absolute;
+      left: 0;
+      top: 280px;
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      direction: ltr
+    }
+
+    .year-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 300 264px/1 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -.055em;
+      font-variant-numeric: tabular-nums;
+      color: #f1eadf;
+      text-shadow: 0 0 75px rgba(229, 182, 106, .12);
+      will-change: opacity, transform, filter
+    }
+
+    #year-2018 {
+      color: rgba(241, 215, 166, .88);
+      text-shadow: 0 0 38px rgba(229, 182, 106, .28), 0 0 110px rgba(229, 182, 106, .12)
+    }
+
+    #year-2021 {
+      color: #f5efe5;
+      text-shadow: 0 0 42px rgba(229, 182, 106, .38), 0 0 120px rgba(229, 182, 106, .17)
+    }
+
+    #year-rail {
+      position: absolute;
+      left: 390px;
+      top: 651px;
+      width: 1140px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .27), transparent)
+    }
+
+    #year-progress {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #946b37, #f0cf91);
+      box-shadow: 0 0 17px rgba(229, 182, 106, .55)
+    }
+
+    #year-points {
+      position: absolute;
+      left: 390px;
+      top: 638px;
+      width: 1140px;
+      display: flex;
+      justify-content: space-between;
+      direction: ltr
+    }
+
+    .year-point {
+      position: relative;
+      width: 13px;
+      height: 13px;
+      border: 1px solid rgba(229, 182, 106, .65);
+      border-radius: 50%;
+      background: #080c0e
+    }
+
+    .year-point:after {
+      content: attr(data-year);
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      color: rgba(218, 201, 169, .56);
+      font: 17px Arial, sans-serif
+    }
+
+    .year-point.active {
+      background: var(--gold-soft);
+      box-shadow: 0 0 22px rgba(229, 182, 106, .75);
+      transform: scale(1.42)
+    }
+
+    #year-sweep {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      opacity: 0;
+      filter: blur(1px);
+      background: linear-gradient(180deg, transparent, rgba(241, 215, 166, .68), transparent);
+      box-shadow: 0 0 32px rgba(229, 182, 106, .38)
+    }
+
+    #return-panel {
+      position: absolute;
+      left: 0;
+      top: 718px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      direction: ltr;
+      opacity: 0;
+      transform: translateY(18px)
+    }
+
+    #return-panel img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(194, 29, 51, .28))
+    }
+
+    #return-copy {
+      text-align: left
+    }
+
+    #return-date {
+      font: 14px Arial, sans-serif;
+      letter-spacing: .26em;
+      color: var(--gold-soft)
+    }
+
+    #return-title {
+      margin-top: 10px;
+      font: 500 27px Arial, sans-serif;
+      letter-spacing: .08em;
+      color: #f2ede4
+    }
+
+    #return-note {
+      margin-top: 7px;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .2em;
+      color: rgba(232, 220, 199, .55)
+    }
+
+    #year-foot {
+      position: absolute;
+      top: 866px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(218, 201, 169, .42);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .32em
+    }
+
+    /* The September 2021 match */
+    #score-scene {
+      z-index: 11
+    }
+
+    #score-aura {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 680px 390px at 50% 47%, rgba(194, 29, 51, .13), transparent 74%), radial-gradient(ellipse 380px 260px at 50% 52%, rgba(229, 182, 106, .07), transparent 76%)
+    }
+
+    #score-kicker {
+      position: absolute;
+      top: 105px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .7);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .42em
+    }
+
+    #match-date {
+      position: absolute;
+      top: 158px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(239, 231, 216, .8);
+      font: 16px Arial, sans-serif;
+      letter-spacing: .25em
+    }
+
+    #teams {
+      position: absolute;
+      top: 225px;
+      left: 220px;
+      width: 1480px;
+      display: grid;
+      grid-template-columns: 1fr 540px 1fr;
+      align-items: center;
+      direction: ltr
+    }
+
+    .team {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      min-width: 0
+    }
+
+    .team img {
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .45))
+    }
+
+    .team-name {
+      font: 600 22px Arial, sans-serif;
+      letter-spacing: .095em;
+      color: #f2ede4;
+      white-space: nowrap
+    }
+
+    .team-sub {
+      margin-top: 9px;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .3em;
+      color: rgba(218, 201, 169, .56)
+    }
+
+    #scoreline {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      height: 182px
+    }
+
+    .score-number {
+      font: 300 172px/1 'Cormorant Garamond', Georgia, serif;
+      color: #f5eee3;
+      text-shadow: 0 0 38px rgba(229, 182, 106, .12)
+    }
+
+    #score-dash {
+      font: 300 72px 'Cormorant Garamond', Georgia, serif;
+      color: rgba(229, 182, 106, .58)
+    }
+
+    #venue {
+      position: absolute;
+      top: 416px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: var(--gold-soft);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .36em
+    }
+
+    #score-divider {
+      position: absolute;
+      left: 430px;
+      top: 474px;
+      width: 1060px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .38), transparent)
+    }
+
+    #ronaldo-brace {
+      position: absolute;
+      top: 495px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .92);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .26em
+    }
+
+    #goals-grid {
+      position: absolute;
+      top: 548px;
+      left: 340px;
+      width: 1240px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      direction: ltr
+    }
+
+    .goal-card {
+      min-height: 105px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(229, 182, 106, .14);
+      background: linear-gradient(135deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+      border-radius: 5px;
+      opacity: .9
+    }
+
+    .goal-card .minute {
+      font: 600 26px 'Cormorant Garamond', Georgia, serif;
+      color: var(--gold-soft);
+      min-width: 52px;
+      text-align: center
+    }
+
+    .goal-card .goal-name {
+      font: 600 13px Arial, sans-serif;
+      letter-spacing: .07em;
+      color: #eee8de
+    }
+
+    .goal-card .club {
+      display: block;
+      margin-top: 7px;
+      color: rgba(218, 201, 169, .5);
+      font: 9px Arial, sans-serif;
+      letter-spacing: .18em
+    }
+
+    .goal-card.ronaldo {
+      border-color: rgba(229, 182, 106, .55);
+      background: linear-gradient(110deg, rgba(194, 29, 51, .19), rgba(229, 182, 106, .11));
+      box-shadow: inset 0 0 28px rgba(229, 182, 106, .045), 0 0 28px rgba(194, 29, 51, .07)
+    }
+
+    .goal-card.ronaldo .minute {
+      font-size: 31px;
+      color: #ffe0a0;
+      text-shadow: 0 0 18px rgba(229, 182, 106, .42)
+    }
+
+    .goal-card.ronaldo .goal-name {
+      color: #fff5e5
+    }
+
+    #score-foot {
+      position: absolute;
+      top: 848px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(218, 201, 169, .4);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .3em
+    }
+
+    /* The original VnExpress / NewsBeezer photograph */
+    #photo-scene {
+      z-index: 17
+    }
+
+    #photo-backdrop {
+      position: absolute;
+      inset: -55px;
+      background-position: center;
+      background-size: cover;
+      filter: blur(42px) brightness(.25) saturate(.72);
+      opacity: 0;
+      transform: scale(1.12)
+    }
+
+    #photo-wash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(4, 7, 10, .88), rgba(4, 7, 10, .22) 50%, rgba(4, 7, 10, .9)), radial-gradient(ellipse at 50% 45%, rgba(229, 182, 106, .09), transparent 60%)
+    }
+
+    #photo-heading {
+      position: absolute;
+      top: 92px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .72);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .38em
+    }
+
+    #photo-frame {
+      position: absolute;
+      left: 315px;
+      top: 195px;
+      width: 1290px;
+      height: 645px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 182, 106, .34);
+      border-radius: 7px;
+      background: rgba(8, 11, 13, .8);
+      box-shadow: 0 30px 95px rgba(0, 0, 0, .6), 0 0 42px rgba(229, 182, 106, .08);
+      opacity: 0;
+      transform: scale(.985);
+      clip-path: inset(0 100% 0 0)
+    }
+
+    #main-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #090c0e;
+      transform: scale(1.01);
+      filter: contrast(1.02) saturate(.92)
+    }
+
+    #photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 18px;
+      padding: 50px;
+      text-align: center;
+      background: linear-gradient(135deg, #10171b, #05080b)
+    }
+
+    #photo-fallback strong {
+      font: 15px Arial, sans-serif;
+      letter-spacing: .2em;
+      color: var(--gold-soft)
+    }
+
+    #photo-fallback span {
+      max-width: 620px;
+      font: 18px Tahoma, sans-serif;
+      line-height: 1.8;
+      color: rgba(241, 235, 224, .66)
+    }
+
+    #photo-frame.image-error #photo-fallback {
+      display: flex
+    }
+
+    #photo-frame.image-error #main-photo {
+      display: none
+    }
+
+    #photo-credit {
+      position: absolute;
+      bottom: 18px;
+      right: 22px;
+      direction: ltr;
+      color: rgba(255, 255, 255, .65);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .18em;
+      text-shadow: 0 2px 8px #000
+    }
+
+    #photo-caption {
+      position: absolute;
+      top: 868px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .67);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .25em;
+      opacity: 0
+    }
+
+    #phone-window {
+      position: absolute;
+      left: 1170px;
+      top: 470px;
+      width: 365px;
+      height: 245px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 182, 106, .68);
+      border-radius: 5px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .65), 0 0 26px rgba(229, 182, 106, .12);
+      opacity: 0;
+      transform: translateY(15px) scale(.96);
+      background: #0a0d10
+    }
+
+    #phone-window:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border: 7px solid rgba(5, 8, 11, .2);
+      pointer-events: none
+    }
+
+    #phone-crop {
+      position: absolute;
+      inset: 0;
+      background-position: 100% 53%;
+      background-repeat: no-repeat;
+      background-size: 200% 200%;
+      filter: contrast(1.04) saturate(.9)
+    }
+
+    #phone-window-label {
+      position: absolute;
+      left: 1170px;
+      top: 731px;
+      width: 365px;
+      text-align: center;
+      direction: ltr;
+      color: var(--gold-soft);
+      font: 9px Arial, sans-serif;
+      letter-spacing: .23em;
+      opacity: 0
+    }
+
+    #phone-name {
+      position: absolute;
+      left: 0;
+      top: 895px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: #f4ead8;
+      font: 500 28px Arial, sans-serif;
+      letter-spacing: .16em;
+      opacity: 0;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, .8)
+    }
+
+    #phone-disclaimer {
+      position: absolute;
+      left: 0;
+      top: 940px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(235, 224, 203, .48);
+      font: 9px Arial, sans-serif;
+      letter-spacing: .22em;
+      opacity: 0
+    }
+
+    /* The 2017 → September 2021 chronology */
+    #timeline-scene {
+      z-index: 23
+    }
+
+    #timeline-kicker {
+      position: absolute;
+      top: 126px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .69);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .45em
+    }
+
+    #timeline-title {
+      position: absolute;
+      top: 193px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: rtl;
+      color: rgba(239, 231, 216, .87);
+      font: 27px Tahoma, 'Segoe UI', sans-serif
+    }
+
+    #timeline-rail {
+      position: absolute;
+      left: 370px;
+      top: 548px;
+      width: 1180px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .34), transparent)
+    }
+
+    #timeline-progress {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #946b37, #f0cf91);
+      box-shadow: 0 0 17px rgba(229, 182, 106, .55)
+    }
+
+    #timeline-marker {
+      position: absolute;
+      top: 541px;
+      left: 370px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 22px rgba(229, 182, 106, .75);
+      transform: translateX(-50%)
+    }
+
+    .timeline-point {
+      position: absolute;
+      top: 540px;
+      width: 15px;
+      height: 15px;
+      border: 1px solid rgba(229, 182, 106, .7);
+      border-radius: 50%;
+      background: #080c0e
+    }
+
+    #point-2017 {
+      left: 370px
+    }
+
+    #point-2021 {
+      left: 1550px
+    }
+
+    .timeline-date {
+      position: absolute;
+      top: 350px;
+      width: 520px;
+      text-align: center;
+      direction: ltr;
+      opacity: 0
+    }
+
+    #date-2017 {
+      left: 110px
+    }
+
+    #date-2021 {
+      right: 110px
+    }
+
+    .timeline-year {
+      font: 300 142px/1 'Cormorant Garamond', Georgia, serif;
+      color: #f3eadb;
+      text-shadow: 0 0 45px rgba(229, 182, 106, .15)
+    }
+
+    #date-2017 .timeline-year {
+      color: var(--gold-soft)
+    }
+
+    .timeline-label {
+      margin-top: 24px;
+      color: rgba(239, 231, 216, .76);
+      font: 13px Arial, sans-serif;
+      letter-spacing: .22em
+    }
+
+    #four-years {
+      position: absolute;
+      left: 0;
+      top: 650px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: #ffe0a0;
+      font: 600 19px Arial, sans-serif;
+      letter-spacing: .32em;
+      text-shadow: 0 0 26px rgba(229, 182, 106, .26);
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    #timeline-bottom {
+      position: absolute;
+      top: 755px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: rtl;
+      color: rgba(236, 226, 208, .56);
+      font: 19px Tahoma, 'Segoe UI', sans-serif;
+      opacity: 0
+    }
+
+    #timeline-foot {
+      position: absolute;
+      top: 865px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(218, 201, 169, .4);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .31em;
+      opacity: 0
+    }
+
+    #caption {
+      position: absolute;
+      left: 190px;
+      bottom: 74px;
+      width: 1540px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      direction: rtl;
+      font: 25px/1.65 Tahoma, 'Segoe UI', sans-serif;
+      color: #f7f0e4;
+      text-shadow: 0 2px 16px #000, 0 0 32px #000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .18s, transform .18s;
+      z-index: 70;
+      pointer-events: none
+    }
+
+    body.cc #caption.show {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    #keyhint {
+      position: absolute;
+      left: 0;
+      bottom: 22px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 235, 224, .38);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .12em;
+      z-index: 72;
+      pointer-events: none
+    }
+
+    #keyhint b {
+      color: rgba(229, 182, 106, .9);
+      font-weight: 600
+    }
+
+    #final-mark {
+      position: absolute;
+      left: 0;
+      bottom: 49px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .74);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .34em;
+      opacity: 0;
+      z-index: 71;
+      text-shadow: 0 2px 16px #000
+    }
+
+    #loading {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 13px;
+      background: #05080b;
+      color: rgba(241, 215, 166, .78);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .17em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s
+    }
+
+    #loading.show {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    #loading:before {
+      content: '';
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(229, 182, 106, .25);
+      border-top-color: var(--gold-soft);
+      border-radius: 50%;
+      animation: spin 1.1s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    #grain,
+    #dust {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50
+    }
+
+    #grain {
+      opacity: .09;
+      image-rendering: pixelated
+    }
+
+    #dust {
+      opacity: .3
+    }
+
+    @media(max-width:900px) {
+      #caption {
+        left: 70px;
+        width: 1780px;
+        font-size: 22px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stage">
+    <div id="ambient"></div>
+
+    <section id="year-scene" class="section" aria-label="2018 to 2021 time transition and Manchester United return">
+      <div class="kicker">A JOURNEY THROUGH TIME · CHAPTER 10</div>
+      <div id="year-subtitle">وبعد 2018… نصل إلى فصل جديد في حكاية رونالدو</div>
+      <div id="year-window">
+        <div id="year-2018" class="year-value">2018</div>
+        <div id="year-2021" class="year-value">2021</div>
+      </div>
+      <div id="year-rail">
+        <div id="year-progress"></div>
+      </div>
+      <div id="year-points"><i class="year-point active" data-year="2018"></i><i class="year-point"
+          data-year="2021"></i></div>
+      <div id="year-sweep"></div>
+      <div id="return-panel">
+        <img id="return-crest"
+          src="https://contentfulproxy.stadion.io/unzgbvss5tuy/5GFoxbOTd249o0VhuZNczI/cde0cb3a7b895c6a99f2796433232819/TONAL_CREST_Black%C3%83___3x-png.png?f=center&amp;fit=pad&amp;fm=webp&amp;h=512&amp;w=512"
+          alt="Manchester United crest" onerror="this.onerror=null;this.src='assets/manutd-crest-fallback.svg'">
+        <div id="return-copy">
+          <div id="return-date">31 AUGUST 2021</div>
+          <div id="return-title">CRISTIANO RONALDO RETURNS</div>
+          <div id="return-note">TRANSFER COMPLETED · MANCHESTER UNITED</div>
+        </div>
+      </div>
+      <div id="year-foot">2018 — 2021 · THE RETURN TO OLD TRAFFORD</div>
+    </section>
+
+    <section id="score-scene" class="section" aria-label="Manchester United 4 Newcastle United 1, 11 September 2021">
+      <div id="score-aura"></div>
+      <div id="score-kicker">PREMIER LEAGUE · FULL-TIME RESULT</div>
+      <div id="match-date">11 SEPTEMBER 2021</div>
+      <div id="teams">
+        <div class="team">
+          <img id="score-manutd-crest"
+            src="https://contentfulproxy.stadion.io/unzgbvss5tuy/5GFoxbOTd249o0VhuZNczI/cde0cb3a7b895c6a99f2796433232819/TONAL_CREST_Black%C3%83___3x-png.png?f=center&amp;fit=pad&amp;fm=webp&amp;h=512&amp;w=512"
+            alt="Manchester United crest" onerror="this.onerror=null;this.src='assets/manutd-crest-fallback.svg'">
+          <div>
+            <div class="team-name">MANCHESTER UNITED</div>
+            <div class="team-sub">THE RED DEVILS</div>
+          </div>
+        </div>
+        <div id="scoreline"><span id="home-score" class="score-number">4</span><span id="score-dash">—</span><span
+            id="away-score" class="score-number">1</span></div>
+        <div class="team">
+          <div>
+            <div class="team-name">NEWCASTLE UNITED</div>
+            <div class="team-sub">THE MAGPIES</div>
+          </div>
+          <img id="score-newcastle-crest"
+            src="https://contentfulproxy.stadion.io/9ec6988xevcz/7lDcoPNG6RruLjlHdSZFQ3/b230063b7399e2ad5c0f09dad5faee76/NUFC_Crest_Colour.png?f=face&amp;fit=fill&amp;fm=webp&amp;h=1153&amp;w=1156"
+            alt="Newcastle United crest" onerror="this.onerror=null;this.src='assets/newcastle-crest-fallback.svg'">
+        </div>
+      </div>
+      <div id="venue">OLD TRAFFORD · MANCHESTER</div>
+      <div id="score-divider"></div>
+      <div id="ronaldo-brace">CRISTIANO RONALDO · TWO GOALS ON HIS UNITED RETURN</div>
+      <div id="goals-grid">
+        <div class="goal-card ronaldo">
+          <div class="minute">45+2′</div>
+          <div>
+            <div class="goal-name">CRISTIANO RONALDO</div><span class="club">MANCHESTER UNITED · 1–0</span>
+          </div>
+        </div>
+        <div class="goal-card ronaldo">
+          <div class="minute">62′</div>
+          <div>
+            <div class="goal-name">CRISTIANO RONALDO</div><span class="club">MANCHESTER UNITED · 2–1</span>
+          </div>
+        </div>
+        <div class="goal-card">
+          <div class="minute">80′</div>
+          <div>
+            <div class="goal-name">BRUNO FERNANDES</div><span class="club">MANCHESTER UNITED · 3–1</span>
+          </div>
+        </div>
+        <div class="goal-card">
+          <div class="minute">90+2′</div>
+          <div>
+            <div class="goal-name">JESSE LINGARD</div><span class="club">MANCHESTER UNITED · 4–1</span>
+          </div>
+        </div>
+        <div class="goal-card" style="grid-column:2">
+          <div class="minute">56′</div>
+          <div>
+            <div class="goal-name">JAVIER MANQUILLO</div><span class="club">NEWCASTLE UNITED · 1–1</span>
+          </div>
+        </div>
+      </div>
+      <div id="score-foot">11 SEP 2021 · OLD TRAFFORD · FINAL SCORE 4—1</div>
+    </section>
+
+    <section id="photo-scene" class="section"
+      aria-label="Original VnExpress and NewsBeezer photograph from 11 September 2021">
+      <div id="photo-backdrop"></div>
+      <div id="photo-wash"></div>
+      <div id="photo-heading">THE ORIGINAL HISTORICAL PHOTOGRAPH · 11 SEPTEMBER 2021</div>
+      <div id="photo-frame">
+        <img id="main-photo"
+          alt="Original NewsBeezer photograph, published by VnExpress, showing Cristiano Ronaldo holding a smartphone after getting off the Manchester United team bus"
+          referrerpolicy="no-referrer" decoding="async">
+        <div id="photo-fallback"><strong>ORIGINAL VNEXPRESS / NEWSBEEZER PHOTOGRAPH</strong><span>The exact source image
+            could not be loaded. Check your internet connection. No replacement photograph is used.</span></div>
+        <div id="photo-credit">PHOTO: NEWSBEEZER / VIA VNEXPRESS</div>
+      </div>
+      <div id="phone-window">
+        <div id="phone-crop"></div>
+      </div>
+      <div id="phone-window-label">DETAIL FROM THE SAME ORIGINAL PHOTOGRAPH</div>
+      <div id="photo-caption">A REPORTED PHONE IDENTIFICATION · NOT A BRAND ENDORSEMENT</div>
+      <div id="phone-name">HUAWEI MATE 10 PORSCHE DESIGN</div>
+      <div id="phone-disclaimer">MODEL IDENTIFICATION REPORTED BY VNEXPRESS · NO AMBASSADORSHIP OR ENDORSEMENT IMPLIED
+      </div>
+    </section>
+
+    <section id="timeline-scene" class="section"
+      aria-label="2017 phone release compared with the photograph on 11 September 2021">
+      <div id="timeline-kicker">THE FOUR-YEAR DIFFERENCE</div>
+      <div id="timeline-title">تاريخ إصدار الهاتف… وتاريخ ظهوره في الصورة</div>
+      <div id="date-2017" class="timeline-date">
+        <div class="timeline-year">2017</div>
+        <div class="timeline-label">PHONE RELEASED</div>
+      </div>
+      <div id="date-2021" class="timeline-date">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-label">RONALDO PHOTOGRAPHED USING THE PHONE</div>
+        <div class="timeline-label" style="margin-top:10px;color:var(--gold-soft)">11 SEPTEMBER 2021</div>
+      </div>
+      <div id="timeline-rail">
+        <div id="timeline-progress"></div>
+      </div>
+      <i id="point-2017" class="timeline-point"></i><i id="point-2021" class="timeline-point"></i>
+      <div id="timeline-marker"></div>
+      <div id="four-years">ABOUT FOUR YEARS LATER</div>
+      <div id="timeline-bottom">الهاتف صدر في 2017، وظهرت هذه الصورة مع رونالدو في 11 سبتمبر 2021</div>
+      <div id="timeline-foot">RELEASE YEAR ≠ PHOTOGRAPH DATE · HISTORICAL CONTEXT ONLY</div>
+    </section>
+
+    <div id="scene-light"></div>
+    <div id="vignette"></div>
+    <canvas id="grain" width="480" height="270"></canvas><canvas id="dust" width="960" height="540"></canvas>
+    <div id="caption"></div>
+    <div id="final-mark">2017 RELEASE · 11 SEP 2021 PHOTOGRAPH · HUAWEI MATE 10 PORSCHE DESIGN</div>
+    <!-- <div id="keyhint"><b>ENTER</b> PLAY &nbsp; · &nbsp; <b>R</b> RESET &nbsp; · &nbsp; <b>F</b> FULLSCREEN &nbsp; · &nbsp; <b>C</b> CAPTIONS &nbsp; · &nbsp; <b>M</b> MUTE</div> -->
+    <div id="loading">PREPARING ORIGINAL AUDIO &amp; HISTORICAL VISUALS</div>
+  </div>
+  <audio id="voice" src="./scene10.wav" preload="auto"></audio>
+  <script>
+    'use strict';
+    const $ = selector => document.querySelector(selector);
+    const stage = $('#stage'), audio = $('#voice'), caption = $('#caption');
+    const params = new URLSearchParams(location.search);
+    const PHOTO_URL = 'https://vcdn1-sohoa.vnecdn.net/2021/09/27/photo-1-1631369226401170984408-5061-3843-1632733464.jpg?dpr=1&fit=crop&h=0&q=100&s=jgOxqe1-y_Jl4WV8l0VABw&w=1020';
+    const DURATION_FALLBACK = 37.30;
+
+    /* Timeline boundaries follow the supplied 37.30-second WAV and its measured pauses.
+       Every scene state is evaluated from audio.currentTime; the narration is never altered. */
+    const CUES = {
+      yearStart: 0.00, yearFlipStart: 0.62, yearFlipEnd: 2.82, returnStart: 2.85,
+      returnDate: 3.35, yearEnd: 7.55,
+      scoreStart: 7.62, scoreReveal: 8.10, scoreBrace: 10.95, scoreEnd: 15.24,
+      photoStart: 14.95, photoFull: 15.90, phoneFocus: 16.20, phoneName: 17.10,
+      phoneFocusEnd: 20.25, photoEnd: 21.05,
+      timelineStart: 20.72, timelineDates: 21.20, fourYears: 25.55, timelineSettle: 30.72
+    };
+    const CAPTIONS = [
+      [0.22, 3.50, 'نروح لسنة 2021،'],
+      [3.50, 6.92, 'ومع رجوع رونالدو لمانشستر يونايتد.'],
+      [7.68, 10.70, 'يوم 11 سبتمبر، قبل مواجهة نيوكاسل،'],
+      [10.98, 14.60, 'اتصوّر وهو بيستخدم موبايل بعد ما نزل من أتوبيس الفريق.'],
+      [15.30, 20.10, 'التقرير الصحفي حدّد الجهاز على إنه Huawei Mate 10 Porsche Design.'],
+      [20.74, 25.20, 'واللافت هنا إن الموبايل كان نازل أصلًا سنة 2017؛'],
+      [25.66, 30.18, 'يعني الصورة اتصورت بعد إصدار الجهاز بحوالي أربع سنين.'],
+      [30.74, 36.98, 'ودي فرصة نفتكر دايمًا إن تاريخ إصدار الموبايل مش هو بالضرورة تاريخ ظهوره مع رونالدو.']
+    ];
+    let running = false, showCaptions = false, muted = params.get('muted') === '1', raf = 0, lastCaption = -1, beginQueued = false, playRequest = 0;
+    let photoLoaded = false, photoFailed = false;
+    const photo = $('#main-photo'), photoFrame = $('#photo-frame');
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const smooth = p => { p = clamp(p); return p * p * (3 - 2 * p) };
+    const easeOut = p => { p = clamp(p); return 1 - Math.pow(1 - p, 3) };
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const setOpacity = (el, value) => { el.style.opacity = String(clamp(value)) };
+    function fitStage() { const scale = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * scale) / 2}px,${(innerHeight - 1080 * scale) / 2}px) scale(${scale})` }
+    addEventListener('resize', fitStage); fitStage(); audio.volume = muted ? 0 : 1;
+    function preparePhoto() {
+      const backdrop = $('#photo-backdrop'), crop = $('#phone-crop');
+      backdrop.style.backgroundImage = `url("${PHOTO_URL}")`; crop.style.backgroundImage = `url("${PHOTO_URL}")`;
+      photo.onload = () => { photoLoaded = true; photoFailed = false; photoFrame.classList.remove('image-error') };
+      photo.onerror = () => { photoFailed = true; photoLoaded = false; photoFrame.classList.add('image-error') };
+      photo.referrerPolicy = 'no-referrer'; photo.decoding = 'async'; photo.src = PHOTO_URL;
+    }
+    preparePhoto();
+    audio.addEventListener('error', () => { $('#loading').textContent = 'SCENE 10 AUDIO COULD NOT BE LOADED'; $('#loading').classList.add('show') });
+
+    function renderYear(t) {
+      const visible = t >= CUES.yearStart && t < CUES.yearEnd;
+      const enter = smooth((t - CUES.yearStart) / .32), leave = 1 - smooth((t - (CUES.yearEnd - .22)) / .22);
+      setOpacity($('#year-scene'), visible ? enter * leave : 0);
+      const flip = smooth((t - CUES.yearFlipStart) / (CUES.yearFlipEnd - CUES.yearFlipStart));
+      const old = $('#year-2018'), next = $('#year-2021');
+      old.style.opacity = String(1 - flip); old.style.transform = `translate3d(0,${-52 * flip}px,0) scale(${1 - .035 * flip})`; old.style.filter = `blur(${8 * flip}px)`;
+      next.style.opacity = String(flip); next.style.transform = `translate3d(0,${42 * (1 - flip)}px,0) scale(${.965 + .035 * flip})`; next.style.filter = `blur(${8 * (1 - flip)}px)`;
+      const progress = smooth((t - CUES.yearStart) / (CUES.yearEnd - CUES.yearStart)); $('#year-progress').style.width = `${progress * 100}%`;
+      document.querySelectorAll('.year-point').forEach((p, i) => p.classList.toggle('active', i === (progress > .65 ? 1 : 0)));
+      const panel = smooth((t - CUES.returnStart) / .6) * (1 - smooth((t - (CUES.yearEnd - .58)) / .45));
+      setOpacity($('#return-panel'), panel); $('#return-panel').style.transform = `translateY(${lerp(18, 0, smooth((t - CUES.returnStart) / .6))}px)`;
+      const sweep = $('#year-sweep'), sp = clamp((t - CUES.yearFlipStart) / .35); sweep.style.opacity = String(.72 * Math.sin(Math.PI * sp)); sweep.style.left = `${lerp(390, 1530, sp)}px`;
+    }
+    function renderScore(t) {
+      const start = CUES.scoreStart, end = CUES.scoreEnd;
+      const p = smooth((t - start) / .65), out = 1 - smooth((t - (end - .38)) / .38), visible = t >= start && t < end;
+      setOpacity($('#score-scene'), visible ? p * out : 0);
+      const cards = document.querySelectorAll('.goal-card');
+      cards.forEach((card, i) => { const threshold = [8.65, 9.55, 11.45, 12.35, 13.45][i]; const q = smooth((t - threshold) / .32); card.style.opacity = String(q); card.style.transform = `translateY(${lerp(15, 0, q)}px)` });
+      const brace = smooth((t - CUES.scoreBrace) / .38); setOpacity($('#ronaldo-brace'), brace);
+      $('#scoreline').style.transform = `scale(${.96 + .04 * p})`;
+    }
+    function renderPhoto(t) {
+      const start = CUES.photoStart, end = CUES.photoEnd;
+      const reveal = smooth((t - start) / (CUES.photoFull - start)), present = t >= start && t < end;
+      const fade = present ? reveal * (1 - smooth((t - (end - .28)) / .28)) : 0;
+      setOpacity($('#photo-scene'), fade); setOpacity($('#photo-backdrop'), fade * .7);
+      photoFrame.style.opacity = String(fade); photoFrame.style.clipPath = `inset(0 ${100 * (1 - reveal)}% 0 0)`;
+      const motion = clamp((t - start) / 5.5); photo.style.transform = `scale(${1.015 + .025 * motion}) translate3d(${-5 * motion}px,${-2 * motion}px,0)`;
+      $('#photo-backdrop').style.transform = `scale(${1.1 + .04 * motion})`;
+      const meta = smooth((t - CUES.photoFull - .05) / .35); setOpacity($('#photo-caption'), meta * (1 - smooth((t - (end - .6)) / .4)));
+      const focusIn = smooth((t - CUES.phoneFocus) / .38), focusOut = smooth((t - CUES.phoneFocusEnd) / .4), focus = focusIn * (1 - focusOut);
+      setOpacity($('#phone-window'), focus); $('#phone-window').style.transform = `translateY(${lerp(15, 0, focusIn) + 10 * focusOut}px) scale(${.96 + .04 * focusIn})`;
+      setOpacity($('#phone-window-label'), focus); setOpacity($('#phone-name'), smooth((t - CUES.phoneName) / .5) * (1 - smooth((t - (end - .75)) / .5)));
+      setOpacity($('#phone-disclaimer'), smooth((t - CUES.phoneName + .12) / .5) * (1 - smooth((t - (end - .75)) / .5)));
+    }
+    function renderTimeline(t) {
+      const start = CUES.timelineStart, end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK;
+      const visible = t >= start; const enter = smooth((t - start) / .65), leave = 1 - smooth((t - (end - .12)) / .12);
+      setOpacity($('#timeline-scene'), visible ? enter * leave : 0);
+      const dates = smooth((t - CUES.timelineDates) / .5); setOpacity($('#date-2017'), dates); setOpacity($('#date-2021'), dates);
+      const p = smooth((t - CUES.timelineDates) / (end - CUES.timelineDates)); $('#timeline-progress').style.width = `${p * 100}%`;
+      $('#timeline-marker').style.left = `${lerp(370, 1550, p)}px`;
+      const four = smooth((t - CUES.fourYears) / .45); setOpacity($('#four-years'), four); $('#four-years').style.transform = `translateY(${lerp(10, 0, four)}px)`;
+      const settle = smooth((t - CUES.timelineSettle) / .55); setOpacity($('#timeline-bottom'), settle); setOpacity($('#timeline-foot'), settle);
+    }
+    function updateCaption(t) { let index = -1; for (let i = 0; i < CAPTIONS.length; i++) { const [a, b] = CAPTIONS[i]; if (t >= a && t < b) { index = i; break } } if (index !== lastCaption) { lastCaption = index; caption.classList.remove('show'); caption.textContent = ''; if (index >= 0) caption.textContent = CAPTIONS[index][2] } if (showCaptions && index >= 0) caption.classList.add('show'); else caption.classList.remove('show') }
+    function render(t) { renderYear(t); renderScore(t); renderPhoto(t); renderTimeline(t); updateCaption(t); const end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK; setOpacity($('#final-mark'), t >= end - .06 ? 1 : 0) }
+    function tick() { if (!running) return; render(audio.currentTime); raf = requestAnimationFrame(tick) }
+    async function begin() {
+      if (running || beginQueued) return; if (audio.ended) resetScene(); beginQueued = true; const requestId = ++playRequest; $('#loading').classList.add('show');
+      if (audio.readyState < 2) { await new Promise(resolve => { const done = () => { audio.removeEventListener('canplay', done); audio.removeEventListener('error', done); resolve() }; audio.addEventListener('canplay', done, { once: true }); audio.addEventListener('error', done, { once: true }); audio.load() }) }
+      if (requestId !== playRequest) return; beginQueued = false; $('#loading').classList.remove('show'); audio.currentTime = 0; lastCaption = -1; stage.classList.remove('scene-ended'); render(0); audio.volume = muted ? 0 : 1;
+      try { await audio.play() } catch (error) { console.error('Could not play scene10.wav', error) }
+    }
+    audio.addEventListener('playing', () => { if (!running) { running = true; tick() } });
+    audio.addEventListener('pause', () => { if (running) { running = false; cancelAnimationFrame(raf); render(audio.currentTime) } });
+    audio.addEventListener('ended', () => { running = false; cancelAnimationFrame(raf); const end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK; render(end); stage.classList.add('scene-ended'); if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '10' }, '*') });
+    function resetScene() { running = false; beginQueued = false; playRequest++; cancelAnimationFrame(raf); audio.pause(); try { audio.currentTime = 0 } catch { } lastCaption = -1; showCaptions = false; document.body.classList.remove('cc'); stage.classList.remove('scene-ended'); render(0); caption.textContent = ''; caption.classList.remove('show'); audio.volume = muted ? 0 : 1 }
+    addEventListener('keydown', event => {
+      if (event.code === 'Enter' || event.code === 'NumpadEnter') { event.preventDefault(); if (!event.repeat) begin() }
+      else if (event.code === 'KeyR') { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_FULL_RESET' }, '*'); else resetScene() }
+      else if (event.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) }
+      else if (event.code === 'KeyC') { showCaptions = !showCaptions; document.body.classList.toggle('cc', showCaptions); if (showCaptions && running) updateCaption(audio.currentTime) }
+      else if (event.code === 'KeyM') { muted = !muted; audio.volume = muted ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*') }
+    });
+    addEventListener('message', event => { const data = event.data || {}; if (data.type === 'CR7_FULL_RESET') resetScene(); else if (data.type === 'CR7_MUTE') { muted = !!data.muted; audio.volume = muted ? 0 : 1 } });
+    const grain = $('#grain'), gx = grain.getContext('2d'), dust = $('#dust'), dx = dust.getContext('2d');
+    const particles = Array.from({ length: 72 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .45 + Math.random() * 1.6, vx: (Math.random() - .38) * .18, vy: -.025 - Math.random() * .17, a: .06 + Math.random() * .22 }));
+    let lastGrain = 0; (function atmosphere(now) { if (now - lastGrain > 84) { lastGrain = now; const image = gx.createImageData(480, 270), data = image.data; for (let i = 0; i < data.length; i += 4) { const v = Math.random() * 255; data[i] = data[i + 1] = data[i + 2] = v; data[i + 3] = 255 } gx.putImageData(image, 0, 0) } dx.clearRect(0, 0, 960, 540); particles.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -6) { p.y = 546; p.x = Math.random() * 960 } if (p.x > 966) p.x = -6; const glow = dx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3); glow.addColorStop(0, `rgba(255,226,180,${p.a})`); glow.addColorStop(1, 'rgba(255,226,180,0)'); dx.fillStyle = glow; dx.beginPath(); dx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); dx.fill() }); requestAnimationFrame(atmosphere) })(0);
+    resetScene(); if (params.get('autoplay') === '1') begin();
+  </script>
+</body>
+
+</html>

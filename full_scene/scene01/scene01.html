@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>CR7 — Full Scene · Scene 01</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=block">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;cursor:none!important}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000;
+ font-family:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;color:#f1ebe0}
+.abs{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#bgw{opacity:0;transform-origin:50% 50%}
+#bgw img{position:absolute;left:-200px;top:-120px;width:2320px;height:1320px;object-fit:cover;filter:blur(50px) brightness(.38) saturate(1.25)}
+#cam{transform-origin:0 0;opacity:0;will-change:transform,filter}
+#photo{position:absolute;left:528px;top:0;width:864px;height:1080px;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)}
+#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#dof{opacity:0;filter:blur(7px) brightness(.62);
+ -webkit-mask-image:radial-gradient(ellipse 175px 135px at 48.3% 94%,transparent 0 55%,#000 100%);mask-image:radial-gradient(ellipse 175px 135px at 48.3% 94%,transparent 0 55%,#000 100%)}
+#tint{background:linear-gradient(180deg,#2b3a4a,#5a5348);mix-blend-mode:color;opacity:0}
+#leak{mix-blend-mode:screen;opacity:0;transition:opacity 3s;background:
+ radial-gradient(ellipse 900px 600px at 88% 8%,rgba(255,168,84,.30),transparent 70%),
+ radial-gradient(ellipse 800px 700px at 4% 100%,rgba(70,150,170,.22),transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-50px,30px) scale(1.08)}}
+#vig{background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 45%,rgba(0,0,0,.85) 100%);opacity:0;transition:opacity 4s}
+#spot{background:radial-gradient(ellipse 600px 430px at 960px 470px,transparent 0 50%,rgba(0,0,0,.82) 100%);opacity:0;transition:opacity 4s ease}
+#glow{background:radial-gradient(circle 420px at 960px 470px,rgba(255,214,150,.10),transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity 4s}
+#bot{background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.94) 88%);opacity:0;transition:opacity 3s}
+#sweep{overflow:hidden}
+#sweep i{position:absolute;top:-200px;left:-700px;width:420px;height:1500px;transform:rotate(18deg);
+ background:linear-gradient(90deg,transparent,rgba(255,236,205,.16),transparent);mix-blend-mode:screen;opacity:0}
+#sweep i.go{animation:sw 4.2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes sw{0%{transform:translateX(0) rotate(18deg);opacity:0}15%{opacity:1}100%{transform:translateX(3200px) rotate(18deg);opacity:0}}
+#brk{opacity:0;transition:opacity 1.6s,transform 2.2s cubic-bezier(.2,.7,.2,1);transform:scale(1.28)}
+#brk b{position:absolute;width:56px;height:56px;border:0 solid rgba(236,200,140,.75)}
+#brk b:nth-child(1){left:680px;top:270px;border-width:2px 0 0 2px}
+#brk b:nth-child(2){left:1184px;top:270px;border-width:2px 2px 0 0}
+#brk b:nth-child(3){left:680px;top:620px;border-width:0 0 2px 2px}
+#brk b:nth-child(4){left:1184px;top:620px;border-width:0 2px 2px 0}
+#brk{transform-origin:960px 470px}
+.t{position:absolute;opacity:0;transition:opacity 1.6s ease}
+#tag{left:0;width:1920px;top:850px;text-align:center}
+#tag .ar{font-family:Tahoma,'Segoe UI',sans-serif;font-size:34px;color:#efe3cc;letter-spacing:.02em}
+#tag .en{font-weight:300;font-size:24px;letter-spacing:.32em;color:#b9ab92;margin-top:10px}
+#date{left:150px;top:250px;width:760px}
+#date .big{font-weight:300;font-size:330px;line-height:.8;letter-spacing:-.02em}
+#date .mon{font-weight:500;font-size:52px;letter-spacing:.34em;margin-top:44px;white-space:nowrap}
+#date .mon em{font-style:normal;color:#e5b66a}
+#date .ln{height:2px;width:0;background:linear-gradient(90deg,#e5b66a,rgba(229,182,106,0));margin-top:46px;transition:width 2.2s cubic-bezier(.3,.7,.2,1)}
+#date .sub{font-family:Tahoma,'Segoe UI',sans-serif;direction:ltr;text-align:left;font-size:28px;color:#a9a396;margin-top:30px;opacity:0;transition:opacity 1.6s}
+#date .ch{display:inline-block;opacity:0;filter:blur(18px);transform:translateY(34px);transition:opacity 1.5s ease,filter 1.5s ease,transform 1.7s cubic-bezier(.2,.7,.2,1)}
+#date.on .ch{opacity:1;filter:blur(0);transform:none}
+#date.on .ln{width:560px}
+#date.on .sub{opacity:1}
+#yr{left:120px;top:210px;font-weight:300;font-size:250px;line-height:1;opacity:0;font-variant-numeric:tabular-nums;transition:opacity 1.2s}
+#tlw{left:0;top:830px;width:1920px;height:180px;opacity:0;transition:opacity 1.5s;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+#tl{position:absolute;left:960px;top:40px;width:3600px;height:100px;will-change:transform}
+#tl .min{position:absolute;left:0;top:0;width:3600px;height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 12.5px)}
+#tl .mj{position:absolute;top:0;width:1px;height:46px;background:rgba(236,200,140,.85)}
+#tl .mj span{position:absolute;top:58px;left:-40px;width:80px;text-align:center;font-size:28px;letter-spacing:.1em;color:#cfc4ae}
+#head{position:absolute;left:959px;top:20px;width:2px;height:80px;background:#e5b66a;box-shadow:0 0 18px #e5b66a}
+#lbl{left:0;width:1920px;top:1000px;text-align:center;font-family:Tahoma,'Segoe UI',sans-serif;font-size:30px;color:#cfc4ae;direction:rtl}
+#gl i{position:absolute;left:0;width:1920px;background:rgba(255,255,255,.07);mix-blend-mode:screen;opacity:0}
+#scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px);opacity:0}
+#cap{left:160px;width:1600px;top:930px;text-align:center;direction:rtl;font-family:Tahoma,'Segoe UI',sans-serif;font-size:40px;line-height:1.6;text-shadow:0 2px 14px #000,0 0 3px #000;opacity:0;transition:opacity .8s}
+body.cc #cap.show{opacity:1}
+canvas.fx{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#grain{mix-blend-mode:overlay;opacity:.16}
+#dust{mix-blend-mode:screen;opacity:.8}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="bgw" class="abs"><img src="assets/1.jpg" alt=""></div>
+ <div id="cam" class="abs"><div id="photo"><img id="ph" src="assets/1.jpg" alt=""><img id="dof" src="assets/1.jpg" alt=""></div></div>
+ <div id="tint" class="abs"></div>
+ <div id="leak" class="abs"></div>
+ <div id="sweep" class="abs"><i></i></div>
+ <div id="vig" class="abs"></div>
+ <div id="spot" class="abs"></div>
+ <div id="glow" class="abs"></div>
+ <div id="bot" class="abs"></div>
+ <div id="brk" class="abs"><b></b><b></b><b></b><b></b></div>
+ <div id="tag" class="t"><div class="ar">ترجيح صحفي — الموديل غير مؤكد</div><div class="en">PRESS SPECULATION · MODEL UNCONFIRMED</div></div>
+ <div id="date" class="t"><div class="big" id="d1"></div><div class="mon" id="d2"></div><div class="ln"></div><div class="sub">تاريخ نشر الصورة</div></div>
+ <div id="yr" class="t">2026</div>
+ <div id="tlw" class="abs"><div id="tl"><div class="min"></div></div><div id="head"></div></div>
+ <div id="lbl" class="t">أكثر من 23 سنة إلى الوراء</div>
+ <div id="gl" class="abs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div id="scan" class="abs"></div>
+ <canvas id="dust" class="fx" width="960" height="540"></canvas>
+ <canvas id="grain" class="fx" width="480" height="270"></canvas>
+ <div id="cap" class="t"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s), st=$('#stage');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);
+ st.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+
+/* camera: put photo point (fx,fy) at screen (sx,sy) with scale s */
+const cam=(fx,fy,sx,sy,s)=>{const wx=528+864*fx,wy=1080*fy;return `translate(${sx-s*wx}px,${sy-s*wy}px) scale(${s})`};
+const EASE='cubic-bezier(.45,0,.12,1)';
+const camEl=$('#cam'),bgw=$('#bgw'),ph=$('#photo');
+function mv(el,tr,d,ease=EASE,extra=''){el.style.transition=`transform ${d}s ${ease}${extra}`;el.style.transform=tr}
+
+/* letters */
+function letters(el,txt,delay,step){el.innerHTML='';[...txt].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c===' '?'\u00a0':c;s.style.transitionDelay=(delay+i*step)+'s';el.appendChild(s)})}
+/* timeline ticks */
+const tl=$('#tl');for(let y=2003;y<=2026;y++){const m=document.createElement('div');m.className='mj';m.style.left=(y-2003)*150+'px';m.innerHTML=`<span>${y}</span>`;tl.appendChild(m)}
+
+/* audio (press M to mute) */
+let AC=null,mute=new URLSearchParams(location.search).get('muted')==='1';
+const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function tone(f0,f1,d,g,at=0,type='sine',att=.05){if(mute)return;const c=ac(),t=c.currentTime+at,o=c.createOscillator(),v=c.createGain();
+ o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+att);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,g,f0,f1,at=0,swell=.5){if(mute)return;const c=ac(),t=c.currentTime+at,n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);
+ for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;
+ const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);
+ const v=c.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+d*swell);v.gain.linearRampToValueAtTime(0,t+d);s.connect(f).connect(v).connect(c.destination);s.start(t)}
+const beat_sfx=[
+ ()=>{tone(46,58,7,.16,0,'sine',2.5);noise(5,.03,300,900,.5,.7)},
+ ()=>{tone(58,70,5.5,.14,0,'sine',2);noise(4,.04,200,1400,0,.8)},
+ ()=>{[.5,.85,2.2,2.55].forEach(a=>tone(62,38,.5,.55,a,'sine',.01));tone(90,100,6,.05,0,'sine',2)},
+ ()=>{tone(44,26,2.6,.7,.9,'sine',.02);tone(1320,1320,3,.03,.9,'sine',.4)},
+ ()=>{noise(7,.16,5000,250,.5,.85);tone(1500,180,7,.04,.5,'sawtooth',2);tone(34,28,2,.4,7.4,'sine',.02)}
+];
+
+/* captions: original voiceover, split per beat (press C) */
+const CAP=['بصوا للصورة دي…',
+ 'كريستيانو رونالدو ماسك موبايل في صورة نشرها على حسابه الموثّق على فيسبوك…',
+ 'في تغطيات رجّحت إن الموبايل يكون iPhone 15 Pro بسبب شكل الكاميرات اللي ورا، بس خلّينا واضحين: ده ترجيح من شكل الجهاز، مش تأكيد من رونالدو نفسه.',
+ '…يوم 15 أكتوبر 2026، وكتب عليها: «Back at it».',
+ 'واللقطة دي هتكون بداية رحلتنا… رحلة هنرجع فيها أكتر من 23 سنة لورا. يلا بينا نرجع بالزمن!'];
+function cap(i){const c=$('#cap');c.classList.remove('show');setTimeout(()=>{c.textContent=CAP[i];c.classList.add('show')},500)}
+
+/* state */
+let beat=0,busy=false,RUN=0,T=[];
+const later=(f,ms)=>{const r=RUN;T.push(setTimeout(()=>{if(r===RUN)f()},ms))};
+function reset(){RUN++;T.forEach(clearTimeout);T=[];beat=0;busy=false;
+ for(const e of [camEl,bgw,ph,$('#dof'),$('#brk')]){e.style.transition='none'}
+ camEl.style.transform=cam(.5,.5,960,540,1.16);camEl.style.opacity=0;camEl.style.filter='blur(14px)';
+ bgw.style.transform='scale(1.3)';bgw.style.opacity=0;
+ ph.style.filter='none';ph.style.opacity=1;$('#dof').style.opacity=0;
+ ['#leak','#vig','#spot','#glow','#bot','#brk','#tag','#date','#yr','#tlw','#lbl','#scan','#tint','#cap'].forEach(s=>{const e=$(s);e.style.transition='none';e.style.opacity=0});
+ $('#date').classList.remove('on');$('#cap').classList.remove('show');
+ $('#brk').style.transform='scale(1.28)';$('#yr').style.textShadow='none';
+ document.querySelectorAll('#gl i').forEach(i=>i.style.opacity=0);
+ $('#sweep i').classList.remove('go');
+ void st.offsetWidth;
+ document.querySelectorAll('#leak,#vig,#spot,#glow,#bot,#brk,#tag,#date,#yr,#tlw,#lbl,#cap,#dof').forEach(e=>e.style.transition='');
+}
+const op=(s,v,d)=>{const e=$(s);if(d!=null)e.style.transition=`opacity ${d}s ease`;e.style.opacity=v};
+const sweep=()=>{const i=$('#sweep i');i.classList.remove('go');void i.offsetWidth;i.classList.add('go')};
+
+const B=[
+/* 1 — cinematic opening */
+()=>{camEl.style.transition='transform 7.5s cubic-bezier(.2,.55,.2,1),opacity 3.2s ease,filter 3.8s ease';
+ camEl.style.transform=cam(.5,.5,960,540,1.03);camEl.style.opacity=1;camEl.style.filter='blur(0)';
+ bgw.style.transition='transform 8s ease,opacity 3.5s ease';bgw.style.transform='scale(1.12)';bgw.style.opacity=1;
+ op('#leak',1,3.5);op('#vig',.75,4);later(sweep,1800);return 7500},
+/* 2 — reveal Ronaldo: push in on the face */
+()=>{mv(camEl,cam(.561,.27,1060,430,2.45),6);mv(bgw,'scale(1.45)',6);
+ op('#vig',.95,5);op('#leak',.7,4);return 6000},
+/* 3 — the phone close-up */
+()=>{mv(camEl,cam(.483,.94,960,470,3.6),7,'cubic-bezier(.55,0,.1,1)');mv(bgw,'scale(1.7)',7,'cubic-bezier(.55,0,.1,1)');
+ later(()=>{$('#dof').style.transition='opacity 3.2s ease';$('#dof').style.opacity=1;op('#spot',1,3.5);op('#glow',1,3.5);op('#bot',1,3);op('#vig',.5,3)},2200);
+ later(()=>{const b=$('#brk');b.style.opacity=1;b.style.transform='scale(1)'},4600);
+ later(()=>op('#tag',1,1.8),5600);return 7500},
+/* 4 — date reveal */
+()=>{op('#brk',0,1.2);op('#tag',0,1);op('#spot',0,3);op('#glow',0,2.5);op('#bot',0,2);
+ later(()=>{$('#dof').style.transition='opacity 2s';$('#dof').style.opacity=0},400);
+ mv(camEl,cam(.5,.55,1350,560,1.3),6.5,'cubic-bezier(.4,0,.1,1)');mv(bgw,'scale(1.15)',6.5);op('#vig',.85,4);
+ letters($('#d1'),'15',1.6,.22);letters($('#d2'),'OCTOBER 2026',2.2,.07);
+ $('#date').style.opacity=1;later(()=>{$('#date').classList.add('on');sweep()},1000);return 7000},
+/* 5 — journey begins: pull wide, rewind 2026 → 2003 */
+()=>{const R=RUN;op('#date',0,1.2);op('#vig',.9,2);
+ mv(camEl,cam(.5,.5,960,380,.62),2.6,'cubic-bezier(.5,0,.15,1)');mv(bgw,'scale(1.05)',2.6);
+ op('#yr',1,1.2);op('#tlw',1,1.5);$('#yr').textContent='2026';
+ const D=7400,t0=performance.now()+1300,gl=[...document.querySelectorAll('#gl i')];let done=false;
+ (function f(now){if(R!==RUN)return;let t=(now-t0)/D;if(t<0)return requestAnimationFrame(f);t=Math.min(1,t);
+  const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,sp=(t<.5?12*t*t:3*Math.pow(-2*t+2,2))/3,cur=2026-23*e;
+  tl.style.transform=`translateX(${-(cur-2003)*150}px)`;$('#yr').textContent=Math.round(cur);
+  $('#yr').style.textShadow=`${-9*sp}px 0 rgba(255,70,70,.65),${9*sp}px 0 rgba(70,220,255,.65)`;
+  ph.style.filter=`grayscale(${e}) sepia(${.45*e}) brightness(${1-.3*e}) blur(${(e*1.8+sp*1.5).toFixed(2)}px)`;ph.style.opacity=1-.5*e;
+  $('#tint').style.opacity=.55*e;$('#scan').style.opacity=.15+.3*sp;
+  gl.forEach(i=>{if(sp>.12&&Math.random()<.6){i.style.top=Math.random()*1080+'px';i.style.height=(4+Math.random()*50*sp)+'px';i.style.transform=`translateX(${(Math.random()-.5)*160*sp}px)`;i.style.opacity=Math.random()*sp}else i.style.opacity=0});
+  if(t<1)requestAnimationFrame(f);else if(!done){done=true;gl.forEach(i=>i.style.opacity=0);$('#yr').style.textShadow='none';op('#lbl',1,2)}
+ })(performance.now());
+ return 1300+D+1500}
+];
+
+/* voice-over sync: scene01.wav's currentTime is the master clock.
+   START[n] = second in the wav where voice-over part n begins -> stage B[n] fires then. */
+const VO=new Audio('scene01.wav');VO.preload='auto';
+const START=[0,2.28,10.22,29.48,36.34];
+let playing=false,looping=false,nextB=0,raf=0;
+function fire(n){beat=n+1;B[n]();cap(n);if(!mute)beat_sfx[n]()}
+function tick(){
+ if(!playing){looping=false;return}
+ const t=VO.currentTime;
+ while(nextB<B.length&&t>=START[nextB])fire(nextB++);   /* catches up in order if a frame was skipped */
+ if(nextB<B.length)raf=requestAnimationFrame(tick);else looping=false}
+/* begin the animation clock only once the audio is really playing, so both start together */
+VO.addEventListener('playing',()=>{if(playing&&!looping){looping=true;tick()}});
+VO.addEventListener('ended',()=>{playing=false;looping=false;cancelAnimationFrame(raf);if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'01'},'*')});
+function startVO(){
+ if(playing)return;
+ playing=true;nextB=0;
+ try{ac().resume()}catch(e){}
+ VO.currentTime=0;
+ VO.play().catch(err=>{playing=false;console.error('scene01.wav could not play:',err)})}
+function resetAll(){
+ playing=false;looping=false;cancelAnimationFrame(raf);nextB=0;
+ VO.pause();VO.currentTime=0;
+ reset();
+ setTimeout(()=>$('#cap').classList.remove('show'),600)}  /* clears a caption still pending from cap() */
+
+addEventListener('keydown',e=>{
+ if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat)startVO()}
+ else if(e.code==='KeyR'){if(window.parent!==window)window.parent.postMessage({type:'CR7_FULL_RESET'},'*');else resetAll()}
+ else if(e.code==='KeyF'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+ else if(e.code==='KeyM'){mute=!mute;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*')}
+ else if(e.code==='KeyC'){document.body.classList.toggle('cc')}
+});
+
+/* atmosphere: film grain + floating dust */
+const gc=$('#grain'),gx=gc.getContext('2d'),dc=$('#dust'),dx=dc.getContext('2d');
+const P=[...Array(55)].map(()=>({x:Math.random()*960,y:Math.random()*540,r:.6+Math.random()*1.8,vx:(Math.random()-.3)*.25,vy:-.05-Math.random()*.25,a:.15+Math.random()*.5}));
+let lg=0;(function loop(now){
+ if(now-lg>70){lg=now;const im=gx.createImageData(480,270),d=im.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(im,0,0)}
+ dx.clearRect(0,0,960,540);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=545;p.x=Math.random()*960}if(p.x>965)p.x=-5;
+  const g=dx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);g.addColorStop(0,`rgba(255,226,180,${p.a})`);g.addColorStop(1,'rgba(255,226,180,0)');dx.fillStyle=g;dx.beginPath();dx.arc(p.x,p.y,p.r*3,0,6.3);dx.fill()});
+ requestAnimationFrame(loop)})(0);
+reset();
+</script>
+</body>
+</html>

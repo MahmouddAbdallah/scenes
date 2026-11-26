@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <title>CR7 — Full Cinematic Documentary</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+    #player{position:fixed;inset:0;background:#000;display:grid;place-items:center}
+    #scene-frame{display:block;width:100vw;height:100vh;border:0;background:#000}
+    #transition{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 48%,rgba(220,172,105,.13),transparent 42%),linear-gradient(180deg,#020304,#08090a 55%,#020304);transition:opacity 1.05s ease}
+    #transition:before{content:"";position:absolute;left:50%;top:50%;width:min(34vw,560px);height:1px;transform:translate(-50%,-50%) scaleX(.2);background:linear-gradient(90deg,transparent,#e5b66a,transparent);box-shadow:0 0 22px rgba(229,182,106,.55);transition:transform 1.15s cubic-bezier(.2,.7,.2,1)}
+    #transition.active{opacity:1}#transition.active:before{transform:translate(-50%,-50%) scaleX(1)}
+  </style>
+</head>
+<body>
+  <div id="player"><iframe id="scene-frame" src="scene01/scene01.html?muted=0" allow="autoplay; fullscreen" allowfullscreen title="CR7 cinematic documentary"></iframe></div>
+  <div id="transition" aria-hidden="true"></div>
+  <script>
+    'use strict';
+    const frame=document.getElementById('scene-frame');
+    const transition=document.getElementById('transition');
+    let activeScene='01',muted=false,transitioning=false;
+
+    function swapTo(scene,delay=820){
+      if(transitioning)return;
+      transitioning=true;
+      transition.classList.add('active');
+      setTimeout(()=>{
+        activeScene=scene;
+        const base={
+          '01':'scene01/scene01.html',
+          '02':'scene02/scene02.html?autoplay=1',
+          '03':'scene03/scene03.html?autoplay=1',
+          '04':'scene04/scene04.html?autoplay=1',
+          '05':'scene05/scene05.html?autoplay=1',
+          '06':'scene06/scene06.html?autoplay=1',
+          '07':'scene07/scene07.html?autoplay=1',
+          '08':'scene08/scene08.html?autoplay=1',
+          '09':'scene09/scene09.html?autoplay=1',
+          '10':'scene10/scene10.html?autoplay=1',
+          '11':'scene11/scene11.html?autoplay=1',
+          '12':'scene12/scene12.html?autoplay=1',
+          '13':'scene13/scene13.html?autoplay=1'
+        }[scene];
+        const join=base.includes('?')?'&':'?';
+        frame.src=`${base}${join}muted=${muted?'1':'0'}`;
+        setTimeout(()=>{transition.classList.remove('active');transitioning=false},1050);
+      },delay);
+    }
+    function resetFullScene(){
+      transitioning=true;
+      transition.classList.add('active');
+      setTimeout(()=>{
+        activeScene='01';
+        frame.src=`scene01/scene01.html?muted=${muted?'1':'0'}`;
+        setTimeout(()=>{transition.classList.remove('active');transitioning=false},850);
+      },500);
+    }
+    window.addEventListener('message',event=>{
+      if(event.source!==frame.contentWindow)return;
+      const data=event.data||{};
+      if(data.type==='CR7_SCENE_ENDED'&&data.scene==='01'&&activeScene==='01')swapTo('02');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='02'&&activeScene==='02')swapTo('03');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='03'&&activeScene==='03')swapTo('04');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='04'&&activeScene==='04')swapTo('05');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='05'&&activeScene==='05')swapTo('06');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='06'&&activeScene==='06')swapTo('07');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='07'&&activeScene==='07')swapTo('08');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='08'&&activeScene==='08')swapTo('09');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='09'&&activeScene==='09')swapTo('10');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='10'&&activeScene==='10')swapTo('11');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='11'&&activeScene==='11')swapTo('12');
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='12'&&activeScene==='12')swapTo('13');
+      else if(data.type==='CR7_FULL_RESET')resetFullScene();
+      else if(data.type==='CR7_MUTE')muted=!!data.muted;
+      /* Scene 13 is the documentary endpoint; keep its final frame on screen. */
+      else if(data.type==='CR7_SCENE_ENDED'&&data.scene==='13')activeScene='13';
+    });
+  </script>
+</body>
+</html>

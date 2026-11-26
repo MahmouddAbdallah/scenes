@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#05080b">
+  <title>CR7 — Scene 07 | Portugal · Euro 2016</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #e5b66a;
+      --gold-soft: #f1d7a6;
+      --ivory: #f1ebe0;
+      --muted: #b9ab92;
+      --ink: #05080b;
+      --sea: #10232c;
+      --line: rgba(229, 182, 106, .26);
+      --portugal-green: #0d5d3a;
+      --portugal-red: #a91d31;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      cursor: none !important
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', 'Didot', 'Bodoni 72', Georgia, serif;
+      color: var(--ivory)
+    }
+
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background:
+        radial-gradient(ellipse at 74% 36%, #1a292e 0, #0b1115 48%, #030507 100%)
+    }
+
+    .abs {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none
+    }
+
+    #ambient {
+      position: absolute;
+      inset: -120px;
+      opacity: .72;
+      overflow: hidden;
+      filter: blur(78px) brightness(.19) saturate(.72)
+    }
+
+    #ambient img {
+      width: 2160px;
+      height: 1440px;
+      object-fit: cover;
+      transform: scale(1.14)
+    }
+
+    #scene-light {
+      opacity: .76;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(ellipse 760px 570px at 74% 40%, rgba(224, 170, 99, .11), transparent 72%),
+        radial-gradient(ellipse 750px 500px at 10% 100%, rgba(69, 130, 142, .09), transparent 70%)
+    }
+
+    #vignette {
+      opacity: .97;
+      background: radial-gradient(ellipse at 50% 45%, transparent 18%, rgba(0, 0, 0, .25) 65%, rgba(0, 0, 0, .9) 100%)
+    }
+
+    #grain,
+    #dust {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50
+    }
+
+    #grain {
+      opacity: .11;
+      image-rendering: pixelated
+    }
+
+    #dust {
+      opacity: .42
+    }
+
+    #sweep {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(229, 182, 106, .18) 20%, rgba(241, 215, 166, .65) 48%, rgba(229, 182, 106, .18) 76%, transparent 100%);
+      filter: blur(1px);
+      box-shadow: 0 0 45px rgba(229, 182, 106, .28)
+    }
+
+    #sweep.go {
+      opacity: .85;
+      animation: sweep 1.35s cubic-bezier(.2, .6, .2, 1) forwards
+    }
+
+    @keyframes sweep {
+      0% {
+        transform: translateX(-20px)
+      }
+
+      100% {
+        transform: translateX(1940px);
+        opacity: 0
+      }
+    }
+
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(14px) scale(.99);
+      transition: opacity .42s ease, filter .46s ease, transform .50s cubic-bezier(.2, .7, .2, 1);
+      pointer-events: none
+    }
+
+    .scene-layer.active {
+      opacity: 1;
+      filter: blur(0);
+      transform: none
+    }
+
+    /* Scene 07 uses the same stage-state architecture as Scene 06. */
+    #stage.timeline-active #timeline-scene,
+    #stage.portugal-active #portugal-scene,
+    #stage.photo-active #photo-scene,
+    #stage.trophy-active #trophy-scene {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+
+    /* 2014 → 2016 */
+    #timeline-scene {
+      opacity: 0;
+      filter: blur(9px);
+      transform: translateY(16px)
+    }
+
+    #timeline-kicker {
+      position: absolute;
+      top: 184px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: .46em;
+      font-weight: 500
+    }
+
+    #timeline-intro {
+      position: absolute;
+      top: 238px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: rtl;
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      font-size: 28px;
+      color: #d8cbb4
+    }
+
+    #year-number {
+      position: absolute;
+      top: 304px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 248px;
+      line-height: 1;
+      font-weight: 300;
+      letter-spacing: -.05em;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 8px 60px rgba(229, 182, 106, .14);
+      transition: color .24s ease, text-shadow .24s ease
+    }
+
+    #year-number.tick {
+      animation: yearTick .32s ease both
+    }
+
+    #year-number.final {
+      color: var(--gold-soft);
+      text-shadow: 0 0 30px rgba(229, 182, 106, .38), 0 0 105px rgba(229, 182, 106, .19)
+    }
+
+    @keyframes yearTick {
+      0% {
+        opacity: .15;
+        filter: blur(11px);
+        transform: translateY(-11px) scale(.985)
+      }
+
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: none
+      }
+    }
+
+    #timeline-rail {
+      position: absolute;
+      left: 390px;
+      top: 704px;
+      width: 1140px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(229, 182, 106, .08), rgba(229, 182, 106, .34), rgba(229, 182, 106, .08))
+    }
+
+    #timeline-progress {
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, #946d3b, #f0cf91);
+      box-shadow: 0 0 17px rgba(229, 182, 106, .5)
+    }
+
+    #timeline-progress:after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: -4px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 19px rgba(229, 182, 106, .7)
+    }
+
+    #year-points {
+      position: absolute;
+      left: 390px;
+      top: 689px;
+      width: 1140px;
+      display: flex;
+      justify-content: space-between;
+      direction: ltr
+    }
+
+    .year-point {
+      width: 13px;
+      height: 13px;
+      border: 1px solid rgba(229, 182, 106, .58);
+      border-radius: 50%;
+      background: #080c0e;
+      position: relative;
+      transition: background .24s ease, box-shadow .24s ease, transform .24s ease
+    }
+
+    .year-point:after {
+      content: attr(data-year);
+      position: absolute;
+      left: 50%;
+      top: 25px;
+      transform: translateX(-50%);
+      font-size: 19px;
+      letter-spacing: .05em;
+      color: rgba(218, 201, 169, .56);
+      white-space: nowrap
+    }
+
+    .year-point.done {
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(229, 182, 106, .5)
+    }
+
+    .year-point.current {
+      transform: scale(1.55);
+      background: var(--gold-soft);
+      box-shadow: 0 0 23px rgba(229, 182, 106, .8)
+    }
+
+    #timeline-foot {
+      position: absolute;
+      top: 780px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(229, 182, 106, .62);
+      font-size: 13px;
+      letter-spacing: .35em
+    }
+
+    /* Portugal reveal */
+    #portugal-scene {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(16px) scale(1.012)
+    }
+
+    #portugal-aura {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1150px;
+      height: 690px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse, rgba(229, 182, 106, .07), rgba(13, 93, 58, .055) 36%, rgba(169, 29, 49, .04) 55%, transparent 74%);
+      filter: blur(26px)
+    }
+
+    #flag-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 760px;
+      height: 506px;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 24px 70px rgba(0, 0, 0, .5));
+      opacity: 0;
+      clip-path: inset(0 100% 0 0)
+    }
+
+    #stage.portugal-active #flag-wrap {
+      opacity: 1;
+      animation: flagReveal .85s cubic-bezier(.2, .72, .2, 1) forwards
+    }
+
+    @keyframes flagReveal {
+      0% {
+        clip-path: inset(0 100% 0 0);
+        transform: translate(-56%, -50%) scale(.98)
+      }
+
+      100% {
+        clip-path: inset(0 0 0 0);
+        transform: translate(-50%, -50%) scale(1)
+      }
+    }
+
+    #flag {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    #flag-edge {
+      position: absolute;
+      inset: -1px;
+      border: 1px solid rgba(241, 215, 166, .28);
+      pointer-events: none
+    }
+
+    #portugal-kicker {
+      position: absolute;
+      top: 182px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .74);
+      letter-spacing: .48em;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    #portugal-date {
+      position: absolute;
+      top: 228px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 25px;
+      letter-spacing: .2em;
+      color: var(--gold-soft);
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    #portugal-caption {
+      position: absolute;
+      top: 807px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: rtl;
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      font-size: 17px;
+      color: rgba(235, 225, 207, .65);
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    #stage.portugal-active #portugal-kicker,
+    #stage.portugal-active #portugal-date,
+    #stage.portugal-active #portugal-caption {
+      opacity: 1;
+      transform: none;
+      transition: opacity .7s ease .26s, transform .7s ease .26s
+    }
+
+    /* Main photo */
+    #photo-scene {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(18px) scale(1.01)
+    }
+
+    #photo-frame {
+      position: absolute;
+      left: 360px;
+      top: 76px;
+      width: 1200px;
+      height: 872px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(229, 182, 106, .58), rgba(229, 182, 106, .07));
+      box-shadow: 0 32px 100px rgba(0, 0, 0, .58), 0 0 86px rgba(229, 182, 106, .075)
+    }
+
+    #photo-viewport {
+      position: absolute;
+      inset: 10px;
+      overflow: hidden;
+      background: #080c0f;
+      isolation: isolate
+    }
+
+    #archive-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      transform-origin: 50% 50%;
+      transform: translate3d(0, 0, 0) scale(1);
+      will-change: transform
+    }
+
+    #photo-wash {
+      position: absolute;
+      inset: 10px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(3, 6, 8, .02), transparent 48%, rgba(3, 6, 8, .18));
+      box-shadow: inset 0 0 75px rgba(0, 0, 0, .18);
+      z-index: 2
+    }
+
+    .photo-corner {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-color: rgba(229, 182, 106, .86);
+      border-style: solid;
+      z-index: 8
+    }
+
+    .tl {
+      top: 0;
+      left: 0;
+      border-width: 2px 0 0 2px
+    }
+
+    .tr {
+      top: 0;
+      right: 0;
+      border-width: 2px 2px 0 0
+    }
+
+    .bl {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 2px 2px
+    }
+
+    .br {
+      bottom: 0;
+      right: 0;
+      border-width: 0 2px 2px 0
+    }
+
+    #photo-label {
+      position: absolute;
+      left: 34px;
+      top: 28px;
+      z-index: 8;
+      direction: ltr;
+      text-align: left;
+      color: rgba(241, 215, 166, .86);
+      font-size: 12px;
+      letter-spacing: .26em;
+      text-shadow: 0 2px 9px #000
+    }
+
+    #photo-credit {
+      position: absolute;
+      right: 34px;
+      bottom: 27px;
+      z-index: 8;
+      direction: ltr;
+      text-align: right;
+      color: rgba(235, 222, 199, .76);
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-shadow: 0 2px 9px #000
+    }
+
+    /* AFP credit */
+    #afp-card {
+      position: absolute;
+      right: 118px;
+      top: 210px;
+      width: 300px;
+      min-height: 222px;
+      padding: 25px 23px;
+      direction: ltr;
+      text-align: left;
+      border: 1px solid rgba(229, 182, 106, .22);
+      background: linear-gradient(145deg, rgba(10, 17, 21, .76), rgba(4, 8, 11, .63));
+      backdrop-filter: blur(8px);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, .4);
+      opacity: 0;
+      transform: translateX(22px);
+      filter: blur(7px)
+    }
+
+    #stage.afp-active #afp-card {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+      transition: opacity .34s ease, transform .40s cubic-bezier(.2, .7, .2, 1), filter .36s ease
+    }
+
+    #afp-card:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-soft), transparent)
+    }
+
+    .afp-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 13px
+    }
+
+    .afp-mark svg {
+      width: 90px;
+      height: 31px
+    }
+
+    .afp-mark span {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: .15em;
+      color: rgba(241, 215, 166, .58)
+    }
+
+    #afp-title {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      letter-spacing: .08em;
+      color: #eee8da;
+      margin-bottom: 8px
+    }
+
+    #afp-meta {
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(224, 216, 200, .67)
+    }
+
+    #afp-meta strong {
+      color: var(--gold-soft);
+      font-weight: 600
+    }
+
+    #phone-note {
+      position: absolute;
+      left: 154px;
+      bottom: 167px;
+      direction: ltr;
+      text-align: left;
+      font: 11px/1.6 Arial, sans-serif;
+      letter-spacing: .18em;
+      color: rgba(229, 182, 106, .56);
+      opacity: 0;
+      transition: opacity .6s ease
+    }
+
+    #stage.model-note-active #phone-note {
+      opacity: 1
+    }
+
+    /* Trophy archival moment */
+    #trophy-scene {
+      opacity: 0;
+      filter: blur(14px);
+      transform: scale(1.025)
+    }
+
+    #trophy-frame {
+      position: absolute;
+      left: 180px;
+      top: 85px;
+      width: 1560px;
+      height: 850px;
+      overflow: hidden;
+      background: #06090b;
+      box-shadow: 0 42px 110px rgba(0, 0, 0, .62), 0 0 100px rgba(229, 182, 106, .09)
+    }
+
+    #trophy-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transform: scale(1.01);
+      filter: saturate(.9) contrast(1.02) brightness(.92);
+      will-change: transform
+    }
+
+    #trophy-photo.load-failed {
+      display: none
+    }
+
+    #trophy-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(4, 7, 9, .42), rgba(4, 7, 9, .07) 40%, rgba(4, 7, 9, .54)),
+        radial-gradient(ellipse at 50% 52%, transparent 20%, rgba(0, 0, 0, .52) 100%);
+    }
+
+    #trophy-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(241, 215, 166, .12) 48%, transparent 59%);
+      transform: translateX(-90%);
+      opacity: 0
+    }
+
+    #stage.trophy-active #trophy-sheen {
+      opacity: 1;
+      animation: trophySheen 4.6s ease-in-out .55s 1 forwards
+    }
+
+    @keyframes trophySheen {
+      0% {
+        transform: translateX(-90%)
+      }
+
+      100% {
+        transform: translateX(90%)
+      }
+    }
+
+    #trophy-top {
+      position: absolute;
+      top: 132px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .72);
+      letter-spacing: .48em;
+      font-size: 13px
+    }
+
+    #trophy-title {
+      position: absolute;
+      top: 189px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 78px;
+      font-weight: 300;
+      letter-spacing: .02em;
+      color: #f3ecdf;
+      text-shadow: 0 8px 35px rgba(0, 0, 0, .7)
+    }
+
+    #trophy-ar {
+      position: absolute;
+      top: 302px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: rtl;
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      font-size: 22px;
+      color: rgba(242, 234, 219, .82);
+      text-shadow: 0 3px 16px #000
+    }
+
+    #trophy-date {
+      position: absolute;
+      bottom: 145px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 14px;
+      letter-spacing: .28em;
+      color: rgba(241, 215, 166, .78)
+    }
+
+    #trophy-credit {
+      position: absolute;
+      bottom: 104px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .18em;
+      color: rgba(235, 222, 199, .44)
+    }
+
+    #trophy-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px;
+      color: rgba(241, 215, 166, .55);
+      font: 12px/1.8 Arial, sans-serif;
+      letter-spacing: .12em;
+      background:
+        radial-gradient(circle at center, rgba(229, 182, 106, .05), transparent 50%);
+      opacity: 0
+    }
+
+    #trophy-photo.load-failed+#trophy-overlay+#trophy-sheen+#trophy-top+#trophy-title+#trophy-ar+#trophy-date+#trophy-credit+#trophy-fallback {
+      opacity: 1
+    }
+
+    /* Closure */
+    #closing-mark {
+      position: absolute;
+      left: 0;
+      bottom: 94px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 14px;
+      letter-spacing: .38em;
+      color: var(--gold-soft);
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    #stage.closing #closing-mark {
+      opacity: 1;
+      transform: none;
+      transition: opacity 1s ease .3s, transform 1s ease .3s
+    }
+
+    #end-fade {
+      position: absolute;
+      inset: 0;
+      z-index: 38;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .62s ease
+    }
+
+    #stage.fadeout #end-fade {
+      opacity: .84
+    }
+
+    /* Captions / controls */
+    #caption {
+      position: absolute;
+      left: 130px;
+      top: 942px;
+      width: 1660px;
+      min-height: 62px;
+      text-align: center;
+      direction: rtl;
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      font-size: 27px;
+      line-height: 1.55;
+      color: #f4eddf;
+      text-shadow: 0 2px 16px #000, 0 0 5px #000;
+      opacity: 0;
+      transition: opacity .34s ease;
+      pointer-events: none;
+      z-index: 60;
+      padding: 0 28px
+    }
+
+    body.cc #caption.show {
+      opacity: 1
+    }
+
+    #keyhint {
+      position: absolute;
+      left: 0;
+      bottom: 25px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .1em;
+      color: rgba(236, 224, 203, .49);
+      z-index: 65;
+      pointer-events: none
+    }
+
+    #keyhint b {
+      color: rgba(229, 182, 106, .92);
+      font-weight: 600
+    }
+
+    #final-mark {
+      position: absolute;
+      left: 0;
+      bottom: 79px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+      font-size: 13px;
+      letter-spacing: .38em;
+      color: var(--gold-soft);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .8s ease, transform .8s ease;
+      z-index: 61;
+      text-shadow: 0 2px 20px #000
+    }
+
+    #stage.scene-ended #final-mark {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(max-width:900px) {
+      #caption {
+        font-size: 22px;
+        left: 70px;
+        width: 1780px
+      }
+
+      .trophy-title {
+        font-size: 58px !important
+      }
+    }
+  </style>
+  <link rel="preload" as="image"
+    href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxnIIMgszqNIc0xhD457UhuufXtk64BClD6XLU-Wk8L4WL28DpZ-nJzEg&s=10"
+    referrerpolicy="no-referrer">
+</head>
+
+<body>
+  <div id="stage">
+    <div id="ambient"><img src="../../assets/4.jpg" alt=""></div>
+    <div id="scene-light" class="abs"></div>
+    <div id="vignette" class="abs"></div>
+
+    <section id="timeline-scene" class="scene-layer" aria-label="2014 to 2016 timeline">
+      <div id="timeline-kicker">A JOURNEY THROUGH TIME</div>
+      <div id="timeline-intro">وبعدها بسنتين…</div>
+      <div id="year-number">2014</div>
+      <div id="timeline-rail">
+        <div id="timeline-progress"></div>
+      </div>
+      <div id="year-points">
+        <i class="year-point current" data-year="2014"></i>
+        <i class="year-point" data-year="2015"></i>
+        <i class="year-point" data-year="2016"></i>
+      </div>
+      <div id="timeline-foot">2014&nbsp;&nbsp; — &nbsp;&nbsp; 2016 · TWO YEARS LATER</div>
+    </section>
+
+    <section id="portugal-scene" class="scene-layer" aria-label="Portugal national team camp reveal">
+      <div id="portugal-aura"></div>
+      <div id="portugal-kicker">PORTUGAL · EURO 2016</div>
+      <div id="portugal-date">07 JUL 2016</div>
+      <div id="flag-wrap">
+        <img id="flag" src="./assets/portugal-flag.svg" alt="علم البرتغال">
+        <div id="flag-edge"></div>
+      </div>
+      <div id="portugal-caption">معسكر منتخب البرتغال · ماركوسي · قبل نهائي يورو 2016</div>
+    </section>
+
+    <section id="photo-scene" class="scene-layer" aria-label="Original 7 July 2016 archival photograph">
+      <div id="photo-frame">
+        <div id="photo-viewport">
+          <img id="archive-photo" src="../../assets/4.jpg" onerror="this.onerror=null;this.src='./assets/4.jpg'"
+            alt="الصورة الأصلية لرونالدو وهو ينظر إلى هاتفه خلال معسكر منتخب البرتغال في 7 يوليو 2016">
+        </div>
+        <div id="photo-wash"></div>
+        <div id="photo-label">PORTUGAL ARCHIVE · 07 JUL 2016</div>
+        <div id="photo-credit">ORIGINAL LOCAL IMAGE · GETTY / AFP</div>
+        <div class="photo-corner tl"></div>
+        <div class="photo-corner tr"></div>
+        <div class="photo-corner bl"></div>
+        <div class="photo-corner br"></div>
+      </div>
+
+      <div id="afp-card" aria-label="AFP editorial source credit">
+        <div class="afp-mark">
+          <svg viewBox="0 0 180 60" role="img" aria-label="AFP wordmark treatment">
+            <circle cx="30" cy="30" r="24" fill="none" stroke="#f1d7a6" stroke-width="2" opacity=".9" />
+            <path d="M13 30c10-13 24-13 35 0M13 30c10 13 24 13 35 0M30 6v48" fill="none" stroke="#f1d7a6"
+              stroke-width="2" opacity=".75" />
+            <text x="61" y="39" fill="#f1ebe0" font-family="Arial,sans-serif" font-size="31" font-weight="700"
+              letter-spacing="-1">AFP</text>
+          </svg>
+          <span>SOURCE CREDIT</span>
+        </div>
+        <div id="afp-title">AGENCE FRANCE-PRESSE</div>
+        <div id="afp-meta">Editorial source reference for the <strong>7 July 2016</strong> training-camp photograph. The
+          handset model is <strong>not identified</strong> by the image.</div>
+      </div>
+
+      <div id="phone-note">PHONE MODEL · NOT IDENTIFIED</div>
+    </section>
+
+    <section id="trophy-scene" class="scene-layer" aria-label="Ronaldo holding the Euro 2016 trophy">
+      <div id="trophy-frame">
+        <img id="trophy-photo" alt="Cristiano Ronaldo holding the UEFA Euro 2016 trophy after Portugal's victory"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxnIIMgszqNIc0xhD457UhuufXtk64BClD6XLU-Wk8L4WL28DpZ-nJzEg&s=10"
+          referrerpolicy="no-referrer" loading="eager" fetchpriority="high">
+        <div id="trophy-overlay"></div>
+        <div id="trophy-sheen"></div>
+        <div id="trophy-top">PORTUGAL · UEFA EURO 2016</div>
+        <div id="trophy-title">EURO 2016</div>
+        <div id="trophy-ar">أيام قليلة قبل واحدة من أهم لحظات مشواره الدولي</div>
+        <div id="trophy-date">10 JUL 2016 · SAINT-DENIS</div>
+        <div id="trophy-credit">USER-SUPPLIED IMAGE URL · VERIFY THE ORIGINAL RIGHTS HOLDER / LICENCE BEFORE PUBLICATION
+        </div>
+        <div id="trophy-fallback">THE SUPPLIED ARCHIVAL IMAGE COULD NOT BE LOADED.<br>Check the internet connection or
+          verify the source image URL before publication.</div>
+      </div>
+    </section>
+
+    <div id="closing-mark">A HUMAN MOMENT · MODEL NOT IDENTIFIED</div>
+    <div id="end-fade"></div>
+    <div id="caption"></div>
+    <div id="final-mark">THE STORY CONTINUES · CR7 ARCHIVE · SCENE 07</div>
+    <div id="sweep"><i></i></div>
+
+    <canvas id="dust" width="960" height="540"></canvas>
+    <canvas id="grain" width="480" height="270"></canvas>
+  </div>
+
+  <audio id="voice" src="scene07.wav" preload="auto"></audio>
+
+  <script>
+    'use strict';
+    const $ = selector => document.querySelector(selector);
+    const params = new URLSearchParams(location.search);
+    const stage = $('#stage'), audio = $('#voice'), caption = $('#caption'), archivePhoto = $('#archive-photo');
+    const trophyPhoto = $('#trophy-photo');
+    let running = false, showCaptions = false, muted = params.get('muted') === '1', raf = 0, lastCaption = -1, lastYear = -1;
+    let audioContext = null, fxMaster = null;
+    const DURATION_FALLBACK = 32.23;
+
+    /* Cue points are anchored to the supplied WAV's spoken pauses. */
+    /*
+      Cue points are aligned to the actual spoken phrase boundaries in scene07.wav.
+      The WAV remains the single master clock; transitions start on the phrase, not after it.
+    */
+    const YEAR_START = 0.00, YEAR_END = 3.60;
+    const PORTUGAL_START = 3.70, PORTUGAL_END = 4.70;
+    const PHOTO_START = 4.70, AFP_START = 4.70;
+    const TROPHY_START = 9.94, TROPHY_END = 17.58;
+    const MODEL_NOTE_START = 23.24;
+    const CLOSING_START = 30.32, CLOSING_FADE_START = 31.78;
+
+    const TROPHY_SOURCE = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxnIIMgszqNIc0xhD457UhuufXtk64BClD6XLU-Wk8L4WL28DpZ-nJzEg&s=10';
+    const firedSfx = new Set();
+
+    function fit() {
+      const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+      stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+    }
+    addEventListener('resize', fit); fit();
+    audio.volume = muted ? 0 : 1;
+
+    /* Preload the exact trophy image supplied for this scene before playback. */
+    const trophyPreload = new Image();
+    trophyPreload.referrerPolicy = 'no-referrer';
+    trophyPreload.src = TROPHY_SOURCE;
+
+    function smooth(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t) }
+    function playSweep() {
+      const el = $('#sweep'); el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+    }
+
+    function ensureAudioFX() {
+      if (audioContext) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioContext = new Ctx();
+      fxMaster = audioContext.createGain();
+      fxMaster.gain.value = muted ? 0 : .11;
+      fxMaster.connect(audioContext.destination);
+    }
+    function fxTone(freq = 72, duration = .5, volume = .12, type = 'sine') {
+      if (!audioContext || !fxMaster) return;
+      const now = audioContext.currentTime, osc = audioContext.createOscillator(), gain = audioContext.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(24, freq * .68), now + duration);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(Math.max(.00015, volume), now + .03);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      osc.connect(gain); gain.connect(fxMaster); osc.start(now); osc.stop(now + duration + .03);
+    }
+    function fxWhoosh(duration = .5, volume = .055) {
+      if (!audioContext || !fxMaster) return;
+      const length = Math.max(1, Math.floor(audioContext.sampleRate * duration));
+      const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate), data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++)data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+      const src = audioContext.createBufferSource(), filter = audioContext.createBiquadFilter(), gain = audioContext.createGain();
+      filter.type = 'highpass'; filter.frequency.value = 480; filter.Q.value = .55;
+      const now = audioContext.currentTime;
+      gain.gain.setValueAtTime(.0001, now); gain.gain.linearRampToValueAtTime(volume, now + duration * .35);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      src.buffer = buffer; src.connect(filter); filter.connect(gain); gain.connect(fxMaster); src.start(now); src.stop(now + duration);
+    }
+    function fxShutter() {
+      if (!audioContext || !fxMaster) return;
+      const now = audioContext.currentTime, osc = audioContext.createOscillator(), gain = audioContext.createGain();
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(1700, now); osc.frequency.exponentialRampToValueAtTime(420, now + .08);
+      gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.045, now + .006);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + .10);
+      osc.connect(gain); gain.connect(fxMaster); osc.start(now); osc.stop(now + .11);
+    }
+    function fireSfx(key, fn) { if (firedSfx.has(key)) return; firedSfx.add(key); fn() }
+    function syncSfx(t) {
+      if (t >= PORTUGAL_START) fireSfx('flag', () => fxTone(61, .72, .07, 'sine'));
+      if (t >= PHOTO_START) fireSfx('photo', () => fxShutter());
+      if (t >= TROPHY_START) fireSfx('trophy', () => fxTone(52, 1.15, .055, 'sine'));
+      if (t >= CLOSING_START) fireSfx('close', () => fxWhoosh(.8, .035));
+    }
+
+    function setSceneClasses(t) {
+      const timeline = t < 3.72;
+      const portugal = t >= PORTUGAL_START && t < PHOTO_START;
+      const photo = t >= PHOTO_START && t < TROPHY_START;
+      const trophy = t >= TROPHY_START && t < TROPHY_END;
+      const photoReturn = t >= TROPHY_END;
+      stage.classList.toggle('timeline-active', timeline);
+      stage.classList.toggle('portugal-active', portugal);
+      stage.classList.toggle('photo-active', photo || photoReturn);
+      stage.classList.toggle('afp-active', photo && t >= AFP_START);
+      stage.classList.toggle('trophy-active', trophy);
+      stage.classList.toggle('model-note-active', photoReturn && t >= MODEL_NOTE_START);
+      stage.classList.toggle('closing', photoReturn && t >= CLOSING_START);
+      stage.classList.toggle('fadeout', photoReturn && t >= CLOSING_FADE_START);
+      if ((photo || trophy || photoReturn) && !stage.dataset.sceneSeen) { stage.dataset.sceneSeen = '1'; playSweep() }
+      if (!photo && !trophy && !photoReturn) delete stage.dataset.sceneSeen;
+    }
+
+    function updateTimeline(t) {
+      const p = smooth((t - YEAR_START) / (YEAR_END - YEAR_START));
+      let index = 0;
+      if (t < 1.42) index = 0;
+      else if (t < 2.52) index = 1;
+      else index = 2;
+      const year = 2014 + index;
+      if (year !== lastYear) {
+        lastYear = year;
+        const el = $('#year-number'); el.textContent = String(year);
+        el.classList.remove('tick', 'final'); void el.offsetWidth; el.classList.add('tick');
+        if (year === 2016) el.classList.add('final');
+      }
+      $('#timeline-progress').style.width = `${p * 100}%`;
+      document.querySelectorAll('.year-point').forEach((point, i) => {
+        point.classList.toggle('done', i < index);
+        point.classList.toggle('current', i === index);
+      });
+    }
+
+    function updatePhoto(t) {
+      let scale = 1;
+      if (t >= PHOTO_START && t < 10.78) {
+        scale = 1 + .025 * smooth((t - PHOTO_START) / (10.78 - PHOTO_START));
+      } else if (t >= TROPHY_END && t < CLOSING_START) {
+        scale = 1.025 - .012 * smooth((t - TROPHY_END) / (CLOSING_START - TROPHY_END));
+      } else if (t >= CLOSING_START) {
+        scale = 1.013 - .013 * smooth((t - CLOSING_START) / (DURATION_FALLBACK - CLOSING_START));
+      }
+      archivePhoto.style.transform = `translate3d(0,0,0) scale(${scale})`;
+    }
+
+    /* Small editorial movement for the trophy frame; it never changes the narration timing. */
+    function updateTrophy(t) {
+      if (t < TROPHY_START || t > TROPHY_END) return;
+      const p = smooth((t - TROPHY_START) / (TROPHY_END - TROPHY_START));
+      const drift = -.9 + 1.8 * p;
+      const scale = 1.01 + .012 * Math.sin(p * Math.PI);
+      trophyPhoto.style.transform = `translate3d(${drift}px,${drift * .45}px,0) scale(${scale})`;
+    }
+
+    const CAPTIONS = [
+      [0.00, 1.36, 'وبعدها بسنتين،'],
+      [1.36, 3.70, 'وتحديدًا يوم 7 يوليو 2016.'],
+      [3.70, 4.70, 'نروح لمعسكر منتخب البرتغال،'],
+      [4.70, 6.48, 'قبل نهائي يورو 2016. وكالة AFP صوّرت رونالدو'],
+      [6.48, 9.94, 'وهو باصص في موبايله خلال التدريب في ماركوسي، بالقرب من باريس.'],
+      [9.94, 11.30, 'وكان وقتها على بُعد أيام قليلة من'],
+      [11.30, 17.58, 'واحدة من أهم لحظات مشواره الدولي.'],
+      [17.58, 21.90, 'الصورة بتورّينا جانب عادي من يوم لاعب عايش بين التمرين والمباريات.'],
+      [23.24, 27.12, 'لكن للأسف مش بتوضح نوع الموبايل أو موديله'],
+      [28.10, 30.32, 'بشكل يسمح لنا نحدده بثقة.']
+    ];
+
+    function updateCaption(t) {
+      let index = -1;
+      for (let i = 0; i < CAPTIONS.length; i++) { const [a, b] = CAPTIONS[i]; if (t >= a && t < b) { index = i; break } }
+      if (index !== lastCaption) {
+        lastCaption = index; caption.classList.remove('show'); caption.textContent = '';
+        if (index >= 0) { caption.textContent = CAPTIONS[index][2]; if (showCaptions) requestAnimationFrame(() => { if (lastCaption === index && showCaptions) caption.classList.add('show') }) }
+      }
+      if (showCaptions && index >= 0) caption.classList.add('show'); else caption.classList.remove('show');
+    }
+
+    function tick() {
+      if (!running) return;
+      const t = audio.currentTime;
+      setSceneClasses(t); updateTimeline(t); updatePhoto(t); updateTrophy(t); syncSfx(t); updateCaption(t);
+      if (running) raf = requestAnimationFrame(tick);
+    }
+
+    function begin(automatic = false) {
+      if (running) return;
+      if (audio.ended) resetScene();
+      audio.currentTime = 0; lastYear = -1; lastCaption = -1; firedSfx.clear();
+      stage.classList.remove('scene-ended'); delete stage.dataset.sceneSeen;
+      updateTimeline(0); updatePhoto(0); updateTrophy(0); setSceneClasses(0); updateCaption(0);
+      audio.volume = muted ? 0 : 1;
+      ensureAudioFX();
+      if (audioContext && audioContext.state === 'suspended') audioContext.resume().catch(() => { });
+      if (fxMaster) fxMaster.gain.setTargetAtTime(muted ? 0 : .11, audioContext.currentTime, .03);
+      audio.play().catch(err => {
+        running = false; console.error('Unable to play scene07.wav:', err);
+        $('#keyhint').innerHTML = '<b>ENTER</b> PLAY &nbsp; · &nbsp; <b>R</b> RESTART DOC &nbsp; · &nbsp; <b>F</b> FULLSCREEN &nbsp; · &nbsp; <b>C</b> CAPTIONS &nbsp; · &nbsp; <b>M</b> MUTE';
+      });
+    }
+
+    audio.addEventListener('playing', () => { if (!running) { running = true; tick() } });
+    audio.addEventListener('ended', () => {
+      running = false; cancelAnimationFrame(raf);
+      const end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK;
+      setSceneClasses(end); updateTimeline(end); updatePhoto(end); updateTrophy(end); updateCaption(end);
+      stage.classList.add('scene-ended');
+      if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '07' }, '*');
+    });
+
+    function resetScene() {
+      running = false; cancelAnimationFrame(raf); audio.pause();
+      try { audio.currentTime = 0 } catch (e) { }
+      lastYear = -1; lastCaption = -1; firedSfx.clear(); showCaptions = false; document.body.classList.remove('cc');
+      stage.className = ''; delete stage.dataset.sceneSeen;
+      $('#year-number').textContent = '2014'; $('#year-number').classList.remove('tick', 'final');
+      $('#timeline-progress').style.width = '0%';
+      document.querySelectorAll('.year-point').forEach((point, i) => { point.classList.toggle('current', i === 0); point.classList.remove('done') });
+      archivePhoto.style.transform = 'translate3d(0,0,0) scale(1)';
+      trophyPhoto.style.transform = 'translate3d(0,0,0) scale(1.01)';
+      caption.textContent = ''; caption.classList.remove('show');
+      $('#sweep').classList.remove('go');
+      audio.volume = muted ? 0 : 1;
+      if (fxMaster) fxMaster.gain.setTargetAtTime(muted ? 0 : .11, audioContext.currentTime, .03);
+    }
+
+    trophyPhoto.addEventListener('error', () => {
+      trophyPhoto.classList.add('load-failed');
+    });
+
+    addEventListener('keydown', e => {
+      if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) begin() }
+      else if (e.code === 'KeyR') { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_FULL_RESET' }, '*'); else resetScene() }
+      else if (e.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) }
+      else if (e.code === 'KeyC') { showCaptions = !showCaptions; document.body.classList.toggle('cc', showCaptions); if (showCaptions && running) updateCaption(audio.currentTime) }
+      else if (e.code === 'KeyM') { muted = !muted; audio.volume = muted ? 0 : 1; if (fxMaster && audioContext) fxMaster.gain.setTargetAtTime(muted ? 0 : .11, audioContext.currentTime, .03); if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*') }
+    });
+
+    const grain = $('#grain'), gx = grain.getContext('2d'), dust = $('#dust'), dx = dust.getContext('2d');
+    const particles = Array.from({ length: 70 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .5 + Math.random() * 1.7, vx: (Math.random() - .35) * .19, vy: -.025 - Math.random() * .19, a: .08 + Math.random() * .3 }));
+    let lastGrain = 0;
+    (function atmosphere(now) {
+      if (now - lastGrain > 82) {
+        lastGrain = now; const im = gx.createImageData(480, 270), d = im.data;
+        for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255 }
+        gx.putImageData(im, 0, 0)
+      }
+      dx.clearRect(0, 0, 960, 540);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -6) { p.y = 546; p.x = Math.random() * 960 }
+        if (p.x > 966) p.x = -6;
+        const g = dx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+        g.addColorStop(0, `rgba(255,226,180,${p.a})`); g.addColorStop(1, 'rgba(255,226,180,0)');
+        dx.fillStyle = g; dx.beginPath(); dx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); dx.fill()
+      });
+      requestAnimationFrame(atmosphere)
+    })(0);
+
+    resetScene();
+    if (params.get('autoplay') === '1') setTimeout(() => begin(true), 320);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Flag of Portugal</title>
+  <desc id="desc">Official 3 by 2 Portuguese flag with a dark green hoist field, scarlet red fly field, and the national coat of arms over a gold armillary sphere at the division.</desc>
+  <defs>
+    <linearGradient id="green" x2="0" y2="1"><stop stop-color="#006600"/><stop offset="1" stop-color="#004f28"/></linearGradient>
+    <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff0000"/><stop offset="1" stop-color="#d90000"/></linearGradient>
+    <linearGradient id="gold" x2="0.8" y2="1"><stop stop-color="#ffe18a"/><stop offset=".5" stop-color="#d7a638"/><stop offset="1" stop-color="#9b6920"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="900" height="600" fill="url(#red)"/>
+  <rect width="360" height="600" fill="url(#green)"/>
+  <g transform="translate(360 300)">
+    <circle r="119" fill="none" stroke="#17140e" stroke-opacity=".5" stroke-width="12" filter="url(#shadow)"/>
+    <g fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round">
+      <circle r="108"/>
+      <ellipse rx="108" ry="35"/>
+      <ellipse rx="108" ry="35" transform="rotate(28)"/>
+      <ellipse rx="108" ry="35" transform="rotate(-28)"/>
+      <ellipse rx="38" ry="108"/>
+      <path d="M-101-39Q0 0 101 39M-101 39Q0 0 101-39" stroke-width="5"/>
+    </g>
+    <circle r="100" fill="none" stroke="#fff1b7" stroke-opacity=".75" stroke-width="2"/>
+    <g transform="translate(0 0)">
+      <path d="M-64-61 Q-64-76 -49-76 H49 Q64-76 64-61 V34 Q64 74 0 105 Q-64 74-64 34Z" fill="#111" opacity=".3" transform="translate(0 5)"/>
+      <path d="M-65-63 Q-65-78 -49-78 H49 Q65-78 65-63 V33 Q65 75 0 105 Q-65 75-65 33Z" fill="#d92535" stroke="#f1d07b" stroke-width="5"/>
+      <path d="M-48-58 H48 V31 Q48 65 0 90 Q-48 65-48 31Z" fill="#f5f2e8" stroke="#fff" stroke-width="2"/>
+      <!-- Seven golden castles distributed around the red bordure. -->
+      <g fill="#f5d36d" stroke="#895d22" stroke-width="1.5">
+        <g transform="translate(-43 -65)"><path d="M-9 5V-8H-5V-14H0V-8H5V-14H10V5Z"/><path d="M-3 5V-2H3V5Z" fill="#d92535"/></g>
+        <g transform="translate(0 -66)"><path d="M-9 5V-8H-5V-14H0V-8H5V-14H10V5Z"/><path d="M-3 5V-2H3V5Z" fill="#d92535"/></g>
+        <g transform="translate(43 -65)"><path d="M-9 5V-8H-5V-14H0V-8H5V-14H10V5Z"/><path d="M-3 5V-2H3V5Z" fill="#d92535"/></g>
+        <g transform="translate(-58 -12)"><path d="M-7 5V-7H-4V-12H0V-7H4V-12H8V5Z"/><path d="M-2 5V-2H2V5Z" fill="#d92535"/></g>
+        <g transform="translate(58 -12)"><path d="M-7 5V-7H-4V-12H0V-7H4V-12H8V5Z"/><path d="M-2 5V-2H2V5Z" fill="#d92535"/></g>
+        <g transform="translate(-37 59)"><path d="M-7 5V-7H-4V-12H0V-7H4V-12H8V5Z"/><path d="M-2 5V-2H2V5Z" fill="#d92535"/></g>
+        <g transform="translate(37 59)"><path d="M-7 5V-7H-4V-12H0V-7H4V-12H8V5Z"/><path d="M-2 5V-2H2V5Z" fill="#d92535"/></g>
+      </g>
+      <!-- Five blue escutcheons in the traditional cross arrangement. -->
+      <g fill="#164f9b" stroke="#d8e6f7" stroke-width="1.8">
+        <path id="quin" d="M-11-12H11V7Q11 15 0 21Q-11 15-11 7Z"/>
+      </g>
+      <g fill="#164f9b" stroke="#d8e6f7" stroke-width="1.8" transform="translate(0 -31)">
+        <use href="#quin"/>
+      </g>
+      <g fill="#164f9b" stroke="#d8e6f7" stroke-width="1.8" transform="translate(-24 0)"><use href="#quin"/></g>
+      <g fill="#164f9b" stroke="#d8e6f7" stroke-width="1.8" transform="translate(24 0)"><use href="#quin"/></g>
+      <g fill="#164f9b" stroke="#d8e6f7" stroke-width="1.8" transform="translate(0 31)"><use href="#quin"/></g>
+      <g fill="#164f9b" stroke="#d8e6f7" stroke-width="1.8" transform="translate(0 0)"><use href="#quin"/></g>
+      <!-- The five bezants on each blue shield. -->
+      <g fill="#fff" stroke="none">
+        <g transform="translate(0 -31)"><circle cy="-5" r="2.1"/><circle cx="-5" cy="2" r="2.1"/><circle cx="5" cy="2" r="2.1"/><circle cx="-4" cy="10" r="2.1"/><circle cx="4" cy="10" r="2.1"/></g>
+        <g transform="translate(-24 0)"><circle cy="-5" r="2.1"/><circle cx="-5" cy="2" r="2.1"/><circle cx="5" cy="2" r="2.1"/><circle cx="-4" cy="10" r="2.1"/><circle cx="4" cy="10" r="2.1"/></g>
+        <g transform="translate(24 0)"><circle cy="-5" r="2.1"/><circle cx="-5" cy="2" r="2.1"/><circle cx="5" cy="2" r="2.1"/><circle cx="-4" cy="10" r="2.1"/><circle cx="4" cy="10" r="2.1"/></g>
+        <g transform="translate(0 31)"><circle cy="-5" r="2.1"/><circle cx="-5" cy="2" r="2.1"/><circle cx="5" cy="2" r="2.1"/><circle cx="-4" cy="10" r="2.1"/><circle cx="4" cy="10" r="2.1"/></g>
+        <g transform="translate(0 0)"><circle cy="-5" r="2.1"/><circle cx="-5" cy="2" r="2.1"/><circle cx="5" cy="2" r="2.1"/><circle cx="-4" cy="10" r="2.1"/><circle cx="4" cy="10" r="2.1"/></g>
+      </g>
+    </g>
+  </g>
+</svg>

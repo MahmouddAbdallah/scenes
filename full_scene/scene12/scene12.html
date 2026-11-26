@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <title>CR7 — Scene 12 | 13 February 2026 · Al Nassr / A Bola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold:#e5b66a;--gold-soft:#f1d7a6;--ivory:#f1ebe0;--muted:#b9ab92;
+      --ink:#05080b;--line:rgba(229,182,106,.28);--blue:#12336c;--yellow:#f4cf19;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;cursor:none!important}
+    html,body{width:100%;height:100%;overflow:hidden;background:#000}
+    body{font-family:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;color:var(--ivory)}
+    #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse at 72% 28%,#1a2429 0,#0a1014 48%,#030507 100%)}
+    #ambient{position:absolute;inset:-140px;opacity:.72;filter:blur(86px);background:radial-gradient(ellipse at 78% 25%,rgba(22,64,121,.22),transparent 34%),radial-gradient(ellipse at 14% 82%,rgba(184,139,79,.16),transparent 39%);pointer-events:none}
+    #scene-light{position:absolute;inset:0;z-index:60;pointer-events:none;background:radial-gradient(ellipse 820px 580px at 50% 45%,rgba(229,182,106,.08),transparent 72%),radial-gradient(ellipse 680px 480px at 88% 5%,rgba(28,74,139,.12),transparent 72%);mix-blend-mode:screen;opacity:.9}
+    #vignette{position:absolute;inset:0;z-index:62;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 18%,rgba(0,0,0,.23) 64%,rgba(0,0,0,.88) 100%)}
+    .section{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity,filter,transform}
+
+    /* 2022 → 2026 time transition */
+    #year-scene{z-index:8;background:radial-gradient(ellipse at 50% 43%,rgba(229,182,106,.055),transparent 47%)}
+    .kicker{position:absolute;top:108px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.68);font:12px Arial,sans-serif;letter-spacing:.48em}
+    #year-subtitle{position:absolute;top:164px;left:0;width:100%;text-align:center;direction:rtl;color:rgba(239,231,216,.82);font:26px Tahoma,'Segoe UI',sans-serif}
+    #year-window{position:absolute;left:0;top:250px;width:100%;height:310px;overflow:hidden;direction:ltr}
+    .year-value{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:300 276px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:#f1eadf;text-shadow:0 0 75px rgba(229,182,106,.12);will-change:opacity,transform,filter}
+    #year-2022{color:rgba(241,215,166,.92);text-shadow:0 0 40px rgba(229,182,106,.32),0 0 110px rgba(229,182,106,.14)}
+    #year-2026{color:#f5efe5;text-shadow:0 0 42px rgba(229,182,106,.40),0 0 120px rgba(229,182,106,.18)}
+    #year-rail{position:absolute;left:390px;top:620px;width:1140px;height:2px;background:linear-gradient(90deg,transparent,rgba(229,182,106,.27),transparent)}
+    #year-progress{height:100%;width:0;background:linear-gradient(90deg,#946b37,#f0cf91);box-shadow:0 0 17px rgba(229,182,106,.55)}
+    #year-points{position:absolute;left:390px;top:607px;width:1140px;display:flex;justify-content:space-between;direction:ltr}
+    .year-point{position:relative;width:13px;height:13px;border:1px solid rgba(229,182,106,.65);border-radius:50%;background:#080c0e}
+    .year-point:after{content:attr(data-year);position:absolute;top:24px;left:50%;transform:translateX(-50%);white-space:nowrap;color:rgba(218,201,169,.56);font:17px Arial,sans-serif}
+    .year-point.active{background:var(--gold-soft);box-shadow:0 0 22px rgba(229,182,106,.75);transform:scale(1.42)}
+    #year-sweep{position:absolute;top:0;left:0;width:5px;height:100%;opacity:0;filter:blur(1px);background:linear-gradient(180deg,transparent,rgba(241,215,166,.68),transparent);box-shadow:0 0 32px rgba(229,182,106,.38)}
+    #date-stamp{position:absolute;top:698px;left:0;width:100%;text-align:center;direction:ltr;color:var(--gold-soft);font:500 25px Arial,sans-serif;letter-spacing:.32em;opacity:0;text-shadow:0 0 25px rgba(229,182,106,.28)}
+    .brand-lockup{position:absolute;top:770px;left:0;width:100%;height:190px;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;opacity:0;will-change:opacity,transform;}
+    #club-logo-img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(244,207,25,.28))}
+    #club-fallback{display:none;width:108px;height:108px;border:3px solid var(--yellow);border-radius:50%;background:radial-gradient(circle,#1c3d7b 0 54%,#071b3d 56% 100%);box-shadow:0 0 28px rgba(244,207,25,.2);align-items:center;justify-content:center;flex-direction:column;color:#ffe45b;font:700 13px Arial,sans-serif;letter-spacing:.07em;text-align:center}
+    #club-fallback small{display:block;margin-top:5px;font-size:7px;letter-spacing:.1em}
+    .brand-caption{margin-top:12px;color:rgba(239,231,216,.72);font:10px Arial,sans-serif;letter-spacing:.3em;direction:ltr}
+    #bola-lockup{top:785px}
+    #bola-logo{width:390px;height:116px;object-fit:cover;object-position:center;background:#f7f3e9;border:1px solid rgba(229,182,106,.30);box-shadow:0 18px 46px rgba(0,0,0,.34)}
+    #bola-wordmark{display:none;min-width:390px;padding:12px 26px 14px;background:#f7f3e9;color:#d71935;font:900 66px/1 Georgia,serif;letter-spacing:-.075em;text-align:center;box-shadow:0 18px 46px rgba(0,0,0,.34)}
+    #bola-lockup .brand-caption{color:rgba(241,215,166,.8)}
+
+    /* A Bola's original editorial photograph */
+    #photo-scene{z-index:18}
+    #photo-backdrop{position:absolute;inset:-60px;background-position:center;background-size:cover;filter:blur(48px) brightness(.22) saturate(.72);opacity:0;transform:scale(1.12)}
+    #photo-wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,10,.64),rgba(4,7,10,.08) 50%,rgba(4,7,10,.64)),radial-gradient(ellipse at 50% 45%,rgba(229,182,106,.08),transparent 60%)}
+    #photo-heading{position:absolute;top:48px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.7);font:11px Arial,sans-serif;letter-spacing:.38em;opacity:0}
+    #photo-frame{position:absolute;left:340px;top:115px;width:1240px;height:827px;overflow:hidden;border:1px solid rgba(229,182,106,.42);border-radius:7px;background:rgba(8,11,13,.92);box-shadow:0 30px 95px rgba(0,0,0,.62),0 0 42px rgba(229,182,106,.08);opacity:0;transform:scale(.985);clip-path:inset(0 100% 0 0)}
+    #main-photo{display:block;width:100%;height:100%;object-fit:contain;background:#090c0e;transform:scale(1.005);transform-origin:63.5% 81%;filter:contrast(1.02) saturate(.92);will-change:transform;}
+    #photo-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:50px;text-align:center;background:linear-gradient(135deg,#10171b,#05080b)}
+    #photo-fallback strong{font:15px Arial,sans-serif;letter-spacing:.2em;color:var(--gold-soft)}
+    #photo-fallback span{max-width:760px;font:18px Tahoma,sans-serif;line-height:1.8;color:rgba(241,235,224,.66)}
+    #photo-frame.image-error #photo-fallback{display:flex}
+    #photo-frame.image-error #main-photo{display:none}
+    #photo-credit{position:absolute;bottom:15px;right:18px;direction:ltr;color:rgba(255,255,255,.76);font:9px Arial,sans-serif;letter-spacing:.17em;text-shadow:0 2px 8px #000}
+    #photo-date{position:absolute;top:965px;left:0;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.88);font:11px Arial,sans-serif;letter-spacing:.27em;opacity:0}
+    #phone-target{position:absolute;left:63.5%;top:81%;width:122px;height:122px;border:2px solid rgba(241,215,166,.96);border-radius:50%;transform:translate(-50%,-50%) scale(.65);opacity:0;box-shadow:0 0 0 10px rgba(229,182,106,.08),0 0 28px rgba(229,182,106,.55),inset 0 0 22px rgba(229,182,106,.16)}
+    #phone-target:before,#phone-target:after{content:'';position:absolute;background:rgba(241,215,166,.9)}
+    #phone-target:before{left:50%;top:-18px;width:1px;height:158px}
+    #phone-target:after{top:50%;left:-18px;width:158px;height:1px}
+    #detail-panel{position:absolute;left:78px;top:635px;width:300px;opacity:0;transform:translateY(16px) scale(.96);filter:drop-shadow(0 20px 34px rgba(0,0,0,.5))}
+    #phone-detail{width:300px;height:230px;border:1px solid rgba(229,182,106,.72);border-radius:5px;background-color:#0a0e10;background-size:265% auto;background-position:65.5% 87%;box-shadow:0 0 30px rgba(229,182,106,.12);}
+    #detail-label{margin-top:12px;text-align:center;direction:ltr;color:rgba(241,215,166,.82);font:9px Arial,sans-serif;letter-spacing:.2em}
+    #unknown-card{position:absolute;right:350px;bottom:108px;min-width:360px;padding:16px 24px;border:1px solid rgba(229,182,106,.62);background:linear-gradient(135deg,rgba(8,12,15,.92),rgba(22,25,26,.84));box-shadow:0 12px 42px rgba(0,0,0,.35);opacity:0;transform:translateY(18px)}
+    #unknown-card strong{display:block;color:#f1d7a6;font:600 17px Arial,sans-serif;letter-spacing:.13em;direction:ltr}
+    #unknown-card span{display:block;margin-top:8px;color:rgba(241,235,224,.74);font:14px Tahoma,sans-serif;direction:rtl;text-align:right}
+    #source-line{position:absolute;left:0;bottom:54px;width:100%;text-align:center;direction:ltr;color:rgba(241,235,224,.42);font:9px Arial,sans-serif;letter-spacing:.2em;opacity:0}
+    #final-mark{position:absolute;left:0;bottom:18px;width:100%;text-align:center;direction:ltr;color:rgba(241,215,166,.82);font:10px Arial,sans-serif;letter-spacing:.3em;opacity:0}
+
+    #scene-light{z-index:64}
+    #vignette{z-index:66}
+    #grain{position:absolute;inset:0;width:100%;height:100%;z-index:68;opacity:.055;mix-blend-mode:screen;pointer-events:none}
+    #dust{position:absolute;inset:0;width:100%;height:100%;z-index:69;opacity:.32;pointer-events:none}
+    #caption{position:absolute;z-index:80;left:50%;bottom:88px;transform:translate(-50%,16px);width:min(1420px,82%);padding:15px 28px;border:1px solid rgba(229,182,106,.2);border-radius:3px;background:rgba(3,6,8,.78);color:#f1ebe0;text-align:center;direction:rtl;font:21px/1.7 Tahoma,'Segoe UI',sans-serif;opacity:0;transition:opacity .22s,transform .22s;pointer-events:none}
+    body.cc #caption.show{opacity:1;transform:translate(-50%,0)}
+    #keyhint{position:absolute;z-index:90;right:34px;bottom:22px;color:rgba(237,226,207,.42);font:9px Arial,sans-serif;letter-spacing:.11em;direction:ltr;pointer-events:none}
+    #keyhint b{color:rgba(241,215,166,.72);font-weight:600}
+    #loading{position:absolute;z-index:100;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.92);color:var(--gold-soft);font:12px Arial,sans-serif;letter-spacing:.3em;opacity:0;pointer-events:none;transition:opacity .3s}
+    #loading.show{opacity:1}
+    #stage.scene-ended #keyhint{opacity:.18}
+    @media(max-width:700px){#caption{font-size:18px;width:90%;bottom:70px}#keyhint{right:12px;bottom:10px;font-size:8px}}
+  </style>
+</head>
+<body>
+<div id="stage">
+  <div id="ambient"></div>
+
+  <section id="year-scene" class="section" aria-label="2022 to 2026 timeline transition">
+    <div class="kicker">THE STORY CONTINUES · FOUR YEARS LATER</div>
+    <div id="year-subtitle">وبعد أربع سنوات... نصل إلى لقطة أحدث</div>
+    <div id="year-window">
+      <div id="year-2022" class="year-value">2022</div>
+      <div id="year-2026" class="year-value">2026</div>
+    </div>
+    <div id="year-rail"><div id="year-progress"></div></div>
+    <div id="year-points"><i class="year-point active" data-year="2022"></i><i class="year-point" data-year="2026"></i></div>
+    <div id="year-sweep"></div>
+    <div id="date-stamp">13 FEBRUARY 2026</div>
+    <div id="club-lockup" class="brand-lockup">
+      <img id="club-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Nassr_FC_Logo.svg" alt="Al Nassr club crest">
+      <div id="club-fallback">AL NASSR<small>RIYADH · 1955</small></div>
+      <div class="brand-caption">AL NASSR · CLUB ACCOUNT</div>
+    </div>
+    <div id="bola-lockup" class="brand-lockup">
+      <img id="bola-logo" src="https://cdn.abola.pt/fe37169b-5640-423c-8a0f-a8346f6fd9f5/theme/pt/assets/og-image-CtqOal_D.jpg" alt="A Bola newspaper logo" onerror="this.style.display='none';document.getElementById('bola-wordmark').style.display='block'">
+      <div id="bola-wordmark">A BOLA</div>
+      <div class="brand-caption">PUBLISHED BY A BOLA · PORTUGAL</div>
+    </div>
+  </section>
+
+  <section id="photo-scene" class="section" aria-label="Original A Bola photograph of Cristiano Ronaldo on 13 February 2026">
+    <div id="photo-backdrop"></div><div id="photo-wash"></div>
+    <div id="photo-heading">THE ORIGINAL EDITORIAL PHOTOGRAPH · 13 FEBRUARY 2026</div>
+    <div id="photo-frame">
+      <img id="main-photo" alt="Original A Bola photograph of Cristiano Ronaldo holding a mobile phone while travelling with Al Nassr, 13 February 2026">
+      <div id="photo-fallback"><strong>ORIGINAL PHOTOGRAPH NOT AVAILABLE</strong><span>The original image is loaded from A Bola's published image source. Connect to the internet and reload this scene. No replacement photograph is used.</span></div>
+      <div id="phone-target"></div>
+      <div id="photo-credit">PHOTO: AL NASSR / X · VIA A BOLA</div>
+    </div>
+    <div id="detail-panel"><div id="phone-detail"></div><div id="detail-label">DETAIL CROP · SAME ORIGINAL PHOTOGRAPH</div></div>
+    <div id="photo-date">13 FEBRUARY 2026 · AL NASSR</div>
+    <div id="unknown-card"><strong>PHONE MODEL: UNKNOWN</strong><span>شكل الجهاز لا يسمح بتحديد الشركة أو الموديل</span></div>
+    <div id="source-line">SOURCE: A BOLA · IMAGE CREDITED TO AL NASSR / X</div>
+    <div id="final-mark">CRISTIANO RONALDO · AL NASSR · 2026</div>
+  </section>
+
+  <div id="scene-light"></div><div id="vignette"></div>
+  <canvas id="grain" width="480" height="270"></canvas><canvas id="dust" width="960" height="540"></canvas>
+  <div id="caption"></div>
+  <div id="keyhint"><b>ENTER</b> PLAY · <b>R</b> RESTART · <b>F</b> FULLSCREEN · <b>C</b> CAPTIONS · <b>M</b> MUTE</div>
+  <div id="loading">PREPARING ORIGINAL AUDIO</div>
+</div>
+<audio id="voice" src="./scene12.wav" preload="auto"></audio>
+<script>
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const stage = $('#stage'), audio = $('#voice'), caption = $('#caption');
+  const params = new URLSearchParams(location.search);
+  const PHOTO_URL = 'https://sportal365images.com/process/smp-images-production/abola.pt/13022026/c914be8c-666c-4085-a55f-3911ea1586cf.png?operations=scale%28860%3A574%29';
+  const DURATION_FALLBACK = 30.39;
+
+  /*
+   * The original scene12.wav is the master clock. It is played directly:
+   * no trimming, re-encoding, speed changes, replacement, or audio effects.
+   * Cue points are aligned to the supplied Arabic narration and its pauses.
+   */
+  const CUES = {
+    yearStart: 0.00, yearFlipStart: 0.62, yearFlipEnd: 2.78, dateStamp: 3.10, yearEnd: 10.72,
+    clubLogo: 4.80, clubFade: 7.42, bolaLogo: 7.62, bolaFade: 10.28,
+    photoStart: 10.48, photoFull: 11.52,
+    phoneFocus: 17.03, phoneFocusEnd: 22.58,
+    unknownCard: 22.58, sourceLine: 25.03, finalMark: 28.72
+  };
+  const CAPTIONS = [
+    [0.48, 4.60, 'وفي 13 فبراير 2026، ظهرت صورة أحدث...'],
+    [4.80, 7.31, 'من حساب نادي النصر.'],
+    [7.63, 10.39, 'ونشرتها صحيفة A Bola.'],
+    [10.52, 16.65, 'رونالدو ظاهر فيها وهو ماسك موبايل خلال تحركه مع الفريق.'],
+    [17.03, 24.78, 'لكن شكل الجهاز في الصورة مش واضح بالشكل اللي يخلينا نحدد الشركة أو الموديل.'],
+    [25.03, 30.12, 'فهنكتفي باللي الصورة بتثبته فعلًا: رونالدو ماسك موبايل، من غير ما ننسب له نوع معيّن من غير دليل.']
+  ];
+
+  let running = false, showCaptions = false, muted = params.get('muted') === '1';
+  let raf = 0, lastCaption = -1, beginQueued = false, playRequest = 0;
+  const photo = $('#main-photo'), photoFrame = $('#photo-frame');
+  const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+  const smooth = p => { p = clamp(p); return p * p * (3 - 2 * p) };
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const setOpacity = (el, value) => { el.style.opacity = String(clamp(value)) };
+
+  function fitStage(){
+    const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${(innerWidth - 1920 * scale) / 2}px,${(innerHeight - 1080 * scale) / 2}px) scale(${scale})`;
+  }
+  addEventListener('resize', fitStage);
+  fitStage();
+  audio.volume = muted ? 0 : 1;
+
+  function preparePhoto(){
+    const backdrop = $('#photo-backdrop'), detail = $('#phone-detail');
+    backdrop.style.backgroundImage = `url("${PHOTO_URL}")`;
+    detail.style.backgroundImage = `url("${PHOTO_URL}")`;
+    photo.onload = () => { photoFrame.classList.remove('image-error'); };
+    photo.onerror = () => { photoFrame.classList.add('image-error'); };
+    photo.referrerPolicy = 'no-referrer';
+    photo.decoding = 'async';
+    photo.src = PHOTO_URL;
+  }
+  preparePhoto();
+  $('#club-logo-img').addEventListener('error', () => {
+    $('#club-logo-img').style.display = 'none';
+    $('#club-fallback').style.display = 'flex';
+  });
+  audio.addEventListener('error', () => {
+    $('#loading').textContent = 'SCENE 12 AUDIO COULD NOT BE LOADED';
+    $('#loading').classList.add('show');
+  });
+
+  function renderYear(t){
+    const visible = t >= CUES.yearStart && t < CUES.yearEnd;
+    const enter = smooth((t - CUES.yearStart) / .32);
+    const leave = 1 - smooth((t - (CUES.yearEnd - .45)) / .45);
+    setOpacity($('#year-scene'), visible ? enter * leave : 0);
+
+    const flip = smooth((t - CUES.yearFlipStart) / (CUES.yearFlipEnd - CUES.yearFlipStart));
+    const old = $('#year-2022'), next = $('#year-2026');
+    old.style.opacity = String(1 - flip);
+    old.style.transform = `translate3d(0,${-52 * flip}px,0) scale(${1 - .035 * flip})`;
+    old.style.filter = `blur(${8 * flip}px)`;
+    next.style.opacity = String(flip);
+    next.style.transform = `translate3d(0,${42 * (1 - flip)}px,0) scale(${.965 + .035 * flip})`;
+    next.style.filter = `blur(${8 * (1 - flip)}px)`;
+
+    const progress = smooth((t - CUES.yearStart) / (CUES.yearEnd - CUES.yearStart));
+    $('#year-progress').style.width = `${progress * 100}%`;
+    document.querySelectorAll('#year-points .year-point').forEach((point, i) => point.classList.toggle('active', i === (progress > .56 ? 1 : 0)));
+    const sweepP = clamp((t - CUES.yearFlipStart) / .55);
+    const sweep = $('#year-sweep');
+    sweep.style.opacity = String(.68 * Math.sin(Math.PI * sweepP));
+    sweep.style.left = `${lerp(390, 1530, sweepP)}px`;
+
+    const stamp = smooth((t - CUES.dateStamp) / .42);
+    setOpacity($('#date-stamp'), stamp * (1 - smooth((t - (CUES.yearEnd - .5)) / .4)));
+    const clubIn = smooth((t - CUES.clubLogo) / .55);
+    const clubOut = 1 - smooth((t - CUES.clubFade) / .42);
+    setOpacity($('#club-lockup'), clubIn * clubOut);
+    $('#club-lockup').style.transform = `translateY(${lerp(18, 0, clubIn)}px) scale(${.97 + .03 * clubIn})`;
+    const bolaIn = smooth((t - CUES.bolaLogo) / .55);
+    const bolaOut = 1 - smooth((t - CUES.bolaFade) / .42);
+    setOpacity($('#bola-lockup'), bolaIn * bolaOut);
+    $('#bola-lockup').style.transform = `translateY(${lerp(20, 0, bolaIn)}px) scale(${.97 + .03 * bolaIn})`;
+  }
+
+  function renderPhoto(t){
+    const start = CUES.photoStart;
+    const present = t >= start;
+    const reveal = smooth((t - start) / (CUES.photoFull - start));
+    const photoOpacity = present ? reveal : 0;
+    setOpacity($('#photo-scene'), photoOpacity);
+    setOpacity($('#photo-backdrop'), photoOpacity * .78);
+    setOpacity($('#photo-heading'), reveal);
+    photoFrame.style.opacity = String(photoOpacity);
+    photoFrame.style.clipPath = `inset(0 ${100 * (1 - reveal)}% 0 0)`;
+
+    const motion = clamp((t - CUES.photoStart) / 9.5);
+    const focusIn = smooth((t - CUES.phoneFocus) / .55);
+    const focusOut = smooth((t - CUES.phoneFocusEnd) / .48);
+    const focus = focusIn * (1 - focusOut);
+    photo.style.transformOrigin = '63.5% 81%';
+    photo.style.transform = `scale(${1.005 + .022 * motion + .105 * focus}) translate3d(${-2 * focus}px,${-2 * focus}px,0)`;
+    $('#photo-backdrop').style.transform = `scale(${1.08 + .045 * motion})`;
+
+    const date = smooth((t - CUES.photoFull - .12) / .38);
+    setOpacity($('#photo-date'), date);
+    const target = $('#phone-target');
+    setOpacity(target, focus);
+    target.style.transform = `translate(-50%,-50%) scale(${lerp(.72, 1.08, focus)})`;
+    setOpacity($('#detail-panel'), focus);
+    $('#detail-panel').style.transform = `translateY(${lerp(18, 0, focusIn) + 8 * focusOut}px) scale(${.96 + .04 * focusIn})`;
+
+    const unknown = smooth((t - CUES.unknownCard) / .5);
+    setOpacity($('#unknown-card'), unknown);
+    $('#unknown-card').style.transform = `translateY(${lerp(18, 0, unknown)}px)`;
+    setOpacity($('#source-line'), smooth((t - CUES.sourceLine) / .48));
+    setOpacity($('#final-mark'), smooth((t - CUES.finalMark) / .55));
+  }
+
+  function updateCaption(t){
+    let index = -1;
+    for(let i = 0; i < CAPTIONS.length; i++){
+      const [start, end] = CAPTIONS[i];
+      if(t >= start && t < end){ index = i; break; }
+    }
+    if(index !== lastCaption){
+      lastCaption = index;
+      caption.classList.remove('show');
+      caption.textContent = '';
+      if(index >= 0) caption.textContent = CAPTIONS[index][2];
+    }
+    if(showCaptions && index >= 0) caption.classList.add('show');
+    else caption.classList.remove('show');
+  }
+
+  function render(t){ renderYear(t); renderPhoto(t); updateCaption(t); }
+  function tick(){ if(!running) return; render(audio.currentTime); raf = requestAnimationFrame(tick); }
+
+  async function begin(){
+    if(running || beginQueued) return;
+    if(audio.ended) resetScene();
+    beginQueued = true;
+    const requestId = ++playRequest;
+    $('#loading').classList.add('show');
+    if(audio.readyState < 2){
+      await new Promise(resolve => {
+        const done = () => {
+          audio.removeEventListener('canplay', done);
+          audio.removeEventListener('error', done);
+          resolve();
+        };
+        audio.addEventListener('canplay', done, {once:true});
+        audio.addEventListener('error', done, {once:true});
+        audio.load();
+      });
+    }
+    if(requestId !== playRequest) return;
+    beginQueued = false;
+    $('#loading').classList.remove('show');
+    audio.currentTime = 0;
+    lastCaption = -1;
+    stage.classList.remove('scene-ended');
+    render(0);
+    audio.volume = muted ? 0 : 1;
+    try{ await audio.play(); }
+    catch(error){ console.error('Could not play scene12.wav', error); }
+  }
+
+  audio.addEventListener('playing', () => { if(!running){ running = true; tick(); } });
+  audio.addEventListener('pause', () => { if(running){ running = false; cancelAnimationFrame(raf); render(audio.currentTime); } });
+  audio.addEventListener('ended', () => {
+    running = false;
+    cancelAnimationFrame(raf);
+    const end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK;
+    render(end);
+    stage.classList.add('scene-ended');
+    if(window.parent !== window) window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'12'}, '*');
+  });
+
+  function resetScene(){
+    running = false; beginQueued = false; playRequest++;
+    cancelAnimationFrame(raf); audio.pause();
+    try{ audio.currentTime = 0; }catch{}
+    lastCaption = -1; showCaptions = false;
+    document.body.classList.remove('cc');
+    stage.classList.remove('scene-ended');
+    render(0); caption.textContent = ''; caption.classList.remove('show');
+    audio.volume = muted ? 0 : 1;
+  }
+
+  addEventListener('keydown', event => {
+    if(event.code === 'Enter' || event.code === 'NumpadEnter'){ event.preventDefault(); if(!event.repeat) begin(); }
+    else if(event.code === 'KeyR'){ if(window.parent !== window) window.parent.postMessage({type:'CR7_FULL_RESET'}, '*'); else resetScene(); }
+    else if(event.code === 'KeyF'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }
+    else if(event.code === 'KeyC'){ showCaptions = !showCaptions; document.body.classList.toggle('cc', showCaptions); if(showCaptions && running) updateCaption(audio.currentTime); }
+    else if(event.code === 'KeyM'){ muted = !muted; audio.volume = muted ? 0 : 1; if(window.parent !== window) window.parent.postMessage({type:'CR7_MUTE',muted}, '*'); }
+  });
+  addEventListener('message', event => {
+    const data = event.data || {};
+    if(data.type === 'CR7_FULL_RESET') resetScene();
+    else if(data.type === 'CR7_MUTE'){ muted = !!data.muted; audio.volume = muted ? 0 : 1; }
+  });
+
+  const grain = $('#grain'), gx = grain.getContext('2d'), dust = $('#dust'), dx = dust.getContext('2d');
+  const particles = Array.from({length:72}, () => ({x:Math.random()*960,y:Math.random()*540,r:.45+Math.random()*1.6,vx:(Math.random()-.38)*.18,vy:-.025-Math.random()*.17,a:.06+Math.random()*.22}));
+  let lastGrain = 0;
+  (function atmosphere(now){
+    if(now-lastGrain>84){
+      lastGrain=now;
+      const image=gx.createImageData(480,270),data=image.data;
+      for(let i=0;i<data.length;i+=4){const v=Math.random()*255;data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;}
+      gx.putImageData(image,0,0);
+    }
+    dx.clearRect(0,0,960,540);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.y<-6){p.y=546;p.x=Math.random()*960;}
+      if(p.x>966)p.x=-6;
+      const glow=dx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);
+      glow.addColorStop(0,`rgba(255,226,180,${p.a})`);glow.addColorStop(1,'rgba(255,226,180,0)');
+      dx.fillStyle=glow;dx.beginPath();dx.arc(p.x,p.y,p.r*3,0,Math.PI*2);dx.fill();
+    });
+    requestAnimationFrame(atmosphere);
+  })(0);
+
+  resetScene();
+  if(params.get('autoplay') === '1') begin();
+</script>
+</body>
+</html>

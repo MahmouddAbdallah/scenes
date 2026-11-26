@@ -1,0 +1,13 @@
+Scene 02 childhood image reference (from the project's index.html, image_key: child_madeira):
+https://img.youm7.com/images/NewsPics/gallery/pics/22016175915908%D8%B5%D9%88%D8%B1%D8%A9-6-..-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88-%D9%88%D8%A3%D8%AD%D9%84%D8%A7%D9%85-%D9%83%D8%A8%D9%8A%D8%B1%D8%A9.jpg
+
+The HTML loads this image directly and uses the following backup image URL if the primary source is unavailable:
+https://media.tycsports.com/files/2023/02/01/529561/cristiano-ronaldo-nacional-de-madeira_w862.webp
+
+The image is presented as contextual childhood archive material, not as evidence about a phone. Check the publisher's image rights before public/commercial distribution.
+
+
+Soft end-transition image reference (from index.html, image_key: sporting_young):
+https://www.tudn.com/_next/image?q=75&url=https%3A%2F%2Fst1.uvnimg.com%2F43%2F33%2F26215678417c88e2c09c67e6b897%2FGettyImages-51532736.jpg&w=1280
+
+This is used only for the final dissolve toward the next chapter. If it cannot be loaded, the childhood image remains on screen.

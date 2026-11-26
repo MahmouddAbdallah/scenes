@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" role="img" aria-label="Stylized map of Madeira with Funchal marked">
+  <defs>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d6b77e" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#8c7957" stop-opacity=".16"/>
+    </linearGradient>
+    <radialGradient id="sea" cx="50%" cy="50%" r="75%">
+      <stop offset="0" stop-color="#17303a" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#0a1218" stop-opacity=".72"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect width="620" height="360" fill="url(#sea)"/>
+  <g stroke="#d9bd8a" stroke-opacity=".12" stroke-width="1">
+    <path d="M0 60H620M0 120H620M0 180H620M0 240H620M0 300H620"/>
+    <path d="M70 0V360M150 0V360M230 0V360M310 0V360M390 0V360M470 0V360M550 0V360"/>
+  </g>
+  <g fill="none" stroke="#e5b66a" stroke-opacity=".18" stroke-width="1.4">
+    <path d="M35 245C118 218 159 262 228 229S354 177 430 200s112 6 155-27"/>
+    <path d="M22 278C102 252 151 292 230 261s127-49 212-24 111 4 160-19"/>
+  </g>
+  <path d="M82 182 104 160 122 151 142 153 160 137 183 142 204 128 227 137 246 125 269 132 287 119 310 126 332 117 354 127 372 121 393 132 414 129 432 145 451 148 466 166 487 173 501 192 490 207 471 215 457 232 437 235 421 250 398 244 378 258 356 248 337 261 314 255 291 267 270 255 248 266 228 254 208 259 188 243 165 249 149 230 128 229 116 210 97 207Z"
+        fill="url(#land)" stroke="#e5b66a" stroke-opacity=".62" stroke-width="2.2"/>
+  <path d="M101 181 130 169 151 174 174 156 197 162 218 146 243 151 268 139 291 145 314 133 337 140 359 132 384 144 407 143 431 158 451 163 468 181 480 194"
+        fill="none" stroke="#f1d49d" stroke-opacity=".24" stroke-width="1.4"/>
+  <path d="M158 204C218 190 256 209 305 193s94-22 142-3" fill="none" stroke="#91b7b3" stroke-opacity=".26" stroke-width="1.2" stroke-dasharray="4 8"/>
+  <style>@keyframes islandPulse{0%{opacity:.08;transform:scale(.72)}65%{opacity:.9;transform:scale(1.34)}100%{opacity:0;transform:scale(1.8)}}#pin-pulse{transform-box:fill-box;transform-origin:center;animation:islandPulse 2.3s ease-out infinite}</style>
+  <g id="funchal-pin" transform="translate(425 227)">
+    <circle r="27" fill="#e5b66a" opacity=".08" filter="url(#soft)"/>
+    <circle id="pin-pulse" r="13" fill="none" stroke="#e5b66a" stroke-width="2" opacity=".2"/>
+    <circle r="5.5" fill="#f2d7a0" stroke="#0b1218" stroke-width="2"/>
+    <path d="M0 8V25" stroke="#e5b66a" stroke-width="1.6"/>
+    <path d="M8 26H76" stroke="#e5b66a" stroke-opacity=".8" stroke-width="1.1"/>
+    <text x="83" y="31" fill="#f0d7a7" font-family="Georgia,serif" font-size="18" letter-spacing="2">FUNCHAL</text>
+  </g>
+  <g fill="#b6a88f" font-family="Georgia,serif" font-size="13" letter-spacing="3" opacity=".56">
+    <text x="28" y="34">ATLANTIC OCEAN</text>
+    <text x="28" y="337">MADEIRA ISLAND · PORTUGAL</text>
+  </g>
+</svg>
