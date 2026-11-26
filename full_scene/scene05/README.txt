@@ -15,6 +15,7 @@ Audio
 - The source WAV is 38.220 seconds, mono PCM at 24 kHz. It is copied unchanged.
 - No trimming, re-encoding, speed change, gain processing, or extra audio track is applied.
 - Visual events and captions are driven by `audio.currentTime`.
+- Synthesized sound effects (WebAudio, same toolkit and style as Scenes 01-04) play underneath the narration: low time-passing bed, year-counter ticks (2003 → 2012), rising swell + hit on the Real Madrid crest, photo reveal shutter, phone push-in lock-on + pulse, a camera-shutter click in the pause after "camera", evidence-card tones, and a closing swell on the publication date. They are generated in code, separate from the WAV, and each cue is timed from `audio.currentTime`. M mutes them together with the narration.
 - The narration wording and scene metadata are grounded in the `phone_2012` scene entry in the root `index.html`.
 
 Visual direction

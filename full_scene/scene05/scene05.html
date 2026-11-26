@@ -219,6 +219,18 @@ let lastTimelineClass='',lastPhotoState='';
 const DURATION_FALLBACK=38.22;
 const YEAR_START=.34,YEAR_END=2.86;
 const ZOOM_IN_START=11.78,ZOOM_IN_END=13.08,ZOOM_HOLD_END=14.58,ZOOM_OUT_END=16.0;
+/* Phone focus. PHONE.x / PHONE.y are fractions of the PHOTO itself (0..1 from its top-left).
+   The photo is shown with object-fit:contain inside a square frame, so it usually has empty bands
+   above/below it; phoneInFrame() accounts for them so the zoom lands on the phone, not beside it.
+   To fine-tune without editing code, open the scene with ?focus=0.66,0.285 */
+const VIEW=756,ZOOM_SCALE=3.35;
+const PHONE=(()=>{const q=(params.get('focus')||'').split(',').map(Number);return q.length===2&&q.every(Number.isFinite)?{x:q[0],y:q[1]}:{x:.66,y:.285}})();
+function phoneInFrame(){
+  const nw=archivePhoto.naturalWidth,nh=archivePhoto.naturalHeight;
+  if(!nw||!nh)return {x:VIEW*PHONE.x,y:VIEW*PHONE.y};
+  const k=Math.min(VIEW/nw,VIEW/nh),w=nw*k,h=nh*k;
+  return {x:(VIEW-w)/2+w*PHONE.x,y:(VIEW-h)/2+h*PHONE.y};
+}
 
 function setPhotoSources(){
   archivePhoto.src=RTVE_IMAGE;
@@ -235,6 +247,39 @@ function setPhotoSources(){
 }
 setPhotoSources();
 audio.volume=muted?0:1;
+
+/* ---------- synthesized sound effects (same toolkit as Scenes 01-04; the voice-over WAV is untouched; M mutes) ---------- */
+let AC=null,nextSfx=0;
+const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function tone(f0,f1,d,g,at=0,type='sine',att=.05){if(muted)return;const c=ac(),t=c.currentTime+at,o=c.createOscillator(),v=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+att);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,g,f0,f1,at=0,swell=.5){if(muted)return;const c=ac(),t=c.currentTime+at,n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;
+  const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const v=c.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+d*swell);v.gain.linearRampToValueAtTime(0,t+d);s.connect(f).connect(v).connect(c.destination);s.start(t)}
+const ticks=(list,g=.05)=>list.forEach(a=>noise(.05,g,3500,7000,a,.2));
+const shutter=(at=0)=>{noise(.06,.09,2500,6000,at,.1);noise(.07,.08,2200,5200,at+.11,.1)};
+/* year counter: one tick per year, pitch climbing; 2012 lands with a longer chime */
+const yearTick=k=>()=>{ticks([0],.05);k===9?tone(1175,1175,1.2,.04,0,'sine',.01):tone(660+k*40,660+k*40,.4,.025,0,'sine',.01)};
+/* [time in wav, sound] — each cue sits on a visual event or a pause in the narration; keep sorted by time */
+const SFX=[
+  [0.00,()=>{tone(52,60,4.2,.12,0,'sine',1.4);noise(4,.04,300,1000,0,.6)}],                                      /* time passing: low bed */
+  ...Array.from({length:10},(_,k)=>[YEAR_START+k/9.999*(YEAR_END-YEAR_START),yearTick(k)]),                      /* 2003 → 2012 ticks, synced to the counter */
+  [2.86,()=>{tone(1480,1480,1.4,.02,0,'sine',.01)}],                                                             /* "2012" final line */
+  [4.20,()=>{noise(1.35,.07,400,3800,0,.85);tone(110,330,1.35,.035,0,'sine',.8)}],                               /* rising swell into the crest */
+  [5.58,()=>{tone(70,44,.9,.3,0,'sine',.02);noise(1.8,.07,350,3000,0,.5);tone(988,988,1.6,.03,.08,'sine',.01);tone(1480,1480,1.4,.018,.13,'sine',.01)}], /* Real Madrid crest */
+  [6.46,()=>{tone(740,740,1.1,.035,0,'sine',.01);ticks([0],.05)}],                                               /* "known everywhere" */
+  [8.35,()=>{tone(70,44,.9,.3,0,'sine',.02);noise(1.4,.07,350,3000,0,.5);shutter(.05)}],                         /* RTVE photo + light sweep + shutter */
+  [11.78,()=>{noise(1.3,.06,500,3600,0,.8);tone(1480,1480,1.6,.03,.1,'sine',.01);[1.1,1.45].forEach(a=>tone(62,38,.5,.4,a,'sine',.01));tone(1760,1760,.1,.035,1.3,'sine',.005);tone(1760,1760,.1,.035,1.5,'sine',.005)}], /* push-in on the phone: lock-on + pulse */
+  [14.58,()=>{noise(1.4,.05,3500,500,0,.3)}],                                                                    /* pull back to the full photo */
+  [19.62,()=>{tone(180,90,.08,.15,0,'sine',.005);shutter(0);tone(1480,1480,.9,.02,.2,'sine',.01)}],              /* "a camera" → camera shutter in the pause */
+  [24.50,()=>{tone(330,277,2,.04,0,'sine',.02);tone(46,32,1.6,.35,.05,'sine',.02)}],                             /* evidence cards land */
+  [27.33,()=>{tone(494,494,.9,.03,0,'sine',.01);ticks([0],.04)}],                                                /* capture date unknown */
+  [30.33,()=>{tone(587,587,.9,.03,0,'sine',.01);ticks([0],.04)}],                                                /* "what we can establish" */
+  [33.09,()=>{noise(1.35,.04,400,2600,0,.9)}],                                                                   /* lead-in to the publication date */
+  [34.45,()=>{tone(62,34,1.5,.4,0,'sine',.01);tone(988,988,2.2,.03,.1,'sine',.01);noise(3.4,.05,300,1800,.2,.8);tone(110,165,3.4,.035,.2,'sine',2)}] /* 17 MAY 2012 + closing swell */
+];
 
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
 addEventListener('resize',fit);fit();
@@ -278,14 +323,15 @@ function updatePhotoZoom(t){
   else if(t>=ZOOM_IN_END&&t<ZOOM_HOLD_END)z=1;
   else if(t>=ZOOM_HOLD_END&&t<ZOOM_OUT_END)z=1-smooth((t-ZOOM_HOLD_END)/(ZOOM_OUT_END-ZOOM_HOLD_END));
   else if(t>=ZOOM_OUT_END)z=0;
-  const scale=1+(3.35-1)*z;
-  const width=756,height=756,targetX=.84,targetY=.285;
-  const finalTx=width/2-(width*targetX*3.35);
-  const finalTy=height/2-(height*targetY*3.35);
+  const scale=1+(ZOOM_SCALE-1)*z;
+  const p=phoneInFrame();
+  const finalTx=VIEW/2-p.x*ZOOM_SCALE;
+  const finalTy=VIEW/2-p.y*ZOOM_SCALE;
   archivePhoto.style.transform=`translate3d(${finalTx*z}px,${finalTy*z}px,0) scale(${scale})`;
   stage.classList.toggle('phone-zoom',z>.08);
-  $('#focus-reticle').style.left=`${(targetX+(0.5-targetX)*z)*100}%`;
-  $('#focus-reticle').style.top=`${(targetY+(0.5-targetY)*z)*100}%`;
+  /* the reticle rides exactly on the phone while the photo zooms */
+  $('#focus-reticle').style.left=`${(p.x+(VIEW/2-p.x)*z)/VIEW*100}%`;
+  $('#focus-reticle').style.top=`${(p.y+(VIEW/2-p.y)*z)/VIEW*100}%`;
 }
 function updateCaption(t){
   let index=-1;
@@ -322,12 +368,14 @@ function tick(){
   updateTimeline(t);
   updatePhotoZoom(t);
   updateCaption(t);
+  while(nextSfx<SFX.length&&t>=SFX[nextSfx][0]){if(!muted)SFX[nextSfx][1]();nextSfx++}
   if(running)raf=requestAnimationFrame(tick);
 }
 function begin(automatic=false){
   if(running)return;
   if(audio.ended)resetScene();
-  audio.currentTime=0;lastYear=-1;lastCaption=-1;lastPhotoState='';
+  try{ac().resume()}catch(e){}
+  audio.currentTime=0;nextSfx=0;lastYear=-1;lastCaption=-1;lastPhotoState='';
   updateTimeline(0);updatePhotoZoom(0);setSceneClasses(0);
   audio.volume=muted?0:1;
   audio.play().catch(err=>{
@@ -346,7 +394,7 @@ audio.addEventListener('ended',()=>{
 function resetScene(){
   running=false;cancelAnimationFrame(raf);audio.pause();
   try{audio.currentTime=0}catch(e){}
-  lastYear=-1;lastCaption=-1;lastPhotoState='';showCaptions=false;
+  nextSfx=0;lastYear=-1;lastCaption=-1;lastPhotoState='';showCaptions=false;
   stage.className='';document.body.classList.remove('cc');
   $('#year-number').textContent='2003';$('#year-number').classList.remove('tick','final');
   $('#timeline-progress').style.width='0%';
