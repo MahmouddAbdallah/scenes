@@ -212,19 +212,20 @@ function startVO(){
  if(playing)return;
  playing=true;nextB=0;
  try{ac().resume()}catch(e){}
- VO.currentTime=0;
+ VO.currentTime=0;VO.volume=mute?0:1;
  VO.play().catch(err=>{playing=false;console.error('scene01.wav could not play:',err)})}
 function resetAll(){
  playing=false;looping=false;cancelAnimationFrame(raf);nextB=0;
- VO.pause();VO.currentTime=0;
+ VO.pause();VO.currentTime=0;VO.volume=mute?0:1;
  reset();
  setTimeout(()=>$('#cap').classList.remove('show'),600)}  /* clears a caption still pending from cap() */
 
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_MUTE'){mute=!!d.muted;VO.volume=mute?0:1}});
 addEventListener('keydown',e=>{
  if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat)startVO()}
  else if(e.code==='KeyR'){if(window.parent!==window)window.parent.postMessage({type:'CR7_FULL_RESET'},'*');else resetAll()}
  else if(e.code==='KeyF'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
- else if(e.code==='KeyM'){mute=!mute;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*')}
+ else if(e.code==='KeyM'){mute=!mute;VO.volume=mute?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*')}
  else if(e.code==='KeyC'){document.body.classList.toggle('cc')}
 });
 

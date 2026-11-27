@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <title>CR7 — Final CTA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #e5b66a;
+      --gold2: #f1d7a6;
+      --ivory: #f2eee7;
+      --muted: #b8ad9d;
+      --red: #f12b35;
+      --bg: #050709
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      cursor: none !important
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ivory)
+    }
+
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background: radial-gradient(ellipse at 50% 42%, #172027 0, #080d11 52%, #020304 100%)
+    }
+
+    #ambient {
+      position: absolute;
+      inset: -100px;
+      background: radial-gradient(ellipse at 50% 48%, rgba(229, 182, 106, .13), transparent 36%), radial-gradient(ellipse at 14% 20%, rgba(32, 87, 105, .2), transparent 42%), radial-gradient(ellipse at 88% 82%, rgba(140, 66, 39, .14), transparent 38%);
+      filter: blur(55px);
+      pointer-events: none
+    }
+
+    #lightSweep {
+      position: absolute;
+      inset: -30%;
+      opacity: .15;
+      background: linear-gradient(110deg, transparent 36%, rgba(255, 239, 205, .1) 48%, transparent 56%);
+      transform: translateX(-30%);
+      pointer-events: none;
+      mix-blend-mode: screen
+    }
+
+    #rings {
+      position: absolute;
+      left: 50%;
+      top: 51%;
+      width: 1300px;
+      height: 1300px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: .5
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(229, 182, 106, .13);
+      border-radius: 50%;
+      box-shadow: inset 0 0 80px rgba(229, 182, 106, .025), 0 0 55px rgba(229, 182, 106, .025)
+    }
+
+    .ring:nth-child(2) {
+      inset: 95px;
+      border-style: dashed;
+      opacity: .45;
+      transform: rotate(-12deg)
+    }
+
+    .ring:nth-child(3) {
+      inset: 200px;
+      opacity: .55
+    }
+
+    #topline {
+      position: absolute;
+      left: 240px;
+      right: 240px;
+      top: 82px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .42), transparent);
+      opacity: .65
+    }
+
+    #grain,
+    #dust {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none
+    }
+
+    #grain {
+      opacity: .035;
+      mix-blend-mode: overlay;
+      z-index: 45
+    }
+
+    #dust {
+      opacity: .23;
+      z-index: 44
+    }
+
+    #cursor {
+      position: absolute;
+      z-index: 80;
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(241, 215, 166, .8);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px rgba(229, 182, 106, .3)
+    }
+
+    .section {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform
+    }
+
+    #actions {
+      z-index: 5
+    }
+
+    .heading {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 135px;
+      text-align: center;
+      transform: translateY(20px)
+    }
+
+    .eyebrow {
+      font: 12px Arial, sans-serif;
+      letter-spacing: .48em;
+      color: var(--gold);
+      direction: ltr;
+      text-transform: uppercase
+    }
+
+    .heading h1 {
+      font: 400 74px/1.12 Tahoma, 'Segoe UI', Arial, sans-serif;
+      margin-top: 25px;
+      text-shadow: 0 10px 40px #000
+    }
+
+    .heading h1 span {
+      color: var(--gold2)
+    }
+
+    .heading p {
+      font: 16px Tahoma, 'Segoe UI', Arial, sans-serif;
+      color: rgba(242, 238, 231, .52);
+      margin-top: 17px;
+      letter-spacing: .03em
+    }
+
+    #action-board {
+      position: absolute;
+      left: 225px;
+      right: 225px;
+      top: 350px;
+      height: 470px;
+      display: flex;
+      direction: ltr;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      perspective: 1600px
+    }
+
+    .action-card {
+      position: relative;
+      width: 430px;
+      height: 420px;
+      border: 1px solid rgba(229, 182, 106, .24);
+      background: linear-gradient(145deg, rgba(24, 34, 39, .88), rgba(5, 9, 12, .95) 72%);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255, 255, 255, .07);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(70px) rotateY(7deg) scale(.94);
+      transition: border-color .3s, box-shadow .3s
+    }
+
+    .action-card:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .075), transparent 34%, transparent 70%, rgba(229, 182, 106, .06));
+      pointer-events: none
+    }
+
+    .action-card:after {
+      content: "";
+      position: absolute;
+      left: -35%;
+      top: -30%;
+      width: 80%;
+      height: 160%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .07), transparent);
+      transform: rotate(24deg) translateX(-120%);
+      pointer-events: none
+    }
+
+    .action-card.active {
+      border-color: rgba(241, 215, 166, .8);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .64), 0 0 48px rgba(229, 182, 106, .18), inset 0 1px 0 rgba(255, 255, 255, .11);
+      transform: translateY(-10px) rotateY(0) scale(1.025)
+    }
+
+    .action-card.active:after {
+      animation: glassSweep 1.5s ease-out both
+    }
+
+    @keyframes glassSweep {
+      to {
+        transform: rotate(24deg) translateX(240%)
+      }
+    }
+
+    .card-index {
+      position: absolute;
+      left: 28px;
+      top: 25px;
+      direction: ltr;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .22em;
+      color: rgba(241, 215, 166, .58)
+    }
+
+    .card-topline {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      top: 58px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(229, 182, 106, .35), transparent)
+    }
+
+    .card-icon-wrap {
+      position: absolute;
+      left: 50%;
+      top: 104px;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(229, 182, 106, .13), rgba(229, 182, 106, .035) 58%, transparent 70%);
+      border: 1px solid rgba(229, 182, 106, .18);
+      box-shadow: 0 0 45px rgba(229, 182, 106, .07), inset 0 0 28px rgba(229, 182, 106, .06)
+    }
+
+    .card-icon {
+      width: 78px;
+      height: 78px;
+      overflow: visible;
+      fill: none;
+      stroke: var(--gold2);
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 12px rgba(229, 182, 106, .35))
+    }
+
+    .card-copy {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 285px;
+      text-align: center;
+      color: var(--ivory)
+    }
+
+    .card-copy .en {
+      font: 12px Arial, sans-serif;
+      letter-spacing: .3em;
+      color: var(--gold);
+      direction: ltr
+    }
+
+    .card-copy h2 {
+      font: 30px Tahoma, 'Segoe UI', Arial, sans-serif;
+      font-weight: 500;
+      margin-top: 15px
+    }
+
+    .card-copy p {
+      font: 14px Tahoma, 'Segoe UI', Arial, sans-serif;
+      color: rgba(242, 238, 231, .58);
+      margin-top: 12px
+    }
+
+    .card-foot {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      direction: ltr;
+      color: rgba(241, 215, 166, .48);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .16em
+    }
+
+    .card-foot b {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      opacity: .6
+    }
+
+    #likeCard .card-icon-wrap {
+      border-color: rgba(241, 215, 166, .27)
+    }
+
+    #likeCard.liked .card-icon {
+      fill: rgba(229, 182, 106, .25);
+      stroke: #ffe7bd;
+      transform: scale(1.08)
+    }
+
+    #likeCard .like-count {
+      position: absolute;
+      top: 245px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      direction: ltr;
+      font: 12px Arial, sans-serif;
+      color: rgba(241, 215, 166, .7);
+      letter-spacing: .1em;
+      opacity: 0;
+      transform: translateY(5px)
+    }
+
+    #likeCard.liked .like-count {
+      opacity: 1;
+      transform: none
+    }
+
+    #subscribeCard {
+      width: 470px;
+      height: 460px;
+      z-index: 2
+    }
+
+    #subscribeCard .card-icon-wrap {
+      top: 77px;
+      width: 166px;
+      height: 166px;
+      border-color: rgba(241, 53, 59, .3);
+      background: radial-gradient(circle, rgba(241, 43, 53, .19), rgba(241, 43, 53, .05) 58%, transparent 72%);
+      box-shadow: 0 0 55px rgba(241, 43, 53, .12)
+    }
+
+    #youtube-mark {
+      width: 94px;
+      height: 68px;
+      filter: drop-shadow(0 6px 15px rgba(0, 0, 0, .45))
+    }
+
+    #subscribeCard .card-copy {
+      top: 246px
+    }
+
+    #subscribeCard .card-copy .en {
+      color: #f17a7f
+    }
+
+    #subscribeCard .card-copy h2 {
+      font-size: 26px;
+      margin-top: 12px
+    }
+
+    #subscribeCard .card-copy p {
+      font-size: 13px;
+      margin-top: 8px
+    }
+
+    #subscribeCard .card-foot {
+      bottom: 12px
+    }
+
+    #subscribe-button {
+      position: absolute;
+      left: 50%;
+      top: 350px;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 58px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      direction: rtl;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #ff3b43, #d91020);
+      border: 1px solid rgba(255, 255, 255, .27);
+      box-shadow: 0 8px 0 #7e0b16, 0 17px 30px rgba(190, 15, 28, .24), inset 0 1px 0 rgba(255, 255, 255, .32);
+      font: 700 18px Tahoma, 'Segoe UI', Arial, sans-serif;
+      color: white;
+      letter-spacing: 0;
+      transition: transform .18s, box-shadow .18s, background .18s
+    }
+
+    #subscribe-button .yt-mini {
+      width: 30px;
+      height: 22px;
+      fill: #fff
+    }
+
+    #subscribeCard.subscribed #subscribe-button {
+      background: linear-gradient(180deg, #253b3c, #172628);
+      border-color: rgba(229, 182, 106, .6);
+      box-shadow: 0 7px 0 #0a1518, 0 14px 24px rgba(0, 0, 0, .35);
+      color: #e9e4d8
+    }
+
+    #subscribeCard.subscribed #subscribe-button .yt-mini {
+      display: none
+    }
+
+    #subscribeCard.subscribed #subscribe-button:before {
+      content: '✓';
+      font: 700 24px Arial, sans-serif;
+      color: var(--gold2)
+    }
+
+    #bellCard .bell-rays {
+      position: absolute;
+      left: 50%;
+      top: 125px;
+      width: 210px;
+      height: 130px;
+      transform: translateX(-50%);
+      opacity: 0
+    }
+
+    #bellCard.active .bell-rays {
+      opacity: 1
+    }
+
+    .bell-ray {
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 52px;
+      border: 2px solid rgba(241, 215, 166, .7);
+      border-bottom: 0;
+      border-top-color: transparent;
+      border-left-color: transparent;
+      border-radius: 0 100% 0 0
+    }
+
+    .bell-ray.left {
+      left: 12px;
+      transform: rotate(8deg)
+    }
+
+    .bell-ray.right {
+      right: 12px;
+      transform: scaleX(-1) rotate(8deg)
+    }
+
+    #bellCard .notify-chip {
+      position: absolute;
+      left: 50%;
+      top: 235px;
+      transform: translate(-50%, 10px) scale(.8);
+      opacity: 0;
+      white-space: nowrap;
+      padding: 8px 17px;
+      border: 1px solid rgba(229, 182, 106, .45);
+      background: rgba(12, 19, 22, .92);
+      font: 11px Tahoma, Arial, sans-serif;
+      color: var(--gold2);
+      box-shadow: 0 7px 24px #0008
+    }
+
+    #bellCard.notified .notify-chip {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1)
+    }
+
+    #bellCard .card-copy {
+      top: 285px
+    }
+
+    #bellCard .card-copy h2 {
+      font-size: 26px
+    }
+
+    #comment {
+      z-index: 10;
+      background: radial-gradient(ellipse at 70% 48%, rgba(229, 182, 106, .08), transparent 42%)
+    }
+
+    .comment-kicker {
+      position: static;
+      font: 12px Arial, sans-serif;
+      direction: ltr;
+      letter-spacing: .43em;
+      color: var(--gold);
+      margin-bottom: 22px
+    }
+
+    .question-copy {
+      position: absolute;
+      right: 260px;
+      top: 260px;
+      width: 760px;
+      text-align: right;
+      direction: rtl
+    }
+
+    .question-copy h2 {
+      font: 400 65px/1.48 Tahoma, 'Segoe UI', Arial, sans-serif;
+      text-shadow: 0 12px 45px rgba(0, 0, 0, .68)
+    }
+
+    .question-copy h2 span {
+      color: var(--gold2)
+    }
+
+    .question-copy p {
+      font: 18px/1.8 Tahoma, 'Segoe UI', Arial, sans-serif;
+      color: rgba(242, 238, 231, .58);
+      margin-top: 28px
+    }
+
+    .question-rule {
+      width: 150px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+      margin: 0 0 24px auto;
+      box-shadow: 0 0 14px rgba(229, 182, 106, .4)
+    }
+
+    #phone {
+      position: absolute;
+      left: 330px;
+      top: 190px;
+      width: 445px;
+      height: 760px;
+      border-radius: 52px;
+      padding: 11px;
+      background: linear-gradient(130deg, #d6d2c9, #313b40 20%, #080d10 44%, #788188 68%, #11181c);
+      box-shadow: 30px 45px 95px rgba(0, 0, 0, .7), 0 0 50px rgba(229, 182, 106, .1);
+      transform: rotate(-7deg) translateY(60px) scale(.94);
+      opacity: 0;
+      will-change: transform, opacity
+    }
+
+    #phone:before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 49px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      pointer-events: none
+    }
+
+    #phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 42px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #121b20, #070b0e 76%);
+      border: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    #phone-screen:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, rgba(255, 255, 255, .12), transparent 20%, transparent 70%, rgba(255, 255, 255, .035));
+      pointer-events: none
+    }
+
+    #phone-island {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 28px;
+      border-radius: 20px;
+      background: #020405;
+      border: 1px solid rgba(255, 255, 255, .045);
+      z-index: 2
+    }
+
+    .phone-status {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      top: 48px;
+      display: flex;
+      justify-content: space-between;
+      direction: ltr;
+      color: rgba(242, 238, 231, .75);
+      font: 11px Arial, sans-serif
+    }
+
+    .phone-head {
+      position: absolute;
+      top: 93px;
+      left: 26px;
+      right: 26px;
+      text-align: right;
+      direction: rtl;
+      font: 21px Tahoma, Arial, sans-serif;
+      color: #f2eee7
+    }
+
+    .phone-head small {
+      display: block;
+      font: 10px Arial, sans-serif;
+      letter-spacing: .2em;
+      color: var(--gold);
+      direction: ltr;
+      text-align: right;
+      margin-bottom: 9px
+    }
+
+    .phone-thumb {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 155px;
+      height: 225px;
+      border: 1px solid rgba(229, 182, 106, .34);
+      background: radial-gradient(ellipse at 50% 55%, rgba(229, 182, 106, .18), transparent 55%), linear-gradient(135deg, #17252d, #090e12);
+      overflow: hidden
+    }
+
+    .phone-thumb:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(130deg, transparent 26%, rgba(229, 182, 106, .12) 48%, transparent 68%);
+      transform: translateX(-100%);
+      animation: phoneGlint 4s ease-in-out infinite
+    }
+
+    @keyframes phoneGlint {
+      to {
+        transform: translateX(100%)
+      }
+    }
+
+    .phone-thumb .mini-rings {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 160px;
+      height: 160px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(229, 182, 106, .55);
+      border-radius: 50%;
+      box-shadow: 0 0 36px rgba(229, 182, 106, .08), inset 0 0 30px rgba(229, 182, 106, .08)
+    }
+
+    .phone-thumb .mini-rings:before,
+    .phone-thumb .mini-rings:after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(229, 182, 106, .25);
+      border-radius: 50%
+    }
+
+    .phone-thumb .mini-rings:after {
+      inset: 42px;
+      border-style: dashed
+    }
+
+    .phone-thumb .thumb-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(50% - 10px);
+      text-align: center;
+      font: 12px Arial, sans-serif;
+      letter-spacing: .28em;
+      color: var(--gold2)
+    }
+
+    .phone-actions {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      top: 401px;
+      display: flex;
+      justify-content: space-between;
+      direction: ltr;
+      color: rgba(242, 238, 231, .64);
+      font: 11px Arial, sans-serif
+    }
+
+    .phone-divider {
+      position: absolute;
+      left: 25px;
+      right: 25px;
+      top: 438px;
+      height: 1px;
+      background: rgba(255, 255, 255, .09)
+    }
+
+    .phone-comment {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      top: 468px;
+      display: flex;
+      gap: 13px;
+      direction: ltr;
+      align-items: flex-start
+    }
+
+    .avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #f1d7a6, #8a6538 45%, #362615 75%);
+      box-shadow: 0 0 15px rgba(229, 182, 106, .14);
+      flex: 0 0 auto
+    }
+
+    .comment-lines {
+      flex: 1;
+      direction: rtl;
+      text-align: right;
+      font: 12px/1.8 Tahoma, Arial, sans-serif;
+      color: rgba(242, 238, 231, .62)
+    }
+
+    .comment-lines b {
+      display: block;
+      color: #eee7dc;
+      font-size: 13px;
+      margin-bottom: 4px
+    }
+
+    .comment-input {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 42px;
+      height: 64px;
+      border: 1px solid rgba(229, 182, 106, .4);
+      background: rgba(229, 182, 106, .06);
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      direction: rtl;
+      text-align: right;
+      color: rgba(242, 238, 231, .72);
+      font: 12px Tahoma, Arial, sans-serif
+    }
+
+    .comment-input i {
+      display: inline-block;
+      width: 1px;
+      height: 18px;
+      background: var(--gold);
+      margin-right: 5px;
+      animation: caret .8s steps(2) infinite
+    }
+
+    @keyframes caret {
+      50% {
+        opacity: 0
+      }
+    }
+
+    #thankyou {
+      z-index: 15;
+      background: radial-gradient(ellipse at 50% 46%, rgba(229, 182, 106, .14), transparent 46%)
+    }
+
+    .thanks-halo {
+      position: absolute;
+      left: 50%;
+      top: 265px;
+      width: 310px;
+      height: 310px;
+      transform: translateX(-50%);
+      border: 1px solid rgba(229, 182, 106, .5);
+      border-radius: 50%;
+      box-shadow: 0 0 85px rgba(229, 182, 106, .13), inset 0 0 55px rgba(229, 182, 106, .08)
+    }
+
+    .thanks-halo:before,
+    .thanks-halo:after {
+      content: "";
+      position: absolute;
+      inset: 23px;
+      border: 1px solid rgba(229, 182, 106, .25);
+      border-radius: 50%
+    }
+
+    .thanks-halo:after {
+      inset: -23px;
+      border-style: dashed;
+      opacity: .6
+    }
+
+    .thanks-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-42%, -50%);
+      width: 100px;
+      height: 76px;
+      filter: drop-shadow(0 10px 25px rgba(0, 0, 0, .45))
+    }
+
+    .thanks-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 620px;
+      text-align: center;
+      font: 12px Arial, sans-serif;
+      letter-spacing: .48em;
+      color: var(--gold);
+      direction: ltr
+    }
+
+    .thanks-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 675px;
+      text-align: center;
+      font: 400 68px Tahoma, 'Segoe UI', Arial, sans-serif;
+      text-shadow: 0 12px 45px rgba(0, 0, 0, .7)
+    }
+
+    .thanks-title span {
+      color: var(--gold2)
+    }
+
+    .thanks-sub {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 790px;
+      text-align: center;
+      font: 26px Tahoma, 'Segoe UI', Arial, sans-serif;
+      color: rgba(242, 238, 231, .73)
+    }
+
+    .thanks-rule {
+      position: absolute;
+      left: 760px;
+      right: 760px;
+      top: 850px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 20px rgba(229, 182, 106, .45)
+    }
+
+    #caption {
+      position: absolute;
+      z-index: 65;
+      left: 250px;
+      right: 250px;
+      bottom: 55px;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 26px;
+      background: linear-gradient(90deg, transparent, rgba(3, 7, 10, .93) 12%, rgba(3, 7, 10, .93) 88%, transparent);
+      font: 25px/1.8 Tahoma, 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+      text-shadow: 0 2px 7px #000;
+      opacity: 0;
+      transition: opacity .2s
+    }
+
+    #caption.show {
+      opacity: 1
+    }
+
+    body.cc #caption {
+      display: flex
+    }
+
+    #loading {
+      position: absolute;
+      z-index: 90;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font: 13px Arial, sans-serif;
+      letter-spacing: .2em;
+      color: var(--gold);
+      opacity: 0;
+      pointer-events: none
+    }
+
+    #loading.show {
+      opacity: 1
+    }
+
+    #vignette {
+      position: absolute;
+      z-index: 50;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 32%, rgba(0, 0, 0, .28) 78%, rgba(0, 0, 0, .78) 100%)
+    }
+
+    #stage.scene-ended #caption {
+      opacity: 0
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stage">
+    <div id="ambient"></div>
+    <div id="lightSweep"></div>
+    <div id="rings">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+    </div>
+    <div id="topline"></div>
+
+    <section id="actions" class="section">
+      <div class="heading" id="main-heading">
+        <div class="eyebrow">ONE LAST THING · BEFORE YOU GO</div>
+        <h1>قبل ما <span>تمشي...</span></h1>
+        <p>دعم بسيط منك، بيفرق معانا جدًا</p>
+      </div>
+      <div id="action-board">
+        <article id="likeCard" class="action-card">
+          <div class="card-index">01 / APPRECIATE</div>
+          <div class="card-topline"></div>
+          <div class="card-icon-wrap">
+            <svg class="card-icon" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M31 45v39H16a7 7 0 0 1-7-7V52a7 7 0 0 1 7-7h15Z" />
+              <path d="M31 45 50 16c2-3 8-2 9 2 2 8-2 17-5 23h25c8 0 13 7 11 14l-7 27c-1 5-5 8-10 8H31" />
+              <path d="M31 45v39" />
+            </svg>
+          </div>
+          <div class="like-count">+1 APPRECIATION</div>
+          <div class="card-copy">
+            <div class="en">GIVE IT A LIKE</div>
+            <h2>ادعمنا بلايك</h2>
+            <p>كل إعجاب بيدعم استمرار الرحلة</p>
+          </div>
+          <div class="card-foot"><span>THANK YOU</span><b></b><span>01 — 03</span></div>
+        </article>
+
+        <article id="subscribeCard" class="action-card">
+          <div class="card-index">02 / STAY CONNECTED</div>
+          <div class="card-topline"></div>
+          <div class="card-icon-wrap">
+            <svg id="youtube-mark" viewBox="0 0 120 84" aria-hidden="true">
+              <rect x="3" y="7" width="114" height="70" rx="19" fill="#f12b35" />
+              <path d="M50 25 81 42 50 59Z" fill="#fff" />
+            </svg>
+          </div>
+          <div class="card-copy">
+            <div class="en">SUBSCRIBE</div>
+            <h2>خليك معانا في كل جديد</h2>
+            <p>اشترك في القناة وكمّل الرحلة</p>
+          </div>
+          <div id="subscribe-button"><svg class="yt-mini" viewBox="0 0 120 84" aria-hidden="true">
+              <rect x="3" y="7" width="114" height="70" rx="19" />
+              <path d="M50 25 81 42 50 59Z" fill="#d91020" stroke="none" />
+            </svg><span id="subscribe-label">اشترك في القناة</span></div>
+          <div class="card-foot"><span>JOIN THE CHANNEL</span><b></b><span>02 — 03</span></div>
+        </article>
+
+        <article id="bellCard" class="action-card">
+          <div class="card-index">03 / NEVER MISS</div>
+          <div class="card-topline"></div>
+          <div class="card-icon-wrap">
+            <svg class="card-icon" id="bell-icon" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 12c-15 0-25 11-25 27v13c0 7-4 13-10 19h70c-6-6-10-12-10-19V39c0-16-10-27-25-27Z" />
+              <path d="M40 80c2 7 6 10 10 10s8-3 10-10" />
+              <path d="M50 5v5" />
+            </svg>
+          </div>
+          <div class="bell-rays"><i class="bell-ray left"></i><i class="bell-ray right"></i></div>
+          <div class="notify-chip">الإشعارات مفعّلة ✓</div>
+          <div class="card-copy">
+            <div class="en">TURN ON THE BELL</div>
+            <h2>فعّل زر الجرس</h2>
+            <p>عشان يوصلك كل فيديو جديد</p>
+          </div>
+          <div class="card-foot"><span>STAY UPDATED</span><b></b><span>03 — 03</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="comment" class="section">
+      <div id="phone">
+        <div id="phone-screen">
+          <div id="phone-island"></div>
+          <div class="phone-status"><span>9:41</span><span>● ● ● ▰</span></div>
+          <div class="phone-head"><small>COMMUNITY / COMMENTS</small>التعليقات</div>
+          <div class="phone-thumb">
+            <div class="mini-rings"></div>
+            <div class="thumb-label">THE JOURNEY</div>
+          </div>
+          <div class="phone-actions"><span>♡ 2.4K</span><span>↗ SHARE</span><span>⌄ SAVE</span></div>
+          <div class="phone-divider"></div>
+          <div class="phone-comment">
+            <div class="avatar"></div>
+            <div class="comment-lines"><b>مشاهد من الرحلة</b>كل لحظة في الحكاية ليها ذكرى...</div>
+          </div>
+          <div class="comment-input"><span>اكتب رأيك هنا...</span><i></i></div>
+        </div>
+      </div>
+      <div class="question-copy" id="question-copy">
+        <div class="comment-kicker">YOUR TURN · JOIN THE CONVERSATION</div>
+        <div class="question-rule"></div>
+        <h2>إيه أكتر موبايل من اللي ظهروا في رحلتنا دي <span>لفت انتباهك؟</span></h2>
+        <p>مستنيين رأيكم في التعليقات… وخلّونا نعرف اختياركم.</p>
+      </div>
+    </section>
+
+    <section id="thankyou" class="section">
+      <div class="thanks-halo"><svg class="thanks-play" viewBox="0 0 120 84" aria-hidden="true">
+          <rect x="3" y="7" width="114" height="70" rx="19" fill="#f12b35" />
+          <path d="M50 25 81 42 50 59Z" fill="#fff" />
+        </svg></div>
+      <div class="thanks-label">THANK YOU FOR WATCHING</div>
+      <div class="thanks-title">شكرًا على <span>المشاهدة</span></div>
+      <div class="thanks-sub">ونشوفكم في فيديو جديد!</div>
+      <div class="thanks-rule"></div>
+    </section>
+
+    <canvas id="grain" width="480" height="270"></canvas><canvas id="dust" width="1920" height="1080"></canvas>
+    <div id="caption"></div>
+    <div id="loading">LOADING FINAL SCENE…</div>
+    <div id="vignette"></div>
+    <div id="cursor"></div>
+  </div>
+  <script>
+    'use strict';
+    const $ = s => document.querySelector(s), params = new URLSearchParams(location.search), audio = new Audio('./cta.wav');
+    audio.preload = 'auto';
+    let muted = params.get('muted') === '1', running = false, queued = false, started = false, debugTime = null, raf = 0, lastCaption = -1, nextSfx = 0, endTimer = 0, playRequest = 0, showCaptions = false;
+    const DURATION = 17.94;
+    const clamp = v => Math.max(0, Math.min(1, v));
+    const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v) };
+    const mix = (a, b, p) => a + (b - a) * p;
+    const setOp = (el, v) => el.style.opacity = String(clamp(v));
+    const stage = $('#stage');
+    function scaleStage() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${s})`; stage.style.left = `${(innerWidth - 1920 * s) / 2}px`; stage.style.top = `${(innerHeight - 1080 * s) / 2}px` }
+    addEventListener('resize', scaleStage); scaleStage();
+    const CAPTIONS = [
+      [0.00, .88, 'وقبل ما تمشي...'], [1.28, 2.27, 'لو الفيديو عجبك،'], [2.38, 3.62, 'متنساش تدعمنا بلايك،'], [3.98, 5.02, 'وتشترك في القناة،'], [5.18, 6.42, 'وتفعّل زر الجرس'], [6.48, 8.05, 'عشان يوصلك كل جديد.'], [8.68, 9.82, 'واكتب لنا في التعليقات...'], [10.28, 13.78, 'إيه أكتر موبايل من اللي ظهروا في رحلتنا دي لفت انتباهك؟'], [14.38, 15.56, 'شكرًا على المشاهدة...'], [15.78, 17.78, 'ونشوفكم في فيديو جديد!']
+    ];
+    function showSection(el, v) { setOp(el, v) }
+    function render(t) {
+      const actionIn = smooth((t - .16) / .75), actionOut = 1 - smooth((t - 8.45) / .62), actionA = actionIn * actionOut;
+      showSection($('#actions'), actionA);
+      const h = $('#main-heading'); h.style.transform = `translateY(${20 * (1 - actionIn)}px)`;
+      const cardData = [['#likeCard', .55, 2.35, 3.65], ['#subscribeCard', .8, 3.95, 5.15], ['#bellCard', 1.05, 5.15, 8.25]];
+      cardData.forEach(([id, appear, focusIn, focusOut]) => {
+        const el = $(id), vis = smooth((t - appear) / .55) * (1 - smooth((t - 8.25) / .6));
+        el.style.opacity = String(vis);
+        const active = smooth((t - focusIn) / .22) * (1 - smooth((t - focusOut) / .25));
+        el.classList.toggle('active', active > .22);
+        const baseY = 18 * (1 - smooth((t - appear) / .8));
+        el.style.transform = `translateY(${baseY - 10 * active}px) rotateY(${id === '#subscribeCard' ? 0 : 7 - 7 * active}deg) scale(${(.94 + .06 * smooth((t - appear) / .8)) + .025 * active})`;
+      });
+      const liked = t >= 2.55 && t < 8.6; $('#likeCard').classList.toggle('liked', liked);
+      const subscribed = t >= 4.72 && t < 8.65; $('#subscribeCard').classList.toggle('subscribed', subscribed);
+      $('#subscribe-label').textContent = subscribed ? 'تم الاشتراك' : 'اشترك في القناة';
+      $('#bellCard').classList.toggle('notified', t >= 6.65 && t < 8.65);
+      const commentIn = smooth((t - 8.55) / .62), commentOut = 1 - smooth((t - 14.05) / .5), commentA = commentIn * commentOut;
+      showSection($('#comment'), commentA);
+      const phone = $('#phone'); phone.style.opacity = String(commentIn); phone.style.transform = `rotate(-7deg) translateY(${mix(60, 0, commentIn)}px) scale(${mix(.94, 1, commentIn)})`;
+      const q = $('#question-copy'); q.style.opacity = String(smooth((t - 9.65) / .62) * commentOut); q.style.transform = `translateX(${mix(48, 0, smooth((t - 9.65) / .62))}px)`;
+      const thankIn = smooth((t - 14.06) / .58); showSection($('#thankyou'), thankIn);
+      $('.thanks-halo').style.transform = `translateX(-50%) scale(${.88 + .12 * thankIn + .018 * Math.sin(t * 2.1) * thankIn})`;
+      $('.thanks-title').style.transform = `translateY(${24 * (1 - thankIn)}px)`;
+      $('.thanks-sub').style.opacity = String(smooth((t - 15.15) / .55));
+      const captionIndex = CAPTIONS.findIndex(([a, b]) => t >= a && t < b);
+      if (captionIndex !== lastCaption) { lastCaption = captionIndex; $('#caption').textContent = captionIndex >= 0 ? CAPTIONS[captionIndex][2] : '' }
+      $('#caption').classList.toggle('show', showCaptions && captionIndex >= 0);
+      $('#lightSweep').style.transform = `translateX(${mix(-30, 120, clamp(t / 18))}%)`;
+    }
+    function clock() { return debugTime === null ? audio.currentTime : debugTime }
+    function tick() { if (!running) return; const t = clock(); pumpSfx(t); render(t); raf = requestAnimationFrame(tick) }
+    function resetVisual() { lastCaption = -1; nextSfx = 0; debugTime = null; showCaptions = false; document.body.classList.remove('cc'); stage.classList.remove('scene-ended'); $('#caption').textContent = ''; $('#caption').classList.remove('show'); render(0) }
+
+    /* Restrained, original sound design: quiet warm pad + tactile UI cues. The supplied CTA voice file is kept untouched. */
+    let AC = null, master = null, fxBus = null, padBus = null, oscillators = [];
+    function audioContext() { return AC || (AC = new (window.AudioContext || window.webkitAudioContext)()) }
+    function startSoundBed() {
+      try {
+        const ctx = audioContext(); if (ctx.state === 'suspended') ctx.resume(); if (master) { master.gain.setTargetAtTime(muted ? 0 : .22, ctx.currentTime, .08); return; }
+        master = ctx.createGain(); master.gain.value = muted ? 0 : .22; master.connect(ctx.destination);
+        padBus = ctx.createGain(); padBus.gain.value = .12; padBus.connect(master);
+        fxBus = ctx.createGain(); fxBus.gain.value = .62; fxBus.connect(master);
+        const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 520; filter.Q.value = .55; filter.connect(padBus);
+        [55, 82.41, 110, 164.81].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.value = [.24, .115, .07, .025][i]; o.connect(g).connect(filter); o.start(); oscillators.push(o) });
+      } catch (e) { console.warn('CTA sound bed unavailable', e) }
+    }
+    function tone(f0, f1, d, g, at = 0, type = 'sine', attack = .025) { if (muted || !AC || !fxBus) return; const c = AC, t = c.currentTime + at, o = c.createOscillator(), v = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t + d); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + attack); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(fxBus); o.start(t); o.stop(t + d + .04) }
+    function noise(d, g, f0, f1, at = 0, swell = .42) { if (muted || !AC || !fxBus) return; const c = AC, t = c.currentTime + at, n = Math.max(1, Math.floor(c.sampleRate * d)), b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0); for (let i = 0; i < n; i++)a[i] = Math.random() * 2 - 1; const s = c.createBufferSource(); s.buffer = b; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); const v = c.createGain(); v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + d * swell); v.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(f).connect(v).connect(fxBus); s.start(t); s.stop(t + d + .03) }
+    function click(at = 0) { tone(1150, 740, .065, .10, at, 'triangle', .004); tone(185, 115, .10, .11, at, 'sine', .003) }
+    function bell(at = 0) { tone(1320, 1320, 1.15, .075, at, 'sine', .008); tone(1760, 1760, .92, .047, at + .04, 'sine', .008); tone(880, 880, 1.4, .025, at + .1, 'sine', .012) }
+    const SFX = [
+      [0, () => { noise(2.2, .035, 180, 1100, 0, .75); tone(55, 48, 4, .09, 0, 'sine', 1.1) }],
+      [2.43, () => { click(); noise(.32, .035, 900, 2800, .01, .12) }],
+      [3.92, () => { noise(.75, .045, 240, 2400, 0, .72); tone(330, 660, .72, .032, 0, 'sine', .24) }],
+      [4.65, () => { click(); tone(660, 990, .24, .04, .035, 'sine', .012) }],
+      [5.26, () => { noise(.65, .035, 500, 3600, 0, .7) }],
+      [6.55, () => { bell(); noise(.65, .025, 2200, 6200, .04, .3) }],
+      [8.52, () => { noise(.95, .045, 2200, 180, 0, .3); tone(110, 73, .8, .075, 0, 'sine', .08) }],
+      [10.25, () => { [0, .12, .25, .42, .6, .8].forEach((x, i) => tone(1450 - i * 48, 1250 - i * 40, .045, .027, x, 'square', .003)); noise(.4, .018, 1800, 3600, .2, .3) }],
+      [14.35, () => { tone(220, 330, 1.3, .048, 0, 'sine', .32); tone(330, 440, 1.1, .035, .1, 'sine', .3); noise(1.1, .027, 500, 3600, 0, .85) }],
+      [15.75, () => { tone(440, 660, 1.5, .035, 0, 'sine', .3); tone(660, 880, 1.25, .024, .12, 'sine', .25) }]
+    ];
+    function pumpSfx(t) { while (nextSfx < SFX.length && t >= SFX[nextSfx][0]) { if (!muted) SFX[nextSfx][1](); nextSfx++ } }
+    async function begin() {
+      if (running || queued) return; if (audio.ended) resetScene(); queued = true; const request = ++playRequest; $('#loading').classList.add('show');
+      if (audio.readyState < 2) await new Promise(resolve => { const done = () => { audio.removeEventListener('canplay', done); audio.removeEventListener('error', done); resolve() }; audio.addEventListener('canplay', done, { once: true }); audio.addEventListener('error', done, { once: true }); audio.load() });
+      if (request !== playRequest) return; queued = false; $('#loading').classList.remove('show'); audio.currentTime = 0; audio.volume = muted ? 0 : 1; resetVisual(); startSoundBed();
+      try { await audio.play() } catch (e) { $('#loading').textContent = 'PRESS ENTER TO PLAY'; $('#loading').classList.add('show'); console.error('cta.wav could not play:', e) }
+    }
+    audio.addEventListener('playing', () => { if (!running) { running = true; started = true; tick() } });
+    audio.addEventListener('pause', () => { if (running) { running = false; cancelAnimationFrame(raf); render(audio.currentTime) } });
+    audio.addEventListener('ended', () => {
+      running = false; cancelAnimationFrame(raf); render(DURATION); $('#caption').classList.remove('show'); stage.classList.add('scene-ended');
+      if (master && AC) master.gain.setTargetAtTime(0, AC.currentTime, .35);
+      endTimer = setTimeout(() => { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '14' }, '*') }, 1250);
+    });
+    function resetScene() { clearTimeout(endTimer); running = false; queued = false; started = false; playRequest++; cancelAnimationFrame(raf); audio.pause(); try { audio.currentTime = 0 } catch { }; if (master && AC) master.gain.setTargetAtTime(0, AC.currentTime, .05); resetVisual() }
+    function setMuted(v) { muted = !!v; audio.volume = muted ? 0 : 1; if (master && AC) master.gain.setTargetAtTime(muted ? 0 : .22, AC.currentTime, .08); if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*') }
+    addEventListener('keydown', e => {
+      if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) begin() }
+      else if (e.code === 'KeyR') { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_FULL_RESET' }, '*'); else resetScene() }
+      else if (e.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) }
+      else if (e.code === 'KeyC') { showCaptions = !showCaptions; document.body.classList.toggle('cc', showCaptions); render(clock()) }
+      else if (e.code === 'KeyM') setMuted(!muted);
+    });
+    addEventListener('message', e => { const d = e.data || {}; if (d.type === 'CR7_FULL_RESET') resetScene(); else if (d.type === 'CR7_MUTE') { muted = !!d.muted; audio.volume = muted ? 0 : 1; if (master && AC) master.gain.setTargetAtTime(muted ? 0 : .22, AC.currentTime, .08) } });
+    const gx = $('#grain').getContext('2d'), dx = $('#dust').getContext('2d'); let lastGrain = 0;
+    const particles = Array.from({ length: 84 }, () => ({ x: Math.random() * 1920, y: Math.random() * 1080, r: .6 + Math.random() * 2.2, vx: (Math.random() - .4) * .24, vy: -.03 - Math.random() * .19, a: .035 + Math.random() * .13 }));
+    (function atmosphere(now) { if (now - lastGrain > 85) { lastGrain = now; const im = gx.createImageData(480, 270), d = im.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255 } gx.putImageData(im, 0, 0) } dx.clearRect(0, 0, 1920, 1080); particles.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -6) { p.y = 1085; p.x = Math.random() * 1920 } if (p.x > 1925) p.x = -5; dx.fillStyle = `rgba(255,226,180,${p.a})`; dx.shadowBlur = 12; dx.shadowColor = 'rgba(255,226,180,.32)'; dx.beginPath(); dx.arc(p.x, p.y, p.r, 0, Math.PI * 2); dx.fill() }); requestAnimationFrame(atmosphere) })(0);
+    const cursor = $('#cursor'); addEventListener('pointermove', e => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); cursor.style.left = `${(e.clientX - (innerWidth - 1920 * s) / 2) / s}px`; cursor.style.top = `${(e.clientY - (innerHeight - 1080 * s) / 2) / s}px` });
+    window.__seek = v => { debugTime = Math.max(0, Math.min(DURATION, Number(v) || 0)); render(debugTime) };
+    resetVisual();
+    if (params.has('preview')) window.__seek(params.get('preview')); else if (params.get('autoplay') === '1') setTimeout(begin, 320);
+  </script>
+</body>
+
+</html>
