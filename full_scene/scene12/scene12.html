@@ -4,21 +4,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050608">
+  <meta name="theme-color" content="#000000">
   <title>CR7 — Scene 12 | 13 February 2026 · Al Nassr / A Bola</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <style>
+    /* Palette + atmosphere follow Scene 02: warm black/amber, gold accents, ivory type, very little on screen. */
     :root {
       --gold: #e5b66a;
       --gold-soft: #f1d7a6;
       --ivory: #f1ebe0;
-      --muted: #b9ab92;
-      --ink: #05080b;
-      --line: rgba(229, 182, 106, .18);
-      --blue: #12336c;
+      --mute: #a9a396;
       --yellow: #f4cf19;
     }
 
@@ -50,34 +48,39 @@
       height: 1080px;
       overflow: hidden;
       transform-origin: 0 0;
-      background: radial-gradient(ellipse at 72% 28%, #1a2429 0, #0a1014 48%, #030507 100%)
+      background: radial-gradient(ellipse 1300px 850px at 50% 58%, #2c1b0d 0, #120b06 55%, #000 100%)
     }
 
-    #ambient {
+    .fill {
       position: absolute;
-      inset: -140px;
-      opacity: .72;
-      filter: blur(86px);
-      background: radial-gradient(ellipse at 78% 25%, rgba(22, 64, 121, .22), transparent 34%), radial-gradient(ellipse at 14% 82%, rgba(184, 139, 79, .16), transparent 39%);
+      inset: 0;
       pointer-events: none
     }
 
-    #scene-light {
-      position: absolute;
-      inset: 0;
-      z-index: 60;
-      pointer-events: none;
-      background: radial-gradient(ellipse 820px 580px at 50% 45%, rgba(229, 182, 106, .08), transparent 72%), radial-gradient(ellipse 680px 480px at 88% 5%, rgba(28, 74, 139, .12), transparent 72%);
+    #leak {
+      z-index: 50;
       mix-blend-mode: screen;
-      opacity: .9
+      opacity: .9;
+      background:
+        radial-gradient(ellipse 900px 600px at 88% 8%, rgba(255, 168, 84, .26), transparent 70%),
+        radial-gradient(ellipse 800px 700px at 4% 100%, rgba(70, 150, 170, .18), transparent 70%),
+        radial-gradient(ellipse 900px 600px at 70% 100%, rgba(255, 150, 60, .12), transparent 70%);
+      animation: drift 14s ease-in-out infinite alternate
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate(0, 0) scale(1)
+      }
+
+      to {
+        transform: translate(-50px, 30px) scale(1.08)
+      }
     }
 
     #vignette {
-      position: absolute;
-      inset: 0;
       z-index: 62;
-      pointer-events: none;
-      background: radial-gradient(ellipse at 50% 46%, transparent 18%, rgba(0, 0, 0, .23) 64%, rgba(0, 0, 0, .88) 100%)
+      background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, rgba(0, 0, 0, .85) 100%)
     }
 
     .section {
@@ -85,45 +88,33 @@
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      will-change: opacity, filter, transform
+      will-change: opacity
     }
 
-    /* 2022 → 2026 time transition */
+    /* ---------- 2022 → 2026, then the date ---------- */
     #year-scene {
-      z-index: 8;
-      background: radial-gradient(ellipse at 50% 43%, rgba(229, 182, 106, .055), transparent 47%)
+      z-index: 8
     }
 
-    .kicker {
+    #year-kicker {
       position: absolute;
-      top: 108px;
+      top: 214px;
       left: 0;
       width: 100%;
       text-align: center;
       direction: ltr;
-      color: rgba(241, 215, 166, .68);
-      font: 12px Arial, sans-serif;
-      letter-spacing: .48em
-    }
-
-    #year-subtitle {
-      position: absolute;
-      top: 164px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: rtl;
-      color: rgba(239, 231, 216, .82);
-      font: 26px Tahoma, 'Segoe UI', sans-serif
+      color: var(--gold);
+      font: 500 26px 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .5em;
+      padding-left: .5em
     }
 
     #year-window {
       position: absolute;
       left: 0;
-      top: 250px;
+      top: 320px;
       width: 100%;
-      height: 310px;
-      overflow: hidden;
+      height: 340px;
       direction: ltr
     }
 
@@ -133,121 +124,88 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font: 300 276px/1 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: -.055em;
+      font: 300 310px/1 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -.03em;
       font-variant-numeric: tabular-nums;
-      color: #f1eadf;
-      text-shadow: 0 0 75px rgba(229, 182, 106, .12);
+      color: var(--ivory);
       will-change: opacity, transform, filter
     }
 
     #year-2022 {
-      color: rgba(241, 215, 166, .92);
-      text-shadow: 0 0 40px rgba(229, 182, 106, .32), 0 0 110px rgba(229, 182, 106, .14)
+      color: var(--gold-soft)
     }
 
-    #year-2026 {
-      color: #f5efe5;
-      text-shadow: 0 0 42px rgba(229, 182, 106, .40), 0 0 120px rgba(229, 182, 106, .18)
-    }
-
-    #year-rail {
+    #date {
       position: absolute;
-      left: 390px;
-      top: 620px;
-      width: 1140px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(229, 182, 106, .27), transparent)
-    }
-
-    #year-progress {
-      height: 100%;
-      width: 0;
-      background: linear-gradient(90deg, #946b37, #f0cf91);
-      box-shadow: 0 0 17px rgba(229, 182, 106, .55)
-    }
-
-    #year-points {
-      position: absolute;
-      left: 390px;
-      top: 607px;
-      width: 1140px;
-      display: flex;
-      justify-content: space-between;
-      direction: ltr
-    }
-
-    .year-point {
-      position: relative;
-      width: 13px;
-      height: 13px;
-      border: 1px solid rgba(229, 182, 106, .65);
-      border-radius: 50%;
-      background: #080c0e
-    }
-
-    .year-point:after {
-      content: attr(data-year);
-      position: absolute;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      white-space: nowrap;
-      color: rgba(218, 201, 169, .56);
-      font: 17px Arial, sans-serif
-    }
-
-    .year-point.active {
-      background: var(--gold-soft);
-      box-shadow: 0 0 22px rgba(229, 182, 106, .75);
-      transform: scale(1.42)
-    }
-
-    #year-sweep {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 5px;
-      height: 100%;
-      opacity: 0;
-      filter: blur(1px);
-      background: linear-gradient(180deg, transparent, rgba(241, 215, 166, .68), transparent);
-      box-shadow: 0 0 32px rgba(229, 182, 106, .38)
-    }
-
-    #date-stamp {
-      position: absolute;
-      top: 698px;
+      top: 176px;
       left: 0;
       width: 100%;
       text-align: center;
-      direction: ltr;
-      color: var(--gold-soft);
-      font: 500 24px Arial, sans-serif;
-      letter-spacing: .24em;
+      direction: ltr
+    }
+
+    #date .big {
+      font-weight: 300;
+      font-size: 330px;
+      line-height: .8;
+      letter-spacing: -.02em;
       opacity: 0;
-      text-shadow: 0 0 25px rgba(229, 182, 106, .28)
+      will-change: opacity, transform, filter
+    }
+
+    #date .mon {
+      font-weight: 500;
+      font-size: 52px;
+      letter-spacing: .34em;
+      margin-top: 44px;
+      padding-left: .34em;
+      white-space: nowrap
+    }
+
+    #date .mon span,
+    #date .mon em {
+      display: inline-block;
+      opacity: 0;
+      will-change: opacity, transform, filter
+    }
+
+    #date .mon em {
+      font-style: normal;
+      color: var(--gold)
+    }
+
+    #d-rule {
+      height: 2px;
+      width: 0;
+      margin: 34px auto 0;
+      background: linear-gradient(90deg, rgba(229, 182, 106, 0), var(--gold), rgba(229, 182, 106, 0))
+    }
+
+    #d-sub {
+      margin-top: 30px;
+      font: 28px Tahoma, 'Segoe UI', sans-serif;
+      direction: rtl;
+      color: var(--mute);
+      opacity: 0
     }
 
     .brand-lockup {
       position: absolute;
-      top: 770px;
+      top: 742px;
       left: 0;
       width: 100%;
-      height: 190px;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
       flex-direction: column;
       opacity: 0;
-      will-change: opacity, transform;
+      will-change: opacity, transform
     }
 
     #club-logo-img {
       width: 112px;
       height: 112px;
       object-fit: contain;
-      filter: drop-shadow(0 0 22px rgba(244, 207, 25, .28))
+      filter: drop-shadow(0 0 18px rgba(244, 207, 25, .2))
     }
 
     #club-fallback {
@@ -257,7 +215,6 @@
       border: 3px solid var(--yellow);
       border-radius: 50%;
       background: radial-gradient(circle, #1c3d7b 0 54%, #071b3d 56% 100%);
-      box-shadow: 0 0 28px rgba(244, 207, 25, .2);
       align-items: center;
       justify-content: center;
       flex-direction: column;
@@ -275,15 +232,16 @@
     }
 
     .brand-caption {
-      margin-top: 12px;
-      color: rgba(239, 231, 216, .72);
-      font: 10px Arial, sans-serif;
-      letter-spacing: .3em;
+      margin-top: 16px;
+      padding-left: .45em;
+      color: var(--gold-soft);
+      font: 500 16px 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .45em;
       direction: ltr
     }
 
     #bola-lockup {
-      top: 785px
+      top: 752px
     }
 
     #bola-logo {
@@ -292,8 +250,7 @@
       object-fit: cover;
       object-position: center;
       background: #f7f3e9;
-      border: 1px solid rgba(229, 182, 106, .30);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, .34)
+      box-shadow: 0 18px 46px rgba(0, 0, 0, .4)
     }
 
     #bola-wordmark {
@@ -305,14 +262,10 @@
       font: 900 66px/1 Georgia, serif;
       letter-spacing: -.075em;
       text-align: center;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, .34)
+      box-shadow: 0 18px 46px rgba(0, 0, 0, .4)
     }
 
-    #bola-lockup .brand-caption {
-      color: rgba(241, 215, 166, .8)
-    }
-
-    /* A Bola's original editorial photograph */
+    /* ---------- A Bola's original editorial photograph ---------- */
     #photo-scene {
       z-index: 18
     }
@@ -322,7 +275,7 @@
       inset: -60px;
       background-position: center;
       background-size: cover;
-      filter: blur(48px) brightness(.22) saturate(.72);
+      filter: blur(50px) brightness(.34) saturate(1.2);
       opacity: 0;
       transform: scale(1.12)
     }
@@ -330,35 +283,20 @@
     #photo-wash {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(4, 7, 10, .64), rgba(4, 7, 10, .08) 50%, rgba(4, 7, 10, .64)), radial-gradient(ellipse at 50% 45%, rgba(229, 182, 106, .08), transparent 60%)
-    }
-
-    #photo-heading {
-      position: absolute;
-      top: 48px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .7);
-      font: 11px Arial, sans-serif;
-      letter-spacing: .38em;
-      opacity: 0
+      background: radial-gradient(ellipse 900px 600px at 50% 45%, rgba(229, 182, 106, .06), transparent 70%)
     }
 
     #photo-frame {
       position: absolute;
-      left: 340px;
-      top: 115px;
-      width: 1240px;
-      height: 827px;
+      left: 400px;
+      top: 70px;
+      width: 1120px;
+      height: 748px;
       overflow: hidden;
-      border: 1px solid rgba(229, 182, 106, .42);
-      border-radius: 7px;
-      background: rgba(8, 11, 13, .92);
-      box-shadow: 0 30px 95px rgba(0, 0, 0, .62), 0 0 42px rgba(229, 182, 106, .08);
+      border-radius: 4px;
+      background: rgba(8, 8, 8, .92);
+      box-shadow: 0 30px 95px rgba(0, 0, 0, .62);
       opacity: 0;
-      transform: scale(.985);
       clip-path: inset(0 100% 0 0)
     }
 
@@ -367,11 +305,10 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #090c0e;
+      background: #0a0806;
       transform: scale(1.005);
       transform-origin: 63.5% 81%;
-      filter: contrast(1.02) saturate(.92);
-      will-change: transform;
+      will-change: transform
     }
 
     #photo-fallback {
@@ -384,12 +321,12 @@
       gap: 18px;
       padding: 50px;
       text-align: center;
-      background: linear-gradient(135deg, #10171b, #05080b)
+      background: linear-gradient(135deg, #1a120a, #050403)
     }
 
     #photo-fallback strong {
-      font: 15px Arial, sans-serif;
-      letter-spacing: .2em;
+      font: 500 20px 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .3em;
       color: var(--gold-soft)
     }
 
@@ -397,7 +334,7 @@
       max-width: 760px;
       font: 18px Tahoma, sans-serif;
       line-height: 1.8;
-      color: rgba(241, 235, 224, .66)
+      color: var(--mute)
     }
 
     #photo-frame.image-error #photo-fallback {
@@ -408,165 +345,89 @@
       display: none
     }
 
-    #photo-credit {
-      position: absolute;
-      bottom: 15px;
-      right: 18px;
-      direction: ltr;
-      color: rgba(255, 255, 255, .76);
-      font: 9px Arial, sans-serif;
-      letter-spacing: .17em;
-      text-shadow: 0 2px 8px #000
-    }
-
-    #photo-date {
-      position: absolute;
-      top: 965px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .88);
-      font: 11px Arial, sans-serif;
-      letter-spacing: .27em;
-      opacity: 0
-    }
-
     #phone-target {
       position: absolute;
       left: 63.5%;
       top: 81%;
       width: 122px;
       height: 122px;
-      border: 2px solid rgba(241, 215, 166, .96);
+      border: 2px solid rgba(241, 215, 166, .95);
       border-radius: 50%;
-      transform: translate(-50%, -50%) scale(.65);
+      transform: translate(-50%, -50%) scale(.72);
       opacity: 0;
-      box-shadow: 0 0 0 10px rgba(229, 182, 106, .08), 0 0 28px rgba(229, 182, 106, .55), inset 0 0 22px rgba(229, 182, 106, .16)
-    }
-
-    #phone-target:before,
-    #phone-target:after {
-      content: '';
-      position: absolute;
-      background: rgba(241, 215, 166, .9)
-    }
-
-    #phone-target:before {
-      left: 50%;
-      top: -18px;
-      width: 1px;
-      height: 158px
-    }
-
-    #phone-target:after {
-      top: 50%;
-      left: -18px;
-      width: 158px;
-      height: 1px
+      box-shadow: 0 0 24px rgba(229, 182, 106, .45)
     }
 
     #detail-panel {
       position: absolute;
-      left: 78px;
-      top: 635px;
+      left: 60px;
+      top: 478px;
       width: 300px;
       opacity: 0;
-      transform: translateY(16px) scale(.96);
       filter: drop-shadow(0 20px 34px rgba(0, 0, 0, .5))
     }
 
     #phone-detail {
       width: 300px;
       height: 230px;
-      border: 1px solid rgba(229, 182, 106, .72);
-      border-radius: 5px;
-      background-color: #0a0e10;
-      background-size: 450% auto;
-      background-position: 70% 100%;
-      box-shadow: 0 0 30px rgba(229, 182, 106, .12);
-    }
-
-    #detail-label {
-      margin-top: 12px;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .82);
-      font: 9px Arial, sans-serif;
-      letter-spacing: .2em
+      border: 1px solid rgba(229, 182, 106, .6);
+      border-radius: 4px;
+      background-color: #0a0806;
+      background-size: 265% auto;
+      background-position: 65.5% 87%
     }
 
     #unknown-card {
       position: absolute;
-      right: 350px;
-      bottom: 108px;
-      min-width: 360px;
-      padding: 16px 24px;
-      border: 1px solid rgba(229, 182, 106, .62);
-      background: linear-gradient(135deg, rgba(8, 12, 15, .92), rgba(22, 25, 26, .84));
-      box-shadow: 0 12px 42px rgba(0, 0, 0, .35);
-      opacity: 0;
-      transform: translateY(18px)
+      left: 660px;
+      top: 858px;
+      width: 600px;
+      padding: 18px 24px 20px;
+      text-align: center;
+      border: 1px solid rgba(229, 182, 106, .5);
+      background: rgba(10, 7, 4, .78);
+      opacity: 0
     }
 
     #unknown-card strong {
       display: block;
-      color: #f1d7a6;
-      font: 600 17px Arial, sans-serif;
-      letter-spacing: .13em;
+      padding-left: .3em;
+      color: var(--gold-soft);
+      font: 500 24px 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .24em;
+      white-space: nowrap;
       direction: ltr
     }
 
     #unknown-card span {
       display: block;
-      margin-top: 8px;
-      color: rgba(241, 235, 224, .74);
-      font: 14px Tahoma, sans-serif;
-      direction: rtl;
-      text-align: right
+      margin-top: 10px;
+      color: var(--mute);
+      font: 20px Tahoma, sans-serif;
+      direction: rtl
     }
 
-    #source-line {
+    #photo-meta {
       position: absolute;
       left: 0;
-      bottom: 54px;
+      bottom: 42px;
       width: 100%;
       text-align: center;
       direction: ltr;
-      color: rgba(241, 235, 224, .42);
-      font: 9px Arial, sans-serif;
-      letter-spacing: .2em;
-      opacity: 0
-    }
-
-    #final-mark {
-      position: absolute;
-      left: 0;
-      bottom: 18px;
-      width: 100%;
-      text-align: center;
-      direction: ltr;
-      color: rgba(241, 215, 166, .82);
-      font: 10px Arial, sans-serif;
+      color: rgba(241, 235, 224, .5);
+      font: 500 15px 'Cormorant Garamond', Georgia, serif;
       letter-spacing: .3em;
       opacity: 0
     }
 
-    #scene-light {
-      z-index: 64
-    }
-
-    #vignette {
-      z-index: 66
-    }
-
+    /* ---------- texture (kept very light, like Scenes 02 / 04) ---------- */
     #grain {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: 68;
-      opacity: .018;
+      opacity: .05;
       mix-blend-mode: screen;
       pointer-events: none
     }
@@ -577,50 +438,27 @@
       width: 100%;
       height: 100%;
       z-index: 69;
-      opacity: .075;
+      opacity: .5;
       pointer-events: none
     }
 
     #caption {
       position: absolute;
       z-index: 80;
-      left: 50%;
-      bottom: 88px;
-      transform: translate(-50%, 16px);
-      width: min(1420px, 82%);
-      padding: 15px 28px;
-      border: 1px solid rgba(229, 182, 106, .2);
-      border-radius: 3px;
-      background: rgba(3, 6, 8, .78);
-      color: #f1ebe0;
+      left: 160px;
+      width: 1600px;
+      top: 930px;
       text-align: center;
       direction: rtl;
-      font: 21px/1.7 Tahoma, 'Segoe UI', sans-serif;
+      font: 40px/1.6 Tahoma, 'Segoe UI', sans-serif;
+      text-shadow: 0 2px 14px #000, 0 0 3px #000;
       opacity: 0;
-      transition: opacity .22s, transform .22s;
+      transition: opacity .5s;
       pointer-events: none
     }
 
     body.cc #caption.show {
-      opacity: 1;
-      transform: translate(-50%, 0)
-    }
-
-    #keyhint {
-      position: absolute;
-      z-index: 90;
-      right: 34px;
-      bottom: 22px;
-      color: rgba(237, 226, 207, .42);
-      font: 9px Arial, sans-serif;
-      letter-spacing: .11em;
-      direction: ltr;
-      pointer-events: none
-    }
-
-    #keyhint b {
-      color: rgba(241, 215, 166, .72);
-      font-weight: 600
+      opacity: 1
     }
 
     #loading {
@@ -642,50 +480,32 @@
     #loading.show {
       opacity: 1
     }
-
-    #stage.scene-ended #keyhint {
-      opacity: .18
-    }
-
-    @media(max-width:700px) {
-      #caption {
-        font-size: 18px;
-        width: 90%;
-        bottom: 70px
-      }
-
-      #keyhint {
-        right: 12px;
-        bottom: 10px;
-        font-size: 8px
-      }
-    }
   </style>
 </head>
 
 <body>
   <div id="stage">
-    <div id="ambient"></div>
+    <div id="leak" class="fill"></div>
 
-    <section id="year-scene" class="section" aria-label="2022 to 2026 timeline transition">
-      <div class="kicker">THE STORY CONTINUES · FOUR YEARS LATER</div>
-      <div id="year-subtitle">وبعد أربع سنوات... نصل إلى لقطة أحدث</div>
+    <section id="year-scene" class="section" aria-label="2022 to 2026, then 13 February 2026">
+      <div id="year-kicker">FOUR YEARS LATER</div>
       <div id="year-window">
         <div id="year-2022" class="year-value">2022</div>
         <div id="year-2026" class="year-value">2026</div>
       </div>
-      <div id="year-rail">
-        <div id="year-progress"></div>
+
+      <div id="date">
+        <div class="big" id="d-big">13</div>
+        <div class="mon"><span id="d-mon">FEBRUARY</span> <em id="d-year">2026</em></div>
+        <div id="d-rule"></div>
+        <div id="d-sub">لقطة أحدث، بعد أربع سنوات</div>
       </div>
-      <div id="year-points"><i class="year-point active" data-year="2022"></i><i class="year-point"
-          data-year="2026"></i></div>
-      <div id="year-sweep"></div>
-      <div id="date-stamp">13 FEBRUARY 2026</div>
+
       <div id="club-lockup" class="brand-lockup">
         <img id="club-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Nassr_FC_Logo.svg"
           alt="Al Nassr club crest">
         <div id="club-fallback">AL NASSR<small>RIYADH · 1955</small></div>
-        <div class="brand-caption">AL NASSR · CLUB ACCOUNT</div>
+        <div class="brand-caption">AL NASSR</div>
       </div>
       <div id="bola-lockup" class="brand-lockup">
         <img id="bola-logo"
@@ -693,7 +513,6 @@
           alt="A Bola newspaper logo"
           onerror="this.style.display='none';document.getElementById('bola-wordmark').style.display='block'">
         <div id="bola-wordmark">A BOLA</div>
-        <div class="brand-caption">PUBLISHED BY A BOLA · PORTUGAL</div>
       </div>
     </section>
 
@@ -701,7 +520,6 @@
       aria-label="Original A Bola photograph of Cristiano Ronaldo on 13 February 2026">
       <div id="photo-backdrop"></div>
       <div id="photo-wash"></div>
-      <div id="photo-heading">THE ORIGINAL EDITORIAL PHOTOGRAPH · 13 FEBRUARY 2026</div>
       <div id="photo-frame">
         <img id="main-photo"
           alt="Original A Bola photograph of Cristiano Ronaldo holding a mobile phone while travelling with Al Nassr, 13 February 2026">
@@ -709,21 +527,16 @@
             from A Bola's published image source. Connect to the internet and reload this scene. No replacement
             photograph is used.</span></div>
         <div id="phone-target"></div>
-        <div id="photo-credit">PHOTO: AL NASSR / X · VIA A BOLA</div>
       </div>
       <div id="detail-panel">
         <div id="phone-detail"></div>
-        <div id="detail-label">DETAIL CROP · SAME ORIGINAL PHOTOGRAPH</div>
       </div>
-      <div id="photo-date">13 FEBRUARY 2026 · AL NASSR</div>
-      <div id="unknown-card"><strong>PHONE MODEL: UNKNOWN</strong><span>شكل الجهاز لا يسمح بتحديد الشركة أو
+      <div id="unknown-card"><strong>PHONE MODEL · UNKNOWN</strong><span>شكل الجهاز لا يسمح بتحديد الشركة أو
           الموديل</span></div>
-      <div id="source-line">SOURCE: A BOLA · IMAGE CREDITED TO AL NASSR / X</div>
-      <div id="final-mark">CRISTIANO RONALDO · AL NASSR · 2026</div>
+      <div id="photo-meta">13 FEBRUARY 2026 · PHOTO: AL NASSR / X · VIA A BOLA</div>
     </section>
 
-    <div id="scene-light"></div>
-    <div id="vignette"></div>
+    <div id="vignette" class="fill"></div>
     <canvas id="grain" width="480" height="270"></canvas><canvas id="dust" width="960" height="540"></canvas>
     <div id="caption"></div>
     <div id="loading">PREPARING ORIGINAL AUDIO</div>
@@ -738,46 +551,17 @@
     const DURATION_FALLBACK = 30.39;
 
     /*
-     * The original scene12.wav is the master clock. It is played directly:
-     * no trimming, re-encoding, speed changes, replacement, or audio effects.
-     * Cue points are aligned to the supplied Arabic narration and its pauses.
+     * The original scene12.wav is the master clock and is played directly: no trimming, re-encoding,
+     * speed changes or replacement. Every visual cue AND every sound effect below is keyed to its currentTime.
      */
     const CUES = {
-      yearStart: 0.00, yearFlipStart: 0.62, yearFlipEnd: 2.78, dateStamp: 3.10, yearEnd: 10.72,
+      yearFlipStart: 0.62, yearFlipEnd: 2.78, yearOut: 2.95,
+      dateBig: 3.10, dateMon: 3.32, dateYear: 3.58, dateRule: 3.90, dateSub: 4.15, yearEnd: 10.72,
       clubLogo: 4.80, clubFade: 7.42, bolaLogo: 7.62, bolaFade: 10.28,
       photoStart: 10.48, photoFull: 11.52,
       phoneFocus: 17.03, phoneFocusEnd: 22.58,
-      unknownCard: 22.58, sourceLine: 25.03, finalMark: 28.72
+      unknownCard: 22.58
     };
-
-    /* Subtle synthesized accents, synchronized to visual cues. The narration WAV is untouched. */
-    let AC = null, nextSfx = 0;
-    const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
-    function tone(f0, f1, d, g, at = 0, type = 'sine', att = .04) {
-      if (muted) return;
-      const c = ac(), t = c.currentTime + at, o = c.createOscillator(), v = c.createGain();
-      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
-      v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + att); v.gain.exponentialRampToValueAtTime(.0001, t + d);
-      o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .04);
-    }
-    function noise(d, g, f0, f1) {
-      if (muted) return;
-      const c = ac(), t = c.currentTime, n = Math.max(1, Math.floor(c.sampleRate * d));
-      const b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0);
-      for (let i = 0; i < n; i++) a[i] = Math.random() * 2 - 1;
-      const src = c.createBufferSource(); src.buffer = b;
-      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8;
-      f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d);
-      const v = c.createGain(); v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + d * .35); v.gain.exponentialRampToValueAtTime(.0001, t + d);
-      src.connect(f).connect(v).connect(c.destination); src.start(t); src.stop(t + d + .03);
-    }
-    const SFX = [
-      [3.10, () => { tone(880, 880, .85, .025, 0, 'sine', .01); tone(1320, 1320, .72, .012, .04, 'sine', .01); }],
-      [10.48, () => { noise(1.35, .025, 500, 2600); tone(110, 165, 1.8, .025, 0, 'sine', .6); }],
-      [17.03, () => { noise(.8, .018, 1200, 3600); tone(740, 740, .72, .018, .03, 'sine', .01); }],
-      [22.58, () => { tone(62, 42, .65, .12, 0, 'sine', .01); }],
-      [28.72, () => { noise(1.5, .035, 350, 3200); tone(110, 220, 1.8, .025, 0, 'sine', .8); }]
-    ];
     const CAPTIONS = [
       [0.48, 4.60, 'وفي 13 فبراير 2026، ظهرت صورة أحدث...'],
       [4.80, 7.31, 'من حساب نادي النصر.'],
@@ -788,12 +572,22 @@
     ];
 
     let running = false, showCaptions = false, muted = params.get('muted') === '1';
-    let raf = 0, lastCaption = -1, beginQueued = false, playRequest = 0;
+    let raf = 0, lastCaption = -1, beginQueued = false, playRequest = 0, nextSfx = 0;
     const photo = $('#main-photo'), photoFrame = $('#photo-frame');
     const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
     const smooth = p => { p = clamp(p); return p * p * (3 - 2 * p) };
     const lerp = (a, b, p) => a + (b - a) * p;
     const setOpacity = (el, value) => { el.style.opacity = String(clamp(value)) };
+
+    /* element cache */
+    const E = {
+      yearScene: $('#year-scene'), kicker: $('#year-kicker'), yearWin: $('#year-window'),
+      y22: $('#year-2022'), y26: $('#year-2026'),
+      dBig: $('#d-big'), dMon: $('#d-mon'), dYear: $('#d-year'), dRule: $('#d-rule'), dSub: $('#d-sub'),
+      club: $('#club-lockup'), bola: $('#bola-lockup'),
+      photoScene: $('#photo-scene'), backdrop: $('#photo-backdrop'),
+      target: $('#phone-target'), panel: $('#detail-panel'), unknown: $('#unknown-card'), meta: $('#photo-meta')
+    };
 
     function fitStage() {
       const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
@@ -802,6 +596,42 @@
     addEventListener('resize', fitStage);
     fitStage();
     audio.volume = muted ? 0 : 1;
+
+    /* ---------- synthesized sound effects (same toolkit as Scenes 01-04; the voice-over WAV is untouched; M mutes) ---------- */
+    let AC = null;
+    const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+    function tone(f0, f1, d, g, at = 0, type = 'sine', att = .05) {
+      if (muted) return;
+      const c = ac(), t = c.currentTime + at, o = c.createOscillator(), v = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + att); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .05);
+    }
+    function noise(d, g, f0, f1, at = 0, swell = .5) {
+      if (muted) return;
+      const c = ac(), t = c.currentTime + at, n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0);
+      for (let i = 0; i < n; i++) a[i] = Math.random() * 2 - 1;
+      const s = c.createBufferSource(); s.buffer = b;
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8;
+      f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d);
+      const v = c.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + d * swell); v.gain.linearRampToValueAtTime(0, t + d);
+      s.connect(f).connect(v).connect(c.destination); s.start(t);
+    }
+    const ticks = (list, g = .05) => list.forEach(a => noise(.05, g, 3500, 7000, a, .2));
+    /* [time in wav, sound] — each cue sits on a visual event or a pause in the narration */
+    const SFX = [
+      [0.00, () => { tone(52, 60, 5.2, .12, 0, 'sine', 1.8); noise(4.4, .04, 300, 1000, 0, .6) }],                 /* time passing: low bed */
+      [0.62, () => { noise(2.0, .06, 400, 3200, 0, .8); ticks([.15, .3, .45, .6, .75, .9, 1.05], .035) }],         /* 2022 → 2026 flip */
+      [2.78, () => { tone(988, 988, 1.4, .035, 0, 'sine', .01); ticks([0], .05) }],                                /* 2026 lands */
+      [3.10, () => { tone(70, 44, .9, .3, 0, 'sine', .02); ticks([.22, .48], .045) }],                             /* 13 */
+      [3.58, () => { tone(1320, 1320, 1.2, .025, 0, 'sine', .01); ticks([0], .045) }],                             /* FEBRUARY 2026 */
+      [4.80, () => { tone(740, 740, 1.1, .035, 0, 'sine', .01); ticks([0], .05) }],                                /* Al Nassr crest */
+      [7.62, () => { tone(587, 587, .9, .03, 0, 'sine', .01); ticks([0], .04) }],                                  /* A Bola */
+      [10.48, () => { tone(70, 44, .9, .3, 0, 'sine', .02); noise(1.6, .07, 350, 3000, 0, .5); noise(.06, .09, 2500, 6000, .05, .1); noise(.07, .08, 2200, 5200, .16, .1) }], /* photo reveal + shutter */
+      [17.03, () => { noise(1.3, .06, 500, 3600, 0, .8); tone(1480, 1480, 1.6, .03, .1, 'sine', .01); [.55, .9].forEach(a => tone(62, 38, .5, .4, a, 'sine', .01)); tone(1760, 1760, .1, .035, .75, 'sine', .005); tone(1760, 1760, .1, .035, .95, 'sine', .005) }], /* lock onto the phone */
+      [22.58, () => { noise(1.1, .05, 3500, 500, 0, .3); tone(330, 277, 2, .04, .15, 'sine', .02); tone(46, 32, 1.6, .35, .2, 'sine', .02) }], /* pull back + "unknown" lands */
+      [28.72, () => { tone(62, 34, 1.2, .3, 0, 'sine', .01); tone(988, 988, 1.4, .03, .1, 'sine', .01); noise(1.5, .04, 300, 1800, .1, .8) }]  /* closing note */
+    ];
 
     function preparePhoto() {
       const backdrop = $('#photo-backdrop'), detail = $('#phone-detail');
@@ -823,73 +653,73 @@
       $('#loading').classList.add('show');
     });
 
+    /* soft reveal: fade + rise + de-blur (same grammar as Scene 02's date) */
+    function reveal(el, t, t0, dur = .7, rise = 28, blur = 12) {
+      const p = smooth((t - t0) / dur);
+      el.style.opacity = String(p);
+      el.style.transform = p >= 1 ? 'none' : `translate3d(0,${(1 - p) * rise}px,0)`;
+      el.style.filter = p >= 1 ? 'none' : `blur(${(1 - p) * blur}px)`;
+    }
+
     function renderYear(t) {
-      const visible = t >= CUES.yearStart && t < CUES.yearEnd;
-      const enter = smooth((t - CUES.yearStart) / .32);
+      const enter = smooth(t / .4);
       const leave = 1 - smooth((t - (CUES.yearEnd - .45)) / .45);
-      setOpacity($('#year-scene'), visible ? enter * leave : 0);
+      setOpacity(E.yearScene, t < CUES.yearEnd ? enter * leave : 0);
 
+      /* big 2022 → 2026, then it hands over to the date */
       const flip = smooth((t - CUES.yearFlipStart) / (CUES.yearFlipEnd - CUES.yearFlipStart));
-      const old = $('#year-2022'), next = $('#year-2026');
-      old.style.opacity = String(1 - flip);
-      old.style.transform = `translate3d(0,${-52 * flip}px,0) scale(${1 - .035 * flip})`;
-      old.style.filter = `blur(${8 * flip}px)`;
-      next.style.opacity = String(flip);
-      next.style.transform = `translate3d(0,${42 * (1 - flip)}px,0) scale(${.965 + .035 * flip})`;
-      next.style.filter = `blur(${8 * (1 - flip)}px)`;
+      const out = smooth((t - CUES.yearOut) / .5);
+      E.yearWin.style.opacity = String(1 - out);
+      E.yearWin.style.transform = `translate3d(0,${-34 * out}px,0)`;
+      E.kicker.style.opacity = String(1 - out);
+      E.y22.style.opacity = String(1 - flip);
+      E.y22.style.transform = `translate3d(0,${-52 * flip}px,0) scale(${1 - .035 * flip})`;
+      E.y22.style.filter = `blur(${8 * flip}px)`;
+      E.y26.style.opacity = String(flip);
+      E.y26.style.transform = `translate3d(0,${42 * (1 - flip)}px,0) scale(${.965 + .035 * flip})`;
+      E.y26.style.filter = `blur(${8 * (1 - flip)}px)`;
 
-      const progress = smooth((t - CUES.yearStart) / (CUES.yearEnd - CUES.yearStart));
-      $('#year-progress').style.width = `${progress * 100}%`;
-      document.querySelectorAll('#year-points .year-point').forEach((point, i) => point.classList.toggle('active', i === (progress > .56 ? 1 : 0)));
-      const sweepP = clamp((t - CUES.yearFlipStart) / .55);
-      const sweep = $('#year-sweep');
-      sweep.style.opacity = String(.68 * Math.sin(Math.PI * sweepP));
-      sweep.style.left = `${lerp(390, 1530, sweepP)}px`;
+      /* 13 / FEBRUARY 2026 */
+      reveal(E.dBig, t, CUES.dateBig, .9, 40, 18);
+      reveal(E.dMon, t, CUES.dateMon, .8, 22, 10);
+      reveal(E.dYear, t, CUES.dateYear, .8, 22, 10);
+      E.dRule.style.width = `${520 * smooth((t - CUES.dateRule) / .9)}px`;
+      setOpacity(E.dSub, smooth((t - CUES.dateSub) / .9));
 
-      const stamp = smooth((t - CUES.dateStamp) / .42);
-      setOpacity($('#date-stamp'), stamp * (1 - smooth((t - (CUES.yearEnd - .5)) / .4)));
-      const clubIn = smooth((t - CUES.clubLogo) / .55);
-      const clubOut = 1 - smooth((t - CUES.clubFade) / .42);
-      setOpacity($('#club-lockup'), clubIn * clubOut);
-      $('#club-lockup').style.transform = `translateY(${lerp(18, 0, clubIn)}px) scale(${.97 + .03 * clubIn})`;
-      const bolaIn = smooth((t - CUES.bolaLogo) / .55);
-      const bolaOut = 1 - smooth((t - CUES.bolaFade) / .42);
-      setOpacity($('#bola-lockup'), bolaIn * bolaOut);
-      $('#bola-lockup').style.transform = `translateY(${lerp(20, 0, bolaIn)}px) scale(${.97 + .03 * bolaIn})`;
+      /* Al Nassr crest, then A Bola */
+      const clubIn = smooth((t - CUES.clubLogo) / .55), clubOut = 1 - smooth((t - CUES.clubFade) / .42);
+      setOpacity(E.club, clubIn * clubOut);
+      E.club.style.transform = `translateY(${lerp(18, 0, clubIn)}px)`;
+      const bolaIn = smooth((t - CUES.bolaLogo) / .55), bolaOut = 1 - smooth((t - CUES.bolaFade) / .42);
+      setOpacity(E.bola, bolaIn * bolaOut);
+      E.bola.style.transform = `translateY(${lerp(18, 0, bolaIn)}px)`;
     }
 
     function renderPhoto(t) {
       const start = CUES.photoStart;
-      const present = t >= start;
       const reveal = smooth((t - start) / (CUES.photoFull - start));
-      const photoOpacity = present ? reveal : 0;
-      setOpacity($('#photo-scene'), photoOpacity);
-      setOpacity($('#photo-backdrop'), photoOpacity * .78);
-      setOpacity($('#photo-heading'), reveal);
-      photoFrame.style.opacity = String(photoOpacity);
+      const o = t >= start ? reveal : 0;
+      setOpacity(E.photoScene, o);
+      setOpacity(E.backdrop, o * .78);
+      photoFrame.style.opacity = String(o);
       photoFrame.style.clipPath = `inset(0 ${100 * (1 - reveal)}% 0 0)`;
 
       const motion = clamp((t - CUES.photoStart) / 9.5);
       const focusIn = smooth((t - CUES.phoneFocus) / .55);
       const focusOut = smooth((t - CUES.phoneFocusEnd) / .48);
       const focus = focusIn * (1 - focusOut);
-      photo.style.transformOrigin = '63.5% 81%';
-      photo.style.transform = `scale(${1.005 + .022 * motion + .105 * focus}) translate3d(${-2 * focus}px,${-2 * focus}px,0)`;
-      $('#photo-backdrop').style.transform = `scale(${1.08 + .045 * motion})`;
+      photo.style.transform = `scale(${1.005 + .022 * motion + .105 * focus})`;
+      E.backdrop.style.transform = `scale(${1.08 + .045 * motion})`;
 
-      const date = smooth((t - CUES.photoFull - .12) / .38);
-      setOpacity($('#photo-date'), date);
-      const target = $('#phone-target');
-      setOpacity(target, focus);
-      target.style.transform = `translate(-50%,-50%) scale(${lerp(.72, 1.08, focus)})`;
-      setOpacity($('#detail-panel'), focus);
-      $('#detail-panel').style.transform = `translateY(${lerp(18, 0, focusIn) + 8 * focusOut}px) scale(${.96 + .04 * focusIn})`;
+      setOpacity(E.target, focus);
+      E.target.style.transform = `translate(-50%,-50%) scale(${lerp(.72, 1.08, focus)})`;
+      setOpacity(E.panel, focus);
+      E.panel.style.transform = `translateY(${lerp(18, 0, focusIn) + 8 * focusOut}px)`;
 
       const unknown = smooth((t - CUES.unknownCard) / .5);
-      setOpacity($('#unknown-card'), unknown);
-      $('#unknown-card').style.transform = `translateY(${lerp(18, 0, unknown)}px)`;
-      setOpacity($('#source-line'), smooth((t - CUES.sourceLine) / .48));
-      setOpacity($('#final-mark'), smooth((t - CUES.finalMark) / .55));
+      setOpacity(E.unknown, unknown);
+      E.unknown.style.transform = `translateY(${lerp(18, 0, unknown)}px)`;
+      setOpacity(E.meta, smooth((t - (CUES.photoFull + .2)) / .6));
     }
 
     function updateCaption(t) {
@@ -901,15 +731,20 @@
       if (index !== lastCaption) {
         lastCaption = index;
         caption.classList.remove('show');
-        caption.textContent = '';
-        if (index >= 0) caption.textContent = CAPTIONS[index][2];
+        caption.textContent = index >= 0 ? CAPTIONS[index][2] : '';
       }
       if (showCaptions && index >= 0) caption.classList.add('show');
       else caption.classList.remove('show');
     }
 
     function render(t) { renderYear(t); renderPhoto(t); updateCaption(t); }
-    function tick() { if (!running) return; const t = audio.currentTime; render(t); while (nextSfx < SFX.length && t >= SFX[nextSfx][0]) { if (!muted) SFX[nextSfx][1](); nextSfx++; } raf = requestAnimationFrame(tick); }
+    function tick() {
+      if (!running) return;
+      const t = audio.currentTime;
+      render(t);
+      while (nextSfx < SFX.length && t >= SFX[nextSfx][0]) { if (!muted) SFX[nextSfx][1](); nextSfx++; }
+      raf = requestAnimationFrame(tick);
+    }
 
     async function begin() {
       if (running || beginQueued) return;
@@ -932,11 +767,10 @@
       if (requestId !== playRequest) return;
       beginQueued = false;
       $('#loading').classList.remove('show');
+      try { ac().resume(); } catch (e) { }
       audio.currentTime = 0;
       nextSfx = 0;
-      try { await ac().resume(); } catch { }
       lastCaption = -1;
-      stage.classList.remove('scene-ended');
       render(0);
       audio.volume = muted ? 0 : 1;
       try { await audio.play(); }
@@ -950,7 +784,6 @@
       cancelAnimationFrame(raf);
       const end = Number.isFinite(audio.duration) ? audio.duration : DURATION_FALLBACK;
       render(end);
-      stage.classList.add('scene-ended');
       if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '12' }, '*');
     });
 
@@ -958,10 +791,8 @@
       running = false; beginQueued = false; playRequest++;
       cancelAnimationFrame(raf); audio.pause();
       try { audio.currentTime = 0; } catch { }
-      nextSfx = 0;
-      lastCaption = -1; showCaptions = false;
+      nextSfx = 0; lastCaption = -1; showCaptions = false;
       document.body.classList.remove('cc');
-      stage.classList.remove('scene-ended');
       render(0); caption.textContent = ''; caption.classList.remove('show');
       audio.volume = muted ? 0 : 1;
     }
@@ -971,19 +802,20 @@
       else if (event.code === 'KeyR') { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_FULL_RESET' }, '*'); else resetScene(); }
       else if (event.code === 'KeyF') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }); }
       else if (event.code === 'KeyC') { showCaptions = !showCaptions; document.body.classList.toggle('cc', showCaptions); if (showCaptions && running) updateCaption(audio.currentTime); }
-      else if (event.code === 'KeyM') { muted = !muted; audio.volume = muted ? 0 : 1; try { if (muted && AC) AC.suspend(); else if (running) ac().resume(); } catch { } if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*'); }
+      else if (event.code === 'KeyM') { muted = !muted; audio.volume = muted ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted }, '*'); }
     });
     addEventListener('message', event => {
       const data = event.data || {};
       if (data.type === 'CR7_FULL_RESET') resetScene();
-      else if (data.type === 'CR7_MUTE') { muted = !!data.muted; audio.volume = muted ? 0 : 1; if (muted) { try { if (AC) AC.suspend(); } catch { } } else if (running) { try { ac().resume(); } catch { } } }
+      else if (data.type === 'CR7_MUTE') { muted = !!data.muted; audio.volume = muted ? 0 : 1; }
     });
 
+    /* very light film texture (same level as Scene 04) */
     const grain = $('#grain'), gx = grain.getContext('2d'), dust = $('#dust'), dx = dust.getContext('2d');
-    const particles = Array.from({ length: 72 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .45 + Math.random() * 1.6, vx: (Math.random() - .38) * .18, vy: -.025 - Math.random() * .17, a: .06 + Math.random() * .22 }));
+    const particles = Array.from({ length: 26 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .45 + Math.random() * .9, vx: (Math.random() - .38) * .10, vy: -.012 - Math.random() * .08, a: .05 + Math.random() * .12 }));
     let lastGrain = 0;
     (function atmosphere(now) {
-      if (now - lastGrain > 84) {
+      if (now - lastGrain > 82) {
         lastGrain = now;
         const image = gx.createImageData(480, 270), data = image.data;
         for (let i = 0; i < data.length; i += 4) { const v = Math.random() * 255; data[i] = data[i + 1] = data[i + 2] = v; data[i + 3] = 255; }

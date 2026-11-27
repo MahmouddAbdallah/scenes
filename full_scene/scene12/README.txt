@@ -1,3 +1,13 @@
+SCENE 12 — v2 CHANGES (cleaner look + sound effects)
+
+- Look: colours and atmosphere now follow Scene 02 (warm black/amber, gold accents, ivory type, soft vignette, light film grain).
+- Date: simplified to 2022 -> 2026, then a Scene-02 style date block: big "13", "FEBRUARY 2026", a thin gold rule and one Arabic line. Al Nassr crest and A Bola mark appear under it as before.
+- Clutter removed: timeline rail + dots, light sweep, top kicker/subtitle duplicates, date stamp, brand captions (except "AL NASSR"), photo heading, crosshair lines, detail label, source line + final mark (merged into ONE small line at the bottom), extra glow layers; dust reduced from 72 to 26 particles.
+- Photo layout: detail crop no longer overlaps the photo frame; one centered "PHONE MODEL · UNKNOWN" card.
+- Sound effects: synthesized (Web Audio) with the same toolkit as Scenes 01-04 - low bed, year-flip ticks, 2026 landing, date thump, crest/A Bola chimes, photo reveal + shutter, phone lock-on, "unknown" landing, closing note. Press M to mute (also synced with the parent via CR7_MUTE).
+- scene12.wav is byte-identical to the original. Timing, captions (C), Enter/R/F, auto-advance to Scene 13 are unchanged.
+
+---- ORIGINAL NOTES ----
 SCENE 12 — 13 FEBRUARY 2026 · AL NASSR / A BOLA
 
 - scene12.html plays the supplied scene12.wav directly. The WAV is 30.390 seconds, mono 24 kHz, 16-bit PCM. It is not trimmed, re-encoded, replaced, speed-adjusted, or otherwise processed.
@@ -13,10 +23,3 @@ SCENE 12 — 13 FEBRUARY 2026 · AL NASSR / A BOLA
 - Confirm the image and trademark permissions required for public or commercial distribution. The editorial image is credited by A Bola to Al Nassr/X; the newspaper and club marks may also be protected marks.
 - Scene 11 transitions automatically to Scene 12, and Scene 12 now transitions automatically to the closing Scene 13 when its original WAV ends.
 - The shared controls remain available: Enter starts, R restarts the full documentary, F toggles fullscreen, C toggles Arabic captions, and M mutes/unmutes.
-
-
-EDIT PASS — SCENE 12 ONLY
-- Reduced visible grain and dust overlays for a cleaner image, using Scene 02 as the visual cleanliness reference.
-- Refined the opening date stamp typography/spacing while retaining the factual date: 13 FEBRUARY 2026.
-- Added restrained synthesized sound accents at the date, photo reveal, phone-focus, and closing beats, aligned to the original WAV timeline. The narration WAV remains byte-for-byte unchanged; M mutes the added accents along with scene audio.
-- No other scene files are included in this update package.
