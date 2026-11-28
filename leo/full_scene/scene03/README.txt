@@ -51,3 +51,10 @@ CHANGES (revision 2) — تعديلات المشهد 3
 - Photo zoom is now driven by the narration clock and is continuous across scenes (no pops).
 - Text blocks fade out quickly and fade in only after the portrait has glided past, so text never overlaps the moving photo.
 - Audio file, timing and Scenes 01-02 are untouched.
+
+CHANGES (revision 3) — Sound effects للمشهد 3
+- Added full sound effects to Scene 03, built the same way as Scene 01: synthesized in the browser (no extra audio files), keyed to the narration clock, same limiter + light reverb, stereo pan follows the screen.
+- The old, almost inaudible accents were replaced. Narration stays dominant (SFX peaks at about half the voice level).
+- Cues: camera-shutter + room tone (0s) | globe whoosh, flight glide, Argentina / Spain label pings, landing pulse (2.8-7.8s) | portrait glide whooshes | crest reveal chord (11s) | rolling ball rumble + dribble bounces (16-22s) | 8 golden trophy shimmer + riser (20.7s) | bowling STRIKE with trophy clinks and tumbling (22.15s) | flower-road pad, blooming chimes (24.8-27.5s) | wind gust as petals blow away (29s) | goal drawing in (32.6s) | five shots: swing, boot hit, ball flight, net hit, crowd that grows each goal (33.0-36.2s) | door opening: latch, wood groan, light rush (36.9s) | final portrait reveal chord (38s) | next-chapter lift (39.2s).
+- Keys: Enter = play, R = reset (also silences the SFX), M = mute / unmute everything, F = fullscreen. The Leo mute message now mutes the SFX too.
+- Narration file, timing and visuals are unchanged. Scene 01 is untouched.

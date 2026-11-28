@@ -692,37 +692,181 @@ body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-sele
   drawDust(t);
  }
 
- // Small diegetic sound accents; the narration remains dominant and is the master clock.
+ /* ===== Scene 03 sound effects — synthesized (no audio files), keyed to the narration clock. Same engine as Scene 01.
+    M = mute / unmute.  Every cue is wrapped in try/catch so one bad cue can never silence the scene. ===== */
+ let BUS=null,SFXOFF=0;const MASTER=.78;
  function ctx(){return AC||(AC=new (window.AudioContext||window.webkitAudioContext)())}
- function tone(f0,f1,d,g,at=0,type='sine'){
-  if(sfxMuted)return;try{const c=ctx(),t0=c.currentTime+at,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t0+d);v.gain.setValueAtTime(.0001,t0);v.gain.linearRampToValueAtTime(g,t0+.025);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(c.destination);o.start(t0);o.stop(t0+d+.03)}catch(e){}}
- function noise(d,g,at=0,filter=900){
-  if(sfxMuted)return;try{const c=ctx(),t0=c.currentTime+at,n=Math.max(1,Math.floor(c.sampleRate*d)),buf=c.createBuffer(1,n,c.sampleRate),a=buf.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const src=c.createBufferSource(),f=c.createBiquadFilter(),v=c.createGain();f.type='lowpass';f.frequency.value=filter;v.gain.setValueAtTime(.0001,t0);v.gain.linearRampToValueAtTime(g,t0+.06);v.gain.exponentialRampToValueAtTime(.0001,t0+d);src.buffer=buf;src.connect(f).connect(v).connect(c.destination);src.start(t0);src.stop(t0+d+.02)}catch(e){}}
- function thump(at=0,g=.045){tone(105,43,.22,g,at,'sine');tone(66,34,.16,g*.45,at+.015,'triangle')}
+ /* bus: dry -> tanh soft-clip -> out, plus a small high-passed "hall" reverb */
+ function bus(){
+  const c=ctx();if(BUS&&BUS.c===c)return BUS;
+  let s=24680;const rnd=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+  const dry=c.createGain();dry.gain.value=MASTER;
+  const sh=c.createWaveShaper(),N=2048,cv=new Float32Array(N);
+  for(let i=0;i<N;i++)cv[i]=Math.tanh((i/(N-1))*2-1);
+  sh.curve=cv;sh.oversample='2x';dry.connect(sh);sh.connect(c.destination);
+  const len=Math.floor(c.sampleRate*2.4),ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const x=i/len;d[i]=(rnd()*2-1)*Math.pow(1-x,2.7)*(x<.008?x/.008:1)}}
+  const rv=c.createConvolver();rv.buffer=ir;
+  const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=520;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;
+  const wet=c.createGain();wet.gain.value=.55;rv.connect(hp);hp.connect(lp);lp.connect(wet);wet.connect(dry);
+  const nb=c.createBuffer(1,c.sampleRate*4,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=rnd()*2-1;
+  return BUS={c,dry,rv,nb,rnd};
+ }
+ function killBus(){if(BUS){try{BUS.dry.disconnect()}catch(e){}BUS=null}}   /* R / M: silence whatever is still scheduled */
+ function dest(g,pan,send,sw){
+  const B=bus(),c=B.c;let n=g;
+  if(pan!==undefined&&c.createStereoPanner){const p=c.createStereoPanner(),P=v=>Math.max(-1,Math.min(1,v));
+   p.pan.setValueAtTime(P(pan),sw?sw[0]:0);if(sw)p.pan.linearRampToValueAtTime(P(sw[2]),sw[0]+sw[1]);g.connect(p);n=p}
+  n.connect(B.dry);
+  if(send){const x=c.createGain();x.gain.value=send;n.connect(x);x.connect(B.rv)}
+ }
+ /* O: oscillator, attack -> exponential decay (t = absolute context time) */
+ function O(type,f0,f1,t,dur,peak,att,o={}){
+  const c=bus().c,os=c.createOscillator(),g=c.createGain();os.type=type;
+  os.frequency.setValueAtTime(f0,t);if(f1!==f0)os.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  let n=os;if(o.lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;n.connect(f);n=f}
+  n.connect(g);dest(g,o.pan,o.send,o.pan1!==undefined?[t,dur,o.pan1]:null);os.start(t);os.stop(t+dur+.05)}
+ /* NZ: filtered noise with a sweeping filter; o.pan -> o.pan1 gives a left/right sweep */
+ function NZ(t,dur,peak,att,type,f0,f1,q,o={}){
+  const B=bus(),c=B.c,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=B.nb;s.loop=true;f.type=type;f.Q.value=q;
+  f.frequency.setValueAtTime(f0,t);if(f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f);f.connect(g);dest(g,o.pan,o.send,o.pan1!==undefined?[t,dur,o.pan1]:null);s.start(t,B.rnd()*2);s.stop(t+dur+.05)}
+ /* bell: inharmonic partials, upper ones decay faster */
+ function bell(f,t,dur,peak,o={}){[[1,1,1],[2.76,.42,.55],[5.4,.2,.3],[8.93,.09,.18]].forEach(([m,a,k])=>{if(f*m<11000)O('sine',f*m,f*m,t,dur*k,peak*a,.003,o)})}
+ const T0=()=>bus().c.currentTime+SFXOFF;
+ const PENT=[523.25,587.33,659.25,783.99,880,1046.5,1174.7,1318.5,1568,1760,2093];       /* C major pentatonic */
+
+ /* ---------- reusable gestures ---------- */
+ function whoosh(T,dur=.9,peak=.07,p0=-.5,p1=.5,hi=3200){                                     /* transition swish, sweeping across the screen */
+  NZ(T,dur,peak,dur*.45,'bandpass',450,hi,1.1,{pan:p0,pan1:p1,send:.3});
+  O('sine',150,70,T,dur*.8,peak*1.2,dur*.3,{send:.15})}
+ function textIn(){const T=T0();                                                               /* soft air + tick when a text block fades in */
+  NZ(T,.7,.028,.25,'bandpass',900,2600,1,{send:.3});O('sine',620,880,T,.5,.012,.1,{send:.5,lp:3000})}
+
+ /* ---------- 0 s : hero portrait ---------- */
+ function opening(){const T=T0();
+  NZ(T+.02,.05,.1,.001,'highpass',3500,3500,.7);O('sine',120,55,T+.02,.2,.1,.003);                /* camera-shutter click */
+  NZ(T+.09,.05,.07,.001,'highpass',2600,2600,.7);
+  O('sine',55,60,T,5,.1,1.8,{send:.1});                                                         /* warm room tone */
+  NZ(T,4.5,.045,1.6,'bandpass',350,1000,.7,{send:.3});
+  O('triangle',261.63,261.63,T+.4,3,.014,1,{send:.6,lp:1800});O('triangle',392,392,T+.4,3,.01,1,{send:.6,lp:1800})}
+ /* ---------- 2.82 s : globe, Rosario -> Barcelona ---------- */
+ function globeIn(){const T=T0();whoosh(T,1.5,.08,-.4,.4,4200);
+  O('sine',90,180,T,1.6,.09,.7,{send:.2});O('sine',1318.5,1318.5,T+.9,1.6,.01,.4,{send:.7})}
+ function routeGo(){const T=T0(),L=3.8;
+  O('triangle',320,1250,T,L,.02,L*.5,{lp:3200,send:.5});                                         /* rising flight glide */
+  NZ(T,L,.02,L*.5,'bandpass',1400,4800,2.4,{send:.4,pan:-.55,pan1:.55});
+  for(let i=0;i<20;i++){NZ(T+i*.19,.025,.03,.001,'highpass',6500,6500,.7,{pan:-.55+i*.055})}   /* dashed-line ticks */
+  O('sine',2093,2093,T,.5,.018,.004,{send:.7,pan:-.6})}
+ function label(f,pan){const T=T0();bell(f,T,1.4,.05,{pan,send:.6});O('sine',f/4,f/4,T,.35,.05,.005,{pan})}
+ function arrive(){const T=T0();                                                               /* the dot lands on Barcelona */
+  O('sine',95,42,T,.7,.2,.005,{send:.15});[1046.5,1318.5,1568,2093].forEach((f,i)=>bell(f,T+i*.04,1.3,.034-.004*i,{send:.65,pan:-.3+i*.2}))}
+ /* ---------- 8.56 s : portrait glides back ---------- */
+ function returnPortrait(){const T=T0();whoosh(T,1.2,.065,.6,-.4,3000);bell(783.99,T+.5,1.3,.026,{send:.6,pan:-.2})}
+ /* ---------- 11.05 s : FC Barcelona / La Masia reveal ---------- */
+ function academy(){const T=T0();whoosh(T,1.3,.06,.5,-.5,3200);
+  [392,493.88,587.33,783.99].forEach((f,i)=>O('sine',f,f,T+.1+i*.08,2.6,.03-.004*i,.5,{send:.6,pan:(i-1.5)*.25}));
+  bell(1568,T+.35,1.6,.04,{send:.7});bell(2349.3,T+.55,1.3,.026,{send:.8,pan:.3});
+  NZ(T+.2,1.6,.04,.02,'highpass',5200,8000,.5,{send:.5})}
+ /* ---------- 15.56 s : the dream, the ball starts to roll ---------- */
+ function dreamIn(){const T=T0();whoosh(T,1.1,.06,-.6,.6,3200);O('sine',196,196,T+.2,3,.016,1,{send:.6,lp:1500})}
+ function ballPop(){const T=T0();O('sine',320,700,T,.15,.04,.004,{pan:-.7});bell(1568,T+.03,.5,.02,{pan:-.7,send:.5})}
+ function rollBall(){const T=T0(),L=6.2;
+  NZ(T,L,.11,L-.15,'lowpass',150,950,.9,{send:.1,pan:-.6,pan1:.35});                            /* rolling rumble, gets faster */
+  NZ(T,L,.04,L-.15,'bandpass',320,1500,1.5,{pan:-.6,pan1:.35});
+  for(let k=1;k<=5;k++){const t=T+6.15*k/6;                                                     /* dribble: ball touches the floor */
+   O('sine',125,55,t,.2,.08+.016*k,.003,{pan:-.6+.19*k});NZ(t,.06,.06+.01*k,.001,'lowpass',1100,300,.8,{pan:-.6+.19*k})}}
+ /* ---------- 20.7 s : eight Ballon d'Or appear, then the strike ---------- */
+ const GL=[1568,1760,2093,2349.3,2637,3136,3520,4186];
+ function trophiesIn(){const T=T0(),L=1.45;
+  GL.forEach((f,i)=>bell(f,T+i*.06,.7,.026,{pan:.1+i*.06,send:.6}));                            /* golden shimmer, one per trophy */
+  NZ(T,L,.05,L-.05,'highpass',2500,8500,.7,{send:.2});O('sawtooth',70,160,T,L,.035,L-.05,{lp:320})}  /* tension riser, ends on the strike */
+ function strike(){const T=T0();
+  O('sine',112,30,T,1.3,.36,.004,{send:.15});                                                    /* boom */
+  NZ(T,.22,.16,.002,'bandpass',900,2800,1.2,{send:.15});                                        /* crack */
+  NZ(T,1.0,.1,.004,'lowpass',3600,200,.7,{send:.25});
+  NZ(T,1.8,.045,.02,'highpass',5200,8200,.5,{send:.55});                                        /* flash */
+  const HIT=[0,.11,.12,.21,.22,.31,.32,.33],XS=[-1.38,-.46,.46,1.38,-.92,0,.92,0];              /* same order as the trophies falling */
+  HIT.forEach((h,i)=>{const t=T+h+.01,pan=.35+XS[i]*.14;
+   bell(1180+i*143,t,1.0,.05,{pan,send:.5});NZ(t,.05,.09,.001,'bandpass',4200+i*280,6500,3,{pan});O('sine',165+i*18,68,t,.16,.07,.003,{pan})});
+  for(let i=0;i<16;i++){const t=T+.5+i*.115+((i*37)%7)*.015,f=1500+((i*53)%9)*230,pan=.1+(((i*29)%11)/11)*.6;       /* tumbling clinks */
+   bell(f,t,.45,.026*(1-i/22),{pan,send:.5});if(i%3===0)O('sine',210,95,t,.1,.03,.002,{pan})}
+  NZ(T+.1,1.2,.035,.15,'bandpass',500,1700,.8,{send:.3,pan:-.4,pan1:.6})}                       /* ball rolls on */
+ function trophiesOut(){const T=T0();O('sine',2600,700,T,.9,.016,.2,{send:.7});NZ(T,.9,.03,.3,'highpass',6000,3000,.6,{send:.5})}
+ /* ---------- 24.83 s : road of flowers ---------- */
+ function rosesIn(){const T=T0();whoosh(T,1.2,.06,.5,-.5,3000);
+  [130.81,196,329.63,493.88].forEach((f,i)=>O('sine',f,f,T+.05,6.5,.04-.005*i,1.6,{send:.55,pan:(i-1.5)*.2}));   /* warm pad under the road */
+  O('triangle',261.63,261.63,T+.3,5,.01,1.5,{send:.6,lp:1600})}
+ function bloom(){const T=T0();                                                                /* flowers open far -> near */
+  for(let i=0;i<24;i++){const t=T+i*.108,f=PENT[(i*3+(i>>2))%PENT.length]*(i%2?1:.5),pan=-.7+((i*37)%13)/13*1.4;
+   O('sine',f,f,t,.55,.026,.004,{pan,send:.5});O('triangle',f*2,f*2,t,.3,.008,.004,{pan,send:.5})}}
+ function wind(){const T=T0();NZ(T,3,.05,2.6,'bandpass',350,1100,.8,{send:.3,pan:-.5,pan1:.5})}
+ function scatter(){const T=T0();                                                              /* petals blow away, left -> right */
+  NZ(T,2.8,.17,.9,'bandpass',450,2800,.9,{send:.4,pan:-.8,pan1:.8});
+  NZ(T,2.4,.07,.8,'highpass',3000,6500,.6,{send:.4,pan:-.7,pan1:.7});
+  O('sawtooth',90,160,T,2.2,.018,.7,{lp:260});
+  for(let i=0;i<18;i++){const t=T+.2+i*.095,f=PENT[(10-i%11+11)%11]*(i%2?2:1);O('sine',f,f,t,.45,.014*(1-i/26),.004,{pan:-.8+i*.09,send:.6})}}
+ /* ---------- 32.55 s : five left-foot shots ---------- */
+ function kickIn(){const T=T0();whoosh(T,.9,.06,0,0,3600);O('sine',100,45,T,.5,.14,.004,{send:.15});
+  NZ(T+.03,.45,.025,.3,'bandpass',500,2200,1.2,{pan:.7,pan1:0})}                                /* boot slides in */
+ function goalDraw(){const T=T0();NZ(T,.5,.07,.4,'highpass',2500,8000,.7,{send:.2});O('triangle',400,1800,T,.5,.03,.4,{lp:4000,send:.4});
+  bell(1568,T+.5,.9,.03,{send:.6})}                                                              /* goal frame closes */
+ const SPAN=[-.35,.35,0,-.3,.28];
+ function shot(i){const T=T0(),k=i/4,pan=SPAN[i];                                              /* cue fires .34 s before the strike */
+  NZ(T,.3,.04,.12,'bandpass',500,2200,1,{pan:.2});                                              /* leg swing */
+  const K=T+.34;O('sine',150,48,K,.24,.55,.004);NZ(K,.07,.2,.001,'bandpass',1800,4200,.9);          /* BOOT HITS BALL */
+  NZ(K+.02,.66,.07,.04,'bandpass',3600,800,1,{pan:0,pan1:pan,send:.15});                          /* flight whoosh, fading away */
+  const N=K+.66;O('sine',92,38,N,.7,.4+.1*k,.004,{pan,send:.1});NZ(N,.4,.14,.003,'bandpass',1400,6000,.9,{pan,send:.2});   /* net hit */
+  NZ(N+.02,.38,.04,.01,'highpass',3500,7500,.6,{pan,send:.2});bell(1318+i*70,N+.02,1.4,.03+.006*i,{pan,send:.55});
+  NZ(N+.05,1.1+.2*i,.03+.016*i,.45,'bandpass',420,1200,.8,{send:.35,pan:-.2});                    /* crowd grows each goal */
+  NZ(N+.05,1.1+.2*i,.03+.016*i,.5,'bandpass',560,1500,.8,{send:.35,pan:.2});
+  if(i===4){NZ(N,2.3,.065,.02,'highpass',5200,7000,.5,{send:.5});O('sine',80,28,N,1.5,.26,.004,{send:.15});            /* last goal: bigger */
+   [523.25,659.25,783.99,1046.5,1318.5].forEach((f,j)=>bell(f,N+j*.03,1.5,.028-.003*j,{send:.7,pan:(j-2)*.25}))}}
+ function bootAway(){const T=T0();NZ(T,.5,.04,.2,'bandpass',1500,500,1,{pan:.3,pan1:.8})}
+ /* ---------- 36.88 s : the double door opens ---------- */
+ function doorOpen(){const T=T0();
+  NZ(T,.12,.12,.002,'bandpass',1500,900,2);O('sine',70,32,T+.04,1.3,.2,.01,{send:.2});                   /* latch + boom */
+  O('sawtooth',48,41,T+.05,2.3,.05,.45,{lp:180,send:.1});                                         /* heavy wood */
+  O('sawtooth',220,150,T+.1,1.1,.018,.18,{lp:850,send:.2});O('sawtooth',262,172,T+.18,1.0,.013,.16,{lp:800,send:.2,pan:.4});  /* hinge creak */
+  NZ(T+.1,1.5,.075,.6,'lowpass',250,950,.8,{send:.25,pan:-.3,pan1:.3});
+  NZ(T+.3,1.6,.05,.6,'highpass',3500,6500,.5,{send:.5})}                                          /* light spilling through */
+ function reveal(){const T=T0();                                                               /* 38.03 s : final hero portrait */
+  O('sine',92,38,T,1.6,.28,.005,{send:.15});
+  [261.63,329.63,392,523.25,659.25,783.99].forEach((f,i)=>O('sine',f,f,T+i*.04,2.05,.034-.002*i,.45,{send:.6,pan:(i-2.5)*.2}));
+  bell(1046.5,T+.1,1.9,.04,{send:.7});bell(1568,T+.25,1.7,.03,{send:.7,pan:.3});bell(2093,T+.4,1.4,.02,{send:.8,pan:-.3});
+  NZ(T,2.0,.06,.02,'highpass',4500,8000,.5,{send:.5})}
+ function handoff(){const T=T0();O('sine',523.25,1046.5,T,.9,.016,.5,{send:.7});O('sine',783.99,1568,T+.05,.85,.012,.5,{send:.7})}   /* "next chapter" lift */
+
  const events=[
-  [2.84,()=>{noise(.8,.012,0,700);tone(210,145,1.05,.012,0,'sine')}],
-  [8.56,()=>{noise(.45,.012,0,1100);tone(520,360,.28,.018,.02)}],
-  [11.06,()=>{tone(740,980,.32,.025);tone(480,620,.35,.012,.06)}],
-  [15.57,()=>{noise(.6,.012,0,850);tone(180,125,.45,.012)}],
-  [22.15,()=>{thump(0,.055);tone(820,590,.24,.018,.04,'triangle');tone(620,440,.28,.014,.13,'triangle')}],
-  [24.84,()=>{noise(.42,.014,0,650);thump(.06,.028)}],
-  [29.0,()=>noise(.95,.012,0,1700)],
-  [32.58,()=>{noise(.35,.014,0,1200);tone(170,110,.24,.018,.03)}],
-  ...[33.02,33.72,34.42,35.12,35.82].map((at,i)=>[at,()=>{noise(.12,.012,0,1500);thump(.025,.042);tone(300+i*35,520+i*25,.22,.014,.03,'triangle')}]),
-  [36.9,()=>{noise(1.15,.025,0,600);tone(78,43,.95,.04,.02,'sawtooth');tone(210,410,1.2,.018,.12)}]
- ];
- function fireEvents(t){events.forEach(([at,fn],i)=>{if(t>=at&&!fired[i]){fired[i]=true;fn()}})}
+  [0.00,opening],[0.25,textIn],
+  [2.84,globeIn],[4.02,routeGo],[4.35,()=>label(880,-.4)],[6.10,()=>label(1174.7,.4)],[7.10,textIn],[7.82,arrive],
+  [8.56,returnPortrait],[8.81,textIn],[10.30,()=>NZ(T0(),1.6,.04,1.1,'bandpass',300,2400,.7,{send:.3})],
+  [11.00,academy],[12.15,textIn],
+  [15.56,dreamIn],[15.86,ballPop],[16.00,rollBall],[16.51,textIn],
+  [20.70,trophiesIn],[22.15,strike],[24.20,trophiesOut],
+  [24.83,rosesIn],[25.00,bloom],[25.18,textIn],[26.50,wind],[29.00,scatter],
+  [32.55,kickIn],[32.58,goalDraw],
+  ...[33.02,33.72,34.42,35.12,35.82].map((at,i)=>[at-.34,()=>shot(i)]),
+  [36.35,bootAway],[36.88,doorOpen],[38.03,reveal],[38.10,textIn],[39.20,handoff]
+ ].sort((a,b)=>a[0]-b[0]);
+ function fireEvents(t){events.forEach(([at,fn],i)=>{if(t>=at&&!fired[i]){fired[i]=true;
+  if(!sfxMuted&&t-at<.4){try{fn()}catch(e){console.warn('sfx cue @'+at,e)}}}})}   /* cues > .4 s late (throttled tab) are skipped, not stacked */
+ window.__sfx3={events,killBus,setOffset:v=>{SFXOFF=v},get mute(){return sfxMuted},set mute(v){sfxMuted=!!v;if(v)killBus()}};
  function clock(){return (!audio.paused&&!audio.ended)?audio.currentTime:(performance.now()-wallStart)/1000}
  function tick(){const t=clock();render(t);fireEvents(t);if(t>=DURATION||(audio.ended&&t>DURATION-.08)){finish();return}raf=requestAnimationFrame(tick)}
  async function start(){if(started)return;started=true;finished=false;fired={};wallStart=performance.now();try{ctx();if(AC.state==='suspended')await AC.resume()}catch(e){}try{audio.currentTime=0;await audio.play()}catch(e){}wallStart=performance.now();$('#shutter').classList.remove('go');void $('#shutter').offsetWidth;$('#shutter').classList.add('go');render(0);raf=requestAnimationFrame(tick)}
  function finish(){finished=true;cancelAnimationFrame(raf);render(DURATION);setTimeout(()=>__notify(),1500)}
- function reset(){cancelAnimationFrame(raf);audio.pause();try{audio.currentTime=0}catch(e){}started=false;finished=false;currentMode='';fired={};stage.className='mode-hero';stage.classList.remove('open','reveal');portrait.style.opacity='';$('#kickHead').classList.remove('show');$('#kickCaption').classList.remove('show');$('#legMask').style.opacity='0';shotEls.forEach(e=>e.style.opacity='0');trailEls.forEach(e=>e.style.opacity='0');render(0);}
+ function reset(){cancelAnimationFrame(raf);killBus();audio.pause();try{audio.currentTime=0}catch(e){}started=false;finished=false;currentMode='';fired={};stage.className='mode-hero';stage.classList.remove('open','reveal');portrait.style.opacity='';$('#kickHead').classList.remove('show');$('#kickCaption').classList.remove('show');$('#legMask').style.opacity='0';shotEls.forEach(e=>e.style.opacity='0');trailEls.forEach(e=>e.style.opacity='0');render(0);}
  function restart(){reset();start()}
- window.addEventListener('keydown',e=>{if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)restart();else if(!started)start()}else if(e.key.toLowerCase()==='r'){e.preventDefault();reset()}else if(e.key.toLowerCase()==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{})}});
+ window.addEventListener('keydown',e=>{if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)restart();else if(!started)start()}else if(e.key.toLowerCase()==='r'){e.preventDefault();reset()}else if(e.key.toLowerCase()==='m'){e.preventDefault();sfxMuted=!sfxMuted;audio.muted=sfxMuted;if(sfxMuted)killBus()}else if(e.key.toLowerCase()==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{})}});
  stage.addEventListener('pointerdown',()=>{if(!started&&!finished)start()});audio.addEventListener('ended',()=>{if(started)finish()});
  // Initial poster frame is ready before Enter; no playback controls are shown.
  render(0);
-/*leo bridge*/const __sent={v:0};function __notify(){if(__sent.v)return;__sent.v=1;try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'03'},'*')}catch(e){}}addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START'&&!started&&!finished)start();else if(d.type==='leo_MUTE'){try{audio.muted=!!d.muted}catch(x){}}});if(new URLSearchParams(location.search).get('autoplay')==='1')setTimeout(()=>{if(!started)start()},400);
+/*leo bridge*/const __sent={v:0};function __notify(){if(__sent.v)return;__sent.v=1;try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'03'},'*')}catch(e){}}addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START'&&!started&&!finished)start();else if(d.type==='leo_MUTE'){try{audio.muted=!!d.muted}catch(x){}sfxMuted=!!d.muted;if(sfxMuted)killBus()}});if(new URLSearchParams(location.search).get('autoplay')==='1')setTimeout(()=>{if(!started)start()},400);
 })();
 </script>
 </body>

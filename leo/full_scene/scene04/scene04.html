@@ -819,6 +819,7 @@
             let mode = '', dateCls = '', capIdx = -2, yrIdx = -2;
             function modeAt(t) { return t < T.arena ? 'open' : t < T.y2003 ? 'arena' : t < T.y2004 ? 'y2003' : t < T.skill ? 'y2004' : t < T.years ? 'skill' : t < T.fin ? 'years' : 'final' }
             function render(t, instant) {
+                window.__t = t;   // narration clock, read by the sound-effects script
                 const m = modeAt(t);
                 if (m !== mode) { mode = m; stage.className = 'm-' + m + (stage.classList.contains('started') ? ' started' : '') + (stage.classList.contains('s2003') ? ' s2003' : '') }
                 stage.classList.toggle('s2003', t >= T.big2003 && t < T.y2004);
@@ -872,9 +873,208 @@
             buildArena();
             render(0, true);                       // poster frame before Enter
             if (params.get('autoplay') === '1') setTimeout(() => { if (!started) start() }, 400);
-            window.__scene04 = { render, start, reset, T };   // handy for testing
+            window.__scene04 = { render, start, reset, T, cues, capTimes, yrTimes };   // handy for testing + read by the SFX script
         })();
     </script>
+<script>
+/* Scene 04 sound effects — synthesized (no audio files), keyed to the narration clock (window.__t).  M = mute.
+   Same engine as scene 01: one bus (soft limiter + small "stadium" reverb), every cue inside try/catch so one bad cue
+   can never silence the scene, late cues (> .4 s) are skipped instead of stacked.
+   Photo-change whooshes are read straight from the scene's own cue list, so if you move a photo cue the sound moves with it. */
+(()=>{
+const stage=document.getElementById('stage'),voice=document.getElementById('voice'),S4=window.__scene04;
+let AC=null,BUS=null,mute=new URLSearchParams(location.search).get('muted')==='1';
+const MASTER=.78;
+const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+const dbg=(n)=>{if(window.__sfxLog)window.__sfxLog.push({cue:n,t:+(+(window.__t||0)).toFixed(3)})};
+
+/* ---------- bus: dry → tanh soft-clip → out ; reverb (high-passed) → dry ---------- */
+function bus(){
+  const c=ac();if(BUS&&BUS.c===c)return BUS;
+  let s=12345;const rnd=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+  const dry=c.createGain();dry.gain.value=MASTER;
+  const sh=c.createWaveShaper(),N=2048,cv=new Float32Array(N);
+  for(let i=0;i<N;i++)cv[i]=Math.tanh((i/(N-1))*2-1);
+  sh.curve=cv;sh.oversample='2x';
+  dry.connect(sh);sh.connect(c.destination);
+  const len=Math.floor(c.sampleRate*2.4),ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const x=i/len;d[i]=(rnd()*2-1)*Math.pow(1-x,2.7)*(x<.008?x/.008:1)}}
+  const rv=c.createConvolver();rv.buffer=ir;
+  const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=520;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;
+  const wet=c.createGain();wet.gain.value=.55;rv.connect(hp);hp.connect(lp);lp.connect(wet);wet.connect(dry);
+  const nb=c.createBuffer(1,c.sampleRate*4,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=rnd()*2-1;
+  return BUS={c,dry,rv,nb,rnd};
+}
+function killBus(){if(BUS){try{BUS.dry.disconnect()}catch(_){}BUS=null}}   /* R / M: silence whatever is still scheduled */
+function dest(g,pan,send){
+  const B=bus(),c=B.c;let n=g;
+  if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);n=p}
+  n.connect(B.dry);
+  if(send){const x=c.createGain();x.gain.value=send;n.connect(x);x.connect(B.rv)}
+}
+
+/* ---------- voices (same as scene 01) ---------- */
+/* O: oscillator, attack → exponential decay.  t = absolute context time */
+function O(type,f0,f1,t,dur,peak,att,o={}){
+  const c=bus().c,os=c.createOscillator(),g=c.createGain();os.type=type;
+  os.frequency.setValueAtTime(f0,t);if(f1!==f0)os.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  let n=os;if(o.lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;n.connect(f);n=f}
+  n.connect(g);dest(g,o.pan,o.send);os.start(t);os.stop(t+dur+.05)}
+/* OS: sustained oscillator (attack → hold → release) — used for the whistle */
+function OS(f,t,dur,peak,att,rel,o={}){
+  const c=bus().c,os=c.createOscillator(),g=c.createGain();os.type='sine';os.frequency.setValueAtTime(f,t);
+  if(o.f1)os.frequency.linearRampToValueAtTime(o.f1,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setValueAtTime(peak,t+dur-rel);g.gain.linearRampToValueAtTime(0,t+dur);
+  os.connect(g);dest(g,o.pan,o.send);os.start(t);os.stop(t+dur+.05)}
+/* NZ: filtered noise with a sweeping filter */
+function NZ(t,dur,peak,att,type,f0,f1,q,o={}){
+  const B=bus(),c=B.c,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=B.nb;s.loop=true;f.type=type;f.Q.value=q;
+  f.frequency.setValueAtTime(f0,t);if(f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f);f.connect(g);dest(g,o.pan,o.send);s.start(t,B.rnd()*2);s.stop(t+dur+.05)}
+/* bell: inharmonic partials with faster decay on the upper ones */
+function bell(f,t,dur,peak,o={}){[[1,1,1],[2.76,.42,.55],[5.4,.2,.3],[8.93,.09,.18]].forEach(([m,a,k])=>{if(f*m<11000)O('sine',f*m,f*m,t,dur*k,peak*a,.003,o)})}
+const T0=()=>bus().c.currentTime;
+const SCALE=[1046.5,1174.7,1318.5,1568,1760,2093,2349.3,2637];   /* C6 … E7 — same family as scene 01's counter */
+
+/* ---------- building blocks ---------- */
+/* photo card wipes to the next picture */
+function swipe(pan){const T=T0();
+  NZ(T,.55,.06,.2,'bandpass',900,3400,.9,{pan,send:.15});
+  O('sine',1800,700,T+.02,.12,.012,.004,{pan})}
+/* soft leather ball touch */
+function tap(t,g,pan){
+  O('sine',170,68,t,.13,.2*g,.003,{pan});
+  NZ(t,.035,.07*g,.001,'bandpass',1400,1400,1,{pan})}
+/* referee whistle: two slightly detuned tones beat against each other (pee-peeep) */
+function whistle(T){[[0,.16],[.24,.46]].forEach(([d,L])=>{
+  OS(2850,T+d,L,.03,.012,.05,{f1:2920,pan:.3,send:.3});OS(2965,T+d,L,.024,.012,.05,{f1:3030,pan:.3,send:.3});
+  NZ(T+d,L,.012,.02,'highpass',3200,4200,.6,{pan:.3,send:.3})})}
+/* tension riser — ends exactly when its length L runs out */
+function riser(T,L,k){NZ(T,L,.05*k,L-.05,'highpass',2500,8500,.7,{send:.2});O('sawtooth',55,110,T,L,.035*k,L-.05,{lp:300})}
+/* big text impact (gold boom + chord) */
+function boom(T,k){
+  O('sine',85,30,T,1.5,.2*k,.005,{send:.2});
+  NZ(T,.5,.07*k,.003,'lowpass',2500,150,.6,{send:.2});
+  [523.25,784,1046.5].forEach((f,i)=>bell(f,T+i*.03,1.5,.026*k,{send:.7,pan:(i-1)*.3}))}
+/* counter-style tick: thump + digital tick + rising bell (used for the date and the years) */
+function tick(i,n){const T=T0(),k=i/Math.max(1,n-1),f=SCALE[Math.min(7,i*2)];
+  O('sine',78,40,T,.4,.12+.08*k,.004,{send:.1});
+  NZ(T,.035,.05+.03*k,.001,'highpass',5000,5000,.7,{send:.1});
+  bell(f,T,.8+.5*k,.04+.025*k,{send:.5+.2*k});
+  bell(f/2,T,.9,.012+.008*k,{send:.35})}
+
+/* ---------- cues ---------- */
+/* 0.00  La Masia — warm quiet pad + air, title shimmer */
+function open(){const T=T0();dbg('open');
+  O('sine',196,196,T,4.4,.02,1.6,{send:.5});O('sine',293.7,293.7,T,4.4,.014,1.8,{send:.5});O('sine',49,52,T,4.6,.09,1.4);
+  NZ(T,4.4,.035,1.4,'bandpass',400,900,.7,{send:.3});
+  bell(1318.5,T+.6,1.7,.03,{send:.6,pan:.35});bell(1976,T+.75,1.3,.018,{send:.7,pan:.35})}
+/* training photos: wipe + ball touches */
+function training(){const T=T0();dbg('training');tap(T+.1,1,.3);tap(T+.3,.7,.35)}
+/* 3.05  the stadium opens: whoosh + boom, seated crowd swells in, floodlight hum */
+function arena(){const T=T0();dbg('arena');
+  NZ(T,1.5,.07,.9,'bandpass',200,1900,.7,{send:.4});
+  O('sine',70,36,T,1.3,.16,.01,{send:.3});
+  NZ(T,5,.08,1.6,'bandpass',420,1100,.8,{send:.4,pan:-.25});
+  NZ(T,5,.08,1.7,'bandpass',560,1500,.8,{send:.4,pan:.25});
+  NZ(T,4.6,.035,1.5,'highpass',3500,5200,.5,{send:.4});
+  O('sawtooth',100,100,T,5,.02,1.4,{lp:240})}
+/* camera-flash pop, panned to where it "is" */
+function flash(pan){const T=T0();dbg('flash');
+  NZ(T,.07,.11,.002,'highpass',6500,9000,.7,{pan,send:.2});
+  O('sine',3400,1900,T,.12,.024,.002,{pan})}
+/* 4.40  stadium caption appears: crowd cheer + soft chime */
+function arenaCap(){const T=T0();dbg('arenaCap');
+  NZ(T,2.4,.1,.9,'bandpass',420,1500,.8,{send:.4,pan:-.2});NZ(T,2.4,.1,1.0,'bandpass',560,1700,.8,{send:.4,pan:.2});
+  bell(1046.5,T+.1,1.4,.03,{send:.6});bell(1568,T+.3,1.4,.024,{send:.7})}
+/* 7.85  stadium fades, card glides to the side */
+function y2003(){const T=T0();dbg('y2003');
+  NZ(T,1.2,.06,.5,'bandpass',500,2500,.8,{pan:.2,send:.3});O('sine',110,60,T,.9,.07,.15,{send:.2})}
+function text1(){const T=T0();dbg('text');bell(784,T,1.2,.028,{send:.6,pan:-.3});bell(1175,T+.1,1,.018,{send:.6,pan:-.3})}
+/* 11.45  big "2003" */
+function big2003(){dbg('big2003');boom(T0(),.9)}
+/* 13.0  first official match: whistle + crowd */
+function y2004(){const T=T0();dbg('y2004');
+  whistle(T+.45);
+  NZ(T+.6,2.2,.07,.7,'bandpass',300,2400,.8,{send:.3})}
+/* 15.95 / 16.60 / 17.40  the date lands: 16 → أكتوبر → 2004 */
+function dateTick(n){dbg('date'+n);tick(n,3);if(n===2)boom(T0()+.02,.8)}
+/* 19.1 … 28.98  the young-talent captions, one flavour each */
+const CAP=[
+  /* لسه صغير — music-box tinkle */
+  ()=>{const T=T0();[1046.5,1318.5,1568,2093].forEach((f,i)=>bell(f,T+.25+i*.13,1.0,.026,{send:.6,pan:-.3+i*.15}))},
+  /* جسمه خفيف — feather swish */
+  ()=>{const T=T0();NZ(T+.1,.9,.04,.4,'bandpass',3000,6500,.9,{pan:-.3,send:.3});bell(2637,T+.5,1,.016,{send:.7})},
+  /* أول ما الكرة توصل له — pass arrives, soft trap */
+  ()=>{const T=T0();NZ(T,.45,.07,.3,'bandpass',600,2600,.9,{pan:.4});tap(T+.45,1.2,-.1);NZ(T+.45,.4,.03,.02,'lowpass',900,300,.7,{send:.2})},
+  /* فيه حاجة مختلفة — mysterious shimmer */
+  ()=>{const T=T0();O('sine',110,165,T,1.9,.05,.8,{send:.3});[784,1175,1568,2349].forEach((f,i)=>bell(f,T+.2+i*.18,1.3,.02,{send:.8,pan:-.4+i*.27}))},
+  /* مراوغة سريعة — fast dribble taps */
+  ()=>{const T=T0();NZ(T,.55,.06,.25,'bandpass',1000,4200,.9,{pan:-.4,send:.15});for(let i=0;i<6;i++)tap(T+.05+i*.11,.6,-.5+i*.2);NZ(T+.55,.3,.05,.1,'bandpass',4200,1200,.9,{pan:.5})},
+  /* لمسة هادية — one calm touch */
+  ()=>{const T=T0();tap(T+.1,.5,.1);bell(659.25,T+.12,1.6,.022,{send:.7})},
+  /* قرار في جزء من الثانية — ticks, then a snap */
+  ()=>{const T=T0();NZ(T+.05,.03,.07,.001,'bandpass',3500,3500,2,{pan:-.3});NZ(T+.45,.03,.07,.001,'bandpass',3500,3500,2,{pan:.3});
+       NZ(T+.9,.12,.12,.002,'highpass',4500,9000,.7,{send:.2});O('sine',2400,600,T+.9,.12,.03,.002);O('sine',90,40,T+.9,.35,.14,.004,{send:.15});riser(T+1.35,31.6-(28.98+1.35),1)}
+];
+/* 31.60 / 33.10 / 34.80 / 36.50  year after year */
+function yearTick(i){dbg('year'+i);tick(i,4);if(i===3)riser(T0()+.1,38.05-36.6,1.1)}
+/* 38.05 …  "HOW FAR CAN HE GO?" — the door opens */
+function finalSwell(){const T=T0();dbg('final');
+  O('sine',60,30,T,2.5,.15,.02,{send:.3});NZ(T,2.4,.05,1.3,'bandpass',200,2400,.7,{send:.4})}
+function hit(n){const T=T0();dbg('hit'+n);const f=[784,1046.5,1568][n];
+  O('sine',95-n*8,34,T,.9,.16+.06*n,.005,{send:.2});NZ(T,.3,.05+.02*n,.003,'lowpass',2200,160,.6,{send:.2});
+  bell(f,T,1.5,.03+.008*n,{send:.7,pan:(n-1)*.25});bell(f/2,T,1.2,.012,{send:.4});
+  if(n===2){NZ(T,2.2,.045,.01,'highpass',5200,7500,.5,{send:.5});
+    [523.25,659.25,784,1046.5,1318.5,1568].forEach((g,i)=>bell(g,T+i*.03,1.9,.026-.002*i,{send:.7,pan:(i-2.5)*.25}))}}
+
+/* ---------- cue table (sorted) ---------- */
+const T=S4.T,cues=S4.cues,SFX=[
+  [0.00,open],
+  [0.95,training],[1.80,training],
+  [T.arena,arena],
+  [T.arena+1.35,arenaCap],
+  [T.y2003,y2003],[T.y2003+.45,text1],
+  [T.big2003,big2003],
+  [T.y2004,y2004],
+  [T.d1,()=>dateTick(0)],[T.d2,()=>dateTick(1)],[T.d3,()=>dateTick(2)],
+  ...S4.capTimes.map((t,i)=>[t,CAP[i]]),
+  ...S4.yrTimes.map((t,i)=>[t,()=>yearTick(i)]),
+  [T.fin,finalSwell],[T.fin+.7,()=>hit(0)],[T.fin+1.2,()=>hit(1)],[T.fin+1.7,()=>hit(2)]
+];
+/* photo wipes: every photo cue except the very first one (it is already on screen) */
+cues.forEach((c,i)=>{if(i>0)SFX.push([c[0],()=>swipe(c[0]>=T.arena&&c[0]<T.y2003?0:.4)])});
+/* camera flashes while the stadium is on screen (seeded → same every run) */
+{let s=7;const r=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+ let t=T.arena+.45;while(t<T.y2003-.25){const p=(r()*2-1)*.9;SFX.push([+t.toFixed(3),()=>flash(p)]);t+=.1+r()*.38}}
+SFX.sort((a,b)=>a[0]-b[0]);
+
+let k=0,last=0;
+function pump(){
+  requestAnimationFrame(pump);                                     /* re-arm first: nothing below can kill the loop */
+  const t=window.__t||0;
+  if(!stage.classList.contains('started')){k=0;last=0;return}
+  if(AC&&AC.state==='suspended'&&!mute){try{AC.resume()}catch(_){}}
+  if(t<last-.3)k=0;last=t;
+  while(k<SFX.length&&t>=SFX[k][0]){
+    if(!mute&&t-SFX[k][0]<.4){try{SFX[k][1]()}catch(e){console.warn('sfx cue @'+SFX[k][0],e)}}   /* cues > .4 s late are skipped, not stacked */
+    k++}
+}
+addEventListener('keydown',e=>{
+  const key=(e.key||'').toLowerCase();
+  if(e.key==='Enter'||e.code==='NumpadEnter'){try{if(!mute)ac().resume()}catch(_){}}
+  else if(key==='m'){mute=!mute;if(mute)killBus()}
+  else if(key==='r'){killBus()}},true);
+addEventListener('pointerdown',()=>{try{if(!mute)ac().resume()}catch(_){}},true);
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_MUTE'){mute=!!d.muted;if(mute)killBus()}});
+window.__sfx04={table:SFX,bus,killBus,get mute(){return mute},set mute(v){mute=!!v}};
+requestAnimationFrame(pump);
+})();
+</script>
 </body>
 
 </html>
