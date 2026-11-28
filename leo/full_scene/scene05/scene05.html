@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#120b06">
+<title>Lionel Messi — Scene 05 | The First Golden Year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --dark:#120b06;--brown:#2c1b0d;--blue:#193d66;
+ --serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;
+ --ar:'El Messiri','Alexandria',Tahoma,'Segoe UI',sans-serif;
+ --sans:'DM Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
+body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-select:none}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 70% 85% at 50% 52%,#2c1b0d 0%,#170e08 54%,#050302 100%);color:var(--cream)}
+#stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 42% 55% at 86% 10%,rgba(255,171,85,.16),transparent 72%),radial-gradient(ellipse 45% 60% at 4% 100%,rgba(67,116,142,.12),transparent 72%),radial-gradient(ellipse 55% 45% at 60% 110%,rgba(185,103,48,.12),transparent 76%)}
+#stage:after{content:"";position:absolute;inset:0;z-index:88;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+#leak,#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#leak{z-index:2;mix-blend-mode:screen;opacity:.7;background:radial-gradient(ellipse 38% 42% at 92% 12%,rgba(255,180,100,.2),transparent 72%),radial-gradient(ellipse 34% 55% at 0% 100%,rgba(73,132,151,.12),transparent 75%);animation:leakDrift 16s ease-in-out infinite alternate}@keyframes leakDrift{to{transform:translate(-2%,2%) scale(1.06)}}
+#dust{z-index:78;opacity:.78;mix-blend-mode:screen}.vignette{position:absolute;inset:0;z-index:80;pointer-events:none;background:radial-gradient(ellipse 78% 78% at 50% 48%,transparent 44%,rgba(0,0,0,.78) 100%)}
+.frame{position:absolute;inset:2.4%;z-index:84;pointer-events:none;border:1px solid rgba(236,200,140,.16)}.frame:before,.frame:after{content:"";position:absolute;width:54px;height:54px;border:0 solid rgba(236,200,140,.76)}.frame:before{left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}.frame:after{right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px}
+#topline{position:absolute;z-index:40;left:5.6%;right:5.6%;top:5.4%;display:flex;align-items:center;justify-content:space-between;direction:ltr;opacity:.75}#topline .brand{font:500 clamp(9px,.9vw,14px) var(--serif);letter-spacing:.30em;color:var(--gold2)}#topline .chapter{font:500 clamp(8px,.72vw,12px) var(--sans);letter-spacing:.22em;color:rgba(241,235,224,.58)}
+.kicker{font:500 clamp(10px,1vw,18px)/1 var(--serif);letter-spacing:.34em;color:var(--gold);direction:ltr;text-transform:uppercase;text-shadow:0 2px 15px #000}.arabic{font-family:var(--ar);font-weight:400;letter-spacing:0;line-height:1.5;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.scene{position:absolute;inset:0;z-index:10;opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.018);filter:blur(5px);transition:opacity .72s ease,visibility .72s ease,transform 1s cubic-bezier(.18,.72,.16,1),filter .72s ease}.scene.active{opacity:1;visibility:visible;transform:none;filter:none}
+/* 01 · the year rush — directly echoing Scene 02's rewind dial */
+#rewind{display:grid;place-items:center}
+.rw-glow{position:absolute;left:50%;top:45%;width:min(90vh,80vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.16),transparent 66%)}
+.rw-dial{position:absolute;left:50%;top:45%;width:min(84vh,76vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:.9}
+.rw-ring{position:absolute;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(236,200,140,.75) 0 .45deg,transparent .45deg 3deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0,transparent 94%,#000 94.6%,#000 100%);mask:radial-gradient(circle closest-side,transparent 0,transparent 94%,#000 94.6%,#000 100%)}
+.rw-ring.a{inset:0;opacity:.8}.rw-ring.b{inset:10%;opacity:.55;background:repeating-conic-gradient(from 0deg,rgba(236,200,140,.75) 0 .6deg,transparent .6deg 9deg)}.rw-ring.c{inset:19%;border:1px dashed rgba(236,200,140,.28);background:none;-webkit-mask:none;mask:none}
+.rw-head{position:absolute;top:12%;left:0;right:0;text-align:center}.rw-head .arabic{font-size:clamp(20px,2.6vw,44px);margin-top:16px}
+.rw-year{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font:300 clamp(120px,24vw,360px)/.8 var(--serif);letter-spacing:-.02em;color:var(--cream);direction:ltr;white-space:nowrap;text-shadow:0 0 44px rgba(229,182,106,.3);transition:filter .1s,color .5s,text-shadow .5s}.rw-year.fast{filter:blur(3px)}.rw-year.lock{color:var(--gold2);text-shadow:0 0 60px rgba(229,182,106,.6)}
+.rw-date{position:absolute;left:50%;top:72%;transform:translate(-50%,0);display:flex;gap:.9em;align-items:center;direction:ltr;white-space:nowrap;font:500 clamp(15px,2vw,34px)/1 var(--serif);letter-spacing:.34em;color:var(--gold)}.rw-date .dot{width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 14px 3px rgba(229,182,106,.8)}.rw-sub{position:absolute;left:0;right:0;top:82%;text-align:center;font-size:clamp(9px,.9vw,14px);opacity:.76}
+.rw-streaks i{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(243,217,164,.85),transparent);opacity:0}
+/* 02 · Barcelona's six-title year */
+#history{padding:0 8.2%;display:flex;align-items:center;gap:6%;direction:ltr}
+.history-copy{width:40%;direction:rtl;text-align:right;position:relative;z-index:4;margin-top:2%}.history-copy .eyebrow{direction:ltr;text-align:left}.history-title{font:300 clamp(46px,6.5vw,104px)/.84 var(--serif);letter-spacing:.005em;color:var(--cream);direction:ltr;text-align:left;margin:18px 0 14px;text-shadow:0 8px 38px rgba(0,0,0,.45)}.history-title span{color:var(--gold2)}.history-ar{font-size:clamp(17px,1.7vw,27px);margin:22px 0 0}.history-sub{direction:ltr;text-align:left;margin-top:18px;font:500 clamp(9px,.8vw,13px) var(--sans);letter-spacing:.22em;color:var(--muted)}
+ .trophy-board{width:54%;display:flex;flex-direction:column;gap:clamp(8px,1vw,14px);position:relative;z-index:4;transform:perspective(1100px) rotateY(-5deg)}
+.trophy-archive{width:100%;height:clamp(300px,53vh,570px);margin:0;position:relative;overflow:hidden;border:1px solid rgba(236,200,140,.55);background:radial-gradient(ellipse at 50% 45%,#4a321d,#140d07 75%);box-shadow:0 22px 70px rgba(0,0,0,.58),0 0 0 7px rgba(229,182,106,.035);isolation:isolate;opacity:0;transform:translateY(22px) scale(.975);transition:opacity .8s ease,transform 1.1s cubic-bezier(.18,.72,.16,1)}
+.trophy-archive.show{opacity:1;transform:none}
+.trophy-archive img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 58%;filter:saturate(.82) sepia(.12) contrast(1.08) brightness(.88);transform:scale(1.045);transition:transform 8s cubic-bezier(.2,.7,.1,1),filter 1s ease}
+.trophy-archive.show img{transform:scale(1.005);filter:saturate(.9) sepia(.07) contrast(1.07) brightness(.98)}
+.trophy-archive:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,4,2,.05) 38%,rgba(7,4,2,.2) 68%,rgba(7,4,2,.82) 100%),linear-gradient(90deg,rgba(7,4,2,.22),transparent 22%,transparent 78%,rgba(7,4,2,.22))}
+.trophy-archive .photo-label{position:absolute;z-index:4;left:14px;bottom:12px;direction:ltr;text-align:left;font:500 9px var(--serif);letter-spacing:.19em;color:rgba(255,238,207,.92);text-shadow:0 2px 12px #000}
+.trophy-archive .photo-label:before{content:"";display:inline-block;width:20px;height:1px;background:var(--gold);vertical-align:middle;margin-right:8px}
+.trophy-photo-fallback{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;gap:10px;padding:20px;color:var(--gold2);background:radial-gradient(circle at 50% 42%,#5b3b21,#1a1009 68%,#090604)}
+.trophy-photo-fallback b{font:400 clamp(24px,3vw,48px) var(--serif);letter-spacing:.16em;direction:ltr}
+.trophy-photo-fallback span{font:500 9px var(--sans);letter-spacing:.2em;color:var(--muted);direction:ltr}
+.trophy-archive.has-image .trophy-photo-fallback{display:none}
+.trophy-title-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trophy-card{min-height:clamp(35px,4.3vh,48px);position:relative;display:flex;align-items:center;justify-content:center;padding:6px 8px;border:1px solid rgba(236,200,140,.2);background:linear-gradient(145deg,rgba(99,66,33,.3),rgba(14,9,5,.82));box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 0 18px rgba(229,182,106,.025);opacity:0;transform:translateY(13px);transition:opacity .55s ease,transform .65s cubic-bezier(.18,.72,.16,1),border-color .5s ease}
+.trophy-card:before{content:"";position:absolute;inset:3px;border:1px solid rgba(236,200,140,.06);pointer-events:none}.trophy-card.show{opacity:1;transform:none}.trophy-card small{font:500 clamp(7px,.68vw,10px)/1.25 var(--sans);letter-spacing:.105em;text-align:center;color:rgba(243,217,164,.88);direction:ltr}.trophy-card:nth-child(2),.trophy-card:nth-child(5){transition-delay:.06s}.trophy-card:nth-child(3),.trophy-card:nth-child(6){transition-delay:.12s}
+/* 03 · match archive / technical action montage */
+#skills{padding:0 7.5%;display:flex;align-items:center;gap:4%;direction:ltr}
+.skills-copy{width:30%;z-index:5;direction:rtl;text-align:right}.skills-copy .eyebrow{direction:ltr;text-align:left}.skills-copy h2{font-size:clamp(23px,3vw,48px);font-weight:400;margin:22px 0 12px}.skills-copy p{font-size:clamp(14px,1.25vw,20px);color:var(--muted);margin:0}.skill-en{margin-top:22px;font:500 clamp(9px,.82vw,13px) var(--sans);letter-spacing:.18em;color:var(--gold);direction:ltr;text-align:left}
+.action-stack{width:66%;height:min(69vh,720px);position:relative}.action-photo{position:absolute;overflow:hidden;border:1px solid rgba(236,200,140,.48);background:linear-gradient(145deg,#5a3a20,#1a1009 72%);box-shadow:0 24px 75px rgba(0,0,0,.62),0 0 0 7px rgba(229,182,106,.035);isolation:isolate;opacity:0;transform:translateY(18px) scale(1.02);transition:opacity .6s ease,transform 1s cubic-bezier(.18,.72,.16,1)}.action-photo.show{opacity:1;transform:none}.action-photo img,.award-photo img,.goal-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.9) sepia(.09) contrast(1.07);transition:transform 4s cubic-bezier(.2,.7,.1,1),opacity .7s ease}.action-photo img{transform:scale(1.07)}.action-photo.show img{transform:scale(1.01)}.action-photo:after,.award-photo:after,.goal-photo:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,185,110,.05),transparent 38%,rgba(12,7,4,.42)),linear-gradient(90deg,rgba(6,4,3,.16),transparent 45%);mix-blend-mode:soft-light}
+.action-photo .photo-label,.award-photo .photo-label,.goal-photo .photo-label{position:absolute;z-index:4;left:14px;bottom:12px;direction:ltr;text-align:left;font:500 9px var(--serif);letter-spacing:.2em;color:rgba(255,238,207,.88);text-shadow:0 2px 12px #000}.action-photo .photo-label:before,.award-photo .photo-label:before{content:"";display:inline-block;width:20px;height:1px;background:var(--gold);vertical-align:middle;margin-right:8px}
+.action-main{left:0;top:3%;width:75%;height:90%;z-index:3}.action-inset{right:0;top:14%;width:40%;height:45%;z-index:5;border-color:rgba(236,200,140,.32)}.action-third{right:4%;bottom:1%;width:35%;height:35%;z-index:7;border-color:rgba(236,200,140,.32)}
+.photo-fallback{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;gap:8px;padding:22px;background:radial-gradient(circle at 50% 38%,#5b3b21,#1a1009 66%,#090604);color:var(--gold2)}.photo-fallback b{font:500 clamp(20px,2.4vw,38px) var(--serif);letter-spacing:.18em;direction:ltr}.photo-fallback small{font:500 9px var(--sans);letter-spacing:.23em;color:var(--muted);direction:ltr}.has-image .photo-fallback{display:none}
+.skill-word{position:absolute;z-index:8;left:7%;bottom:5.5%;padding:9px 18px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(13,8,4,.84),rgba(13,8,4,.08));font:500 clamp(17px,2vw,31px) var(--ar);color:var(--cream);text-shadow:0 2px 12px #000;direction:rtl;opacity:0;transform:translateY(9px);transition:opacity .5s,transform .5s}.skill-word.show{opacity:1;transform:none}
+/* 04 · Rome final: crowd rises, then freezes under the header */
+#goal{display:grid;place-items:center;background:radial-gradient(ellipse 70% 55% at 50% 66%,rgba(54,85,48,.34),transparent 72%),linear-gradient(180deg,rgba(3,3,3,.15),rgba(3,3,3,.92))}
+.stadium-arch{position:absolute;inset:8% 5% 12%;border:1px solid rgba(229,182,106,.16);border-radius:50% 50% 8% 8% / 22% 22% 4% 4%;box-shadow:inset 0 12px 70px rgba(0,0,0,.76),0 0 80px rgba(229,182,106,.06)}
+.stands{position:absolute;left:6%;right:6%;top:15%;height:55%;overflow:hidden;clip-path:polygon(1% 0,99% 0,100% 78%,0 78%);background:repeating-linear-gradient(180deg,rgba(68,48,30,.8) 0 7%,rgba(18,12,8,.98) 7% 12%,rgba(92,60,34,.38) 12% 13%,rgba(16,10,6,.96) 13% 20%);box-shadow:0 0 55px rgba(0,0,0,.8)}.stands:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 18%,transparent 82%,rgba(0,0,0,.75)),linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%,rgba(0,0,0,.7))}
+#crowd{position:absolute;inset:0;z-index:2;overflow:hidden}.fan{position:absolute;width:clamp(3px,.38vw,7px);height:clamp(4px,.55vw,9px);border-radius:60% 60% 30% 30%;background:rgba(231,209,170,.52);box-shadow:0 0 5px rgba(229,182,106,.16);opacity:.45;transform:scaleY(1.22)}
+.floodlights{position:absolute;left:10%;right:10%;top:12%;height:12%;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}.lamp{width:clamp(35px,7vw,105px);height:4px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);box-shadow:0 0 15px rgba(243,217,164,.8),0 0 46px rgba(243,217,164,.35)}
+.goal-photo{position:absolute;right:8%;top:14%;width:min(48vw,740px);height:min(62vh,650px);z-index:8;overflow:hidden;border:1px solid rgba(236,200,140,.48);box-shadow:0 28px 90px rgba(0,0,0,.65);background:#160e07;opacity:0;transform:scale(1.035);transition:opacity .75s ease,transform 1.2s cubic-bezier(.18,.72,.16,1)}#goal.active .goal-photo.show{opacity:1;transform:none}.goal-photo img{transform:scale(1.13);object-position:center 35%}.goal-photo.show img{transform:scale(1.025)}
+.goal-copy{position:absolute;left:8%;top:28%;z-index:12;width:34%;direction:rtl;text-align:right;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.goal-copy.show{opacity:1;transform:none}.goal-copy .eyebrow{direction:ltr;text-align:left}.goal-copy h2{font:300 clamp(38px,5vw,78px)/.9 var(--serif);direction:ltr;text-align:left;margin:17px 0;color:var(--gold2)}.goal-copy p{font-size:clamp(14px,1.4vw,22px);margin:16px 0;color:var(--cream)}
+.scoreboard{position:absolute;z-index:14;left:8%;bottom:12%;width:35%;direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-top:1px solid rgba(236,200,140,.5);border-bottom:1px solid rgba(236,200,140,.22);background:linear-gradient(90deg,rgba(8,6,4,.78),rgba(8,6,4,.08));opacity:0;transform:translateY(9px);transition:opacity .6s,transform .6s}.scoreboard.show{opacity:1;transform:none}.score-team{font:500 clamp(8px,.8vw,12px) var(--sans);letter-spacing:.11em;color:var(--cream)}.score{font:400 clamp(26px,3vw,45px) var(--serif);letter-spacing:.12em;color:var(--gold2);white-space:nowrap}.goal-chip{position:absolute;z-index:14;left:8%;top:17%;direction:ltr;text-align:left;font:500 clamp(9px,.9vw,14px) var(--sans);letter-spacing:.2em;color:var(--gold);opacity:0;transition:opacity .5s}.goal-chip.show{opacity:1}
+#goalFlash{position:absolute;inset:0;z-index:20;background:radial-gradient(ellipse 42% 52% at 60% 42%,rgba(255,236,185,.92),rgba(229,182,106,.2) 43%,transparent 72%);opacity:0;pointer-events:none;mix-blend-mode:screen}#goalFlash.hit{animation:goalFlash .78s ease-out both}@keyframes goalFlash{0%{opacity:.86}100%{opacity:0}}
+/* 05 · first Ballon d'Or */
+#award{padding:0 9%;display:flex;align-items:center;gap:7%;direction:ltr}.award-copy{width:43%;direction:rtl;text-align:right;z-index:5}.award-copy .eyebrow{direction:ltr;text-align:left}.award-copy h2{font:300 clamp(42px,6.1vw,96px)/.84 var(--serif);letter-spacing:.01em;direction:ltr;text-align:left;color:var(--gold2);margin:20px 0 18px}.award-copy .arabic{font-size:clamp(16px,1.5vw,24px);margin-bottom:19px}.award-meta{display:flex;gap:24px;align-items:center;direction:ltr;border-top:1px solid rgba(236,200,140,.42);padding-top:16px}.award-meta div{display:grid;gap:4px}.award-meta b{font:500 clamp(20px,2.2vw,34px) var(--serif);color:var(--cream);letter-spacing:.04em}.award-meta span{font:500 9px var(--sans);letter-spacing:.22em;color:var(--muted)}.award-meta i{height:32px;border-left:1px solid rgba(236,200,140,.32)}
+.award-photo{width:43%;height:min(69vh,720px);position:relative;z-index:4;overflow:hidden;border:1px solid rgba(236,200,140,.52);box-shadow:0 30px 92px rgba(0,0,0,.68),0 0 0 7px rgba(229,182,106,.035);background:linear-gradient(145deg,#5a3a20,#1a1009);opacity:0;transform:translateY(20px) scale(1.02);transition:opacity .8s ease,transform 1.2s cubic-bezier(.18,.72,.16,1)}.award-photo.show{opacity:1;transform:none}.award-photo img{transform:scale(1.14);object-position:center 28%}.award-photo.show img{transform:scale(1.04)}
+.award-shimmer{position:absolute;z-index:12;inset:-20% -60%;width:35%;transform:skewX(-18deg) translateX(-220%);background:linear-gradient(90deg,transparent,rgba(255,238,200,.22),transparent);pointer-events:none}.award-photo.show .award-shimmer{animation:shimmer 2.4s 1.1s ease-in-out both}@keyframes shimmer{to{transform:skewX(-18deg) translateX(650%)}}
+/* 06 · the first count; calm, iconic, not a generic scoreboard */
+#first{display:grid;place-items:center;text-align:center}.first-halo{position:absolute;left:50%;top:46%;width:min(76vh,68vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.17),transparent 67%)}.first-ring{position:absolute;left:50%;top:46%;width:min(68vh,60vw);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(229,182,106,.3);border-radius:50%;box-shadow:0 0 65px rgba(229,182,106,.07),inset 0 0 60px rgba(229,182,106,.05)}.first-ring:before,.first-ring:after{content:"";position:absolute;inset:8%;border:1px dashed rgba(229,182,106,.3);border-radius:50%}.first-ring:after{inset:18%;border-style:solid;opacity:.45}
+.first-label{position:absolute;top:12%;left:0;right:0;text-align:center;direction:ltr}.first-title{position:absolute;top:23%;left:0;right:0;font:300 clamp(30px,4vw,62px) var(--serif);letter-spacing:.18em;color:var(--gold2);direction:ltr;text-shadow:0 0 35px rgba(229,182,106,.2)}.first-count{position:absolute;top:39%;left:50%;transform:translateX(-50%);display:flex;align-items:baseline;gap:14px;direction:ltr;white-space:nowrap}.first-count .one{font:300 clamp(150px,26vw,380px)/.75 var(--serif);color:var(--cream);text-shadow:0 0 65px rgba(229,182,106,.38);transition:opacity .5s,transform .5s,filter .5s}.first-count .question-mark{position:absolute;inset:0;display:grid;place-items:center;font:300 clamp(150px,26vw,380px)/.75 var(--serif);color:var(--gold2);opacity:0;filter:blur(12px);transform:translateY(18px);transition:opacity .6s,transform .6s,filter .6s;text-shadow:0 0 70px rgba(229,182,106,.45)}.first-count.question .one{opacity:0;filter:blur(10px);transform:translateY(-18px)}.first-count.question .question-mark{opacity:1;filter:blur(0);transform:none}.first-count .of{font:400 clamp(31px,4.2vw,62px) var(--ar);color:var(--gold);opacity:.9;direction:rtl;white-space:nowrap}.first-ar{position:absolute;top:75%;left:0;right:0;font-size:clamp(20px,2.5vw,38px);color:var(--cream)}.next-tease{position:absolute;top:85%;left:0;right:0;font:500 clamp(8px,.8vw,12px) var(--sans);letter-spacing:.26em;color:var(--muted);direction:ltr;opacity:0;transition:opacity .7s}.next-tease.show{opacity:.82}
+.first-dots{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);display:flex;gap:clamp(9px,1.3vw,18px);direction:ltr}.first-dots i{width:clamp(5px,.7vw,10px);height:clamp(5px,.7vw,10px);border-radius:50%;border:1px solid rgba(229,182,106,.5);background:transparent;box-shadow:0 0 0 transparent;transition:all .7s}.first-dots i:first-child{background:var(--gold2);box-shadow:0 0 16px 4px rgba(229,182,106,.55)}
+#shutter{position:absolute;inset:0;z-index:100;background:#fff1d7;opacity:0;pointer-events:none}#shutter.go{animation:shutterOut .8s ease-out both}@keyframes shutterOut{0%{opacity:.24}100%{opacity:0}}
+#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.78),rgba(5,3,2,.96));transition:opacity .6s,visibility .6s}#startOverlay.hide{opacity:0;visibility:hidden;pointer-events:none}.start-card{text-align:center}.start-title{font:500 clamp(18px,2vw,30px) var(--serif);letter-spacing:.46em;color:var(--gold2);direction:ltr}.start-hint{font:500 10px var(--sans);letter-spacing:.24em;color:rgba(241,235,224,.65);margin-top:15px;direction:ltr;animation:hint 1.8s ease-in-out infinite alternate}@keyframes hint{to{opacity:.35;transform:translateY(3px)}}
+@media(max-width:800px){#history{padding:0 7%;gap:3%;flex-direction:column;justify-content:center}.history-copy{width:100%;margin:1% 0 0}.history-copy .arabic{font-size:16px}.history-title{font-size:clamp(40px,9vw,68px);margin:10px 0}.history-sub{margin-top:6px}.trophy-board{width:100%;gap:7px;transform:none}.trophy-archive{height:clamp(175px,27vh,265px)}.trophy-title-grid{gap:5px}.trophy-card{min-height:38px;padding:6px 4px}.trophy-card small{font-size:7px;letter-spacing:.07em}#skills{padding:0 6%;flex-direction:column;justify-content:center;gap:12px}.skills-copy{width:100%}.skills-copy h2{font-size:23px;margin:9px 0 2px}.skills-copy p{font-size:13px}.skill-en{margin-top:5px}.action-stack{width:100%;height:53vh}.action-main{width:78%;height:89%}.action-inset{width:39%;height:42%}.action-third{width:35%;height:34%}.skill-word{bottom:1%;font-size:16px}#goal .goal-photo{right:10%;top:17%;width:58vw;height:51vh}.goal-copy{left:6%;top:20%;width:36%}.goal-copy h2{font-size:36px}.goal-copy p{font-size:12px}.scoreboard{left:6%;bottom:10%;width:39%;padding:9px}.score{font-size:24px}.score-team{font-size:7px}.goal-chip{left:6%;top:14%;font-size:8px}#award{padding:0 7%;gap:4%}.award-copy{width:49%}.award-copy h2{font-size:40px}.award-copy .arabic{font-size:14px}.award-photo{width:43%;height:54vh}.award-meta{gap:12px}.award-meta b{font-size:21px}.first-title{top:27%;font-size:30px}.first-count{top:42%}.first-count .one{font-size:150px}.first-count .of{font-size:46px}.first-ar{top:73%;font-size:19px}.next-tease{top:83%;font-size:7px}.rw-year{font-size:25vw}.rw-date{top:69%}.rw-sub{top:79%}}
+@media(max-width:560px){#topline{top:3.7%;left:7%;right:7%}#topline .chapter{font-size:7px}.rw-head{top:19%}.rw-head .arabic{font-size:19px}.rw-year{top:45%;font-size:27vw}.rw-date{top:65%;font-size:13px;letter-spacing:.2em}.rw-sub{top:76%}#history{justify-content:center}.history-copy{width:100%;margin:0}.history-title{font-size:45px}.history-ar{font-size:15px;margin:11px 0 0}.trophy-board{margin-top:8px}.trophy-archive{height:clamp(148px,22vh,195px)}.trophy-title-grid{gap:4px}.trophy-card{min-height:32px;padding:5px 2px}.trophy-card small{font-size:6px;letter-spacing:.035em}#skills{justify-content:center}.action-stack{height:49vh}.skills-copy .eyebrow{font-size:9px}.skills-copy h2{font-size:19px}.skills-copy p{font-size:11px}.action-main{width:85%;height:86%}.action-inset{width:43%;height:39%;top:11%}.action-third{width:38%;height:31%}.skill-word{left:2%;bottom:0;font-size:14px;padding:7px 10px}#goal .goal-photo{right:6%;top:24%;width:60vw;height:43vh}.goal-copy{top:17%;left:5%;width:33%}.goal-copy h2{font-size:27px}.goal-copy p{font-size:10px}.goal-copy .eyebrow{font-size:7px}.goal-chip{top:12%;font-size:7px}.scoreboard{width:45%;bottom:12%;gap:5px;padding:6px}.score-team{font-size:6px}.score{font-size:18px}#award{padding:0 5%;gap:4%}.award-copy{width:52%}.award-copy h2{font-size:32px}.award-copy .arabic{font-size:12px}.award-photo{width:42%;height:44vh}.award-meta{gap:7px;padding-top:9px}.award-meta b{font-size:17px}.award-meta span{font-size:7px}.award-meta i{height:25px}.first-label{top:17%;font-size:8px}.first-title{top:30%;font-size:27px}.first-count{top:44%;gap:6px}.first-count .one{font-size:120px}.first-count .of{font-size:36px}.first-ar{top:72%;font-size:16px}.next-tease{top:82%;font-size:6px}.first-dots{bottom:10%;gap:8px}.first-dots i{width:5px;height:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Lionel Messi Scene 05 — The First Golden Year">
+ <div id="leak"></div><canvas id="dust"></canvas>
+ <div id="topline"><div class="brand">LIONEL MESSI · THE GOLDEN YEARS</div><div class="chapter">CHAPTER 05 &nbsp; / &nbsp; 2009</div></div>
+
+ <section class="scene active" id="rewind">
+  <div class="rw-glow"></div><div class="rw-dial" id="dial"><div class="rw-ring a" id="ringA"></div><div class="rw-ring b" id="ringB"></div><div class="rw-ring c" id="ringC"></div></div>
+  <div class="rw-streaks" id="streaks"></div>
+  <div class="rw-head"><div class="kicker">THE YEARS THAT CHANGED EVERYTHING</div><div class="arabic">فيه سنين بتعدّي…</div></div>
+  <div class="rw-year" id="year">2004</div>
+  <div class="rw-date"><span>BARCELONA</span><i class="dot"></i><span>2004 — 2009</span></div>
+  <div class="rw-sub kicker">THE HISTORIC YEAR IS COMING INTO FOCUS</div>
+ </section>
+
+ <section class="scene" id="history">
+  <div class="history-copy"><div class="eyebrow kicker">FC BARCELONA · THE SIX-TROPHY YEAR</div><div class="history-title">THE HISTORIC<br><span>YEAR · 2009</span></div><div class="gold-line"></div><p class="history-ar arabic">برشلونة كتب سنة استثنائية… ست بطولات في سنة واحدة.</p><div class="history-sub">A SEASON THAT BECAME A LEGACY</div></div>
+  <div class="trophy-board" id="trophyBoard">
+   <figure class="trophy-archive" id="trophyArchive">
+    <img id="trophyArchiveImg" src="https://www.fcbarcelona.com/photo-resources/2019/12/20/6fd12a00-0648-4bd4-ab9f-bfe000b93785/mini_20091229_M3_8904.jpg?height=750&amp;width=1200" alt="Six real FC Barcelona trophies won during the historic 2009 calendar year, photographed together in the club archive" referrerpolicy="no-referrer" loading="eager">
+    <div class="trophy-photo-fallback"><b>THE SIX TROPHIES</b><span>FC BARCELONA · OFFICIAL ARCHIVE · 2009</span></div>
+    <figcaption class="photo-label">FC BARCELONA · THE SIX TROPHIES OF 2009</figcaption>
+   </figure>
+   <div class="trophy-title-grid" aria-label="Barcelona's six trophies of 2009">
+    <div class="trophy-card"><small>COPA DEL REY</small></div>
+    <div class="trophy-card"><small>LALIGA</small></div>
+    <div class="trophy-card"><small>UEFA CHAMPIONS LEAGUE</small></div>
+    <div class="trophy-card"><small>SPANISH SUPER CUP</small></div>
+    <div class="trophy-card"><small>UEFA SUPER CUP</small></div>
+    <div class="trophy-card"><small>FIFA CLUB WORLD CUP</small></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="scene" id="skills">
+  <div class="skills-copy"><div class="eyebrow kicker">THE PLAYER AT THE HEART OF IT</div><h2 class="arabic">ميسي كان في قلب الحكاية</h2><p class="arabic">أهداف، مراوغات، وصناعة لعب… في أكبر المواعيد.</p><div class="skill-en" id="skillEn">GOALS · DRIBBLES · PLAYMAKING</div></div>
+  <div class="action-stack">
+   <figure class="action-photo action-main" id="actionMain"><img id="actionImg1" alt="Lionel Messi in action for Barcelona in 2009" referrerpolicy="no-referrer"><div class="photo-fallback"><b>MESSI · 2009</b><small>THE ART OF THE GAME</small></div><figcaption class="photo-label">BARCELONA · ARCHIVE 01</figcaption></figure>
+   <figure class="action-photo action-inset" id="actionInset"><img id="actionImg2" alt="Lionel Messi dribbling in a Barcelona match in 2009" referrerpolicy="no-referrer"><div class="photo-fallback"><b>DRIBBLING</b><small>QUICK FEET · CLOSE CONTROL</small></div><figcaption class="photo-label">A DIFFERENT ANGLE</figcaption></figure>
+   <figure class="action-photo action-third" id="actionThird"><img id="actionImg3" alt="Lionel Messi in a Barcelona match during 2009" referrerpolicy="no-referrer"><div class="photo-fallback"><b>VISION</b><small>THE NEXT MOVE</small></div><figcaption class="photo-label">THE CREATOR</figcaption></figure>
+   <div class="skill-word" id="skillWord">أهداف · مراوغات · صناعة لعب</div>
+  </div>
+ </section>
+
+ <section class="scene" id="goal">
+  <div class="stadium-arch"></div><div class="stands"><div id="crowd"></div></div>
+  <div class="floodlights"><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i></div>
+  <div class="goal-chip" id="goalChip">ROME · 27 MAY 2009 &nbsp; / &nbsp; 70'</div>
+  <figure class="goal-photo" id="goalPhoto"><img id="goalImg" alt="Lionel Messi scoring his famous header against Manchester United in the 2009 Champions League final" referrerpolicy="no-referrer"><div class="photo-fallback"><b>ROME · 2009</b><small>THE HEADER THAT SEALED THE FINAL</small></div><figcaption class="photo-label">UEFA CHAMPIONS LEAGUE FINAL · 2009</figcaption></figure>
+  <div class="goal-copy" id="goalCopy"><div class="eyebrow kicker">THE NIGHT IN ROME</div><h2>THE HEADER.</h2><p class="arabic">لحظة واحدة… خلت أوروبا كلها تبص له.</p></div>
+  <div class="scoreboard" id="scoreboard"><span class="score-team">FC BARCELONA</span><strong class="score">2&nbsp; — &nbsp;0</strong><span class="score-team">MANCHESTER UNITED</span></div>
+  <div id="goalFlash"></div>
+ </section>
+
+ <section class="scene" id="award">
+  <div class="award-copy"><div class="eyebrow kicker">THE FIRST OF A LEGENDARY COLLECTION</div><h2>BALLON<br>D'OR 2009</h2><div class="gold-line"></div><p class="arabic">وفي آخر السنة… أول كرة ذهبية في مسيرته. كان عنده 22 سنة.</p><div class="award-meta"><div><b>22</b><span>AGE</span></div><i></i><div><b>2009</b><span>FIRST AWARD</span></div></div></div>
+  <figure class="award-photo" id="awardPhoto"><img id="awardImg" alt="Lionel Messi with his first Ballon d'Or award in 2009" referrerpolicy="no-referrer"><div class="photo-fallback"><b>BALLON D'OR</b><small>THE FIRST GOLDEN MOMENT · 2009</small></div><figcaption class="photo-label">ZURICH · 2009</figcaption><div class="award-shimmer"></div></figure>
+ </section>
+
+ <section class="scene" id="first">
+  <div class="first-halo"></div><div class="first-ring"></div>
+  <div class="first-label kicker">THE JOURNEY OF EIGHT · CHAPTER 01</div>
+  <div class="first-title">THE FIRST</div>
+  <div class="first-count" id="firstCount"><span class="one" id="firstOne">1</span><span class="of">من 8</span><span class="question-mark" aria-hidden="true">?</span></div>
+  <div class="first-ar arabic">أول واحدة وصلت…</div>
+  <div class="next-tease" id="nextTease">AND THE STORY WAS ONLY BEGINNING</div>
+  <div class="first-dots" aria-label="One of eight"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ </section>
+
+ <div class="vignette"></div><div class="frame"></div><div id="shutter"></div>
+ <div id="startOverlay"><div class="start-card"><div class="start-title">LIONEL MESSI</div><div class="start-hint">PRESS ENTER TO PLAY</div></div></div>
+</div>
+<audio id="voice" preload="auto" playsinline src="scene05.wav"></audio>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),voice=$('#voice'),overlay=$('#startOverlay'),DURATION=30;
+const trophyArchive=$('#trophyArchive'),trophyArchiveImg=$('#trophyArchiveImg');
+trophyArchiveImg.addEventListener('load',()=>trophyArchive.classList.add('has-image'));
+trophyArchiveImg.addEventListener('error',()=>trophyArchive.classList.remove('has-image'));
+const sections=['rewind','history','skills','goal','award','first'].map(id=>$('#'+id));
+const phases=[{start:0,end:5.1,id:0},{start:5.1,end:10.0,id:1},{start:10.0,end:16.0,id:2},{start:16.0,end:21.7,id:3},{start:21.7,end:27.0,id:4},{start:27.0,end:30,id:5}];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=t=>t*t*(3-2*t);
+const out=t=>1-Math.pow(1-clamp(t),3);
+let started=false,finished=false,raf=0,wallStart=0,lastT=0,lastPhase=-1,muted=false,fired={},ctx=null,scoreNodes=[];
+voice.volume=.92;
+const imageSources={
+ action1:{local:'assets/messi-2009-action-april.jpg',remote:'https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_of_FC_Barcelona,_April_11,_2009.jpg?width=1600'},
+ action2:{local:'assets/messi-a-la-carrera-2009.jpg',remote:'https://commons.wikimedia.org/wiki/Special:FilePath/Messi_a_la_carrera.jpg?width=1600'},
+ action3:{local:'assets/messi-al-gamper-2009.jpg',remote:'https://commons.wikimedia.org/wiki/Special:FilePath/Messi_al_Gamper.jpg?width=1400'},
+ goal:{local:'assets/messi-header-2009-final.jpg',remote:'https://pbs.twimg.com/media/D1s4dPEW0AYSuEK.jpg'},
+ award:{local:'assets/messi-first-ballon-dor-2009.jpg',remote:'https://www.fcbarcelona.com/photo-resources/2019/11/30/d4f709aa-46f4-4751-a60c-f4c21ee49348/mini_555528_mounic_046.jpg?height=750&width=1200'}
+};
+function loadImage(id,source){const img=$('#'+id),frame=img.closest('figure'),list=[source.local,source.remote];let next=0;img.addEventListener('load',()=>frame.classList.add('has-image'));img.addEventListener('error',()=>{frame.classList.remove('has-image');if(next<list.length)img.src=list[next++];});img.src=list[next++];}
+loadImage('actionImg1',imageSources.action1);loadImage('actionImg2',imageSources.action2);loadImage('actionImg3',imageSources.action3);loadImage('goalImg',imageSources.goal);loadImage('awardImg',imageSources.award);
+
+// Scene 04-style archive crowd silhouettes, kept restrained so the goal frame stays clean.
+const crowd=$('#crowd');for(let i=0;i<240;i++){const f=document.createElement('i');f.className='fan';const row=Math.floor(i/48),col=i%48;f.style.left=(2+col*2.08+(row%2)*.65)+'%';f.style.top=(7+row*16+(col%4)*1.15)+'%';f.style.opacity=String(.2+((i*17)%55)/100);f.style.background=i%13===0?'rgba(205,157,95,.72)':i%17===0?'rgba(67,99,139,.65)':'rgba(231,209,170,.52)';f.style.transform=`scale(${.68+((i*7)%60)/100})`;crowd.appendChild(f)}
+// Film dust, matching the warm archive texture from the previous scenes.
+const dustCanvas=$('#dust'),dctx=dustCanvas.getContext('2d');let dust=[];
+function sizeDust(){const dpr=Math.min(2,devicePixelRatio||1);dustCanvas.width=Math.floor(innerWidth*dpr);dustCanvas.height=Math.floor(innerHeight*dpr);dustCanvas.style.width=innerWidth+'px';dustCanvas.style.height=innerHeight+'px';dctx.setTransform(dpr,0,0,dpr,0,0);dust=Array.from({length:110},(_,i)=>({x:(i*97.31)%innerWidth,y:(i*61.73)%innerHeight,r:.35+(i%4)*.25,a:.12+(i%5)*.035,s:.08+(i%7)*.025,p:i*1.7}));}
+function drawDust(t){dctx.clearRect(0,0,innerWidth,innerHeight);for(const d of dust){const y=(d.y-t*d.s*10+innerHeight)%innerHeight;dctx.beginPath();dctx.fillStyle=`rgba(243,217,164,${d.a})`;dctx.arc(d.x+Math.sin(t*.22+d.p)*2,y,d.r,0,Math.PI*2);dctx.fill();}}
+sizeDust();addEventListener('resize',sizeDust);
+// Fine moving light streaks repeat the same rewind language used in Scene 02.
+const streaks=[...Array(18)].map((_,i)=>{const e=document.createElement('i');e.style.top=(18+(i*37)%56)+'%';e.style.width=(10+(i*11)%25)+'vw';$('#streaks').appendChild(e);return{e,o:(i*.137)%1,v:.55+(i%7)*.09}});
+const ringA=$('#ringA'),ringB=$('#ringB'),ringC=$('#ringC'),yearEl=$('#year');
+function renderRewind(t){const p=ease(ramp(t,.38,3.65));const y=Math.round(2004+5*p);if(yearEl.textContent!==String(y))yearEl.textContent=String(y);const speed=Math.sin(Math.PI*clamp((t-.38)/3.27));yearEl.classList.toggle('fast',speed>.28);yearEl.classList.toggle('lock',t>3.65);const rot=p*1260;ringA.style.transform=`rotate(${rot}deg)`;ringB.style.transform=`rotate(${-rot*.62}deg)`;ringC.style.transform=`rotate(${rot*.3}deg)`;streaks.forEach(s=>{const k=((t*.65*s.v+s.o)%1);s.e.style.left=(k*130-15)+'vw';s.e.style.opacity=String(.65*speed*Math.sin(Math.PI*k));});}
+function showScene(i){if(i===lastPhase)return;lastPhase=i;sections.forEach((s,n)=>s.classList.toggle('active',n===i));}
+function setProgressive(t){
+ // A real FC Barcelona archive photograph reveals the six physical trophies; title labels then enter in sync with the narration.
+ trophyArchive.classList.toggle('show',t>=5.22);
+ $$('.trophy-card').forEach((el,i)=>el.classList.toggle('show',t>=5.4+i*.48));
+ // Real archival photographs: three quiet cuts instead of a noisy montage grid.
+ $('#actionMain').classList.toggle('show',t>=10.15);
+ $('#actionInset').classList.toggle('show',t>=11.45);
+ $('#actionThird').classList.toggle('show',t>=13.05);
+ $('#skillWord').classList.toggle('show',t>=10.6);
+ const words=[{at:10.2,txt:'أهداف'},{at:12.05,txt:'مراوغات'},{at:14.05,txt:'صناعة لعب'}];
+ let w=words[0];for(const item of words)if(t>=item.at)w=item;$('#skillWord').textContent=t<10.2?'أهداف · مراوغات · صناعة لعب':w.txt;
+ $('#skillEn').textContent=t<12?'GOALS · CLINICAL FINISHING':t<14?'DRIBBLES · CLOSE CONTROL':'VISION · PLAYMAKING';
+}
+function setGoal(t){const show=t>=16.15;$('#goalPhoto').classList.toggle('show',show);$('#goalCopy').classList.toggle('show',t>=16.55);$('#goalChip').classList.toggle('show',t>=16.5);$('#scoreboard').classList.toggle('show',t>=18.7);}
+function setAward(t){$('#awardPhoto').classList.toggle('show',t>=21.85);}
+function setFinal(t){$('#nextTease').classList.toggle('show',t>=28.9);$('#firstCount').classList.toggle('question',t>=29.35);}
+function render(t){t=clamp(t,0,DURATION);const phase=phases.find(p=>t>=p.start&&t<p.end)||phases[phases.length-1];showScene(phase.id);renderRewind(t);if(phase.id===1||t>5.1)setProgressive(t);if(phase.id===3||t>16)setGoal(t);if(phase.id===4||t>21.7)setAward(t);if(phase.id===5||t>27)setFinal(t);drawDust(t);lastT=t;}
+
+// Small, original WebAudio score + timed SFX as a preview layer. The narration WAV remains the master clock.
+function audioInit(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();}
+function tone(freq,dur,gain=0.02,type='sine',when=0,slide=null){if(!ctx||muted)return;const now=ctx.currentTime+when,o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(freq,now);if(slide)o.frequency.exponentialRampToValueAtTime(slide,now+dur);f.type='lowpass';f.frequency.setValueAtTime(type==='sawtooth'?850:2200,now);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),now+.06);g.gain.exponentialRampToValueAtTime(.0001,now+dur);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+dur+.04);}
+function noiseBurst(dur,gain,filterHz=1400,when=0){if(!ctx||muted)return;const now=ctx.currentTime+when,n=Math.max(1,Math.floor(ctx.sampleRate*dur)),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){const fade=Math.pow(1-i/n,1.8);d[i]=(Math.random()*2-1)*fade;}const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;f.type='bandpass';f.frequency.value=filterHz;f.Q.value=.65;g.gain.value=gain;src.connect(f);f.connect(g);g.connect(ctx.destination);src.start(now);}
+let padGain=null,padOsc=[];
+function startScore(){if(!ctx||padGain)return;const now=ctx.currentTime,master=ctx.createGain();master.gain.value=.0001;master.connect(ctx.destination);padGain=master;[110,164.81,220,329.63].forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=i===0?'triangle':'sine';o.frequency.value=hz;f.type='lowpass';f.frequency.value=650;g.gain.value=i===0?.32:.12;o.connect(f);f.connect(g);g.connect(master);o.start(now);padOsc.push(o);});master.gain.setTargetAtTime(.11,now,1.8);}
+function stopScore(){if(!ctx||!padGain)return;padGain.gain.setTargetAtTime(.0001,ctx.currentTime,.25);padOsc.forEach(o=>{try{o.stop(ctx.currentTime+1)}catch(e){}});padOsc=[];padGain=null;}
+function scoreLevel(value,tc=.18){if(padGain&&ctx)padGain.gain.setTargetAtTime(value,ctx.currentTime,tc);}
+function whoosh(g=.035,d=.55){noiseBurst(d,g,800);tone(120,d*.8,g*.45,'triangle',0,460);}
+function goalRoar(){const flash=$('#goalFlash');flash.classList.remove('hit');void flash.offsetWidth;flash.classList.add('hit');if(!ctx||muted)return;scoreLevel(.022,.07);noiseBurst(2.1,.34,520);noiseBurst(1.7,.20,1150,.04);tone(58,.9,.12,'sine');tone(92,.65,.07,'triangle',.08);setTimeout(()=>scoreLevel(.11,.9),1200);}
+function whistle(){tone(1750,.34,.065,'sine',0,1320);tone(2100,.28,.018,'sine',.02,1800);}
+function applause(){noiseBurst(1.6,.18,2200);for(let i=0;i<16;i++){const delay=i*.075+Math.random()*.05;tone(850+Math.random()*900,.06,.012,'triangle',delay);}}
+const cues=[
+ [0.35,()=>whoosh(.025,.5)],
+ [3.72,()=>{tone(720,.24,.035,'sine');tone(960,.28,.025,'sine',.08)}],
+ [5.4,()=>whoosh(.045,.7)],
+ [7.0,()=>tone(410,.22,.026,'triangle')],
+ [8.4,()=>tone(560,.28,.03,'sine')],
+ [10.05,()=>whoosh(.055,.38)],
+ [12.0,()=>tone(260,.14,.025,'triangle')],
+ [14.0,()=>tone(520,.24,.027,'sine')],
+ [16.45,()=>whoosh(.055,.5)],
+ [17.8,goalRoar],
+ [20.75,whistle],
+ [21.8,()=>{scoreLevel(.055,.25);tone(660,.6,.025,'sine')}],
+ [23.35,applause],
+ [26.95,()=>{tone(880,.55,.042,'sine');tone(1320,.8,.025,'sine',.08)}],
+ [27.25,()=>scoreLevel(.045,.4)]
+];
+function fireCues(t){cues.forEach(([at,fn],i)=>{if(t>=at&&!fired[i]){fired[i]=true;fn();}})}
+function clock(){if(voice.dataset.usable==='1'&&!voice.paused&&!voice.ended&&Number.isFinite(voice.duration)&&voice.duration>0)return clamp(voice.currentTime/voice.duration*DURATION,0,DURATION);return (performance.now()-wallStart)/1000;}
+function tick(){const t=clock();render(t);fireCues(t);if(t>=DURATION||(voice.dataset.usable==='1'&&voice.ended)){finish();return;}raf=requestAnimationFrame(tick);}
+async function start(){if(started)return;started=true;finished=false;fired={};wallStart=performance.now();overlay.classList.add('hide');stage.classList.add('playing');audioInit();if(ctx&&ctx.state==='suspended')await ctx.resume();startScore();try{voice.currentTime=0;await voice.play();voice.dataset.usable='1';}catch(e){voice.dataset.usable='0';if(!voice.dataset.remoteTried){voice.dataset.remoteTried='1';voice.src='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene05/scene05.wav';voice.load();try{await voice.play();voice.dataset.usable='1';}catch(err){voice.dataset.usable='0';}}}const shutter=$('#shutter');shutter.classList.remove('go');void shutter.offsetWidth;shutter.classList.add('go');render(0);raf=requestAnimationFrame(tick);}
+function finish(){finished=true;cancelAnimationFrame(raf);try{voice.pause();}catch(e){}stopScore();}
+function reset(){cancelAnimationFrame(raf);try{voice.pause();voice.currentTime=0;}catch(e){}stopScore();voice.dataset.usable='0';started=false;finished=false;fired={};lastPhase=-1;lastT=0;overlay.classList.remove('hide');stage.classList.remove('playing');$$('.trophy-card,.action-photo').forEach(e=>e.classList.remove('show'));trophyArchive.classList.remove('show');['goalPhoto','goalCopy','goalChip','scoreboard','awardPhoto','nextTease'].forEach(id=>$('#'+id).classList.remove('show'));$('#firstCount').classList.remove('question');renderRewind(0);showScene(0);drawDust(0);}
+function restart(){reset();start();}
+window.addEventListener('keydown',e=>{if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)restart();else if(!started)start();}else if(e.key.toLowerCase()==='r'){e.preventDefault();reset();}else if(e.key.toLowerCase()==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{});}else if(e.key.toLowerCase()==='m'){muted=!muted;voice.muted=muted;if(ctx&&padGain)padGain.gain.setTargetAtTime(muted ? .0001 : .11,ctx.currentTime,.08);}});
+stage.addEventListener('pointerdown',()=>{if(!started&&!finished)start();});
+voice.addEventListener('loadedmetadata',()=>{if(Number.isFinite(voice.duration)&&voice.duration>0)voice.dataset.usable='1';});
+function tryRemoteVoice(){if(voice.dataset.remoteTried==='1'){voice.dataset.usable='0';return;}voice.dataset.remoteTried='1';voice.dataset.usable='0';voice.src='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene05/scene05.wav';voice.load();}
+voice.addEventListener('error',tryRemoteVoice);
+voice.addEventListener('canplay',()=>{if(started&&voice.paused){voice.play().then(()=>{voice.dataset.usable='1';}).catch(()=>{voice.dataset.usable='0';});}});
+voice.addEventListener('ended',()=>{if(started)finish();});
+if(voice.error)tryRemoteVoice();
+window.__scene05={render,reset,start,duration:DURATION};
+render(0);
+})();
+</script>
+</body>
+</html>
