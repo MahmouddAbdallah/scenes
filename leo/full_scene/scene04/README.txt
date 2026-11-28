@@ -1,22 +1,28 @@
-SCENE 04 — LIONEL MESSI | FROM LA MASIA TO THE FIRST TEAM
+المشهد 4 — LIONEL MESSI | FROM LA MASIA TO THE FIRST TEAM
 
-DROP-IN LOCATION
-Place this folder at: leo/full_scene/scene04/
-Open scene04.html in Chrome or Edge. Press Enter to play; Enter again after completion to restart. R resets, F toggles fullscreen, M toggles mute. No visible video controls are shown.
+التركيب: فك الـ zip جوه مجلد المشروع، هيستبدل:
+  leo/full_scene/scene04/scene04.html   (المشهد الجديد)
+  leo/full_scene/scene04/scene04.wav    (نفس الصوت بدون أي تعديل)
+  leo/full_scene/assets/                (كل الصور محلية)
+الصور محلية كلها (مفيش روابط خارجية) والصوت هو الساعة الرئيسية للمشهد.
 
-VOICEOVER / MASTER CLOCK
-The scene looks for `scene04.wav` next to `scene04.html` first. If it is not there, it automatically tries the public GitHub raw WAV at `https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene04/scene04.wav`. The public repository lists this file (1.86 MB). If neither source can load, a silent 29-second preview timeline runs. The beat map is normalized to the 29-second Scene 04 slot; internal phrase landmarks still need a final listening pass against the actual WAV before claiming frame-accurate word sync. For offline playback, keep the WAV next to this HTML file.
+التشغيل: Enter تشغيل / إعادة — R ريست — F ملء الشاشة — M كتم.
+وجوه full_scene.html بيشتغل أوتوماتيك وبيبعت leo_SCENE_ENDED للمشهد 5.
 
-VISUAL CHOREOGRAPHY
-- La Masia archive montage and restrained title card.
-- Stadium reveal with a seated crowd silhouette, floodlights and pitch; the project’s original 2004 photo reference is brought forward as the hero.
-- First-team friendly milestone: 16 November 2003, FC Porto.
-- First official league appearance: 16 October 2004, against Espanyol. This is the main 2004 image already referenced in leo/index.html.
-- Separate rhythmic beats for “مراوغة سريعة”, “لمسة هادية”, and “قرار في جزء من الثانية”.
-- Season-by-season progression through 2004–05, 2005–06 and 2006–07, ending on “HOW FAR CAN HE GO?”
+الترتيب (ثواني الصوت):
+ 00.0  لاماسيا — 3 صور مختلفة في لاماسيا + FROM LA MASIA TO THE FIRST TEAM
+ 03.0  استاد + جمهور قاعد + فلاشات كاميرات، والصورة الأساسية (debut 2004) من index.html
+ 07.9  الاستاد يختفي، الصورة تتحرك على الجنب + "أول ظهور... مباراة ودية" وبعدين 2003
+ 13.0  أول مباراة رسمية — التاريخ يظهر على 3 مرات: 16 ثم أكتوبر ثم 2004 (بعد الوقفة)
+ 19.1  لسه صغير... مراوغة سريعة / لمسة هادية / قرار في جزء من الثانية — كل جملة بصورة
+ 31.6  سنة ورا سنة — 2004 → 2005 → 2006 → 2007
+ 38.1  HOW FAR CAN HE GO? والباب بيفتح للمشهد 5
 
-IMAGE SOURCES / RIGHTS
-The page references remote archive-photo URLs from FC Barcelona, Al Jazeera, Die Welt / El Gráfico, AS, Times of India and TyC Sports. These are source references, not a licence grant. Check publisher/photographer terms and secure the necessary permissions before public or commercial publication. If you have cleared image files, put them in `assets/` using the matching `data-local` filenames on each image element; the page will prefer a local file when present and otherwise load its remote archive source.
+حل مشكلة اختلاف مقاسات الصور:
+ كارت واحد بس ثابت المقاس بيتحرك (مفيش صور فوق بعض)، وكل صورة بتتعرض كاملة من غير قص
+ فوق نسخة منها مغبّشة بتملا الإطار، فأي مقاس (طولي أو عريض) بيطلع نظيف.
 
-HISTORICAL DATE NOTE
-FC Barcelona’s official retrospective dates Messi’s first-team friendly debut against Porto to 16 November 2003. His first official La Liga appearance was 16 October 2004 against Espanyol. Keep the two moments separate in the cut.
+ملاحظات:
+ - messi-early-match.jpg اتصغّرت من 3000×2700 لـ 1500×1350 (أخف في التشغيل).
+ - سنة كل صورة (2005 / 2006 / 2007) على حسب أسماء الملفات، راجعها لو عندك مصدرها.
+ - حقوق الصور: راجع حقوق النشر قبل النشر العام.
