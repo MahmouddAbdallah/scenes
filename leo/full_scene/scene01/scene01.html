@@ -656,7 +656,7 @@ body,.press-hint{font-family:var(--ar)}
    shutter.classList.remove('go');void shutter.offsetWidth;shutter.classList.add('go');
    raf=requestAnimationFrame(tick);
  }
- function finish(){finished=true;cancelAnimationFrame(raf);audio.pause();show(6);count.textContent='8'}
+ function finish(){finished=true;cancelAnimationFrame(raf);audio.pause();show(6);count.textContent='8';setTimeout(()=>__notify(),1500)}
  function restart(){
    cancelAnimationFrame(raf);clearTrophyTimers();audio.pause();try{audio.currentTime=0}catch(e){}
    started=false;finished=false;beat=-1;count.textContent='0';window.__t=0;
@@ -669,6 +669,7 @@ body,.press-hint{font-family:var(--ar)}
    else if(e.key.toLowerCase()==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{})}
  });
  audio.addEventListener('ended',finish);
+/*leo bridge*/const __sent={v:0};function __notify(){if(__sent.v)return;__sent.v=1;try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'01'},'*')}catch(e){}}addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START'&&!started&&!finished)start();else if(d.type==='leo_MUTE'){try{audio.muted=!!d.muted}catch(x){}}});
 })();
 </script>
 <script>

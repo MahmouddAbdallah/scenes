@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <title>leo — Full Cinematic Documentary</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000
+    }
+
+    #player {
+      position: fixed;
+      inset: 0;
+      background: #000
+    }
+
+    #scene-frame {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      background: #000
+    }
+
+    #transition {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse at 50% 48%, rgba(220, 172, 105, .13), transparent 42%),
+        linear-gradient(180deg, #020304, #08090a 55%, #020304);
+      transition: opacity 1.05s ease
+    }
+
+    #transition:before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(34vw, 560px);
+      height: 1px;
+      transform: translate(-50%, -50%) scaleX(.2);
+      background: linear-gradient(90deg, transparent, #e5b66a, transparent);
+      box-shadow: 0 0 22px rgba(229, 182, 106, .55);
+      transition: transform 1.15s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    #transition.active {
+      opacity: 1
+    }
+
+    #transition.active:before {
+      transform: translate(-50%, -50%) scaleX(1)
+    }
+  </style>
+</head>
+
+<body>
+  <main id="player">
+    <iframe id="scene-frame" title="leo cinematic documentary" tabindex="0" allow="autoplay; fullscreen"
+      allowfullscreen></iframe>
+  </main>
+  <div id="transition" aria-hidden="true"></div>
+
+  <script>
+    'use strict';
+
+    const frame = document.getElementById('scene-frame');
+    const transition = document.getElementById('transition');
+    const paths = {
+      '01': 'scene01/scene01.html',
+      '02': 'scene02/scene02.html?autoplay=1',
+      '03': 'scene03/scene03.html?autoplay=1',
+      '04': 'scene04/scene04.html?autoplay=1',
+      '05': 'scene05/scene05.html?autoplay=1',
+      '06': 'scene06/scene06.html?autoplay=1',
+      '07': 'scene07/scene07.html?autoplay=1',
+      '08': 'scene08/scene08.html?autoplay=1',
+      '09': 'scene09/scene09.html?autoplay=1',
+      '10': 'scene10/scene10.html?autoplay=1',
+      '11': 'scene11/scene11.html?autoplay=1',
+      '12': 'scene12/scene12.html?autoplay=1',
+      '13': 'scene13/scene13.html?autoplay=1',
+      '14': 'scene14/scene14.html?autoplay=1'
+    };
+    // Explicit order. Object.keys(paths) is NOT safe here: keys like '10'..'14' are
+    // integer-like, so JS lists them before '01'..'09', which made the chain stop after Scene 09.
+    const sceneOrder = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14'];
+
+    let activeScene = '01';
+    let muted = false;
+    let transitioning = false;
+
+    // Focus the iframe itself. Scene 01 already listens for Enter and starts
+    // its narration from that trusted keyboard gesture (browser audio policy).
+    function focusCurrentScene() {
+      try {
+        frame.focus({ preventScroll: true });
+        frame.contentWindow?.focus();
+      } catch (error) {
+        console.debug('Scene focus fallback:', error);
+      }
+    }
+
+    function tryStartScene01() {
+      if (activeScene !== '01') return;
+      // The keydown happened in this (parent) page, so the browser treats it as a real
+      // user gesture and lets the iframe play audio (the iframe has allow="autoplay").
+      // Scene 01 ignores a second start if it is already playing.
+      try { frame.contentWindow?.postMessage({ type: 'leo_START' }, '*'); } catch (error) {
+        console.debug('Start message failed:', error);
+      }
+      focusCurrentScene();
+    }
+
+    function onFrameLoad() {
+      // Let the scene finish attaching its keyboard handlers before focusing it.
+      requestAnimationFrame(() => setTimeout(focusCurrentScene, 40));
+      setTimeout(() => {
+        transition.classList.remove('active');
+        transitioning = false;
+      }, 300);
+    }
+
+    frame.addEventListener('load', onFrameLoad);
+
+    window.addEventListener('keydown', event => {
+      const isEnter = event.key === 'Enter' || event.code === 'Enter' || event.code === 'NumpadEnter';
+      if (isEnter && activeScene === '01' && !event.repeat) {
+        // Handles Enter when focus is on the parent page; if focus is already
+        // inside the iframe, Scene 01 receives the key directly.
+        tryStartScene01();
+        return;
+      }
+      if (event.code === 'KeyF') {
+        event.preventDefault();
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
+        else document.documentElement.requestFullscreen().catch(() => { });
+      } else if (event.code === 'KeyM') {
+        muted = !muted;
+        frame.contentWindow?.postMessage({ type: 'leo_MUTE', muted }, '*');
+      } else if (event.code === 'KeyR') {
+        resetFullScene();
+      }
+    }, true);
+
+    function swapTo(scene, delay = 820) {
+      if (transitioning || !paths[scene]) return;
+      transitioning = true;
+      transition.classList.add('active');
+      setTimeout(() => {
+        activeScene = scene;
+        const base = paths[scene];
+        const join = base.includes('?') ? '&' : '?';
+        frame.src = `${base}${join}muted=${muted ? '1' : '0'}`;
+        // Failsafe for browsers that do not fire load for a cached local page.
+        setTimeout(() => {
+          if (transitioning) {
+            transition.classList.remove('active');
+            transitioning = false;
+            focusCurrentScene();
+          }
+        }, 2200);
+      }, delay);
+    }
+
+    function resetFullScene() {
+      if (transitioning) return;
+      transitioning = true;
+      transition.classList.add('active');
+      setTimeout(() => {
+        activeScene = '01';
+        frame.src = `${paths['01']}?muted=${muted ? '1' : '0'}`;
+        setTimeout(() => {
+          if (transitioning) {
+            transition.classList.remove('active');
+            transitioning = false;
+            focusCurrentScene();
+          }
+        }, 2200);
+      }, 500);
+    }
+
+    window.addEventListener('message', event => {
+      if (event.source !== frame.contentWindow) return;
+      const data = event.data || {};
+      if (data.type === 'leo_SCENE_ENDED' && data.scene === activeScene) {
+        const index = sceneOrder.indexOf(activeScene);
+        const next = sceneOrder[index + 1];
+        if (next) swapTo(next);
+        // Scene 14 is the final CTA; hold its final frame on screen.
+      } else if (data.type === 'leo_FULL_RESET') {
+        resetFullScene();
+      } else if (data.type === 'leo_MUTE') {
+        muted = !!data.muted;
+      }
+    });
+
+    // Load scene 01 immediately. Press Enter once after it appears to begin.
+    frame.src = `${paths['01']}?muted=${muted ? '1' : '0'}`;
+  </script>
+</body>
+
+</html>

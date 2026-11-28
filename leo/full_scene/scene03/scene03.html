@@ -715,13 +715,14 @@ body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-sele
  function clock(){return (!audio.paused&&!audio.ended)?audio.currentTime:(performance.now()-wallStart)/1000}
  function tick(){const t=clock();render(t);fireEvents(t);if(t>=DURATION||(audio.ended&&t>DURATION-.08)){finish();return}raf=requestAnimationFrame(tick)}
  async function start(){if(started)return;started=true;finished=false;fired={};wallStart=performance.now();try{ctx();if(AC.state==='suspended')await AC.resume()}catch(e){}try{audio.currentTime=0;await audio.play()}catch(e){}wallStart=performance.now();$('#shutter').classList.remove('go');void $('#shutter').offsetWidth;$('#shutter').classList.add('go');render(0);raf=requestAnimationFrame(tick)}
- function finish(){finished=true;cancelAnimationFrame(raf);render(DURATION)}
+ function finish(){finished=true;cancelAnimationFrame(raf);render(DURATION);setTimeout(()=>__notify(),1500)}
  function reset(){cancelAnimationFrame(raf);audio.pause();try{audio.currentTime=0}catch(e){}started=false;finished=false;currentMode='';fired={};stage.className='mode-hero';stage.classList.remove('open','reveal');portrait.style.opacity='';$('#kickHead').classList.remove('show');$('#kickCaption').classList.remove('show');$('#legMask').style.opacity='0';shotEls.forEach(e=>e.style.opacity='0');trailEls.forEach(e=>e.style.opacity='0');render(0);}
  function restart(){reset();start()}
  window.addEventListener('keydown',e=>{if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)restart();else if(!started)start()}else if(e.key.toLowerCase()==='r'){e.preventDefault();reset()}else if(e.key.toLowerCase()==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{})}});
  stage.addEventListener('pointerdown',()=>{if(!started&&!finished)start()});audio.addEventListener('ended',()=>{if(started)finish()});
  // Initial poster frame is ready before Enter; no playback controls are shown.
  render(0);
+/*leo bridge*/const __sent={v:0};function __notify(){if(__sent.v)return;__sent.v=1;try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'03'},'*')}catch(e){}}addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START'&&!started&&!finished)start();else if(d.type==='leo_MUTE'){try{audio.muted=!!d.muted}catch(x){}}});if(new URLSearchParams(location.search).get('autoplay')==='1')setTimeout(()=>{if(!started)start()},400);
 })();
 </script>
 </body>
