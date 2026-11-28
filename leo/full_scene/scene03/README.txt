@@ -21,9 +21,9 @@ Timing map (approximate voice-clock landmarks, measured against the supplied WAV
 02.82–08.56  Globe journey: Rosario, Argentina → Barcelona, Spain
 08.56–11.05  Return to the main Messi portrait
 11.05–15.56  FC Barcelona / La Masia reveal
-15.56–24.83  Child portrait, rolling football, Ballon d'Or foreshadowing
+15.56–24.83  Child portrait, rolling football hits 8 Ballon d'Or (domino tip-over)
 24.83–32.55  Brief rose-paved path, then petals scatter away
-32.55–36.88  Five rapid left-foot shots into the goal
+32.55–36.88  Five rapid left-foot shots into the goal (boot toe meets the ball exactly at each strike, same boot/goal as Scene 02)
 36.88–40.11  Double door opens; final hero portrait and next-chapter handoff
 
 Visual continuity

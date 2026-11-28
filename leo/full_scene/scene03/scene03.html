@@ -112,18 +112,12 @@ body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-sele
 .floor-line{position:absolute;left:0;right:0;bottom:11%;height:1px;background:linear-gradient(90deg,transparent,rgba(229,182,106,.45),transparent);box-shadow:0 12px 30px rgba(229,182,106,.1)}
 #rollingBall{position:absolute;left:0;bottom:11%;width:clamp(52px,7vw,94px);height:clamp(52px,7vw,94px);opacity:0;filter:drop-shadow(0 13px 12px rgba(0,0,0,.7));will-change:transform}
 .football{width:100%;height:100%;display:block;overflow:visible}
-.trophy-group{position:absolute;right:12%;bottom:8%;display:flex;align-items:flex-end;gap:clamp(3px,.8vw,12px);opacity:0;transform:translateY(26px) scale(.82);transition:opacity .55s ease,transform .7s cubic-bezier(.16,.8,.2,1);filter:drop-shadow(0 9px 13px rgba(0,0,0,.6))}
+.trophy-group{position:absolute;right:9%;bottom:8%;display:flex;align-items:flex-end;gap:clamp(2px,.55vw,9px);opacity:0;transform:translateY(26px) scale(.82);transition:opacity .55s ease,transform .7s cubic-bezier(.16,.8,.2,1);filter:drop-shadow(0 9px 13px rgba(0,0,0,.6))}
 .trophy-group.show{opacity:1;transform:none}
-.trophy{width:clamp(40px,5.3vw,77px);height:clamp(60px,8vw,116px);transform-origin:50% 92%;will-change:transform}
+.trophy{width:clamp(30px,4.2vw,62px);height:clamp(46px,6.4vw,94px);transform-origin:50% 92%;will-change:transform}
 .trophy svg{display:block;width:100%;height:100%;overflow:visible}
-.trophy.hit:nth-child(1){animation:tipOne .78s cubic-bezier(.2,.7,.2,1) both}
-.trophy.hit:nth-child(2){animation:tipTwo .82s .06s cubic-bezier(.2,.7,.2,1) both}
-.trophy.hit:nth-child(3){animation:tipThree .72s .1s cubic-bezier(.2,.7,.2,1) both}
-.trophy.hit:nth-child(4){animation:tipFour .85s .15s cubic-bezier(.2,.7,.2,1) both}
-@keyframes tipOne{0%{transform:rotate(0)}35%{transform:rotate(-26deg) translateY(-13px)}65%{transform:rotate(15deg) translateY(0)}100%{transform:rotate(-4deg)}}
-@keyframes tipTwo{0%{transform:rotate(0)}30%{transform:rotate(22deg) translateY(-16px)}68%{transform:rotate(-10deg)}100%{transform:rotate(3deg)}}
-@keyframes tipThree{0%{transform:rotate(0)}35%{transform:rotate(-18deg) translateY(-10px)}70%{transform:rotate(8deg)}100%{transform:rotate(-2deg)}}
-@keyframes tipFour{0%{transform:rotate(0)}35%{transform:rotate(28deg) translateY(-12px)}70%{transform:rotate(-12deg)}100%{transform:rotate(4deg)}}
+.trophy.hit{animation:tipDomino .86s calc(var(--i,0)*.085s) cubic-bezier(.2,.7,.2,1) both}
+@keyframes tipDomino{0%{transform:rotate(0)}35%{transform:rotate(calc(var(--r,24)*-1deg)) translateY(-13px)}65%{transform:rotate(calc(var(--r,24)*.58deg)) translateY(0)}100%{transform:rotate(calc(var(--r,24)*-.15deg))}}
 /* road of roses: the romantic image is deliberately brief, then breaks apart. */
 #roseRoad{position:absolute;z-index:28;left:3%;right:3%;bottom:-1%;height:36%;opacity:0;visibility:hidden;transition:opacity .5s ease}
 .mode-roses #roseRoad{opacity:1;visibility:visible}
@@ -157,15 +151,16 @@ body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-sele
 #netBack{transition:transform .12s ease}
 #netSide{transition:transform .12s ease}
 .goal-flash{position:absolute;left:50%;top:49%;width:34vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,229,169,.7),rgba(229,182,106,.15) 35%,transparent 71%);opacity:0;transform:translate(-50%,-50%) scale(.3);pointer-events:none}
-#legMask{position:absolute;z-index:8;left:0;bottom:-10%;width:48%;height:70%;overflow:visible;opacity:0;transform-origin:45% 80%}
-#leg{position:absolute;width:100%;height:100%;overflow:visible;transform-origin:77% 34%}
-#leg .shape{fill:rgba(20,15,12,.96);stroke:rgba(229,182,106,.48);stroke-width:2}
-#leg .line{fill:none;stroke:rgba(236,200,140,.42);stroke-width:2.2;stroke-linecap:round}
-#leg .boot{fill:#342115;stroke:#d4a762;stroke-width:2}
-#leg .stud{fill:none;stroke:#d8b77e;stroke-width:3.5;stroke-linecap:round}
-.shot-ball{position:absolute;z-index:9;width:clamp(40px,5vw,72px);height:clamp(40px,5vw,72px);opacity:0;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55));will-change:transform,opacity}
+#legMask{position:absolute;inset:0;z-index:8;pointer-events:none;
+ -webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--my,40%) - 10px),#000 calc(var(--my,40%) + 90px));mask-image:linear-gradient(to bottom,transparent calc(var(--my,40%) - 10px),#000 calc(var(--my,40%) + 90px))}
+#leg{position:absolute;overflow:visible;opacity:0;will-change:transform;filter:drop-shadow(0 0 7px rgba(229,182,106,.45))}
+#leg .shape{fill:rgba(229,182,106,.10);stroke:var(--gold);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#leg .boot{fill:rgba(18,11,6,.82);stroke:var(--gold2);stroke-width:3.4}
+#leg .line{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;opacity:.85}
+#leg .stud{fill:none;stroke:var(--gold2);stroke-width:5;stroke-linecap:round}
+.shot-ball{position:absolute;z-index:9;left:0;top:0;width:90px;height:90px;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55));will-change:transform,opacity}
 .shot-ball .football{width:100%;height:100%}
-.shot-trail{position:absolute;z-index:6;height:2px;width:13vw;left:0;top:0;transform-origin:left center;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(243,217,164,.55),rgba(229,182,106,0));opacity:0;filter:blur(1px)}
+.shot-trail{position:absolute;z-index:6;height:3px;width:10px;left:0;top:0;transform-origin:left center;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(243,217,164,.55),rgba(229,182,106,0));opacity:0;filter:blur(1px)}
 #kickCaption{position:absolute;bottom:8%;left:0;right:0;text-align:center;direction:ltr;opacity:0;transition:opacity .6s}
 #kickCaption.show{opacity:1}
 #kickCaption strong{font:500 clamp(11px,1.2vw,18px) var(--serif);letter-spacing:.32em;color:var(--gold2)}
@@ -205,14 +200,14 @@ body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-sele
  .mode-academy #portrait{left:5%;top:13%;width:42vw;height:50vh}
  #academyCopy{right:4%;top:24%;width:43%}.academy-heading{gap:9px}.crest-frame{width:18vw;height:21vw}.academy-title h2{font-size:8vw}
  .mode-dream #portrait,.mode-roses #portrait{top:7%;right:4%;width:42vw;height:48vh}
- #dreamCopy{left:5%;top:19%;width:42%}.trophy-group{right:6%;gap:0}.trophy{width:9vw;height:13vw}
+ #dreamCopy{left:5%;top:19%;width:42%}.trophy-group{right:4%;gap:0}.trophy{width:8.4vw;height:12.6vw}
  .globe-wrap{width:90vw;height:90vw;top:44%}.route-label.arg{left:4%;top:35%}.route-label.esp{right:3%;top:22%}
- #kGoal{width:95vw;top:18%;height:42vh}#legMask{width:58%;height:57%;bottom:-7%}
+ #kGoal{width:95vw;top:18%;height:42vh}
  .door-frame{width:76vw;top:9%;height:78%}.mode-door #portrait{width:42vw;height:52vh;top:14%}
 }
 @media(max-height:560px){
  #portrait{top:8%;height:72vh}.mode-academy #portrait{top:8%;height:70vh}.mode-dream #portrait,.mode-roses #portrait{top:5%;height:55vh}
- .copy-block{top:24%}.big-age strong{font-size:18vh}#kGoal{top:7%;height:58vh}#legMask{height:60%}
+ .copy-block{top:24%}.big-age strong{font-size:18vh}#kGoal{top:7%;height:58vh}
 }
 </style>
 </head>
@@ -272,10 +267,14 @@ body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-sele
   <div class="floor-glow"></div><div class="floor-line"></div>
   <div id="rollingBall"></div>
   <div class="trophy-group" id="trophyGroup">
-   <div class="trophy"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
-   <div class="trophy"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
-   <div class="trophy"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
-   <div class="trophy"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
+   <div class="trophy" style="--i:0;--r:26"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
+   <div class="trophy" style="--i:1;--r:-22"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
+   <div class="trophy" style="--i:2;--r:18"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
+   <div class="trophy" style="--i:3;--r:-28"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
+   <div class="trophy" style="--i:4;--r:24"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
+   <div class="trophy" style="--i:5;--r:-20"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
+   <div class="trophy" style="--i:6;--r:26"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
+   <div class="trophy" style="--i:7;--r:-18"><svg viewBox="0 0 120 150"><use href="#bdor"></use></svg></div>
   </div>
  </section>
  <section id="roseRoad" aria-hidden="true">
@@ -299,12 +298,15 @@ body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-sele
   </div>
   <div id="shotBalls"></div><div id="shotTrails"></div>
   <div id="legMask"><svg id="leg" viewBox="0 -140 300 660" aria-hidden="true">
-   <path class="shape" d="M200 -140L198 40C190 140 186 220 190 284L228 288C240 250 258 210 270 170C284 130 266 80 268 30L272 -140Z"/>
-   <path class="line" d="M200 40Q236 54 268 38M188 238L248 230M188 254L241 246"/>
-   <path class="boot" d="M190 284C170 300 140 316 100 332C70 344 46 360 34 384C28 396 30 408 44 412L228 414C240 414 246 404 240 336C236 312 232 296 228 288Z"/>
-   <path class="line" d="M172 298l9 15M150 308l9 15M128 318l9 15M106 328l9 15M232 332C200 346 150 352 92 382"/>
-   <path class="stud" d="M72 408v13M122 408v13M178 408v13M222 408v13"/>
-  </svg></div>
+    <path class="shape" d="M200 -140L198 40C190 140 186 220 190 284L228 288C240 250 258 210 270 170C284 130 266 80 268 30L272 -140Z"/>
+    <path class="line" d="M200 40Q236 54 268 38"/>
+    <path class="line" d="M188 238L248 230M188 254L241 246"/>
+    <path class="boot" d="M190 284C170 300 140 316 100 332C70 344 46 360 34 384C28 396 30 408 44 412L228 414C240 414 246 404 246 392L240 336C236 312 232 296 228 288Z"/>
+    <path class="line" d="M172 298l9 15M150 308l9 15M128 318l9 15M106 328l9 15"/>
+    <path class="line" d="M232 332C200 346 150 352 92 382" opacity=".55"/>
+    <path class="line" d="M40 404L240 406" stroke-width="3.4"/>
+    <path class="stud" d="M72 408v13M122 408v13M178 408v13M222 408v13"/>
+   </svg></div>
   <div id="kickCaption"><strong>ONE TOUCH · ONE SHOT · ONE STEP CLOSER</strong></div>
  </section>
  <section id="doorScene" aria-hidden="true">
@@ -466,12 +468,12 @@ body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-sele
  function currentPhase(t){return phases.find(p=>t>=p.start&&t<p.end)||phases[phases.length-1]}
  function renderDream(t){
   const ball=$('#rollingBall'),group=$('#trophyGroup'),start=16.0,impact=22.15,end=23.5;
-  const p=ramp(t,start,impact);const w=ball.getBoundingClientRect().width||78;const x=lerp(-w,window.innerWidth*.68,p);
+  const p=ramp(t,start,impact);const w=ball.offsetWidth||78;const x=lerp(-w,group.offsetLeft-w*.8,p);
   const bounce=Math.sin(p*Math.PI*5)*12*(1-p);
   ball.style.opacity=String(ramp(t,15.85,16.25)*(1-ramp(t,impact+.15,end)));
   ball.style.transform=`translate(${x}px,${-bounce}px) rotate(${(x/w)*57.3}deg)`;
   group.classList.toggle('show',t>20.7);
-  const hit=t>=impact&&t<impact+1.25;
+  const hit=t>=impact&&t<impact+1.9;
   $$('.trophy').forEach(e=>e.classList.toggle('hit',hit));
   if(t<impact-.05)$$('.trophy').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''})
  }
@@ -479,32 +481,78 @@ body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-sele
   const scatter=t>=29.0;stage.classList.toggle('scattering',scatter);
   const progress=ramp(t,24.83,32.1);$$('.rose').forEach((e,i)=>{e.style.opacity=scatter?String(1-ramp(t,29,31.3)*.72):String(.45+.55*progress);});
  }
- // Each ball has its own flight window; the same boot makes five quick, readable strikes.
- const shotTargets=[[.46,.31],[.52,.23],[.57,.35],[.42,.27],[.60,.25]];
- function renderKick(t){
-  const head=$('#kickHead'),goal=$('#kGoal'),leg=$('#leg'),caption=$('#kickCaption');
-  head.classList.toggle('show',t>32.72);caption.classList.toggle('show',t>35.1);
-  goal.style.opacity=String(ramp(t,32.6,33.1));
-  const build=ramp(t,32.58,33.05);['goalFrame','goalBack','goalDepth'].forEach(id=>{const e=$('#'+id);e.style.strokeDashoffset=String(1-build)});
-  $('#netBack').style.opacity=String(.45+.55*build);$('#netSide').style.opacity=String(.38+.5*build);
-  const local=(t-shotStarts[0])/.7,cycle=((local%1)+1)%1;
-  const kickAngle=cycle<.27?lerp(-10,-37,ease(cycle/.27)):cycle<.43?lerp(-37,10,ease((cycle-.27)/.16)):lerp(10,34,ease((cycle-.43)/.57));
-  leg.style.transform=`rotate(${kickAngle}deg)`;$('#legMask').style.opacity=String(ramp(t,32.82,33.1)*(1-ramp(t,36.4,36.8)));
-  shotEls.forEach((el,i)=>{
-   const st=shotStarts[i],dur=.66,u=(t-st)/dur;
-   if(u<0||u>1.08){el.style.opacity='0';trailEls[i].style.opacity='0';return}
-   const p=clamp(u),target=shotTargets[i],x0=window.innerWidth*.34,y0=window.innerHeight*.79;
-   const x=lerp(x0,window.innerWidth*target[0],out(p)),y=lerp(y0,window.innerHeight*target[1],out(p))-Math.sin(Math.PI*p)*window.innerHeight*.12;
-   const scale=lerp(1,.44,p),rot=p*520;
-   el.style.opacity=String(u>1?1-(u-1)*10:1);el.style.transform=`translate(${x-36}px,${y-36}px) scale(${scale}) rotate(${rot}deg)`;
-   const tr=trailEls[i];tr.style.opacity=String(.5*(1-p));tr.style.transform=`translate(${x-110}px,${y}px) scaleX(${.45+.7*(1-p)}) rotate(${-8-p*15}deg)`;
-  });
-  // Tiny ripple on the net at every ball's arrival. The overall glow remains restrained.
-  const nearest=shotStarts.reduce((best,st)=>Math.abs(t-(st+.66))<Math.abs(t-(best+.66))?st:best,shotStarts[0]);
-  const dt=t-(nearest+.66),ripple=dt>=0&&dt<.48?Math.exp(-dt*5)*Math.sin(dt*32):0;
-  $('#netBack').style.transform=`translateY(${ripple*5}px) scaleY(${1+ripple*.035})`;
-  $('#goalFlash').style.opacity=String(dt>=0&&dt<.45?Math.exp(-dt*5)*.65:0);
- }
+  // Same mechanics as Scene 02: the boot is placed so the toe meets the ball exactly at the strike frame.
+  const PIV=[230,40],TOE=[34,392],TH_BACK=-36,TH_STRIKE=7,TH_REST=-10,TH_FOLLOW=34,FLIGHT=.66;
+  const legEl=$('#leg'),legMask=$('#legMask'),kGoalEl=$('#kGoal'),kSvg=kGoalEl.querySelector('svg');
+  // goal-mouth targets in the goal SVG's own coordinates (back-net area), one per shot
+  const shotTargets=[[255,152],[545,158],[400,242],[280,228],[510,205]];
+  const legKeys=[];shotStarts.forEach(s=>legKeys.push([s-.34,TH_REST],[s-.16,TH_BACK],[s,TH_STRIKE],[s+.14,TH_FOLLOW]));
+  let KL=null;
+  function layoutKick(){
+   const W=stage.clientWidth,H=stage.clientHeight,d=Math.min(.16*H,.19*W),R=d/2,s=d/150,cx=W*.5,cy=H*.745;
+   const th=TH_STRIKE*D2R,rx=TOE[0]-PIV[0],ry=TOE[1]-PIV[1];
+   const tx=rx*Math.cos(th)-ry*Math.sin(th),ty=rx*Math.sin(th)+ry*Math.cos(th);
+   const cpx=cx+.84*R,cpy=cy+.5*R,pvx=cpx-s*tx,pvy=cpy-s*ty;
+   KL={W,H,d,s,cx,cy,pvx,pvy};
+   const st=(e,k,v)=>e.style[k]=v+'px';
+   st(legEl,'left',pvx-PIV[0]*s);st(legEl,'top',pvy-(PIV[1]+140)*s);st(legEl,'width',300*s);st(legEl,'height',660*s);
+   legEl.style.transformOrigin=`${PIV[0]*s}px ${(PIV[1]+140)*s}px`;
+   legMask.style.setProperty('--my',pvy+'px');
+   shotEls.forEach(el=>{el.style.width=d+'px';el.style.height=d+'px'});
+  }
+  window.addEventListener('resize',()=>{KL=null});
+  function legAngle(t){
+   if(t<=legKeys[0][0])return TH_REST;
+   for(let k=0;k<legKeys.length-1;k++){const a=legKeys[k],b=legKeys[k+1];
+    if(t>=a[0]&&t<b[0]){const u=clamp((t-a[0])/(b[0]-a[0])),e=(k%4===1)?u*u:ease(u);return lerp(a[1],b[1],e)}}
+   return TH_FOLLOW;
+  }
+  function goalPt(vx,vy){
+   const r=kSvg.getBoundingClientRect(),o=stage.getBoundingClientRect(),sc=Math.min(r.width/680,r.height/230);
+   return [r.left-o.left+(r.width-680*sc)/2+(vx-60)*sc, r.top-o.top+(r.height-230*sc)/2+(vy-100)*sc, sc];
+  }
+  // Flight of ball i at progress u (0..1): from the boot to its spot in the net, with a gentle arc and shrink.
+  function flight(i,u,tg){
+   const e=1-Math.pow(1-u,1.8),fs=clamp(tg[i][2]*140/KL.d*.62,.24,.5);
+   return [lerp(KL.cx,tg[i][0],e), lerp(KL.cy,tg[i][1],e)-Math.sin(Math.PI*u)*KL.H*.07, lerp(1,fs,e)];
+  }
+  function renderKick(t){
+   if(!KL)layoutKick();
+   const head=$('#kickHead'),goal=$('#kGoal'),caption=$('#kickCaption');
+   head.classList.toggle('show',t>32.72);caption.classList.toggle('show',t>35.1);
+   goal.style.opacity=String(ramp(t,32.6,33.1));
+   const build=ramp(t,32.58,33.05);['goalFrame','goalBack','goalDepth'].forEach(id=>{const e=$('#'+id);e.style.strokeDashoffset=String(1-build)});
+   $('#netBack').style.opacity=String(.45+.55*build);$('#netSide').style.opacity=String(.38+.5*build);
+   // leg: slides in, then wind-up -> strike -> follow-through for every shot, clocked to the narration
+   const slide=1-out(clamp((t-32.55)/.42)),away=ramp(t,36.3,36.8),sl=slide+away*.6;
+   legEl.style.transform=`translate(${sl*KL.d*1.3}px,${sl*KL.d*.4}px) rotate(${legAngle(t)}deg)`;
+   legEl.style.opacity=String(ramp(t,32.55,33.0)*(1-away));
+   // balls: each waits on the spot, is struck exactly at its start time, flies into the net and stays there
+   const tg=shotTargets.map(([vx,vy])=>goalPt(vx,vy));
+   shotEls.forEach((el,i)=>{
+    const st=shotStarts[i],u=(t-st)/FLIGHT,tr=trailEls[i];tr.style.opacity='0';
+    if(t<st-.36){el.style.opacity='0';return}
+    let x=KL.cx,y=KL.cy,sc=1,rot=0;const op=ramp(t,st-.36,st-.2);
+    if(u<0){const w=ramp(t,st-.2,st,ease);y+=KL.d*.03*w;sc=1-.05*w}
+    else{
+     const f=flight(i,clamp(u),tg);x=f[0];y=f[1];sc=f[2];rot=-clamp(u)*420;
+     if(u>1){const dt=t-(st+FLIGHT);y+=-8*Math.abs(Math.sin(dt*9))*Math.exp(-dt*5)}
+     else{const q=flight(i,clamp(u-.14),tg),dx=x-q[0],dy=y-q[1],len=Math.hypot(dx,dy);
+      tr.style.width=len+'px';tr.style.opacity=String(.55*(1-u));
+      tr.style.transform=`translate(${q[0]}px,${q[1]}px) rotate(${Math.atan2(dy,dx)}rad)`}
+    }
+    el.style.opacity=String(op);
+    el.style.transform=`translate(${x-KL.d/2}px,${y-KL.d/2}px) rotate(${rot}deg) scale(${sc})`;
+   });
+   // net ripple + golden flash where the latest ball landed
+   const idx=shotStarts.reduce((b,st,i)=>Math.abs(t-(st+FLIGHT))<Math.abs(t-(shotStarts[b]+FLIGHT))?i:b,0);
+   const dt=t-(shotStarts[idx]+FLIGHT),ripple=dt>=0&&dt<.48?Math.exp(-dt*5)*Math.sin(dt*32):0;
+   $('#netBack').style.transform=`translateY(${ripple*5}px) scaleY(${1+ripple*.035})`;
+   const fl=$('#goalFlash'),kg=kGoalEl.getBoundingClientRect(),so=stage.getBoundingClientRect();
+   fl.style.left=(tg[idx][0]-(kg.left-so.left))+'px';fl.style.top=(tg[idx][1]-(kg.top-so.top))+'px';
+   fl.style.transform=`translate(-50%,-50%) scale(${.3+.7*clamp(dt/.4)})`;
+   fl.style.opacity=String(dt>=0&&dt<.45?Math.exp(-dt*5)*.65:0);
+  }
  function renderDoor(t){
   const p=ramp(t,36.92,38.12,out);stage.classList.toggle('open',t>37.0);
   stage.classList.toggle('reveal',t>38.03);
