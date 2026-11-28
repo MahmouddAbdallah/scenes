@@ -48,7 +48,9 @@
       '13': 'scene13/scene13.html?autoplay=1',
       '14': 'scene14/scene14.html?autoplay=1'
     };
-    const sceneOrder = Object.keys(paths);
+    // Explicit order. Object.keys(paths) is NOT safe here: keys like '10'..'14' are
+    // integer-like, so JS lists them before '01'..'09', which made the chain stop after Scene 09.
+    const sceneOrder = ['01','02','03','04','05','06','07','08','09','10','11','12','13','14'];
 
     let activeScene = '01';
     let muted = false;
@@ -67,19 +69,11 @@
 
     function tryStartScene01() {
       if (activeScene !== '01') return;
-      try {
-        const child = frame.contentWindow;
-        if (child && typeof child.startVO === 'function') {
-          // This fallback covers cases where Enter is received by the parent
-          // document rather than the iframe document.
-          child.startVO();
-          focusCurrentScene();
-          return;
-        }
-      } catch (error) {
-        // Local-file iframe access can be restricted by some browsers.
-        // The focused iframe's own Enter handler remains the primary path.
-        console.debug('Using iframe keyboard start:', error);
+      // The keydown happened in this (parent) page, so the browser treats it as a real
+      // user gesture and lets the iframe play audio (the iframe has allow="autoplay").
+      // Scene 01 ignores a second start if it is already playing.
+      try { frame.contentWindow?.postMessage({type:'CR7_START'}, '*'); } catch (error) {
+        console.debug('Start message failed:', error);
       }
       focusCurrentScene();
     }

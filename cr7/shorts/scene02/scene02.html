@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Scene 02</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=block">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;cursor:none!important}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#000;
+ font-family:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;color:#f1ebe0}
+.abs{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+
+/* ---------- backdrops (same grammar as Scene 01) ---------- */
+#warm{background:radial-gradient(ellipse 900px 1300px at 50% 60%,#2c1b0d 0,#120b06 55%,#000 100%);opacity:0}
+.bgb{opacity:0;transform-origin:50% 50%}
+.bgb img{position:absolute;left:-300px;top:-200px;width:1680px;height:2320px;object-fit:cover;filter:blur(50px) brightness(.38) saturate(1.25)}
+#leak{mix-blend-mode:screen;opacity:0;background:
+ radial-gradient(ellipse 800px 900px at 90% 6%,rgba(255,168,84,.30),transparent 70%),
+ radial-gradient(ellipse 700px 900px at 4% 100%,rgba(70,150,170,.22),transparent 70%),
+ radial-gradient(ellipse 800px 700px at 70% 100%,rgba(255,150,60,.14),transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-50px,30px) scale(1.08)}}
+#vig{background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 45%,rgba(0,0,0,.85) 100%);opacity:0}
+#spot{background:radial-gradient(ellipse 620px 540px at 540px 680px,transparent 0 50%,rgba(0,0,0,.82) 100%);opacity:0}
+#glow{background:radial-gradient(circle 440px at 540px 680px,rgba(255,214,150,.12),transparent 70%);mix-blend-mode:screen;opacity:0}
+#bot{background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.94) 88%);opacity:0}
+#sweep{overflow:hidden}
+#sweep i{position:absolute;top:-400px;left:-700px;width:380px;height:2700px;
+ background:linear-gradient(90deg,transparent,rgba(255,236,205,.16),transparent);mix-blend-mode:screen;opacity:0}
+#scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px);opacity:0}
+
+/* ---------- intro: stadium / cheers / cameras ---------- */
+.lamp{position:absolute;border-radius:50%;mix-blend-mode:screen;opacity:0;
+ background:radial-gradient(circle,rgba(255,238,200,.95) 0,rgba(255,196,120,.42) 38%,rgba(255,170,80,0) 70%)}
+.cone{position:absolute;opacity:0;mix-blend-mode:screen;transform-origin:50% 0;
+ background:linear-gradient(180deg,rgba(255,226,180,.20),rgba(255,226,180,0) 85%);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)}
+.ring{position:absolute;left:540px;top:1560px;width:760px;height:330px;margin:-165px 0 0 -380px;border:2px solid rgba(236,200,140,.8);border-radius:50%;opacity:0;mix-blend-mode:screen}
+.spark{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;opacity:0;mix-blend-mode:screen;
+ background:radial-gradient(circle,#fff 0,rgba(255,240,205,.9) 6%,rgba(255,200,130,.25) 22%,transparent 50%)}
+.spark::before,.spark::after{content:'';position:absolute;left:50%;top:50%}
+.spark::before{width:150px;height:2px;margin:-1px 0 0 -75px;background:linear-gradient(90deg,transparent,rgba(255,244,220,.95),transparent)}
+.spark::after{width:2px;height:150px;margin:-75px 0 0 -1px;background:linear-gradient(180deg,transparent,rgba(255,244,220,.95),transparent)}
+#flash{background:#fff3dc;mix-blend-mode:screen;opacity:0}
+.wd{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
+.wd .en{font-weight:300;font-size:72px;letter-spacing:.3em;margin-right:-.3em;line-height:1}
+.wd .ar{font-family:Tahoma,'Segoe UI',sans-serif;direction:rtl;font-size:32px;color:#b9ab92;margin-top:18px;opacity:0}
+#k0{top:330px;font-weight:500;font-size:28px;letter-spacing:.6em;margin-right:-.6em;color:#e5b66a}
+#w1{top:480px}#w2{top:690px}#w3{top:900px}
+canvas.fx{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+
+/* ---------- map ---------- */
+#wm{top:800px;font-weight:300;font-size:150px;line-height:1;letter-spacing:.2em;margin-right:-.2em;color:#f1ebe0;opacity:0;text-align:center;left:0;width:1080px;position:absolute;white-space:nowrap}
+#mapl{opacity:0}
+#mapsvg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#mapsvg path,#mapsvg line{fill:none;stroke:#e5b66a;stroke-linecap:round;stroke-linejoin:round}
+#mk{position:absolute;left:0;top:0;opacity:0;will-change:transform}
+#mk .core{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#f3d9a4;box-shadow:0 0 18px 5px rgba(229,182,106,.85)}
+#mk .pr{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:1.5px solid rgba(236,200,140,.8);opacity:0}
+#mk .cp{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;border:1.5px dashed rgba(236,200,140,.85);opacity:0}
+#mk .lead{position:absolute;left:0;top:0;width:96px;height:1px;background:linear-gradient(90deg,#e5b66a,rgba(229,182,106,.15));transform-origin:0 0;opacity:0}
+#mk .lb{position:absolute;left:84px;top:-128px;white-space:nowrap;opacity:0}
+#mk .lc{font-weight:300;font-size:25px;letter-spacing:.22em;color:#cfc4ae}
+#mk .lg{font-weight:500;font-size:22px;letter-spacing:.5em;color:#e5b66a;margin-top:10px}
+#mk .la{font-family:Tahoma,'Segoe UI',sans-serif;direction:rtl;text-align:left;font-size:24px;color:#a9a396;margin-top:8px}
+#nrth{position:absolute;left:990px;top:150px;width:40px;text-align:center;font-weight:500;font-size:26px;color:#e5b66a;opacity:0}
+#nrth i{display:block;width:1px;height:64px;background:linear-gradient(180deg,#e5b66a,transparent);margin:8px auto 0}
+#sb{position:absolute;top:1170px;height:8px;border:1px solid rgba(236,200,140,.8);border-top:0;opacity:0}
+#sb span{position:absolute;left:0;top:14px;font-size:20px;letter-spacing:.3em;color:#b9ab92;white-space:nowrap}
+#slate{position:absolute;left:0;top:1250px;width:1080px;text-align:center;opacity:0}
+#slate .en{font-weight:300;font-size:66px;letter-spacing:.3em;margin-right:-.3em;white-space:nowrap}
+#slate .en .sw{display:block;line-height:1.25}
+#slate .en .sp{display:none}
+#slate .ar{font-family:Tahoma,'Segoe UI',sans-serif;direction:rtl;font-size:30px;color:#b9ab92;margin-top:14px;white-space:nowrap}
+#slate .ar span{opacity:0;display:inline-block}
+
+/* ---------- photo frame ---------- */
+#pf{position:absolute;left:0;top:0;width:720px;height:900px;transform-origin:50% 50%;opacity:0;will-change:transform,opacity,filter}
+#pclip{position:absolute;inset:0;overflow:hidden;background:#150e08}
+#pclip img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:0 0;opacity:0;
+ filter:sepia(.28) saturate(1.12) contrast(1.04) brightness(.96)}
+#pgrade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,170,90,.10),rgba(120,60,20,.20));mix-blend-mode:soft-light}
+#pshade{position:absolute;inset:0;box-shadow:inset 0 0 120px 44px rgba(8,5,3,.92)}
+#pfb{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ background:radial-gradient(ellipse at 50% 38%,#4a2f17,#1b1109 72%)}
+#pf.miss #pfb{display:flex}
+#pfb .a{font-weight:500;font-size:24px;letter-spacing:.5em;margin-right:-.5em;color:#e5b66a}
+#pfb .b{font-family:Tahoma,'Segoe UI',sans-serif;font-size:28px;color:#cfc4ae;margin-top:20px;direction:rtl}
+#pfb .c{font-size:18px;letter-spacing:.2em;color:#8b7d66;margin-top:26px}
+#brk{position:absolute;opacity:0;transform-origin:50% 50%;pointer-events:none}
+#brk b{position:absolute;width:56px;height:56px;border:0 solid rgba(236,200,140,.75)}
+#brk b:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}
+#brk b:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+#brk b:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}
+#brk b:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+
+/* ---------- typography blocks (left column) ---------- */
+.ch{display:inline-block;opacity:0}
+.L{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
+.L .k{font-weight:500;font-size:26px;letter-spacing:.5em;color:#e5b66a;white-space:nowrap}
+.L .e{font-weight:300;line-height:1.1;white-space:nowrap}
+.L .a{font-family:Tahoma,'Segoe UI',sans-serif;direction:rtl;text-align:center;font-size:34px;color:#a9a396;margin-top:22px;opacity:0}
+.L .rule{height:2px;width:0;background:linear-gradient(90deg,rgba(229,182,106,0),#e5b66a,rgba(229,182,106,0));margin:22px auto 0}
+#name{top:130px}
+#name .a{font-size:26px;margin-top:10px}
+#born{top:1120px}
+#born .a{display:inline-block;margin:0 0 0 22px;font-size:26px;vertical-align:middle}
+#date{top:1170px}
+#date .big{font-weight:300;font-size:190px;line-height:.8;letter-spacing:-.02em}
+#date .mon{font-weight:500;font-size:44px;letter-spacing:.3em;margin-top:30px;white-space:nowrap}
+#date .mon em{font-style:normal;color:#e5b66a}
+#date .sub{font-size:26px;margin-top:20px}
+#ball{top:140px;left:480px;width:120px;height:120px}
+#ball svg{width:120px;height:120px;overflow:visible;fill:none;stroke:#e5b66a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(229,182,106,.5))}
+#ball svg *{stroke-dasharray:1;stroke-dashoffset:1}
+#club{top:0;left:240px;width:700px;height:1920px;text-align:left}
+#club .row{position:absolute;left:58px}
+#club .e{font-size:64px;letter-spacing:.16em}
+#club .a{margin-top:12px;text-align:left}
+#club .node{position:absolute;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#f3d9a4;box-shadow:0 0 18px 4px rgba(229,182,106,.8);opacity:0}
+#club .rail{position:absolute;left:0;top:490px;width:1px;height:0;background:linear-gradient(180deg,rgba(229,182,106,.9),rgba(229,182,106,.35))}
+#club .rdot{position:absolute;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff3dc;box-shadow:0 0 14px 4px rgba(255,214,150,.9);opacity:0}
+#s1,#s3,#s4{top:1160px}
+#s2{top:1170px}
+#s1 .e,#s3 .e,#s4 .e{font-size:66px;letter-spacing:.1em}
+#s2 .e{font-size:48px;letter-spacing:.1em}
+#s5{top:1120px}
+#s5 .e{font-size:120px;letter-spacing:.06em;line-height:1}
+#s5 .rule{margin-top:24px}
+#s6{top:1355px}
+#s6 .e{font-size:52px;letter-spacing:.12em}
+#globe{position:absolute;left:60px;top:580px;width:960px;height:960px;opacity:0;pointer-events:none}
+.dr{position:absolute;left:0;top:0;border:2px solid rgba(236,200,140,.85);border-radius:50%;opacity:0;pointer-events:none;mix-blend-mode:screen}
+
+/* ---------- finishing ---------- */
+#cap{left:60px;width:960px;top:1580px;text-align:center;direction:rtl;font-family:Tahoma,'Segoe UI',sans-serif;font-size:38px;line-height:1.6;text-shadow:0 2px 14px #000,0 0 3px #000;opacity:0;transition:opacity .8s;position:absolute}
+body.cc #cap.show{opacity:1}
+#grain{mix-blend-mode:overlay;opacity:.16}
+#dust{mix-blend-mode:screen;opacity:.8}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="warm" class="abs"></div>
+ <div id="bgw" class="abs bgb"><img alt=""></div>
+ <div id="bgs" class="abs bgb"><img alt=""></div>
+ <div id="wm">MADEIRA</div>
+ <canvas id="globe"></canvas>
+ <div id="mapl" class="abs">
+  <svg id="mapsvg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="nrth">N<i></i></div>
+  <div id="sb"><span>10 KM</span></div>
+  <div id="mk">
+   <div class="pr"></div><div class="pr"></div><div class="pr"></div>
+   <div class="cp"></div><div class="core"></div><div class="lead"></div>
+   <div class="lb">
+    <div class="lc">32°39′N · 16°55′W</div>
+    <div class="lg" data-rv="6.9,.06,1.2">CAPITAL</div>
+    <div class="la" data-fade="7.3,8.2">عاصمة جزيرة ماديرا</div>
+   </div>
+  </div>
+ </div>
+
+ <!-- intro: stadiums / cheers / cameras -->
+ <div id="introfx" class="abs">
+  <canvas id="crowd" class="fx" width="540" height="960" style="mix-blend-mode:screen;opacity:0"></canvas>
+ </div>
+
+ <div id="pf">
+  <div id="pclip">
+   <div id="pfb"><div class="a">ARCHIVE PHOTOGRAPH</div><div class="b">صورة أرشيفية — رونالدو الصغير</div><div class="c">assets/child_madeira.jpg</div></div>
+   <img id="pimg" alt="">
+   <img id="simg" alt="">
+   <div id="pgrade"></div>
+   <div id="pshade"></div>
+  </div>
+ </div>
+ <div id="brk"><b></b><b></b><b></b><b></b></div>
+
+ <div id="leak" class="abs"></div>
+ <div id="sweep" class="abs"><i></i><i></i></div>
+ <div id="vig" class="abs"></div>
+ <div id="spot" class="abs"></div>
+ <div id="glow" class="abs"></div>
+ <div id="bot" class="abs"></div>
+ <div id="dr1" class="dr"></div><div id="dr2" class="dr"></div>
+
+ <!-- intro words -->
+ <div id="k0" class="wd" data-rv="0.12,.09,1.4">BEFORE</div>
+ <div id="w1" class="wd"><div class="en" data-rv="0.69,.05,1.4">THE STADIUMS</div><div class="ar" data-fade="1.15,2.2">الاستادات</div></div>
+ <div id="w2" class="wd"><div class="en" data-rv="2.33,.05,1.2">THE CHEERS</div><div class="ar" data-fade="2.7,3.6">الهتاف</div></div>
+ <div id="w3" class="wd"><div class="en" data-rv="3.00,.045,1.0">THE CAMERAS</div><div class="ar" data-fade="3.35,4.2">الكاميرات</div></div>
+
+ <!-- location slate -->
+ <div id="slate">
+  <div class="en"><span class="sw" data-rv="5.70,.055,1.4">FUNCHAL</span><span class="sp" id="sp1">·</span><span class="sw" data-rv="7.90,.055,1.4">MADEIRA</span><span class="sp" id="sp2">·</span><span class="sw" data-rv="8.55,.05,1.4">PORTUGAL</span></div>
+  <div class="ar"><span data-fade="5.9,6.9">فونشال</span>، <span data-fade="8.0,9.0">ماديرا</span>، <span data-fade="8.65,9.6">البرتغال</span></div>
+ </div>
+
+ <!-- birth -->
+ <div id="name" class="L"><div class="k" data-rv="9.95,.05,1.4">CRISTIANO RONALDO</div><div class="a" data-fade="10.5,11.6">كريستيانو رونالدو</div></div>
+ <div id="born" class="L"><div class="k" style="display:inline-block" data-rv="10.9,.08,1.3">BORN</div><div class="a" data-fade="11.2,12.2">وُلد</div></div>
+ <div id="date" class="L">
+  <div class="big" data-rv="11.75,0,1.5">5</div>
+  <div class="mon"><span data-rv="12.10,.07,1.5">FEBRUARY</span> <em data-rv="12.75,.1,1.5">1985</em></div>
+  <div class="rule" id="dRule"></div>
+  <div class="a sub" data-fade="13.3,14.6">تاريخ الميلاد · فونشال، ماديرا</div>
+ </div>
+
+ <!-- first clubs -->
+ <div id="ball" class="L"><svg viewBox="-60 -60 120 120"></svg></div>
+ <div id="club" class="L">
+  <div class="rail" id="rail"></div>
+  <div class="node" id="n1" style="top:1216px"></div>
+  <div class="node" id="n2" style="top:1406px"></div>
+  <div class="rdot" id="rdot"></div>
+  <div class="row" style="top:1140px">
+   <div class="k" data-fade="14.95,15.8">STARTED WITH</div>
+   <div class="e" data-rv="15.50,.06,1.5" style="margin-top:10px">ANDORINHA</div>
+   <div class="a" data-fade="15.9,16.9">أندورينيا</div>
+  </div>
+  <div class="row" style="top:1330px">
+   <div class="k" data-fade="16.6,17.4">THEN MOVED TO</div>
+   <div class="e" data-rv="17.45,.06,1.5" style="margin-top:10px">NACIONAL</div>
+   <div class="a" data-fade="17.85,18.8">ناشيونال</div>
+  </div>
+ </div>
+
+ <!-- statements -->
+ <div id="s1" class="L"><div class="e"><div data-rv="19.95,.04,1.4">NO ONE COULD</div><div data-rv="20.55,.04,1.4">HAVE PREDICTED</div></div><div class="a" data-fade="21.2,22.2">لم يكن أحد يتوقع</div></div>
+ <div id="s2" class="L"><div class="e"><div data-rv="23.10,.03,1.3">ONE OF THE MOST FAMOUS</div><div data-rv="23.75,.035,1.3">FOOTBALLERS IN THE WORLD</div></div><div class="a" data-fade="24.4,25.3">من أشهر لاعبي كرة القدم في العالم</div></div>
+ <div id="s3" class="L"><div class="e"><div data-rv="25.95,.04,1.1">ALL THAT WAS CLEAR</div><div data-rv="26.55,.04,1.0">BACK THEN</div></div><div class="a" data-fade="26.7,27.2">كل ما كان واضحًا في ذلك الوقت</div></div>
+ <div id="s4" class="L"><div class="e"><div data-rv="27.75,.05,1.1">A GREAT LOVE</div><div data-rv="28.40,.05,1.1">FOR THE GAME</div></div><div class="a" data-fade="28.6,29.0">حبّه الكبير للكرة</div></div>
+ <div id="s5" class="L"><div class="e" data-rv="29.52,.09,1.5">A DREAM</div><div class="rule" id="s5Rule"></div><div class="a" data-fade="30.0,30.8">وحلمه</div></div>
+ <div id="s6" class="L"><div class="e"><div data-rv="30.85,.04,1.4">BIGGER THAN</div><div data-rv="31.70,.04,1.4">WHERE IT BEGAN</div></div><div class="a" data-fade="32.1,33.2">أكبر من المكان الذي بدأ منه</div></div>
+
+ <div id="flash" class="abs"></div>
+ <div id="scan" class="abs"></div>
+ <canvas id="dust" class="fx" width="540" height="960"></canvas>
+ <canvas id="grain" class="fx" width="270" height="480"></canvas>
+ <div id="cap"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],st=$('#stage');
+const params=new URLSearchParams(location.search);
+function fit(){const k=Math.min(innerWidth/1080,innerHeight/1920);
+ st.style.transform=`translate(${(innerWidth-1080*k)/2}px,${(innerHeight-1920*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+
+/* =====================================================================
+   MASTER CLOCK
+   scene02.wav's currentTime drives EVERY visual (positions, fades, text
+   reveals, camera). Nothing runs on its own timer, so picture and voice
+   cannot drift apart. After the voice ends the clock keeps running for a
+   few seconds so the closing animation can settle.
+   ===================================================================== */
+const VO=new Audio('scene02.wav');VO.preload='auto';
+let playing=false,started=false,ended=false,endPerf=0,lastCT=-1,lastPerf=0,DBG=null,endTimer=0;
+VO.addEventListener('playing',()=>{if(playing&&!started){started=true;lastCT=-1}});
+VO.addEventListener('ended',()=>{ended=true;endPerf=performance.now();clearTimeout(endTimer);/* Let the final camera move finish before the master advances. */endTimer=setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'02'},'*')},1850)});
+function clock(){
+ if(DBG!=null)return DBG;
+ if(!started)return 0;
+ if(ended)return Math.min(VO.duration+(performance.now()-endPerf)/1000,60);
+ const ct=VO.currentTime,now=performance.now();
+ if(ct!==lastCT){lastCT=ct;lastPerf=now}
+ else if(!VO.paused)return ct+Math.min((now-lastPerf)/1000,.05);   /* smooth between coarse currentTime updates */
+ return ct}
+
+/* ---------- math / easing ---------- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000,r4=v=>Math.round(v*10000)/10000;
+function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+ const sx=t=>((ax*t+bx)*t+cx)*t,sy=t=>((ay*t+by)*t+cy)*t,dx=t=>(3*ax*t+2*bx)*t+cx;
+ return x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;
+  for(let i=0;i<8;i++){const e=sx(t)-x;if(Math.abs(e)<1e-5)return sy(t);const d=dx(t);if(Math.abs(d)<1e-6)break;t-=e/d}
+  let lo=0,hi=1;t=x;for(let i=0;i<24;i++){sx(t)<x?lo=t:hi=t;t=(lo+hi)/2}return sy(t)}}
+const EZ={lin:x=>x,
+ cam:bez(.45,0,.12,1),camOut:bez(.2,.55,.2,1),camIn:bez(.55,0,.1,1),   /* Scene 01 camera curves */
+ soft:bez(.3,.7,.2,1),rev:bez(.2,.7,.2,1),io:bez(.65,0,.35,1),
+ out:x=>1-Math.pow(1-x,3),
+ back:x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}};
+const ramp=(t,a,b,e='lin')=>EZ[e](clamp((t-a)/(b-a)));
+const win=(t,a,b,c,d,e='lin')=>ramp(t,a,b,e)*(1-ramp(t,c,d,e));
+/* keyframes: [[time,[values],easeOnArrival],...] */
+function kf(t,K){if(t<=K[0][0])return K[0][1];
+ for(let i=1;i<K.length;i++)if(t<=K[i][0]){const a=K[i-1],b=K[i],p=EZ[b[2]||'cam']((t-a[0])/(b[0]-a[0]));return a[1].map((v,j)=>v+(b[1][j]-v)*p)}
+ return K[K.length-1][1]}
+const _c=new WeakMap();
+function S(el,p,v){let c=_c.get(el);if(!c){c={};_c.set(el,c)}if(c[p]!==v){c[p]=v;el.style[p]=v}}
+const D2R=Math.PI/180;
+
+/* ---------- photos: local assets first, then the URLs listed in index.html ---------- */
+const REMOTE={
+ child:'https://img.youm7.com/images/NewsPics/gallery/pics/22016175915908%D8%B5%D9%88%D8%B1%D8%A9-6-..-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88-%D9%88%D8%A3%D8%AD%D9%84%D8%A7%D9%85-%D9%83%D8%A8%D9%8A%D8%B1%D8%A9.jpg',
+ spor:'https://www.tudn.com/_next/image?q=75&url=https%3A%2F%2Fst1.uvnimg.com%2F43%2F33%2F26215678417c88e2c09c67e6b897%2FGettyImages-51532736.jpg&w=1280'};
+const LOCAL=n=>['jpg','jpeg','png','webp'].map(e=>`assets/${n}.${e}`);
+function loadFirst(list,cb){let i=0;(function next(){if(i>=list.length)return cb(null);
+ const src=list[i++],im=new Image();let done=false;
+ const fin=ok=>{if(done)return;done=true;clearTimeout(to);ok?cb(im):next()};
+ const to=setTimeout(()=>fin(false),15000);
+ im.referrerPolicy='no-referrer';im.onload=()=>fin(true);im.onerror=()=>fin(false);im.src=src})()}
+const FCX=540,FCY=680;let FW=720,FH=900,childOK=false,sporOK=false;
+const FACE={x:.5,y:.34};   /* where the child's face sits in the photo (Ken Burns pushes toward it) */
+function setFrame(ar){const BW=840,BH=780;if(ar>=BW/BH){FW=BW;FH=Math.round(BW/ar)}else{FH=BH;FW=Math.round(BH*ar)}
+ const pf=$('#pf');pf.style.width=FW+'px';pf.style.height=FH+'px';
+ const b=$('#brk');b.style.left=(FCX-FW/2-30)+'px';b.style.top=(FCY-FH/2-30)+'px';b.style.width=(FW+60)+'px';b.style.height=(FH+60)+'px'}
+setFrame(.8);
+loadFirst([...LOCAL('child_madeira'),REMOTE.child],im=>{
+ if(!im){$('#pf').classList.add('miss');return}
+ setFrame(im.naturalWidth/im.naturalHeight);$('#pimg').src=im.src;$('#bgw img').src=im.src;childOK=true});
+loadFirst([...LOCAL('sporting_young'),REMOTE.spor],im=>{
+ if(!im)return;$('#simg').src=im.src;$('#bgs img').src=im.src;sporOK=true});
+
+/* ---------- declarative text: letters, fades ---------- */
+const REV=[],FAD=[];
+$$('[data-rv]').forEach(el=>{const [t0,step,dur]=el.dataset.rv.split(',').map(Number);
+ const txt=el.textContent;el.textContent='';
+ const ch=[...txt].map(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c===' '?'\u00a0':c;el.appendChild(s);return s});
+ REV.push({ch,t0,step,dur:dur||1.5})});
+$$('[data-fade]').forEach(el=>{const [a,b]=el.dataset.fade.split(',').map(Number);FAD.push({el,a,b})});
+
+/* ---------- map (Madeira) ---------- */
+const LON0=-16.97,LAT0=32.76,KY=1850,KX=KY*Math.cos(LAT0*D2R);
+const W=(lon,lat)=>[960+(lon-LON0)*KX,540-(lat-LAT0)*KY];
+const FUN=W(-16.9241,32.6669);
+const ISL=[[-17.266,32.808],[-17.245,32.838],[-17.195,32.868],[-17.150,32.872],[-17.118,32.835],[-17.075,32.815],[-17.040,32.806],[-16.995,32.832],
+ [-16.930,32.828],[-16.900,32.833],[-16.880,32.815],[-16.845,32.790],[-16.815,32.770],[-16.760,32.760],[-16.705,32.753],[-16.690,32.744],[-16.715,32.738],
+ [-16.735,32.733],[-16.768,32.718],[-16.795,32.690],[-16.833,32.643],[-16.870,32.637],[-16.910,32.640],[-16.978,32.640],[-17.006,32.650],[-17.058,32.662],
+ [-17.102,32.675],[-17.135,32.687],[-17.177,32.714],[-17.208,32.738],[-17.228,32.752],[-17.255,32.785]].map(p=>W(p[0],p[1]));
+const PSANTO=[[-16.395,33.045],[-16.375,33.075],[-16.340,33.097],[-16.300,33.093],[-16.272,33.070],[-16.285,33.040],[-16.325,33.020],[-16.370,33.015]].map(p=>W(p[0],p[1]));
+const DESERT=[[-16.520,32.560],[-16.505,32.545],[-16.480,32.500],[-16.470,32.420],[-16.490,32.400],[-16.505,32.440],[-16.515,32.510]].map(p=>W(p[0],p[1]));
+function spline(pts){const n=pts.length,f=v=>v.toFixed(1);let d=`M${f(pts[0][0])},${f(pts[0][1])}`;
+ for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+  d+=`C${f(p1[0]+(p2[0]-p0[0])/6)},${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)},${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])},${f(p2[1])}`}
+ return d+'Z'}
+const cen=ISL.reduce((a,p)=>[a[0]+p[0]/ISL.length,a[1]+p[1]/ISL.length],[0,0]);
+const scl=(pts,k)=>pts.map(p=>[cen[0]+(p[0]-cen[0])*k,cen[1]+(p[1]-cen[1])*k]);
+const NS='http://www.w3.org/2000/svg',svg=$('#mapsvg');
+const mk=(tag,at,par=svg)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e};
+const STR=[];   /* {el,k:screen px width,draw:[t0,t1],op:fn} */
+const gGrat=mk('g',{}),gSea=mk('g',{}),gIsl=mk('g',{});
+for(let lo=-19;lo<=-15;lo+=.25){const x=W(lo,0)[0];STR.push({el:mk('line',{x1:x,x2:x,y1:-4000,y2:5000},gGrat),k:1,css:'stroke:rgba(229,182,106,.11)',g:'grat'})}
+for(let la=31.5;la<=34;la+=.25){const y=W(0,la)[1];STR.push({el:mk('line',{y1:y,y2:y,x1:-4000,x2:6000},gGrat),k:1,css:'stroke:rgba(229,182,106,.11)',g:'grat'})}
+[1.16,1.34].forEach((k,i)=>STR.push({el:mk('path',{d:spline(scl(ISL,k))},gSea),k:1.2,dash:[6,12],css:`stroke:rgba(229,182,106,${.22-.07*i})`,g:'sea',sea:i}));
+const islFill=mk('path',{d:spline(ISL),style:'fill:rgba(229,182,106,.07);stroke:none'},gIsl);
+[.82,.64,.46,.28].forEach((k,i)=>STR.push({el:mk('path',{d:spline(scl(ISL,k))},gIsl),k:1.3,draw:[5.5+i*.35,7.4+i*.35],css:`stroke:rgba(229,182,106,${.40-.06*i})`,g:'isl'}));
+STR.push({el:mk('path',{d:spline(ISL)},gIsl),k:3.2,draw:[4.55,6.7],css:'stroke:#e5b66a',g:'isl'});
+STR.push({el:mk('path',{d:spline(PSANTO)},gIsl),k:2.4,draw:[5.0,6.5],css:'stroke:rgba(229,182,106,.75)',g:'isl'});
+STR.push({el:mk('path',{d:spline(DESERT)},gIsl),k:2.2,draw:[5.2,6.4],css:'stroke:rgba(229,182,106,.6)',g:'isl'});
+STR.forEach(o=>{o.el.setAttribute('style',(o.el.getAttribute('style')||'')+';'+o.css);if(o.draw){o.L=o.el.getTotalLength();o.el.style.strokeDasharray=o.L}});
+const K_MAP=[
+ [0,[1010,500,540,980,.5]],
+ [4.4,[1010,500,540,980,.5],'lin'],
+ [5.7,[1010,545,540,965,.78],'cam'],
+ [6.9,[FUN[0],FUN[1],540,990,2.1],'cam'],
+ [7.35,[FUN[0],FUN[1],540,990,2.2],'lin'],
+ [8.6,[960,540,540,930,1.0],'cam'],
+ [9.9,[960,455,540,960,.72],'cam'],
+ [12.0,[FUN[0]-40,FUN[1]-30,540,960,.85],'cam'],
+ [18.9,[FUN[0]-40,FUN[1]-30,540,960,.9],'lin'],
+ [30.0,[FUN[0],FUN[1],780,1640,.78],'lin'],
+ [34,[FUN[0],FUN[1],780,1640,.66],'cam']];
+
+/* ---------- ball icon ---------- */
+const BALL=(()=>{const sv=$('#ball svg'),R=54,r1=20,r2=39,pt=(a,r)=>[(r*Math.cos(a*D2R)).toFixed(1),(r*Math.sin(a*D2R)).toFixed(1)];
+ const ang=[-90,-18,54,126,198],p=[`<circle r="${R}" pathLength="1"/>`,`<polygon points="${ang.map(a=>pt(a,r1).join(',')).join(' ')}" pathLength="1"/>`];
+ ang.forEach(a=>{const p1=pt(a,r1),p2=pt(a,r2);p.push(`<path d="M${p1} L${p2}" pathLength="1"/>`);
+  [-26,26].forEach(o=>p.push(`<path d="M${p2} L${pt(a+o,R)}" pathLength="1"/>`))});
+ sv.innerHTML=p.join('');return [...sv.children]})();
+
+/* ---------- intro: lamps, cones, crowd, rings, sparks ---------- */
+const intro=$('#introfx');
+const LAMPS=[[120,110,130],[340,70,105],[560,100,140],[780,70,110],[980,96,125]].map((l,i)=>{
+ const cone=document.createElement('div');cone.className='cone';
+ cone.style.cssText=`left:${l[0]-220}px;top:${l[1]}px;width:440px;height:1700px;transform:rotate(${(540-l[0])/80}deg)`;
+ const el=document.createElement('div');el.className='lamp';el.style.cssText=`left:${l[0]-l[2]}px;top:${l[1]-l[2]}px;width:${l[2]*2}px;height:${l[2]*2}px`;
+ intro.insertBefore(cone,intro.firstChild);intro.appendChild(el);return {el,cone}});
+const RINGS=[0,1,2].map(()=>{const e=document.createElement('div');e.className='ring';intro.appendChild(e);return e});
+const SPARKS=[[3.00,300,1500],[3.12,780,1440],[3.24,430,1620],[3.36,860,1540],[3.46,180,1480],[3.58,640,1420],[3.70,540,1640],[3.80,950,1600],[3.88,340,1400]].map(s=>{
+ const e=document.createElement('div');e.className='spark';e.style.left=s[1]+'px';e.style.top=s[2]+'px';intro.appendChild(e);return {e,t:s[0]}});
+const cc=$('#crowd'),cx=cc.getContext('2d');
+const SPR=document.createElement('canvas');SPR.width=SPR.height=32;
+{const g=SPR.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,230,185,1)');gr.addColorStop(.35,'rgba(255,196,120,.5)');gr.addColorStop(1,'rgba(255,180,100,0)');g.fillStyle=gr;g.fillRect(0,0,32,32)}
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const CROWD=[...Array(200)].map(()=>{const y=660+270*Math.pow(rnd(),1.25);return {x:rnd()*540,y,r:2+(y-660)/270*6,ph:rnd()*6.3,sp:1.5+rnd()*3,b:.45+rnd()*.55}});
+let crowdWas=false;
+function drawCrowd(t,A,fl){
+ if(A<.004){if(crowdWas){cx.clearRect(0,0,540,960);crowdWas=false}cc.style.opacity=0;return}
+ crowdWas=true;cc.style.opacity=1;cx.clearRect(0,0,540,960);
+ const rise=1-.5*ramp(t,1.25,2.8,'out');
+ CROWD.forEach(d=>{const tw=.5+.5*Math.sin(t*d.sp+d.ph),a=clamp(A*d.b*(.3+.7*tw)*(.55+.45*(d.y-660)/270)*(1+fl*1.6));
+  if(a<.01)return;cx.globalAlpha=a;const r=d.r*(1+.5*fl),y=d.y+(1-ramp(t,1.25,2.8,'out'))*40*(d.y-660)/270;cx.drawImage(SPR,d.x-r,y-r,r*2,r*2)});
+ cx.globalAlpha=1}
+
+/* ---------- globe ---------- */
+const gl=$('#globe'),gx=gl.getContext('2d'),GS=1100,GD=1.5,GR=470,GC=GS/2;gl.width=gl.height=GS*GD;
+const vec=(la,lo)=>{const p=la*D2R,l=lo*D2R;return [Math.cos(p)*Math.cos(l),Math.cos(p)*Math.sin(l),Math.sin(p)]};
+function vw(v,lam,phi){const c=Math.cos(lam*D2R),s=Math.sin(lam*D2R),x1=v[0]*c+v[1]*s,y1=-v[0]*s+v[1]*c,z1=v[2],cp=Math.cos(phi*D2R),sp=Math.sin(phi*D2R);
+ return [GC+GR*y1,GC-GR*(-x1*sp+z1*cp),x1*cp+z1*sp]}
+const MAD=[32.67,-16.92],MADV=vec(MAD[0],MAD[1]);
+const DEST=[[38.72,-9.14],[40.42,-3.70],[53.48,-2.24],[45.07,7.69],[48.86,2.35],[24.71,46.68],[40.71,-74.0],[-23.55,-46.63]];
+const ARCS=DEST.map(d=>{const b=vec(d[0],d[1]),om=Math.acos(clamp(MADV[0]*b[0]+MADV[1]*b[1]+MADV[2]*b[2],-1,1)),pts=[];
+ for(let i=0;i<=56;i++){const u=i/56,s0=Math.sin((1-u)*om)/Math.sin(om),s1=Math.sin(u*om)/Math.sin(om),h=1+.42*Math.sin(Math.PI*u)*Math.min(1,om/1.4);
+  pts.push([(MADV[0]*s0+b[0]*s1)*h,(MADV[1]*s0+b[1]*s1)*h,(MADV[2]*s0+b[2]*s1)*h])}return {pts,b}});
+function drawGlobe(t,A){
+ if(A<.004){S(gl,'opacity',0);return}
+ S(gl,'opacity',r3(A));gx.setTransform(GD,0,0,GD,0,0);gx.clearRect(0,0,GS,GS);
+ const lam=-17+60*(1-EZ.io(ramp(t,23.4,27.0)))+(t-23.4)*.8,phi=24;
+ const g0=gx.createRadialGradient(GC,GC,GR*.2,GC,GC,GR);g0.addColorStop(0,'rgba(255,190,110,.09)');g0.addColorStop(1,'rgba(255,190,110,.0)');
+ gx.fillStyle=g0;gx.beginPath();gx.arc(GC,GC,GR,0,6.3);gx.fill();
+ gx.strokeStyle='rgba(229,182,106,.6)';gx.lineWidth=1.4;gx.beginPath();gx.arc(GC,GC,GR,0,6.3);gx.stroke();
+ gx.strokeStyle='rgba(229,182,106,.42)';gx.lineWidth=1.1;
+ const line=(fn,n)=>{let pen=false;gx.beginPath();for(let i=0;i<=n;i++){const q=vw(fn(i/n),lam,phi);if(q[2]>0){pen?gx.lineTo(q[0],q[1]):gx.moveTo(q[0],q[1]);pen=true}else pen=false}gx.stroke()};
+ for(let la=-60;la<=60;la+=20)line(u=>vec(la,u*360-180),120);
+ for(let lo=-180;lo<180;lo+=20)line(u=>vec(-85+u*170,lo),60);
+ /* arcs of fame leaving Madeira */
+ gx.shadowColor='rgba(255,190,110,.9)';gx.shadowBlur=10;gx.lineWidth=1.8;
+ ARCS.forEach((a,i)=>{const u=ramp(t,24.35+i*.3,26.2+i*.3,'io');if(u<=0)return;
+  gx.strokeStyle='rgba(255,220,160,.92)';gx.beginPath();let pen=false;const n=Math.floor(u*56);
+  for(let k=0;k<=n;k++){const q=vw(a.pts[k],lam,phi);if(q[2]>0){pen?gx.lineTo(q[0],q[1]):gx.moveTo(q[0],q[1]);pen=true}else pen=false}gx.stroke();
+  if(u>=1){const q=vw(a.b,lam,phi);if(q[2]>0){gx.fillStyle='rgba(255,236,200,.95)';gx.beginPath();gx.arc(q[0],q[1],3.2,0,6.3);gx.fill()}}});
+ const m=vw(MADV,lam,phi);if(m[2]>0){const pz=(t*.8)%1;gx.shadowBlur=18;gx.fillStyle='#f6dcaa';gx.beginPath();gx.arc(m[0],m[1],6,0,6.3);gx.fill();
+  gx.shadowBlur=0;gx.strokeStyle=`rgba(236,200,140,${.7*(1-pz)})`;gx.lineWidth=1.5;gx.beginPath();gx.arc(m[0],m[1],8+46*pz,0,6.3);gx.stroke()}
+ gx.shadowBlur=0}
+
+/* ---------- element refs ---------- */
+const E={};['warm','bgw','bgs','wm','mapl','mk','nrth','sb','slate','pf','pimg','simg','brk','leak','vig','spot','glow','bot','flash','scan','dr1','dr2','sp1','sp2','dRule','s5Rule','rail','n1','n2','rdot','ball','club','crowd','k0','w1','w2','w3'].forEach(i=>E[i]=$('#'+i));
+const SW=$$('#sweep i'),PR=$$('#mk .pr'),CP=$('#mk .cp'),LEAD=$('#mk .lead'),LB=$('#mk .lb'),MKCORE=$('#mk .core');
+const WIN={'#slate':[5.65,5.75,9.6,10.6],'#name':[9.9,10,14.3,15.0],'#born':[10.85,10.95,14.3,15.0],'#date':[11.6,11.7,14.3,15.0],
+ '#club':[14.9,15.0,18.9,20.2],'#s1':[19.9,19.95,22.9,23.6],'#s2':[23.05,23.1,25.15,25.8],'#s3':[25.9,25.95,27.15,27.65],
+ '#s4':[27.7,27.75,29.05,29.6],'#s5':[29.4,29.45,99,100],'#s6':[30.8,30.85,99,100]};
+const WINEL=Object.keys(WIN).map(k=>[$(k),WIN[k]]);
+const SWEEPS=[[0,[4.6,12.1,21.5,30.8]],[1,[8.5,17.3]]];
+const K_FR=[[9.7,[FCX,FCY+8,.93,0,14]],[12.4,[FCX,FCY,1,1,0],'camOut'],[21.5,[FCX,FCY,1,1,0],'lin'],[25.2,[FCX,FCY,1.05,1,0],'cam'],[30.5,[FCX,FCY,1.06,1,0],'lin'],[34,[FCX,FCY,1.03,1,0],'cam']];
+const K_KB=[[9.7,[1.04,.5,.5]],[14.0,[1.14,.5,.45],'cam'],[18.9,[1.18,.5,.42],'lin'],[21.9,[1.42,FACE.x,FACE.y],'cam'],[25.9,[1.5,FACE.x,FACE.y],'lin'],[30.8,[1.38,.5,.45],'cam'],[34,[1.30,.5,.5],'cam']];
+const K_KBS=[[30.8,[1.28,.5,.5]],[34,[1.12,.5,.5],'cam']];
+const kbT=(z,px,py)=>{let tx=FW/2-z*px*FW,ty=FH/2-z*py*FH;tx=Math.min(0,Math.max(FW-z*FW,tx));ty=Math.min(0,Math.max(FH-z*FH,ty));return `translate(${r2(tx)}px,${r2(ty)}px) scale(${r4(z)})`};
+
+/* =====================================================================
+   RENDER: every frame is a pure function of t (seconds in scene02.wav)
+   ===================================================================== */
+function render(t){
+ /* backdrop + lighting */
+ S(E.warm,'opacity',r3(ramp(t,0,3)));
+ const sw=ramp(t,30.8,32.9,'io'),bgA=ramp(t,9.79,12.2,'camOut');
+ S(E.bgw,'opacity',r3(bgA*(1-sw)));S(E.bgw,'transform',`scale(${r3(1.35-.2*ramp(t,9.79,31,'cam'))})`);
+ S(E.bgs,'opacity',r3(sw));S(E.bgs,'transform',`scale(${r3(1.3-.18*ramp(t,30.8,36))})`);
+ S(E.leak,'opacity',r3(ramp(t,0,3.5)*(1-.35*ramp(t,9.8,12))));
+ S(E.vig,'opacity',r3(.6*ramp(t,0,4)+.15*ramp(t,9.8,12)+.1*ramp(t,21,24)));
+ const spotA=ramp(t,21.4,23.4)*(1-ramp(t,30.6,32));
+ S(E.spot,'opacity',r3(spotA*.8));
+ const pulse=Math.max(0,1-Math.abs(t-28.45)/.9);
+ S(E.glow,'opacity',r3(clamp(spotA+.8*pulse*pulse)));
+ S(E.bot,'opacity',r3(.85*win(t,4.6,5.6,9.6,10.6)));
+ SWEEPS.forEach(([i,ts])=>{const el=SW[i];let o=0,tr='translateX(-3000px) rotate(18deg)';
+  for(const s0 of ts){const u=(t-s0)/4.2;if(u>=0&&u<=1){o=u<.15?u/.15:1-(u-.15)/.85;tr=`translateX(${r2(EZ.io(u)*3200)}px) rotate(18deg)`}}
+  S(el,'opacity',r3(o));S(el,'transform',tr)});
+
+ /* ---- intro ---- */
+ const iv=1-ramp(t,4.35,5.6);
+ LAMPS.forEach((L,i)=>{const a=ramp(t,.69+i*.11,1.7+i*.11,'out')*iv*(.92+.08*Math.sin(t*3+i*1.7));S(L.el,'opacity',r3(a));S(L.cone,'opacity',r3(a*.9))});
+ let fl=0;SPARKS.forEach(s=>{const u=(t-s.t)/.45;if(u>=0&&u<=1){const a=Math.pow(u<.12?u/.12:(1-u)/.88,1.5);S(s.e,'opacity',r3(a*iv));S(s.e,'transform',`scale(${r3(.3+1.2*EZ.out(u))})`);fl=Math.max(fl,a)}else S(s.e,'opacity',0)});
+ S(E.flash,'opacity',r3(.09*fl*iv));
+ RINGS.forEach((e,i)=>{const p=(t-2.33-i*.4)/2.8;if(p>0&&p<1){const k=.12+1.9*EZ.out(p);S(e,'opacity',r3(.55*(1-p)*iv));S(e,'transform',`scale(${r3(k)})`)}else S(e,'opacity',0)});
+ drawCrowd(t,ramp(t,1.25,2.6)*iv,fl);
+ [['k0',.1,.2],['w1',.69,.8],['w2',2.33,2.43],['w3',3.0,3.1]].forEach(([id,a,b])=>{S(E[id],'opacity',r3(ramp(t,a,b)*(1-ramp(t,4.35,5.4))));S(E[id],'filter',t>4.4?`blur(${r2(10*ramp(t,4.35,5.4))}px)`:'none')});
+
+ /* ---- map ---- */
+ const mapA=Math.max(ramp(t,4.45,6.0,'out')*(1-.84*ramp(t,9.79,12.0))*(1-ramp(t,14.3,16.0)),ramp(t,30.1,31.6)*.55);
+ S(E.mapl,'opacity',r3(mapA));
+ if(mapA>.002){
+  const c=kf(t,K_MAP),s=c[4],ax=c[0],ay=c[1],sx=c[2],sy=c[3];
+  svg.setAttribute('viewBox',`${r2(ax-sx/s)} ${r2(ay-sy/s)} ${r2(1080/s)} ${r2(1920/s)}`);
+  STR.forEach(o=>{o.el.style.strokeWidth=r3(o.k/s);
+   if(o.draw)o.el.style.strokeDashoffset=r2(o.L*(1-ramp(t,o.draw[0],o.draw[1],'io')));
+   if(o.dash)o.el.style.strokeDasharray=`${r2(o.dash[0]/s)} ${r2(o.dash[1]/s)}`;
+   if(o.g==='grat')o.el.style.opacity=r3(ramp(t,4.5,6));
+   if(o.g==='sea')o.el.style.opacity=r3(ramp(t,6.0+o.sea*.6,8.2+o.sea*.6))});
+  S(islFill,'opacity',r3(ramp(t,5.8,7.6)));
+  const px=sx+(FUN[0]-ax)*s,py=sy+(FUN[1]-ay)*s,fin=t<20;
+  const mv=fin?ramp(t,5.7,6.1)*(1-ramp(t,9.79,11.2)):ramp(t,30.1,30.7);
+  S(E.mk,'opacity',r3(mv));S(E.mk,'transform',`translate(${r2(px)}px,${r2(py)}px)`);
+  S(MKCORE,'transform',`scale(${r3(fin?EZ.back(clamp((t-5.7)/.6)):1)}) translateY(${r2(fin?-70*(1-EZ.out(clamp((t-5.7)/.5))):0)}px)`);
+  PR.forEach((e,i)=>{const p=(((t-5.9)/2.6+i/3)%1+1)%1;S(e,'opacity',r3(.55*(1-p)*(fin?ramp(t,5.9,6.6):1)));S(e,'transform',`scale(${r3(.15+.85*p)})`)});
+  const cap=fin?ramp(t,6.86,7.5)*(1-ramp(t,9.6,10.4)):0;
+  S(CP,'opacity',r3(cap));S(CP,'transform',`rotate(${r2(t*22)}deg) scale(${r3(.7+.3*EZ.out(clamp((t-6.86)/.8)))})`);
+  S(LEAD,'opacity',r3(fin?ramp(t,6.0,6.5)*(1-ramp(t,9.6,10.4)):0));S(LEAD,'transform',`rotate(-38deg) scaleX(${r3(EZ.soft(clamp((t-6.0)/.8)))})`);
+  S(LB,'opacity',r3(fin?ramp(t,6.4,7.2)*(1-ramp(t,9.6,10.4)):0));
+  S(E.nrth,'opacity',r3(ramp(t,5,6)*(1-ramp(t,9.6,10.4))));
+  const sbw=166.4*s;S(E.sb,'width',r2(sbw)+'px');S(E.sb,'left',r2(1000-sbw)+'px');S(E.sb,'opacity',r3(ramp(t,5.4,6.4)*(1-ramp(t,9.6,10.4))));
+  /* finale rings: "bigger than the place it started from" */
+  [E.dr1,E.dr2].forEach((e,i)=>{const p=EZ.cam(clamp((t-30.8-i*.28)/2.4)),r=14+2000*p;
+   S(e,'opacity',r3(p>0&&p<1?.85*Math.pow(1-p,1.15):0));S(e,'width',r2(r*2)+'px');S(e,'height',r2(r*2)+'px');S(e,'left',r2(px-r)+'px');S(e,'top',r2(py-r)+'px')});
+ }else{S(E.dr1,'opacity',0);S(E.dr2,'opacity',0)}
+ S(E.wm,'opacity',r3(.085*win(t,7.9,9.6,9.8,11)));S(E.wm,'transform',`scale(${r3(1.08-.08*ramp(t,7.9,11,'out'))})`);
+
+ /* ---- photo frame ---- */
+ const f=kf(t,K_FR);
+ S(E.pf,'opacity',r3(f[3]));S(E.pf,'transform',`translate(${r2(f[0]-FW/2)}px,${r2(f[1]-FH/2)}px) scale(${r4(f[2])})`);S(E.pf,'filter',f[4]>.05?`blur(${r2(f[4])}px)`:'none');
+ const kb=kf(t,K_KB),kb2=kf(t,K_KBS);
+ S(E.pimg,'opacity',childOK?r3(1-sw):0);S(E.pimg,'transform',kbT(kb[0],kb[1],kb[2]));
+ S(E.simg,'opacity',sporOK?r3(sw):0);S(E.simg,'transform',kbT(kb2[0],kb2[1],kb2[2]));
+ const bs=1.28-.28*EZ.out(clamp((t-21.55)/1.6));
+ S(E.brk,'opacity',r3(win(t,21.55,23.1,30.6,31.4)));S(E.brk,'transform',`scale(${r3(bs)})`);
+
+ /* ---- left-column blocks ---- */
+ WINEL.forEach(([el,w])=>S(el,'opacity',r3(win(t,w[0],w[1],w[2],w[3]))));
+ S(E.dRule,'width',r2(420*EZ.soft(clamp((t-12.85)/2.2)))+'px');
+ S(E.s5Rule,'width',r2(360*EZ.soft(clamp((t-29.9)/2.0)))+'px');
+ /* ball */
+ const b1=win(t,14.85,14.95,18.9,20.2),b2=win(t,27.75,27.85,29.05,29.6),bt0=t<25?14.9:27.8;
+ S(E.ball,'opacity',r3(Math.max(b1,b2)));S(E.ball,'transform',`rotate(${r2(t*9)}deg)`);
+ BALL.forEach((e,i)=>S(e,'strokeDashoffset',r3(1-ramp(t,bt0+i*.07,bt0+i*.07+1.0,'io'))));
+ /* clubs: nodes + rail */
+ const nn=(el,t0)=>{const p=ramp(t,t0,t0+.7,'back');S(el,'opacity',r3(clamp(ramp(t,t0,t0+.3))));S(el,'transform',`scale(${r3(p)})`)};
+ nn(E.n1,15.5);nn(E.n2,17.45);
+ const rp=EZ.io(clamp((t-16.51)/.94));S(E.rail,'height',r2(190*rp)+'px');S(E.rail,'top','1216px');
+ S(E.rdot,'top',r2(1216+190*rp)+'px');S(E.rdot,'opacity',r3(rp>0&&rp<1?1:0));
+ /* letters + fades */
+ REV.forEach(R=>R.ch.forEach((c,i)=>{const u=clamp((t-R.t0-i*R.step)/R.dur);
+  if(u<=0){S(c,'opacity',0);return}const p=EZ.rev(u);
+  S(c,'opacity',r3(p));S(c,'filter',u>=1?'none':`blur(${r2((1-p)*18)}px)`);S(c,'transform',u>=1?'none':`translateY(${r2((1-p)*34)}px)`)}));
+ FAD.forEach(F=>S(F.el,'opacity',r3(ramp(t,F.a,F.b))));
+ S(E.sp1,'opacity',r3(ramp(t,7.7,8.5)));S(E.sp2,'opacity',r3(ramp(t,8.45,9.2)));
+
+ /* ---- globe ---- */
+ drawGlobe(t,ramp(t,23.6,25.0)*(1-.4*ramp(t,25.9,27.5))*(1-ramp(t,29.6,30.6)));
+}
+
+/* ---------- synthesized atmosphere (separate from the voice-over; press M to mute) ---------- */
+let AC=null,mute=params.get('muted')==='1';
+const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function tone(f0,f1,d,g,at=0,type='sine',att=.05){if(mute)return;const c=ac(),t=c.currentTime+at,o=c.createOscillator(),v=c.createGain();
+ o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+att);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,g,f0,f1,at=0,swell=.5){if(mute)return;const c=ac(),t=c.currentTime+at,n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);
+ for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;
+ const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);
+ const v=c.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+d*swell);v.gain.linearRampToValueAtTime(0,t+d);s.connect(f).connect(v).connect(c.destination);s.start(t)}
+/* [time in wav, sound]: distant stadium → calm → pulse on the date → ball thump → rising swell */
+const SFX=[
+ [0.00,()=>{tone(55,62,6,.14,0,'sine',2);noise(4.4,.05,350,1100,0,.55)}],
+ [2.30,()=>{noise(2.4,.07,600,2200,0,.45)}],
+ [3.00,()=>{[0,.12,.24,.36,.48,.58,.70,.78,.88].forEach(a=>noise(.05,.05,3500,7000,a,.2))}],
+ [4.45,()=>{tone(110,112,9,.045,0,'sine',2.5);tone(165,167,9,.025,0,'sine',3);noise(24,.012,260,420,0,.5)}],
+ [5.70,()=>{tone(880,880,2.6,.05,0,'sine',.01);tone(1320,1320,2.2,.025,.05,'sine',.01)}],
+ [6.86,()=>{tone(660,660,1.6,.03,0,'sine',.01)}],
+ [8.50,()=>{noise(2.6,.05,300,2400,0,.7)}],
+ [9.79,()=>{noise(2.2,.05,300,1800,0,.7);tone(70,90,3,.1,0,'sine',1)}],
+ [11.75,()=>{tone(46,36,1.8,.4,0,'sine',.02)}],
+ [12.75,()=>{tone(92,70,1.5,.1,0,'sine',.02)}],
+ [15.50,()=>{tone(740,740,1.1,.035,0,'sine',.01)}],
+ [17.45,()=>{tone(988,988,1.3,.035,0,'sine',.01)}],
+ [21.55,()=>{[0,.35].forEach(a=>tone(62,38,.5,.5,a,'sine',.01))}],
+ [23.60,()=>{tone(220,330,4,.03,0,'sine',1.5);noise(3.5,.03,500,3000,0,.8)}],
+ [28.40,()=>{tone(95,40,.3,.5,0,'sine',.01)}],
+ [30.80,()=>{noise(2.4,.1,300,5000,0,.9);tone(110,330,2.6,.045,0,'sine',1.2)}]];
+
+/* captions: the original voice-over (press C), switched by the same clock */
+const CAPS=[[0.09,'قبل الاستادات المليانة جمهور، والهتاف، والكاميرات…'],[4.53,'الحكاية بدأت في فونشال، عاصمة جزيرة ماديرا في البرتغال.'],
+ [9.79,'كريستيانو اتولد يوم 5 فبراير سنة 1985،'],[14.33,'وبدأ يلعب كورة مع أندورينيا، وبعدها انتقل لناشيونال.'],
+ [18.91,'ساعتها محدش كان يقدر يتوقع إن الطفل ده هيبقى واحد من أشهر لاعيبة الكورة في العالم.'],
+ [25.88,'كل اللي كان واضح وقتها هو حبه الكبير للكرة، وحلمه اللي كان أكبر من المكان اللي بدأ منه.']];
+function cap(i){const c=$('#cap');c.classList.remove('show');setTimeout(()=>{if(started&&nextC===i){c.textContent=CAPS[i][1];c.classList.add('show')}},500)}
+let nextS=0,nextC=-1;
+function pump(t){
+ while(nextS<SFX.length&&t>=SFX[nextS][0]){if(!mute)SFX[nextS][1]();nextS++}
+ while(nextC+1<CAPS.length&&t>=CAPS[nextC+1][0]){nextC++;cap(nextC)}}
+
+/* ---------- controls ---------- */
+function startVO(){
+ if(playing)return;playing=true;nextS=0;nextC=-1;
+ try{ac().resume()}catch(e){}
+ VO.currentTime=0;VO.volume=mute?0:1;
+ VO.play().catch(err=>{playing=false;console.error('scene02.wav could not play:',err)})}
+function resetAll(){
+ playing=false;started=false;ended=false;nextS=0;nextC=-1;lastCT=-1;clearTimeout(endTimer);
+ VO.pause();VO.currentTime=0;VO.volume=mute?0:1;$('#cap').classList.remove('show')}
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_MUTE'){mute=!!d.muted;VO.volume=mute?0:1}});
+addEventListener('keydown',e=>{
+ if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat)startVO()}
+ else if(e.code==='KeyR'){resetAll()}
+ else if(e.code==='KeyF'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+ else if(e.code==='KeyM'){mute=!mute;VO.volume=mute?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*')}
+ else if(e.code==='KeyC'){document.body.classList.toggle('cc')}
+});
+window.__seek=v=>{DBG=v};   /* dev hook: freeze the scene at a given audio time */
+
+/* ---------- atmosphere: film grain + floating dust (identical to Scene 01) ---------- */
+const gc=$('#grain'),gx2=gc.getContext('2d'),dc=$('#dust'),dx=dc.getContext('2d');
+const P=[...Array(55)].map(()=>({x:Math.random()*540,y:Math.random()*960,r:.6+Math.random()*1.8,vx:(Math.random()-.3)*.25,vy:-.05-Math.random()*.25,a:.15+Math.random()*.5}));
+let lg=0;
+function frame(now){
+ const t=clock();
+ if(DBG==null&&started)pump(t);
+ render(t);
+ if(now-lg>70){lg=now;const im=gx2.createImageData(270,480),d=im.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx2.putImageData(im,0,0)}
+ dx.clearRect(0,0,540,960);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=965;p.x=Math.random()*540}if(p.x>545)p.x=-5;
+  const g=dx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);g.addColorStop(0,`rgba(255,226,180,${p.a})`);g.addColorStop(1,'rgba(255,226,180,0)');dx.fillStyle=g;dx.beginPath();dx.arc(p.x,p.y,p.r*3,0,6.3);dx.fill()});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+if(params.get('autoplay')==='1')setTimeout(startVO,320);
+</script>
+</body>
+</html>

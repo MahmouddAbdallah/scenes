@@ -1,0 +1,1 @@
+Optional offline overrides: add messi_child.jpg for the main young-Messi portrait and barcelona_crest.svg for the FC Barcelona crest. These files are optional; online fallbacks and a built-in crest are included.

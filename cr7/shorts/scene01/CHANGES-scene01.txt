@@ -1,0 +1,16 @@
+CR7 - Scene 01 hook rework
+
+Only file changed: full_scene/scene01/scene01.html
+Not touched: scene01.wav, assets/1.jpg, the SFX table, captions, START timings, Beats 2-5, full_scene.html, any other scene.
+Install: extract over your project so full_scene/scene01/scene01.html is replaced.
+
+Why the opening did not hook
+- The first ~1.2 s was black, then a blurred, dim image, while the narrator already says "look at this photo".
+- The first beat was a 7.5 s slow fade-in with nothing to look at; the phone (the subject of the whole film) only appeared at 10 s.
+- The blurred backdrop was almost black (brightness .38), so the portrait photo read as a small strip between dark bars.
+
+What changed (Beat 1 only, 0 -> 2.28 s)
+- Hard cut at frame 0 straight onto the phone, in a spotlight, with a short white flash and the reticle brackets snapping on.
+- Slow creep-in for 1.25 s, then a fast whip-pull-back that reveals Ronaldo and the full photo, landing exactly when Beat 2 starts at 2.28 s (the existing push-in on the face).
+- Backdrop brightness .38 -> .52.
+- Soft fade on the bottom edge of the photo so the close-up has no hard seam.

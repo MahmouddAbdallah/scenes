@@ -1,0 +1,16 @@
+CR7 - Scene 01 -> vertical Shorts size (1080 x 1920)
+
+Only file changed: full_scene/scene01/scene01.html
+Not touched: scene01.wav, assets/1.jpg, the SFX table, captions text, START timings, beat order.
+
+What changed
+- Stage size 1920x1080 -> 1080x1920 (the page scales to fit any window; to record, use a 1080x1920 window).
+- The photo (portrait) now fills the full width of the frame instead of a narrow strip.
+- Phone close-up, face push-in, date reveal and the 2026 -> 2003 rewind were re-placed for a tall frame
+  (date and year sit at the top, timeline under it, photo below).
+- Tag + captions moved up from the very bottom so Shorts buttons do not cover them.
+- Dust, grain, light sweep and glitch lines resized to the new frame.
+- Captions (press C) now really show: a small bug made them stay hidden before.
+
+Install: extract over your project so full_scene/scene01/scene01.html is replaced.
+Note: full_scene.html (the player that joins all scenes) is still 16:9, so it needs the same change if you want all scenes vertical.

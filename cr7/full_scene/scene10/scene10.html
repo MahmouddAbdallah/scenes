@@ -790,6 +790,148 @@
       opacity: .3
     }
 
+
+    /* ===== Scene 10 clean-up: Scene 02 palette (warm black + gold) and fewer elements ===== */
+    #stage {
+      background: radial-gradient(ellipse 1300px 850px at 50% 58%, #2c1b0d 0, #120b06 55%, #000 100%)
+    }
+
+    #ambient {
+      opacity: .5;
+      background: radial-gradient(ellipse at 85% 10%, rgba(255, 168, 84, .16), transparent 40%)
+    }
+
+    #scene-light {
+      opacity: .6;
+      background: radial-gradient(ellipse 820px 580px at 50% 45%, rgba(229, 182, 106, .06), transparent 72%)
+    }
+
+    #vignette {
+      background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, rgba(0, 0, 0, .85) 100%)
+    }
+
+    #grain {
+      mix-blend-mode: overlay;
+      opacity: .12
+    }
+
+    #dust {
+      mix-blend-mode: screen;
+      opacity: .5
+    }
+
+    /* 2018 -> 2021: keep subtitle, big year, return line. Drop rail, dots, sweep bar */
+    #year-rail,
+    #year-points,
+    #year-sweep {
+      display: none
+    }
+
+    #year-2018 {
+      text-shadow: 0 0 40px rgba(229, 182, 106, .22)
+    }
+
+    #year-2021 {
+      text-shadow: 0 0 40px rgba(229, 182, 106, .26)
+    }
+
+    #return-panel {
+      top: 700px
+    }
+
+    #return-panel img {
+      filter: none
+    }
+
+    /* match card: no kicker, no red glow, goals as plain lines (no boxes) */
+    #score-kicker {
+      display: none
+    }
+
+    #score-aura {
+      background: radial-gradient(ellipse 680px 390px at 50% 47%, rgba(229, 182, 106, .06), transparent 74%)
+    }
+
+    #match-date {
+      text-shadow: none
+    }
+
+    .score-number {
+      text-shadow: none
+    }
+
+    #goals-grid {
+      left: 360px;
+      width: 1200px
+    }
+
+    .goal-card,
+    .goal-card.ronaldo {
+      min-height: 0;
+      padding: 0;
+      justify-content: center;
+      border: 0;
+      background: none;
+      box-shadow: none
+    }
+
+    .goal-card.ronaldo .minute {
+      font-size: 38px;
+      color: var(--gold-soft);
+      text-shadow: none
+    }
+
+    .goal-card .club {
+      color: var(--gold);
+      font-size: 18px;
+      letter-spacing: .2em
+    }
+
+    /* photo: no frame border / glow, simple outline on the phone crop, no disclaimer line */
+    #photo-wash {
+      background: linear-gradient(90deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, .2) 50%, rgba(0, 0, 0, .88))
+    }
+
+    #photo-frame {
+      border: 0;
+      background: #0c0805;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .6)
+    }
+
+    #main-photo {
+      background: #0c0805
+    }
+
+    #photo-fallback {
+      background: #120b06
+    }
+
+    #phone-window {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .6)
+    }
+
+    #phone-window:before {
+      display: none
+    }
+
+    #phone-source {
+      display: none
+    }
+
+    #photo-credit {
+      opacity: .55
+    }
+
+    /* timeline: drop the repeated bottom line, no glows */
+    #timeline-foot {
+      display: none
+    }
+
+    .timeline-year,
+    #four-years {
+      text-shadow: none
+    }
+
     @media(max-width:900px) {
       #caption {
         left: 70px;
@@ -855,13 +997,13 @@
         <div class="goal-card ronaldo">
           <div class="minute">45+2′</div>
           <div>
-            <div class="goal-name">CRISTIANO RONALDO</div><span class="club">MANCHESTER UNITED · 1–0</span>
+            <div class="goal-name">CRISTIANO RONALDO</div><span class="club">1–0</span>
           </div>
         </div>
         <div class="goal-card ronaldo">
           <div class="minute">62′</div>
           <div>
-            <div class="goal-name">CRISTIANO RONALDO</div><span class="club">MANCHESTER UNITED · 2–1</span>
+            <div class="goal-name">CRISTIANO RONALDO</div><span class="club">2–1</span>
           </div>
         </div>
       </div>
@@ -1073,7 +1215,7 @@
     });
     addEventListener('message', event => { const data = event.data || {}; if (data.type === 'CR7_FULL_RESET') resetScene(); else if (data.type === 'CR7_MUTE') { muted = !!data.muted; audio.volume = muted ? 0 : 1 } });
     const grain = $('#grain'), gx = grain.getContext('2d'), dust = $('#dust'), dx = dust.getContext('2d');
-    const particles = Array.from({ length: 72 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .45 + Math.random() * 1.6, vx: (Math.random() - .38) * .18, vy: -.025 - Math.random() * .17, a: .06 + Math.random() * .22 }));
+    const particles = Array.from({ length: 30 }, () => ({ x: Math.random() * 960, y: Math.random() * 540, r: .45 + Math.random() * 1.6, vx: (Math.random() - .38) * .18, vy: -.025 - Math.random() * .17, a: .06 + Math.random() * .22 }));
     let lastGrain = 0; (function atmosphere(now) { if (now - lastGrain > 84) { lastGrain = now; const image = gx.createImageData(480, 270), data = image.data; for (let i = 0; i < data.length; i += 4) { const v = Math.random() * 255; data[i] = data[i + 1] = data[i + 2] = v; data[i + 3] = 255 } gx.putImageData(image, 0, 0) } dx.clearRect(0, 0, 960, 540); particles.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -6) { p.y = 546; p.x = Math.random() * 960 } if (p.x > 966) p.x = -6; const glow = dx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3); glow.addColorStop(0, `rgba(255,226,180,${p.a})`); glow.addColorStop(1, 'rgba(255,226,180,0)'); dx.fillStyle = glow; dx.beginPath(); dx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); dx.fill() }); requestAnimationFrame(atmosphere) })(0);
     resetScene(); if (params.get('autoplay') === '1') begin();
   </script>

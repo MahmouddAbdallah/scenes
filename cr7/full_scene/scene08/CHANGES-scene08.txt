@@ -1,0 +1,22 @@
+SCENE 08 - visual clean-up (audio untouched, timing untouched)
+
+Removed (clutter):
+- Top/bottom gold lines, "CRISTIANO RONALDO / THE PHONE ARCHIVE", "SCENE 08", bottom caption, live status text
+- Photographer silhouettes + camera rigs on both sides, "STUDIO SESSION / CAM 01" HUD
+- "BEHIND THE LENS" label, duplicate date under the photo, gold corner brackets, extra glow ring
+- "THE PHONE ARCHIVE - CHAPTER 08" and "A NEW CHAPTER" lines on the year screen
+- "OFFICIAL BRAND AMBASSADOR CAMPAIGN" line on the brand screen
+- "THE DEVICE REVEALED", "ZTE - DUAL-CAMERA SMARTPHONE", front-camera and display facts, floating "DUAL CAMERA" tag on the phone screen
+- Small text under the Ronaldo x nubia title on the photo screen
+
+Reduced:
+- Film grain 7.5% -> 3.5%, dust 65 -> 20 particles and lower opacity
+- Shutter flashes ~60% softer (same timing as the shutter sounds)
+
+Colors / look (reference: Scene 02):
+- Warm black-brown ground (#2c1b0d -> #120b06 -> #000) instead of cool grey-black
+- Blurred background + photo grade copied from Scene 02 (sepia/saturation/soft-light warm tint)
+- Light-weight Cormorant titles like Scene 02, gold #e5b66a and ivory #f1ebe0 only
+- Photo frame now matches the photo's real proportions (no black bars) and sits left of the title
+
+Kept: scene08.wav byte-for-byte, all sound effects, all fade/scale timings, keyboard controls, master-player messages.

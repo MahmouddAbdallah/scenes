@@ -1,0 +1,33 @@
+SCENE 10 - CLEAN-UP (visual only)
+=================================
+Audio: scene10.wav untouched. Timing, cues, captions and sound effects untouched.
+Reference: Scene 02 (warm black + gold, one focal element at a time).
+
+Everything is in one block at the end of <style> in scene10.html:
+"Scene 10 clean-up". Delete that block (and see 2 small edits below) to go back.
+
+Whole scene
+- Background: blue-grey + red tint  ->  warm black (same gradient as Scene 02).
+- Grain: grey static on top of everything  ->  soft overlay blend (was the main source of mess).
+- Red glows removed. Vignette = Scene 02's. Dust particles 72 -> 30.
+
+2018 -> 2021 part
+- Removed: progress line, two dots with years, moving sweep bar.
+- Kept: subtitle, big year, "31 AUGUST 2021 / CRISTIANO RONALDO RETURNS".
+
+Match card part
+- Removed: "PREMIER LEAGUE . OLD TRAFFORD" line, red glow.
+- Goals: boxed cards -> plain lines. Sub-line is now just the score (1-0 / 2-1).
+
+Photo part
+- Removed: frame border + glow, inner border on the phone crop, the
+  "MODEL AS REPORTED BY VNEXPRESS . NO ENDORSEMENT IMPLIED" line.
+- Kept: photo credit (dimmer), phone crop, phone name.
+
+Timeline part
+- Removed: bottom line "RELEASE YEAR != PHOTOGRAPH DATE" and text glows.
+- Kept: title, 2017 / 2021, rail, "ABOUT FOUR YEARS LATER".
+
+The 2 small edits outside the CSS block (both in scene10.html):
+- goal sub-lines text: "MANCHESTER UNITED . 1-0" -> "1-0", same for "2-1"
+- dust particle count: length: 72 -> length: 30

@@ -43,3 +43,20 @@ Sources used for factual checks:
 
 Image rights:
 - The image is attributed to Getty in the TMZ report and remains an externally loaded editorial photograph. It may be rights-managed; obtain appropriate permission/licensing before public or commercial distribution.
+
+==== Visual simplification pass (Scene 02 as the reference) ====
+Only scene09.html changed. scene09.wav, narration timing, captions and the synthesized SFX are untouched.
+- Backdrop: Scene 02's warm black/brown gradient + gold light leak. Removed the blue/teal tint, the muddy grey grain (now overlay, like Scene 02) and half of the dust.
+- Match beat: card, crests, "LA LIGA" header, goal boxes and injury line removed -> big 7-1, the two team names, one gold line "RONALDO 78' · 84'" (78' then 84' appear on their own beats).
+- Photo beat: frame now follows the photograph's own ratio (no black side bars); removed corner brackets, red wash and duplicate labels. Photo sits right, text sits in Scene 02's left column (x=150).
+- Notes: one short line at a time ("A TEAM MEDIC'S PHONE" -> "THE PHONE BELONGED TO A TEAM MEDIC" + "NO PROOF IT WAS RONALDO'S").
+- Match card now fades out before the photo wipes in (no overlap).
+
+==== Club crests ====
+Real Madrid (left) and Deportivo (right) crests sit beside the 7-1.
+Put the two logo files in scene09/assets/ with these names:
+  real-madrid.svg (or .png)   deportivo.svg (or .png)
+If a file is missing the crest is just hidden and the rest of the scene is unchanged.
+
+==== Shorts / vertical version ====
+Stage is now 1080 x 1920 (9:16). Same audio, timings, captions and SFX; only the layout was rearranged vertically. Captions sit at y=1480 to stay above the Shorts UI.
