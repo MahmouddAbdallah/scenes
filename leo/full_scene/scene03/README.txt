@@ -37,3 +37,17 @@ Image-source note
 - Crest fallback: Wikimedia Commons FC Barcelona crest; if it does not load, a built-in crest illustration is shown.
 
 The uploaded project did not contain a separate Scene 03 portrait image. The page therefore includes an optional local override and remote fallbacks instead of silently assuming an absent source file.
+
+
+CHANGES (revision) — تعديلات المشهد 3
+- Ball: every football in the scene (rolling ball + the five shot balls) is now the gold line-art ball from Scene 02/01.
+- Ballon d'Or: eight golden balls now stand in a bowling-style triangle (4 · 3 · 1). The ball rolls in, strikes the front row on the narration beat (22.15 s) and they scatter with a small impact flash.
+- Roses: no red anymore. The flowers are ivory / champagne / gold and form a perspective road (paved with blossoms, with flowers standing along both edges). On the scatter beat (29.0 s) the petals blow away.
+- Timing, audio file and all other scenes are untouched.
+
+CHANGES (revision 2) — تعديلات المشهد 3
+- Flowers on the road: now completely colourless (white / silver / grey petals, grey stems and leaves). No gold, ivory or green left on the flowers.
+- Portrait right <-> left moves: the frame is now positioned with one consistent property, so it glides smoothly (1.5 s ease-in-out) instead of jumping between the right and left sides.
+- Photo zoom is now driven by the narration clock and is continuous across scenes (no pops).
+- Text blocks fade out quickly and fade in only after the portrait has glided past, so text never overlaps the moving photo.
+- Audio file, timing and Scenes 01-02 are untouched.
