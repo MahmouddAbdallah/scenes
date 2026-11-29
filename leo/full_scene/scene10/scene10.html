@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100d0a">
+<meta name="description" content="Lionel Messi Scene 10 — The 2015 comeback, Barcelona's historic treble, the MSN trio and Messi's fifth Ballon d'Or.">
+<title>Lionel Messi — Scene 10 | The Comeback · 2015</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --gold:#e5b66a;--gold2:#f2d8a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --dark:#100d0a;--brown:#2c1b0d;--serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;
+ --ar:'El Messiri','Alexandria',Tahoma,'Segoe UI',sans-serif;--sans:'DM Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#030302}
+body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-select:none}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 70% 90% at 52% 49%,#3a2818 0%,#1b120b 53%,#050403 100%);color:var(--cream)}
+#stage:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 48% 58% at 88% 8%,rgba(232,185,111,.22),transparent 72%),radial-gradient(ellipse 35% 55% at 4% 100%,rgba(145,91,43,.16),transparent 72%);mix-blend-mode:screen}
+#stage:after{content:"";position:absolute;inset:0;z-index:94;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.56'/%3E%3C/svg%3E")}
+#ambient{position:absolute;inset:-12%;z-index:3;pointer-events:none;opacity:.65;background:radial-gradient(ellipse 38% 42% at 92% 12%,rgba(238,184,99,.21),transparent 72%),radial-gradient(ellipse 34% 55% at 0 100%,rgba(130,81,38,.12),transparent 75%);animation:ambientDrift 13s ease-in-out infinite alternate}
+@keyframes ambientDrift{to{transform:translate(-1.3%,1.7%) scale(1.07)}}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:82;pointer-events:none;opacity:.56;mix-blend-mode:screen}
+.vignette{position:absolute;inset:0;z-index:86;pointer-events:none;background:radial-gradient(ellipse 78% 78% at 50% 48%,transparent 42%,rgba(0,0,0,.78) 100%)}
+.frame{position:absolute;inset:2.2%;z-index:88;pointer-events:none;border:1px solid rgba(236,200,140,.2)}
+.frame:before,.frame:after{content:"";position:absolute;width:58px;height:58px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}.frame:after{right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px}
+#topline{position:absolute;z-index:70;left:5.5%;right:5.5%;top:4.8%;display:flex;align-items:center;justify-content:space-between;direction:ltr;opacity:.9;pointer-events:none}
+#topline .brand{font:500 clamp(9px,.9vw,14px) var(--serif);letter-spacing:.3em;color:var(--gold2)}
+#topline .chapter{font:500 clamp(8px,.72vw,12px) var(--sans);letter-spacing:.22em;color:rgba(241,235,224,.64)}
+.kicker{font:500 clamp(9px,.9vw,15px)/1 var(--serif);letter-spacing:.32em;color:var(--gold);direction:ltr;text-transform:uppercase;text-shadow:0 2px 15px #000}
+.arabic{font-family:var(--ar);font-weight:400;letter-spacing:0;line-height:1.7;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.panel{position:absolute;inset:0;z-index:10;opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.025);filter:blur(7px);transition:opacity .52s ease,visibility .52s ease,transform .95s cubic-bezier(.18,.72,.16,1),filter .6s ease}
+.panel.active{opacity:1;visibility:visible;transform:none;filter:none}
+.photo-fill{position:absolute;inset:0;overflow:hidden;background:#17100a}
+.photo-fill img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.07);transition:transform 5s cubic-bezier(.2,.7,.1,1),filter 1s,opacity .8s}
+.photo-fill img.loaded{opacity:1}.photo-fill img:not(.loaded){opacity:.92}
+.fallback-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;z-index:2;transition:opacity .35s;pointer-events:none}.video-live .fallback-video{opacity:1}.video-live img{opacity:0!important}
+.photo-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.82),rgba(5,4,3,.27) 48%,rgba(5,4,3,.72)),linear-gradient(0deg,rgba(5,4,3,.75),transparent 56%,rgba(5,4,3,.2));pointer-events:none}
+/* 00:00 — loss dissolves into the 2015 return */
+#opening{overflow:hidden}
+#opening .loss-photo{position:absolute;inset:0;overflow:hidden}
+#opening .loss-photo img{width:100%;height:100%;object-fit:cover;object-position:center 37%;filter:saturate(.44) contrast(1.08) brightness(.48);transform:scale(1.06);transition:filter 1.7s,transform 6s}
+#opening .barca-reveal{position:absolute;inset:0;overflow:hidden;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 4.5s cubic-bezier(.18,.72,.16,1)}
+#opening .barca-reveal img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(1.2) contrast(1.08) brightness(.77)}
+#opening .opening-wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,3,2,.9),rgba(4,3,2,.4) 51%,rgba(4,3,2,.58)),linear-gradient(0deg,rgba(5,4,3,.8),transparent 58%)}
+.open-copy{position:absolute;left:9%;top:23%;width:47%;z-index:5;text-align:left;direction:ltr}
+.open-copy .kicker{color:rgba(242,216,164,.82)}
+.open-copy h1{font:400 clamp(42px,7vw,104px)/.82 var(--serif);letter-spacing:.035em;margin:20px 0 12px;color:var(--cream);text-shadow:0 8px 42px #000}
+.open-copy h1 span{display:block;color:var(--gold2);font-size:.72em;letter-spacing:.2em;margin-top:15px}
+.open-copy p{font-size:clamp(13px,1.25vw,18px);line-height:1.9;color:rgba(241,235,224,.86);direction:rtl;text-align:left;max-width:500px;margin:18px 0 0}
+.open-seal{position:absolute;left:9%;bottom:12%;direction:ltr;font:500 clamp(9px,.9vw,13px) var(--sans);letter-spacing:.29em;color:rgba(242,216,164,.78);display:flex;align-items:center;gap:14px;opacity:0;transform:translateY(14px);transition:.7s}
+.open-seal:before{content:"";width:42px;height:1px;background:var(--gold);box-shadow:0 0 16px var(--gold)}
+/* 00:03 — three beats for the treble */
+#treble{display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 50% 45%,#342314,#0b0805 80%)}
+.treble-header{position:absolute;top:13%;left:9%;right:9%;display:flex;align-items:flex-end;justify-content:space-between;direction:ltr;z-index:8}
+.treble-header strong{font:400 clamp(25px,4vw,58px)/.9 var(--serif);letter-spacing:.04em;color:var(--cream)}
+.treble-header span{font:500 9px var(--sans);letter-spacing:.22em;color:rgba(241,235,224,.54)}
+.trophy-card{position:absolute;left:16%;right:16%;top:25%;bottom:15%;overflow:hidden;border:1px solid rgba(236,200,140,.42);background:#130d07;box-shadow:0 28px 95px rgba(0,0,0,.7),0 0 0 7px rgba(229,182,106,.035);opacity:0;transform:translateY(30px) scale(.97);filter:blur(3px);transition:opacity .42s,transform .65s cubic-bezier(.18,.72,.16,1),filter .42s}
+.trophy-card.active{opacity:1;transform:none;filter:none;z-index:5}
+.trophy-card img{width:100%;height:100%;object-fit:cover;object-position:center 37%;display:block;filter:saturate(1.18) contrast(1.08) brightness(.77);transform:scale(1.06);transition:transform 2.5s cubic-bezier(.18,.72,.16,1)}
+.trophy-card.active img{transform:scale(1.015)}
+.trophy-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,3,2,.91),rgba(4,3,2,.08) 67%,rgba(4,3,2,.18)),linear-gradient(90deg,rgba(4,3,2,.33),transparent 52%)}
+.trophy-title{position:absolute;z-index:4;left:7%;bottom:9%;display:grid;gap:7px;direction:ltr;text-align:left}
+.trophy-title b{font:400 clamp(38px,6.6vw,96px)/.82 var(--serif);letter-spacing:.045em;color:var(--gold2);text-shadow:0 4px 28px #000}
+.trophy-title span{font:500 clamp(9px,1vw,14px) var(--sans);letter-spacing:.23em;color:rgba(241,235,224,.82)}
+.treble-progress{position:absolute;left:16%;right:16%;bottom:9%;height:2px;background:rgba(236,200,140,.18);direction:ltr;z-index:8}
+.treble-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#aa743b,var(--gold2));box-shadow:0 0 15px rgba(242,216,164,.85);transition:width .35s}
+.treble-final{position:absolute;inset:0;z-index:12;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 46%,rgba(211,155,75,.24),rgba(5,4,3,.92) 63%);opacity:0;transform:scale(1.08);transition:opacity .5s,transform .7s}
+.treble-final b{font:400 clamp(43px,7.8vw,112px)/.86 var(--serif);letter-spacing:.06em;color:var(--gold2);text-shadow:0 0 40px rgba(229,182,106,.35)}
+.treble-final span{font:500 clamp(10px,1.15vw,16px) var(--sans);letter-spacing:.34em;color:var(--cream);margin-top:18px}
+/* 00:09 — the MSN front three */
+#msn{overflow:hidden;background:#110b07}
+.msn-photo{position:absolute;inset:0;overflow:hidden}
+.msn-photo img{width:100%;height:100%;object-fit:cover;object-position:center 34%;filter:saturate(1.14) contrast(1.06) brightness(.66);transform:scale(1.09);transition:transform 5.5s cubic-bezier(.2,.7,.1,1)}
+.msn-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,3,2,.86),rgba(4,3,2,.25) 54%,rgba(4,3,2,.38)),linear-gradient(0deg,rgba(4,3,2,.82),transparent 60%)}
+.msn-copy{position:absolute;left:9%;top:25%;width:54%;z-index:5;direction:ltr;text-align:left}
+.msn-copy .kicker{color:rgba(242,216,164,.9)}
+.msn-copy h2{font:400 clamp(52px,9vw,132px)/.78 var(--serif);letter-spacing:.085em;color:var(--gold2);margin:16px 0 12px;text-shadow:0 5px 35px #000}
+.msn-copy h2 span{display:block;color:var(--cream);font-size:.29em;letter-spacing:.22em;margin-top:19px}
+.msn-names{display:flex;align-items:center;gap:clamp(8px,1.6vw,24px);direction:ltr;margin-top:26px;flex-wrap:wrap}
+.msn-names b{font:500 clamp(13px,1.5vw,22px) var(--sans);letter-spacing:.12em;color:var(--cream)}
+.msn-names i{width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.msn-sub{margin-top:20px;font:500 clamp(9px,.85vw,12px) var(--sans);letter-spacing:.23em;color:rgba(242,216,164,.78);direction:ltr}
+/* 00:15 — Messi's decisive moments */
+#moments{overflow:hidden;background:#100b06}
+.moments-photo{position:absolute;right:7%;top:14%;bottom:11%;width:58%;overflow:hidden;border:1px solid rgba(236,200,140,.34);box-shadow:0 24px 85px rgba(0,0,0,.65);background:#23170d}
+.moments-photo img{width:100%;height:100%;object-fit:cover;object-position:center 26%;filter:saturate(1.14) contrast(1.1) brightness(.76);transform:scale(1.12);transition:transform 5s cubic-bezier(.2,.7,.1,1)}
+.moments-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,3,2,.42),transparent 55%),linear-gradient(90deg,rgba(4,3,2,.3),transparent 45%)}
+.moments-copy{position:absolute;left:9%;top:30%;width:33%;z-index:7;direction:ltr;text-align:left}
+.moments-copy .kicker{color:var(--gold)}
+.moments-copy h2{font:400 clamp(32px,5vw,72px)/.9 var(--serif);letter-spacing:.025em;color:var(--cream);margin:16px 0 15px}
+.moments-copy h2 span{color:var(--gold2)}
+.moments-copy p{font-size:clamp(12px,1.05vw,16px);line-height:1.8;direction:rtl;text-align:left;color:rgba(241,235,224,.8);margin:0}
+.moment-mark{position:absolute;left:9%;bottom:13%;font:500 9px var(--sans);letter-spacing:.23em;color:rgba(242,216,164,.67);direction:ltr}
+/* 00:20 — the fifth award, with the award year kept distinct from ceremony date */
+#ceremony{overflow:hidden;background:radial-gradient(ellipse 55% 75% at 52% 43%,#46301b,#100b06 74%)}
+.ceremony-photo{position:absolute;right:8%;top:12%;width:45%;height:75%;overflow:hidden;border:1px solid rgba(242,216,164,.52);padding:5px;background:rgba(255,255,255,.035);box-shadow:0 30px 100px rgba(0,0,0,.72),0 0 45px rgba(229,182,106,.08);opacity:0;transition:opacity .7s,transform 1s}
+.ceremony-photo img{width:100%;height:100%;object-fit:cover;object-position:center 24%;display:block;filter:saturate(1.08) contrast(1.05) brightness(.87);transform:scale(1.06);transition:transform 5s cubic-bezier(.2,.7,.1,1)}
+.ceremony-copy{position:absolute;left:9%;top:24%;width:39%;z-index:6;text-align:left;direction:ltr}
+.ceremony-copy .date{font:500 clamp(9px,.9vw,13px) var(--sans);letter-spacing:.24em;color:rgba(242,216,164,.83)}
+.ceremony-copy h2{font:400 clamp(38px,6.2vw,91px)/.83 var(--serif);letter-spacing:.018em;color:var(--gold2);margin:21px 0 13px;text-shadow:0 6px 32px #000}
+.ceremony-copy p{font-size:clamp(12px,1.15vw,17px);line-height:1.85;direction:rtl;text-align:left;color:rgba(241,235,224,.84);max-width:390px;margin:16px 0}
+.winner-stamp{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:9px 13px;border-top:1px solid rgba(242,216,164,.55);border-bottom:1px solid rgba(242,216,164,.3);font:600 clamp(10px,1vw,14px) var(--sans);letter-spacing:.2em;color:var(--cream);direction:ltr}
+.winner-stamp b{font:500 clamp(20px,2.6vw,38px) var(--serif);color:var(--gold2)}
+.ceremony-date{position:absolute;right:8%;bottom:8%;font:500 8px var(--sans);letter-spacing:.18em;color:rgba(241,235,224,.62);direction:ltr;text-align:right}
+/* 00:27 — five of eight, and the road moves forward */
+#handoff{display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse 45% 60% at 50% 46%,rgba(210,158,87,.25),transparent 72%),linear-gradient(140deg,#1a1108,#050403 78%)}
+.handoff-photo{position:absolute;inset:0;opacity:.42;overflow:hidden}
+.handoff-photo img{width:100%;height:100%;object-fit:cover;object-position:center 49%;filter:saturate(1.08) sepia(.08) brightness(.56);transform:scale(1.12)}
+.handoff-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,3,2,.78),rgba(4,3,2,.27),rgba(4,3,2,.78)),linear-gradient(0deg,rgba(4,3,2,.75),transparent 58%)}
+.handoff-copy{position:absolute;top:17%;left:0;right:0;text-align:center;z-index:5;direction:ltr}
+.handoff-copy .kicker{color:rgba(242,216,164,.78)}
+.handoff-copy h2{font:400 clamp(18px,2.2vw,32px) var(--serif);letter-spacing:.28em;color:var(--cream);margin:16px 0 4px}
+.counter{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-top:9px;direction:ltr}
+.counter strong{font:300 clamp(72px,13vw,184px)/.85 var(--serif);letter-spacing:-.02em;color:var(--gold2);text-shadow:0 0 50px rgba(229,182,106,.28)}
+.counter span{font:500 clamp(18px,2.65vw,38px) var(--serif);letter-spacing:.09em;color:rgba(241,235,224,.75)}
+.goldballs{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,30px);margin-top:23px;direction:ltr}
+.goldball{width:clamp(17px,2.1vw,30px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 29% 23%,#fff1c6 0 7%,#f1d18a 14%,#bd843c 42%,#6c421b 72%,#e7c27e 100%);border:1px solid rgba(255,232,176,.55);box-shadow:0 0 19px rgba(229,182,106,.28),inset -4px -5px 8px rgba(33,17,4,.48),inset 3px 3px 5px rgba(255,241,204,.45);opacity:0;transform:scale(.3) rotate(-35deg);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.goldball.show{opacity:1;transform:scale(1) rotate(0)}
+.year-rail{position:absolute;left:12%;right:12%;bottom:13%;display:flex;align-items:center;justify-content:space-between;direction:ltr;z-index:6}
+.year-rail:before{content:"";position:absolute;left:3%;right:3%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(242,216,164,.75),transparent);transform:scaleX(.08);transform-origin:left;transition:transform .7s}
+.year-rail span{position:relative;font:500 clamp(13px,1.7vw,24px) var(--serif);letter-spacing:.1em;color:rgba(241,235,224,.36);padding:8px 10px;background:rgba(8,6,4,.3);transition:color .3s,text-shadow .3s}
+.year-rail span.active{color:var(--gold2);text-shadow:0 0 18px rgba(229,182,106,.55)}
+.next-tease{position:absolute;bottom:7%;left:0;right:0;text-align:center;font:500 8px var(--sans);letter-spacing:.28em;color:rgba(241,235,224,.43);direction:ltr;opacity:0;transition:opacity .7s}
+/* energy accents */
+#lightSweep{position:absolute;z-index:64;inset:-30% auto -30% -45%;width:24%;pointer-events:none;opacity:0;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,226,170,.28),transparent);filter:blur(3px)}
+#lightSweep.go{animation:sweep .72s ease-out}
+@keyframes sweep{0%{left:-45%;opacity:0}15%{opacity:.9}100%{left:130%;opacity:0}}
+#flash{position:absolute;inset:0;z-index:60;pointer-events:none;background:rgba(255,228,175,0);mix-blend-mode:screen}
+#flash.hit{animation:flash .32s ease-out}
+@keyframes flash{0%{background:rgba(255,226,170,.3)}100%{background:rgba(255,226,170,0)}}
+#caption{position:absolute;z-index:90;left:8%;right:8%;bottom:7%;text-align:center;direction:rtl;font:500 clamp(12px,1.2vw,18px)/1.6 var(--ar);color:rgba(255,246,226,.96);text-shadow:0 2px 12px #000,0 0 26px rgba(0,0,0,.8);opacity:0;transform:translateY(9px);transition:opacity .25s,transform .25s;pointer-events:none}
+#caption.show{opacity:1;transform:none}
+#startOverlay{position:absolute;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse 48% 55% at 50% 47%,rgba(44,30,16,.86),rgba(3,3,2,.95) 80%);transition:opacity .7s,visibility .7s}
+#startOverlay.hide{opacity:0;visibility:hidden;pointer-events:none}
+.start-card{text-align:center;direction:ltr;padding:32px 42px;border:1px solid rgba(236,200,140,.28);background:linear-gradient(145deg,rgba(40,27,14,.62),rgba(6,5,3,.75));box-shadow:0 24px 90px rgba(0,0,0,.55)}
+.start-brand{font:500 10px var(--serif);letter-spacing:.31em;color:var(--gold2)}
+.start-title{font:400 clamp(38px,5vw,70px)/1 var(--serif);letter-spacing:.08em;color:var(--cream);margin:18px 0 8px}
+.start-hint{font:500 9px var(--sans);letter-spacing:.25em;color:rgba(241,235,224,.62)}
+#loading{position:absolute;z-index:95;left:0;right:0;bottom:3.2%;text-align:center;direction:ltr;font:500 8px var(--sans);letter-spacing:.17em;color:rgba(241,235,224,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+#loading.show{opacity:.8}
+@media(max-width:760px){
+ #topline{left:6%;right:6%;top:3.5%}.frame{inset:1.5%}.frame:before,.frame:after{width:34px;height:34px}
+ .open-copy{left:7%;top:25%;width:76%}.open-copy h1{font-size:clamp(42px,13vw,76px)}.open-seal{left:7%;bottom:10%}
+ .treble-header{top:13%;left:7%;right:7%;align-items:flex-start;gap:10px;flex-direction:column}.treble-header strong{font-size:clamp(27px,8vw,44px)}.trophy-card{left:7%;right:7%;top:30%;bottom:19%}.treble-progress{left:7%;right:7%;bottom:13%}.trophy-title b{font-size:clamp(39px,12vw,68px)}
+ .msn-copy{left:7%;top:26%;width:84%}.msn-copy h2{font-size:clamp(58px,17vw,100px)}.msn-names{gap:8px}.msn-names b{font-size:clamp(11px,3vw,16px)}
+ .moments-photo{left:7%;right:7%;top:15%;bottom:22%;width:auto}.moments-copy{left:9%;top:auto;bottom:9%;width:82%}.moments-copy h2{font-size:clamp(31px,8vw,52px)}.moments-copy p{font-size:12px}.moment-mark{display:none}
+ .ceremony-photo{left:31%;right:7%;top:13%;width:auto;height:72%}.ceremony-copy{left:7%;top:27%;width:53%}.ceremony-copy h2{font-size:clamp(35px,9vw,57px)}.ceremony-copy p{font-size:11px}.winner-stamp{padding:7px 8px;font-size:9px}.ceremony-date{right:7%;bottom:7%;font-size:7px}
+ .handoff-copy{top:18%}.counter strong{font-size:clamp(80px,22vw,135px)}.goldballs{gap:12px}.goldball{width:19px}.year-rail{left:5%;right:5%;bottom:14%}.year-rail span{font-size:clamp(11px,3.2vw,17px);padding:7px 3px}.next-tease{bottom:7%}
+ #caption{bottom:7%;left:7%;right:7%;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lionel Messi Scene 10: The Comeback 2015">
+ <div id="ambient"></div>
+ <div id="topline"><div class="brand">THE MAKING OF A LEGACY · LIONEL MESSI</div><div class="chapter">CHAPTER 10&nbsp; / &nbsp;2015</div></div>
+
+ <section class="panel active" id="opening" aria-label="The comeback">
+  <div class="loss-photo"><img id="lossImg" src="https://upload.wikimedia.org/wikipedia/commons/2/27/Lionel_Messi_in_tears_after_the_final.jpg" alt="Lionel Messi after Argentina lost the 2014 World Cup final" referrerpolicy="no-referrer"></div>
+  <div class="barca-reveal" id="barcaReveal"><img src="https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2020/02/728/1214/679872cb-Messi-Boateng-Barcelona-Bayern.jpg?tl=1&ve=1" alt="Messi playing for Barcelona in the 2015 Champions League semi-final" referrerpolicy="no-referrer"></div>
+  <div class="opening-wash"></div>
+  <div class="open-copy"><div class="kicker">AFTER THE FALL · 2015</div><h1>THE<br>COMEBACK<span>2015</span></h1><p class="arabic">بعد سنة من خيبة النهائي… رجع ميسي للقمة.</p></div>
+  <div class="open-seal" id="openSeal">A NEW SEASON. A NEW STANDARD.</div>
+ </section>
+
+ <section class="panel" id="treble" aria-label="Barcelona's 2015 treble">
+  <div class="treble-header"><strong>THREE CROWNS. ONE SEASON.</strong><span>FC BARCELONA · 2014 / 15</span></div>
+  <figure class="trophy-card" id="ligaCard"><video class="fallback-video" id="ligaClip" muted playsinline preload="none"><source src="./assets/la-liga-champions-2015.mp4" type="video/mp4"></video><img src="https://assets.laliga.com/assets/2020/01/22/xlarge/2cf4c2758223214344bar-dep-966.jpeg" alt="Barcelona players celebrating the 2014-15 league title" referrerpolicy="no-referrer"><figcaption class="trophy-title"><b>LA LIGA</b><span>CHAMPIONS · MAY 2015</span></figcaption></figure>
+  <figure class="trophy-card" id="copaCard"><video class="fallback-video" id="copaClip" muted playsinline preload="none"><source src="./assets/copa-del-rey-2015.mp4" type="video/mp4"></video><img src="https://image.demorgen.be/58724341/feature-crop/1200/1200/circusact" alt="Messi with the Copa del Rey trophy after the 2015 final" referrerpolicy="no-referrer"><figcaption class="trophy-title"><b>COPA DEL REY</b><span>CHAMPIONS · 30 MAY 2015</span></figcaption></figure>
+  <figure class="trophy-card" id="uclCard"><video class="fallback-video" id="uclClip" muted playsinline preload="none"><source src="./assets/champions-league-final-lift-2015.mp4" type="video/mp4"></video><img src="https://editorial.uefa.com/resources/025b-0f0589e38eec-3f555634a1cc-1000/celebration_barcelona_.jpeg" alt="Barcelona's 2015 Champions League champions" referrerpolicy="no-referrer"><figcaption class="trophy-title"><b>UEFA CHAMPIONS LEAGUE</b><span>CHAMPIONS · 06 JUNE 2015</span></figcaption></figure>
+  <div class="treble-progress"><i id="trebleProgress"></i></div>
+  <div class="treble-final" id="trebleFinal"><b>THE TREBLE</b><span>2014 / 15 · THREE TITLES · ONE LEGACY</span></div>
+ </section>
+
+ <section class="panel" id="msn" aria-label="Messi Suarez Neymar">
+  <div class="msn-photo"><video class="fallback-video" id="msnClip" muted playsinline preload="none"><source src="./assets/msn-build-up-2015.mp4" type="video/mp4"></video><img src="https://www.fcbarcelona.com/photo-resources/2019/03/12/207b15e5-b752-4651-8818-66a3f2958a3b/ixfCoiAn.jpg?height=750&width=1200" alt="Lionel Messi, Luis Suarez and Neymar together for Barcelona in 2015" referrerpolicy="no-referrer"></div>
+  <div class="msn-copy"><div class="kicker">A FRONT THREE THAT CHANGED THE GAME</div><h2>MSN<span>THE ICONIC TRIO</span></h2><div class="msn-names"><b>MESSI</b><i></i><b>SUÁREZ</b><i></i><b>NEYMAR</b></div><div class="msn-sub">ONE CONNECTION. ENDLESS POSSIBILITIES.</div></div>
+ </section>
+
+ <section class="panel" id="moments" aria-label="Messi's decisive moments">
+  <figure class="moments-photo"><video class="fallback-video" id="momentsClip" muted playsinline preload="none"><source src="./assets/messi-boateng-2015.mp4" type="video/mp4"></video><img src="https://statics.foxsports.com/www.foxsports.com/content/uploads/2020/02/679872cb-Messi-Boateng-Barcelona-Bayern.jpg" alt="Messi dribbling past Jerome Boateng against Bayern Munich in May 2015" referrerpolicy="no-referrer"></figure>
+  <div class="moments-copy"><div class="kicker">THE MOMENT THAT STOPPED THE WORLD</div><h2>ALWAYS THERE<br><span>WHEN IT MATTERED.</span></h2><p class="arabic">في اللحظات اللي بتفرق… ميسي كان حاضر.</p></div>
+  <div class="moment-mark">UEFA CHAMPIONS LEAGUE · SEMI-FINAL · MAY 2015</div>
+ </section>
+
+ <section class="panel" id="ceremony" aria-label="Fifth Ballon d'Or ceremony">
+  <figure class="ceremony-photo"><video class="fallback-video" id="ceremonyClip" muted playsinline preload="none"><source src="./assets/ballon-dor-2015-ceremony.mp4" type="video/mp4"></video><img src="https://images.rtl.fr/~c/770v513/rtl/www/1137277-lionel-messi-recevant-son-cinquieme-ballon-d-or-a-zurich-le-11-janvier-2016.jpg" alt="Lionel Messi receives his fifth Ballon d'Or in Zurich on 11 January 2016" referrerpolicy="no-referrer"></figure>
+  <div class="ceremony-copy"><div class="date">JANUARY 2016 · ZURICH</div><h2>BALLON<br>D'OR 2015</h2><p class="arabic">ورجع لمنصة التتويج… ورفع الكرة الذهبية الخامسة.</p><div class="winner-stamp"><b>5</b> TIME WINNER</div></div>
+  <div class="ceremony-date">THE 2015 AWARD · CEREMONY HELD 11 JANUARY 2016</div>
+ </section>
+
+ <section class="panel" id="handoff" aria-label="Five out of eight and forward to 2018">
+  <div class="handoff-photo"><img src="https://www.fcbarcelona.com/photo-resources/fcbarcelona/photo/2019/02/26/f47c8be0-4c97-4d2f-8273-8e1b49b622bd/iANcgZyW.jpg?height=750&width=1200" alt="Lionel Messi posing with all five Ballon d'Or trophies" referrerpolicy="no-referrer"></div>
+  <div class="handoff-shade"></div>
+  <div class="handoff-copy"><div class="kicker">THE RETURN TO THE TOP</div><h2>THE FIFTH</h2><div class="counter"><strong>5</strong><span>OUT OF 8</span></div><div class="goldballs" aria-label="Five award markers"><i class="goldball"></i><i class="goldball"></i><i class="goldball"></i><i class="goldball"></i><i class="goldball"></i></div></div>
+  <div class="year-rail" id="yearRail"><span data-year="2015">2015</span><span data-year="2016">2016</span><span data-year="2017">2017</span><span data-year="2018">2018</span></div>
+  <div class="next-tease" id="nextTease">THE NEXT CHAPTER IS WAITING.</div>
+ </section>
+
+ <div id="lightSweep"></div><div id="flash"></div><canvas id="dust"></canvas>
+ <div class="vignette"></div><div class="frame"></div>
+ <div id="caption" aria-live="off"></div>
+ <div id="loading">31-SECOND PREVIEW · ADD scene10.wav FOR VOICE-LOCKED SYNC</div>
+ <div id="startOverlay"><div class="start-card"><div class="start-brand">THE MAKING OF A LEGACY · LIONEL MESSI</div><div class="start-title">SCENE 10</div><div class="start-hint">PRESS ENTER TO BEGIN</div></div></div>
+ <audio id="voice" src="./scene10.wav" preload="auto" playsinline></audio>
+</main>
+<script>
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const stage=$('stage'),voice=$('voice'),overlay=$('startOverlay');
+ const DURATION=31,params=new URLSearchParams(location.search),RAW_VOICE='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene10/scene10.wav';
+ const panels=['opening','treble','msn','moments','ceremony','handoff'].map($);
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+ const ease=t=>t*t*(3-2*t);
+ let started=false,finished=false,muted=params.get('muted')==='1',captionsOn=false,remoteTried=false,wallStart=0,currentT=0,raf=0,lastPanel=-1,lastT=0,fired={},attempt=0;
+ let ctx=null,masterGain=null,musicGain=null,sfxGain=null,scoreNodes=[],beatTimer=null,dustParticles=[];
+ voice.muted=muted;voice.volume=.98;voice.preload='auto';
+ const phases=[{id:0,start:0,end:3.15},{id:1,start:3.15,end:9.45},{id:2,start:9.45,end:15.15},{id:3,start:15.15,end:20.55},{id:4,start:20.55,end:27.1},{id:5,start:27.1,end:31}];
+ function phaseAt(t){return phases.find(p=>t>=p.start&&t<p.end)||phases[phases.length-1]}
+ function showPanel(i){if(i===lastPanel)return;lastPanel=i;panels.forEach((p,n)=>p.classList.toggle('active',n===i));}
+ function sweep(){const el=$('lightSweep');el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}
+ function flash(){const el=$('flash');el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
+ function setCaption(t){if(!captionsOn){$('caption').classList.remove('show');return;}const entries=[
+  [0,3.15,'وفي 2015… رجع ميسي للقمة.'],
+  [3.15,9.45,'برشلونة كسب الدوري والكأس ودوري أبطال أوروبا… وحقق الثلاثية.'],
+  [9.45,15.15,'ميسي وسواريز ونيمار… ثلاثي بيصنع فرص وأهداف من كل شكل.'],
+  [15.15,20.55,'وميسي كان دايمًا حاضر في اللحظات اللي بتفرق.'],
+  [20.55,23.8,'في يناير 2016… اتوّج بجائزة 2015.'],
+  [23.8,27.1,'ورفع الكرة الذهبية الخامسة.'],
+  [27.1,31,'أربع سنين بين الرابعة والخامسة… ولسه فيه فصول تانية.']
+ ];const e=entries.find(x=>t>=x[0]&&t<x[1]);if(e){$('caption').textContent=e[2];$('caption').classList.add('show')}else $('caption').classList.remove('show')}
+ function setImgLoaded(img){if(!img)return;img.classList.add('loaded')}
+ function setupVideos(){document.querySelectorAll('video.fallback-video').forEach(v=>{v.muted=true;v.playsInline=true;v.addEventListener('canplay',()=>{if(v.dataset.active==='1')v.play().catch(()=>{})});v.addEventListener('error',()=>{v.dataset.unavailable='1';v.closest('.trophy-card,.msn-photo,.moments-photo,.ceremony-photo')?.classList.remove('video-live')})})}
+ function syncVideo(id,t,start,end){const v=$(id);if(!v)return;const host=v.closest('.trophy-card,.msn-photo,.moments-photo,.ceremony-photo');const active=t>=start&&t<end;if(!active){v.dataset.active='0';if(!v.paused)v.pause();if(host)host.classList.remove('video-live');return;}if(v.dataset.unavailable==='1')return;v.dataset.active='1';if(v.readyState>=2){const target=Math.max(0,t-start);try{if(Math.abs(v.currentTime-target)>.32&&target<v.duration)v.currentTime=target}catch(e){}if(v.paused)v.play().then(()=>host?.classList.add('video-live')).catch(()=>{});else host?.classList.add('video-live');}}
+ document.querySelectorAll('img').forEach(img=>{if(img.complete&&img.naturalWidth)setImgLoaded(img);img.addEventListener('load',()=>setImgLoaded(img));img.addEventListener('error',()=>{img.classList.add('failed');const box=img.closest('.trophy-card,.ceremony-photo,.moments-photo,.msn-photo,.loss-photo,.barca-reveal,.handoff-photo');if(box)box.classList.add('image-fallback')})});
+ setupVideos();
+
+ // Original WebAudio score and editable SFX placeholders. The narration WAV remains the master clock.
+ function audioInit(){
+  if(ctx)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx=new AC();masterGain=ctx.createGain();musicGain=ctx.createGain();sfxGain=ctx.createGain();
+  masterGain.gain.value=muted ? .0001 : .72;musicGain.gain.value=.22;sfxGain.gain.value=.72;
+  musicGain.connect(masterGain);sfxGain.connect(masterGain);masterGain.connect(ctx.destination);
+  const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=520;filter.Q.value=.5;filter.connect(musicGain);
+  [[55,'sine',.24],[82.41,'triangle',.075],[110,'sine',.06],[164.81,'triangle',.025]].forEach(([f,type,g])=>{const o=ctx.createOscillator(),a=ctx.createGain();o.type=type;o.frequency.value=f;a.gain.value=g;o.connect(a);a.connect(filter);o.start();scoreNodes.push(o,a)});
+  const shimmer=ctx.createOscillator(),shimmerGain=ctx.createGain();shimmer.type='sine';shimmer.frequency.value=659.25;shimmerGain.gain.value=.007;shimmer.connect(shimmerGain);shimmerGain.connect(musicGain);shimmer.start();scoreNodes.push(shimmer,shimmerGain);
+ }
+ function setMaster(v,time=.12){if(!ctx||!masterGain)return;masterGain.gain.cancelScheduledValues(ctx.currentTime);masterGain.gain.setTargetAtTime(muted ? .0001 : v,ctx.currentTime,time)}
+ function setMusic(v,time=.25){if(!ctx||!musicGain)return;musicGain.gain.cancelScheduledValues(ctx.currentTime);musicGain.gain.setTargetAtTime(muted ? .0001 : v,ctx.currentTime,time)}
+ function setSfx(v,time=.08){if(!ctx||!sfxGain)return;sfxGain.gain.cancelScheduledValues(ctx.currentTime);sfxGain.gain.setTargetAtTime(muted ? .0001 : v,ctx.currentTime,time)}
+ function startScore(){if(!ctx)return;setMusic(.22,.45);if(beatTimer)clearInterval(beatTimer);let n=0;beatTimer=setInterval(()=>{if(!started||finished||muted)return;const t=ctx.currentTime;const kick=ctx.createOscillator(),g=ctx.createGain();kick.type='sine';kick.frequency.setValueAtTime(92,t);kick.frequency.exponentialRampToValueAtTime(42,t+.13);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.24,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.2);kick.connect(g);g.connect(sfxGain);kick.start(t);kick.stop(t+.22);if(n%2===1)snare(.11);n++},660)}
+ function stopScore(){if(beatTimer){clearInterval(beatTimer);beatTimer=null}setMusic(.0001,.5)}
+ function tone(freq=880,dur=.25,vol=.12,type='sine',startDelay=0){if(!ctx)return;const t=ctx.currentTime+startDelay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(sfxGain);o.start(t);o.stop(t+dur+.03)}
+ function snare(vol=.12){if(!ctx)return;const t=ctx.currentTime,buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.16),ctx.sampleRate),d=buffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buffer;f.type='highpass';f.frequency.value=1150;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);src.connect(f);f.connect(g);g.connect(sfxGain);src.start(t);src.stop(t+.17)}
+ function whoosh(){if(!ctx)return;const t=ctx.currentTime,buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.8),ctx.sampleRate),d=buffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buffer;f.type='bandpass';f.frequency.setValueAtTime(240,t);f.frequency.exponentialRampToValueAtTime(2100,t+.52);f.Q.value=.7;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+.8);src.connect(f);f.connect(g);g.connect(sfxGain);src.start(t);src.stop(t+.82)}
+ function crowdSwell(){if(!ctx)return;const t=ctx.currentTime,buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*1.5),ctx.sampleRate),d=buffer.getChannelData(0);for(let i=0;i<d.length;i++){const n=i/d.length;d[i]=(Math.random()*2-1)*(.35+.65*Math.sin(Math.PI*n))}const src=ctx.createBufferSource(),lp=ctx.createBiquadFilter(),hp=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buffer;lp.type='lowpass';lp.frequency.value=760;hp.type='highpass';hp.frequency.value=170;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.18,t+.35);g.gain.setValueAtTime(.18,t+.82);g.gain.exponentialRampToValueAtTime(.0001,t+1.48);src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(sfxGain);src.start(t);src.stop(t+1.5)}
+ function applause(){if(!ctx)return;for(let i=0;i<30;i++){const delay=i*.046+Math.random()*.035;snare(.018+Math.random()*.017);tone(850+Math.random()*900,.055,.008,'triangle',delay)}crowdSwell()}
+ function cue(at,fn){if(currentT>=at&&!fired[at]){fired[at]=true;fn()}}
+ function fireCues(t){currentT=t;
+  cue(.24,()=>{whoosh();setMusic(.2,.4)});
+  cue(2.95,()=>{sweep();flash();tone(610,.5,.12,'triangle');});
+  cue(3.18,()=>{setMusic(.29,.35);tone(95,.22,.24,'sine')});
+  cue(4.55,()=>{snare(.16);tone(520,.18,.09,'triangle')});
+  cue(6.15,()=>{snare(.2);tone(660,.22,.1,'triangle')});
+  cue(7.85,()=>{crowdSwell();tone(880,.6,.11,'sine')});
+  cue(9.35,()=>{sweep();whoosh()});
+  cue(11.2,()=>{snare(.13);tone(440,.14,.08,'triangle')});
+  cue(14.85,()=>{whoosh();tone(990,.28,.11,'sine')});
+  cue(15.18,()=>{snare(.17);setMusic(.31,.3)});
+  cue(20.38,()=>{setMusic(.09,.25);whoosh()});
+  cue(21.18,()=>{tone(392,.38,.045,'sine')});
+  cue(24.55,()=>{setSfx(.85,.15);applause();tone(784,.85,.13,'sine')});
+  cue(26.75,()=>{sweep();tone(1046,.6,.14,'sine');});
+  cue(27.12,()=>{setMusic(.16,.25);tone(392,.55,.13,'triangle');flash()});
+  cue(29.08,()=>{whoosh();snare(.13)});
+  cue(29.72,()=>{tone(622,.5,.07,'sine');setMusic(.07,.35)});
+ }
+
+ function renderOpening(t){const local=t;const p=ramp(local,.85,2.8);$('barcaReveal').style.opacity=String(ease(p)*.95);$('barcaReveal').style.transform=`scale(${1.08-.08*ease(p)})`;$('openSeal').style.opacity=String(ramp(local,2.15,3.05));$('openSeal').style.transform=`translateY(${14*(1-ramp(local,2.15,3.05))}px)`;const loss=$('lossImg');loss.style.transform=`scale(${1.06-.025*ramp(local,0,3.1)})`;loss.style.filter=`saturate(${.42+.25*p}) contrast(1.08) brightness(${.48+.1*p})`;}
+ function renderTreble(t){const cards=['ligaCard','copaCard','uclCard'].map($);let i=-1;if(t>=3.15&&t<4.72)i=0;else if(t>=4.72&&t<6.35)i=1;else if(t>=6.35&&t<8.05)i=2;cards.forEach((c,n)=>c.classList.toggle('active',n===i));syncVideo('ligaClip',t,3.15,4.72);syncVideo('copaClip',t,4.72,6.35);syncVideo('uclClip',t,6.35,8.05);let progress=0;if(t>=3.15&&t<9.45)progress=clamp((t-3.15)/6.3);$('trebleProgress').style.width=(progress*100)+'%';const final=t>=8.03&&t<9.45;$('trebleFinal').style.opacity=final?String(ease(ramp(t,8.03,8.65))):'0';$('trebleFinal').style.transform=`scale(${final?1.08-.08*ease(ramp(t,8.03,8.65)):1.08})`;}
+ function renderMsn(t){syncVideo('msnClip',t,9.45,15.15);const img=$('msn').querySelector('.msn-photo img');img.style.transform=`scale(${1.1-.07*ramp(t,9.45,15.12)}) translateX(${-.8*ramp(t,9.45,15.12)}%)`;}
+ function renderMoments(t){syncVideo('momentsClip',t,15.15,20.55);const img=$('moments').querySelector('.moments-photo img');img.style.transform=`scale(${1.12-.09*ramp(t,15.15,20.55)}) translateX(${.5*ramp(t,15.15,20.55)}%)`;}
+ function renderCeremony(t){syncVideo('ceremonyClip',t,20.55,27.1);const img=$('ceremony').querySelector('.ceremony-photo img');const p=ramp(t,20.55,27.1);img.style.transform=`scale(${1.08-.075*p})`;const photo=$('ceremony').querySelector('.ceremony-photo');photo.style.opacity=String(ramp(t,20.82,21.55));const date=$('ceremony').querySelector('.date');date.style.opacity=String(ramp(t,20.9,21.55));const title=$('ceremony').querySelector('h2');title.style.opacity=String(ramp(t,21.75,22.4));title.style.transform=`translateY(${12*(1-ramp(t,21.75,22.4))}px)`;const copy=$('ceremony').querySelector('p');copy.style.opacity=String(ramp(t,23.7,24.2));const stamp=$('ceremony').querySelector('.winner-stamp');stamp.style.opacity=String(ramp(t,24.35,24.9));stamp.style.transform=`translateY(${8*(1-ramp(t,24.35,24.9))}px)`;}
+ function renderHandoff(t){const local=t-27.1;const balls=[...document.querySelectorAll('.goldball')];balls.forEach((b,i)=>b.classList.toggle('show',local>=.12+i*.18));const years=[...document.querySelectorAll('#yearRail span')];const year=local<1.05?'2015':local<1.65?'2016':local<2.25?'2017':'2018';years.forEach(el=>el.classList.toggle('active',el.dataset.year===year));$('yearRail').style.setProperty('--rail-progress',String(ramp(local,.1,3.35)));$('yearRail').style.setProperty('--unused','0');$('yearRail').querySelector('span').style.color=year==='2015'?'var(--gold2)':'rgba(241,235,224,.36)';$('yearRail').style.transform=`translateX(${local>1.05?(-Math.min(3,(local-1.05)*1.5)*.6):0}%)`;$('yearRail').style.setProperty('opacity','1');$('nextTease').style.opacity=String(ramp(local,2.8,3.6));}
+ function render(t){t=clamp(t,0,DURATION);currentT=t;syncVideo('ligaClip',t,3.15,4.72);syncVideo('copaClip',t,4.72,6.35);syncVideo('uclClip',t,6.35,8.05);syncVideo('msnClip',t,9.45,15.15);syncVideo('momentsClip',t,15.15,20.55);syncVideo('ceremonyClip',t,20.55,27.1);const phase=phaseAt(t);showPanel(phase.id);if(phase.id===0)renderOpening(t);if(phase.id===1)renderTreble(t);if(phase.id===2)renderMsn(t);if(phase.id===3)renderMoments(t);if(phase.id===4)renderCeremony(t);if(phase.id===5)renderHandoff(t);setCaption(t);}
+ function clock(){if(voice.dataset.usable==='1'&&!voice.paused&&!voice.ended&&Number.isFinite(voice.duration)&&voice.duration>0)return clamp(voice.currentTime/voice.duration*DURATION,0,DURATION);return clamp((performance.now()-wallStart)/1000,0,DURATION)}
+ function tick(){if(!started||finished)return;const t=clock();render(t);fireCues(t);if(t>=DURATION||(voice.dataset.usable==='1'&&voice.ended)){finish();return}raf=requestAnimationFrame(tick)}
+ async function trySource(src){voice.pause();voice.src=src;voice.load();voice.dataset.usable='0';let playOK=false;try{playOK=await Promise.race([voice.play().then(()=>true).catch(()=>false),new Promise(resolve=>setTimeout(()=>resolve(false),1600))])}catch(e){}if(!playOK){voice.pause();return false}if(!Number.isFinite(voice.duration)||voice.duration<=0){await Promise.race([new Promise(resolve=>{const done=()=>resolve(true);voice.addEventListener('loadedmetadata',done,{once:true});voice.addEventListener('error',()=>resolve(false),{once:true})}),new Promise(resolve=>setTimeout(()=>resolve(false),700))])}if(Number.isFinite(voice.duration)&&voice.duration>0){voice.dataset.usable='1';return true}voice.pause();return false}
+ async function tryVoice(){if(await trySource('./scene10.wav'))return true;if(!remoteTried){remoteTried=true;if(await trySource(RAW_VOICE))return true}return false}
+ async function start(){if(started&&!finished)return;const thisAttempt=++attempt;started=true;finished=false;fired={};lastPanel=-1;wallStart=performance.now();overlay.classList.add('hide');$('loading').classList.add('show');audioInit();if(ctx&&ctx.state==='suspended')try{await ctx.resume()}catch(e){}startScore();const ok=await tryVoice();if(thisAttempt!==attempt)return;if(!ok){voice.pause();voice.dataset.usable='0';wallStart=performance.now();$('loading').textContent='31-SECOND PREVIEW · ADD scene10.wav FOR VOICE-LOCKED SYNC';$('loading').classList.add('show')}else $('loading').classList.remove('show');render(0);raf=requestAnimationFrame(tick)}
+ function sendEnded(){try{window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'10'},'*')}catch(e){}}
+ function finish(){if(finished)return;finished=true;cancelAnimationFrame(raf);render(DURATION);try{voice.pause()}catch(e){}stopScore();setSfx(.0001,.35);sendEnded()}
+ function reset(){attempt++;cancelAnimationFrame(raf);try{voice.pause();voice.currentTime=0}catch(e){}stopScore();voice.dataset.usable='0';started=false;finished=false;remoteTried=false;fired={};lastPanel=-1;captionsOn=false;$('caption').classList.remove('show');$('loading').classList.remove('show');overlay.classList.remove('hide');voice.src='./scene10.wav';render(0)}
+ function toggleMute(){muted=!muted;voice.muted=muted;setMaster(muted ? .0001 : .72,.1);try{window.parent.postMessage({type:'CR7_MUTE',muted},'*')}catch(e){}}
+ function sizeDust(){const canvas=$('dust'),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);dustParticles=Array.from({length:95},(_,i)=>({x:(i*117.17)%innerWidth,y:(i*71.31)%innerHeight,r:.45+(i%4)*.24,a:.1+(i%5)*.035,v:.08+(i%7)*.025,p:i*1.7}));return c}
+ let dustCtx=sizeDust();window.addEventListener('resize',()=>{dustCtx=sizeDust()});
+ function drawDust(){if(!dustCtx)return;dustCtx.clearRect(0,0,innerWidth,innerHeight);for(const p of dustParticles){p.x+=p.v*.38;p.y-=p.v*.58;if(p.y<-5){p.y=innerHeight+5;p.x=(p.x+137)%innerWidth}if(p.x>innerWidth+5)p.x=-5;const pulse=.65+.35*Math.sin(performance.now()*.0007+p.p);dustCtx.beginPath();dustCtx.fillStyle=`rgba(255,222,164,${p.a*pulse})`;dustCtx.arc(p.x,p.y,p.r,0,Math.PI*2);dustCtx.fill()}}
+ function ambientLoop(){drawDust();requestAnimationFrame(ambientLoop)}ambientLoop();
+ window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();if(!started||finished)start()}else if(e.key.toLowerCase()==='r'){e.preventDefault();reset()}else if(e.key.toLowerCase()==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{})}else if(e.key.toLowerCase()==='m'){toggleMute()}else if(e.key.toLowerCase()==='c'){captionsOn=!captionsOn;$('caption').classList.toggle('show',captionsOn);if(captionsOn)setCaption(currentT)}});
+ overlay.addEventListener('click',()=>{if(finished)reset();start()});
+ window.addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_MUTE'){muted=!!d.muted;voice.muted=muted;setMaster(muted ? .0001 : .72,.1)}});
+ voice.addEventListener('ended',()=>{if(started&&!finished)finish()});
+ if(params.get('autoplay')==='1')setTimeout(()=>{if(!started)start()},350);
+ window.__scene10={start,reset,render,duration:DURATION};render(0);
+})();
+</script>
+</body>
+</html>
