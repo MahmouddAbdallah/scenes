@@ -1,1540 +1,490 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-    <meta name="theme-color" content="#120b06">
-    <title>Lionel Messi — Scene 06 | The Second Ballon d'Or</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --gold: #e5b66a;
-            --gold2: #f3d9a4;
-            --cream: #f1ebe0;
-            --muted: #b9ab92;
-            --dark: #120b06;
-            --brown: #2c1b0d;
-            --serif: 'Cormorant Garamond', 'Didot', Georgia, serif;
-            --ar: 'El Messiri', 'Alexandria', Tahoma, sans-serif;
-            --sans: 'DM Sans', Arial, sans-serif
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        html,
-        body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            overflow: hidden;
-            background: #000
-        }
-
-        body {
-            color: var(--cream);
-            font-family: var(--ar);
-            user-select: none;
-            -webkit-user-select: none
-        }
-
-        #stage {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            isolation: isolate;
-            background: radial-gradient(ellipse 70% 85% at 50% 52%, #2c1b0d 0%, #170e08 54%, #050302 100%);
-            color: var(--cream)
-        }
-
-        #stage:before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            background: radial-gradient(ellipse 42% 55% at 86% 10%, rgba(255, 171, 85, .16), transparent 72%), radial-gradient(ellipse 45% 60% at 4% 100%, rgba(67, 116, 142, .12), transparent 72%)
-        }
-
-        #stage:after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 88;
-            pointer-events: none;
-            opacity: .13;
-            mix-blend-mode: overlay;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")
-        }
-
-        #leak,
-        #dust {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none
-        }
-
-        #leak {
-            z-index: 2;
-            mix-blend-mode: screen;
-            opacity: .7;
-            background: radial-gradient(ellipse 38% 42% at 92% 12%, rgba(255, 180, 100, .2), transparent 72%), radial-gradient(ellipse 34% 55% at 0% 100%, rgba(73, 132, 151, .12), transparent 75%);
-            animation: leakDrift 16s ease-in-out infinite alternate
-        }
-
-        @keyframes leakDrift {
-            to {
-                transform: translate(-2%, 2%) scale(1.06)
-            }
-        }
-
-        #dust {
-            z-index: 78;
-            opacity: .78;
-            mix-blend-mode: screen
-        }
-
-        .vignette {
-            position: absolute;
-            inset: 0;
-            z-index: 80;
-            pointer-events: none;
-            background: radial-gradient(ellipse 78% 78% at 50% 48%, transparent 44%, rgba(0, 0, 0, .78) 100%)
-        }
-
-        .frame {
-            position: absolute;
-            inset: 2.4%;
-            z-index: 84;
-            pointer-events: none;
-            border: 1px solid rgba(236, 200, 140, .16)
-        }
-
-        .frame:before,
-        .frame:after {
-            content: "";
-            position: absolute;
-            width: 54px;
-            height: 54px;
-            border: 0 solid rgba(236, 200, 140, .76)
-        }
-
-        .frame:before {
-            left: -1px;
-            top: -1px;
-            border-left-width: 2px;
-            border-top-width: 2px
-        }
-
-        .frame:after {
-            right: -1px;
-            bottom: -1px;
-            border-right-width: 2px;
-            border-bottom-width: 2px
-        }
-
-        #topline {
-            position: absolute;
-            z-index: 40;
-            left: 5.6%;
-            right: 5.6%;
-            top: 5.4%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            direction: ltr;
-            opacity: .75
-        }
-
-        #topline .brand {
-            font: 500 clamp(9px, .9vw, 14px) var(--serif);
-            letter-spacing: .3em;
-            color: var(--gold2)
-        }
-
-        #topline .chapter {
-            font: 500 clamp(8px, .72vw, 12px) var(--sans);
-            letter-spacing: .22em;
-            color: rgba(241, 235, 224, .58)
-        }
-
-        .kicker {
-            font: 500 clamp(10px, 1vw, 18px)/1 var(--serif);
-            letter-spacing: .34em;
-            color: var(--gold);
-            direction: ltr;
-            text-transform: uppercase;
-            text-shadow: 0 2px 15px #000
-        }
-
-        .arabic {
-            font-family: var(--ar);
-            font-weight: 400;
-            letter-spacing: 0;
-            line-height: 1.5;
-            color: var(--cream);
-            text-shadow: 0 2px 14px rgba(0, 0, 0, .5)
-        }
-
-        .scene {
-            position: absolute;
-            inset: 0;
-            z-index: 10;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transform: scale(1.018);
-            filter: blur(5px);
-            transition: opacity .72s ease, visibility .72s ease, transform 1s cubic-bezier(.18, .72, .16, 1), filter .72s ease
-        }
-
-        .scene.active {
-            opacity: 1;
-            visibility: visible;
-            transform: none;
-            filter: none
-        }
-
-        /* 01 — a fast album-page turn from the first award into the next year */
-        #page {
-            display: grid;
-            place-items: center;
-            text-align: center
-        }
-
-        .page-glow {
-            position: absolute;
-            left: 50%;
-            top: 47%;
-            width: min(78vh, 72vw);
-            aspect-ratio: 1;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 214, 150, .18), transparent 68%)
-        }
-
-        .award-snapshot {
-            position: absolute;
-            left: 50%;
-            top: 45%;
-            width: min(34vw, 390px);
-            height: min(49vh, 490px);
-            transform: translate(-50%, -50%) rotate(-3deg) scale(1.02);
-            padding: 12px 12px 42px;
-            background: #e9dfca;
-            box-shadow: 0 25px 90px #000b;
-            opacity: 0;
-            transition: opacity .5s, transform .8s cubic-bezier(.18, .72, .16, 1);
-            z-index: 3
-        }
-
-        .award-snapshot.show {
-            opacity: 1;
-            transform: translate(-50%, -50%) rotate(-3deg) scale(1)
-        }
-
-        .award-snapshot img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            filter: sepia(.12) saturate(.82)
-        }
-
-        .snapshot-caption {
-            position: absolute;
-            bottom: 12px;
-            left: 0;
-            right: 0;
-            text-align: center;
-            color: #4a3927;
-            font: 600 10px var(--sans);
-            letter-spacing: .18em;
-            direction: ltr
-        }
-
-        .page-flip {
-            position: absolute;
-            inset: 0;
-            z-index: 8;
-            pointer-events: none;
-            opacity: 0;
-            background: linear-gradient(105deg, transparent 35%, rgba(243, 217, 164, .12) 47%, rgba(255, 246, 220, .78) 50%, rgba(243, 217, 164, .15) 54%, transparent 66%);
-            transform: translateX(-115%) skewX(-8deg)
-        }
-
-        .page-flip.go {
-            animation: pageTurn .8s cubic-bezier(.65, 0, .3, 1) both
-        }
-
-        @keyframes pageTurn {
-            0% {
-                opacity: 0;
-                transform: translateX(-115%) skewX(-8deg)
-            }
-
-            15% {
-                opacity: 1
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateX(115%) skewX(-8deg)
-            }
-        }
-
-        .page-year {
-            position: absolute;
-            left: 50%;
-            top: 45%;
-            transform: translate(-50%, -50%);
-            font: 300 clamp(130px, 25vw, 370px)/.8 var(--serif);
-            letter-spacing: -.03em;
-            color: var(--gold2);
-            direction: ltr;
-            text-shadow: 0 0 60px rgba(229, 182, 106, .36);
-            opacity: 0;
-            filter: blur(12px);
-            transition: opacity .65s, filter .65s
-        }
-
-        .page-year.show {
-            opacity: 1;
-            filter: none
-        }
-
-        .page-label {
-            position: absolute;
-            top: 13%;
-            left: 0;
-            right: 0;
-            text-align: center;
-            direction: ltr
-        }
-
-        .page-sub {
-            position: absolute;
-            top: 72%;
-            left: 0;
-            right: 0;
-            text-align: center;
-            font: 500 clamp(11px, 1vw, 16px) var(--sans);
-            letter-spacing: .28em;
-            color: var(--gold);
-            opacity: 0;
-            transition: opacity .5s
-        }
-
-        .page-sub.show {
-            opacity: .9
-        }
-
-        .page-question {
-            position: absolute;
-            top: 72%;
-            left: 8%;
-            right: 8%;
-            text-align: center;
-            font-size: clamp(16px, 1.65vw, 25px);
-            opacity: 0;
-            transform: translateY(10px);
-            transition: opacity .55s, transform .55s
-        }
-
-        .page-question.show {
-            opacity: 1;
-            transform: none
-        }
-
-        /* 02 — 2010 Barça form: three real archive stills, staggered like a restrained contact sheet */
-        #season {
-            padding: 0 7.5%;
-            display: flex;
-            align-items: center;
-            gap: 5%;
-            direction: ltr
-        }
-
-        .season-copy {
-            width: 31%;
-            z-index: 5;
-            direction: rtl;
-            text-align: right
-        }
-
-        .season-copy .eyebrow {
-            direction: ltr;
-            text-align: left
-        }
-
-        .season-copy h2 {
-            font: 300 clamp(42px, 5.8vw, 88px)/.9 var(--serif);
-            direction: ltr;
-            text-align: left;
-            color: var(--gold2);
-            margin: 18px 0 14px
-        }
-
-        .season-copy p {
-            font-size: clamp(16px, 1.55vw, 24px);
-            margin: 0;
-            color: var(--cream)
-        }
-
-        .season-en {
-            margin-top: 18px;
-            font: 500 clamp(9px, .8vw, 13px) var(--sans);
-            letter-spacing: .2em;
-            color: var(--muted);
-            direction: ltr;
-            text-align: left
-        }
-
-        .action-stack {
-            width: 64%;
-            height: min(68vh, 700px);
-            position: relative
-        }
-
-        .action-photo {
-            position: absolute;
-            overflow: hidden;
-            border: 1px solid rgba(236, 200, 140, .48);
-            background: linear-gradient(145deg, #5a3a20, #1a1009);
-            box-shadow: 0 24px 75px rgba(0, 0, 0, .62), 0 0 0 7px rgba(229, 182, 106, .035);
-            isolation: isolate;
-            opacity: 0;
-            transform: translateY(18px) scale(1.02);
-            transition: opacity .65s ease, transform 1s cubic-bezier(.18, .72, .16, 1)
-        }
-
-        .action-photo.show {
-            opacity: 1;
-            transform: none
-        }
-
-        .action-photo img,
-        .winner-photo img,
-        .wembley-photo img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-            filter: saturate(.9) sepia(.09) contrast(1.07);
-            transition: transform 5s cubic-bezier(.2, .7, .1, 1)
-        }
-
-        .action-photo img {
-            transform: scale(1.08)
-        }
-
-        .action-photo.show img {
-            transform: scale(1.015)
-        }
-
-        .action-photo:after,
-        .winner-photo:after,
-        .wembley-photo:after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            pointer-events: none;
-            background: linear-gradient(180deg, rgba(255, 185, 110, .04), transparent 38%, rgba(12, 7, 4, .46)), linear-gradient(90deg, rgba(6, 4, 3, .15), transparent 45%);
-            mix-blend-mode: soft-light
-        }
-
-        .action-main {
-            left: 0;
-            top: 2%;
-            width: 75%;
-            height: 91%;
-            z-index: 3
-        }
-
-        .action-inset {
-            right: 0;
-            top: 13%;
-            width: 39%;
-            height: 43%;
-            z-index: 5;
-            border-color: rgba(236, 200, 140, .32)
-        }
-
-        .action-third {
-            right: 4%;
-            bottom: 1%;
-            width: 35%;
-            height: 35%;
-            z-index: 7;
-            border-color: rgba(236, 200, 140, .32)
-        }
-
-        .photo-fallback {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            display: grid;
-            place-content: center;
-            text-align: center;
-            gap: 8px;
-            padding: 22px;
-            background: radial-gradient(circle at 50% 38%, #5b3b21, #1a1009 66%, #090604);
-            color: var(--gold2)
-        }
-
-        .photo-fallback b {
-            font: 500 clamp(20px, 2.4vw, 38px) var(--serif);
-            letter-spacing: .18em;
-            direction: ltr
-        }
-
-        .photo-fallback small {
-            font: 500 9px var(--sans);
-            letter-spacing: .23em;
-            color: var(--muted);
-            direction: ltr
-        }
-
-        .has-image .photo-fallback {
-            display: none
-        }
-
-        .photo-label {
-            position: absolute;
-            z-index: 4;
-            left: 14px;
-            bottom: 12px;
-            direction: ltr;
-            text-align: left;
-            font: 500 9px var(--serif);
-            letter-spacing: .2em;
-            color: rgba(255, 238, 207, .88);
-            text-shadow: 0 2px 12px #000
-        }
-
-        .photo-label:before {
-            content: "";
-            display: inline-block;
-            width: 20px;
-            height: 1px;
-            background: var(--gold);
-            vertical-align: middle;
-            margin-right: 8px
-        }
-
-        .skill-word {
-            position: absolute;
-            z-index: 8;
-            left: 7%;
-            bottom: 5.5%;
-            padding: 9px 18px;
-            border-left: 2px solid var(--gold);
-            background: linear-gradient(90deg, rgba(13, 8, 4, .84), rgba(13, 8, 4, .08));
-            font: 500 clamp(17px, 2vw, 31px) var(--ar);
-            color: var(--cream);
-            text-shadow: 0 2px 12px #000;
-            direction: rtl;
-            opacity: 0;
-            transform: translateY(9px);
-            transition: opacity .5s, transform .5s
-        }
-
-        .skill-word.show {
-            opacity: 1;
-            transform: none
-        }
-
-        /* 03 — explain the merger with one clean line, no logo clutter */
-        #merger {
-            display: grid;
-            place-items: center;
-            text-align: center
-        }
-
-        .merge-copy {
-            position: absolute;
-            top: 18%;
-            left: 0;
-            right: 0
-        }
-
-        .merge-copy .arabic {
-            font-size: clamp(19px, 2.1vw, 32px);
-            margin-top: 18px
-        }
-
-        .merge-line {
-            position: absolute;
-            left: 50%;
-            top: 51%;
-            transform: translate(-50%, -50%);
-            width: min(82vw, 1100px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(12px, 3vw, 48px);
-            direction: ltr;
-            opacity: 0;
-            filter: blur(8px);
-            transition: opacity .7s, filter .7s
-        }
-
-        .merge-line.show {
-            opacity: 1;
-            filter: none
-        }
-
-        .merge-brand {
-            font: 500 clamp(20px, 3.2vw, 48px) var(--serif);
-            letter-spacing: .12em;
-            color: var(--cream);
-            white-space: nowrap
-        }
-
-        .merge-plus {
-            font: 300 clamp(28px, 3vw, 44px) var(--serif);
-            color: var(--gold)
-        }
-
-        .merge-result {
-            position: absolute;
-            left: 50%;
-            top: 68%;
-            transform: translate(-50%, -50%);
-            font: 500 clamp(22px, 4vw, 62px) var(--serif);
-            letter-spacing: .15em;
-            color: var(--gold2);
-            direction: ltr;
-            white-space: nowrap;
-            opacity: 0;
-            filter: blur(8px);
-            transition: opacity .7s, filter .7s;
-            text-shadow: 0 0 40px rgba(229, 182, 106, .25)
-        }
-
-        .merge-result.show {
-            opacity: 1;
-            filter: none
-        }
-
-        .merge-rule {
-            position: absolute;
-            left: 50%;
-            top: 62%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            transition: width .8s
-        }
-
-        .merge-rule.show {
-            width: min(55vw, 650px)
-        }
-
-        .merge-note {
-            position: absolute;
-            bottom: 10%;
-            left: 0;
-            right: 0;
-            font: 500 10px var(--sans);
-            letter-spacing: .18em;
-            color: var(--muted);
-            direction: ltr;
-            opacity: .72
-        }
-
-        /* 04 — ceremony reveal: one large archival image and a restrained winner slate */
-        #winner {
-            padding: 0 8%;
-            display: flex;
-            align-items: center;
-            gap: 6%;
-            direction: ltr
-        }
-
-        .winner-copy {
-            width: 42%;
-            direction: rtl;
-            text-align: right;
-            z-index: 6
-        }
-
-        .winner-copy .eyebrow {
-            direction: ltr;
-            text-align: left
-        }
-
-        .winner-copy h2 {
-            font: 300 clamp(38px, 5.6vw, 84px)/.86 var(--serif);
-            letter-spacing: .01em;
-            direction: ltr;
-            text-align: left;
-            color: var(--gold2);
-            margin: 18px 0
-        }
-
-        .winner-copy p {
-            font-size: clamp(15px, 1.5vw, 23px);
-            margin: 0 0 20px
-        }
-
-        .winner-meta {
-            display: grid;
-            gap: 10px;
-            border-top: 1px solid rgba(236, 200, 140, .4);
-            padding-top: 14px;
-            direction: ltr;
-            text-align: left
-        }
-
-        .winner-meta b {
-            font: 500 clamp(12px, 1.15vw, 17px) var(--sans);
-            letter-spacing: .14em;
-            color: var(--cream)
-        }
-
-        .winner-meta span {
-            font: 500 9px var(--sans);
-            letter-spacing: .19em;
-            color: var(--muted)
-        }
-
-        .winner-photo {
-            width: 48%;
-            height: min(70vh, 720px);
-            position: relative;
-            z-index: 4;
-            overflow: hidden;
-            border: 1px solid rgba(236, 200, 140, .52);
-            box-shadow: 0 30px 92px rgba(0, 0, 0, .68), 0 0 0 7px rgba(229, 182, 106, .035);
-            background: linear-gradient(145deg, #5a3a20, #1a1009);
-            opacity: 0;
-            transform: translateY(20px) scale(1.02);
-            transition: opacity .8s, transform 1.2s cubic-bezier(.18, .72, .16, 1)
-        }
-
-        .winner-photo.show {
-            opacity: 1;
-            transform: none
-        }
-
-        .winner-photo img {
-            transform: scale(1.12);
-            object-position: center 30%
-        }
-
-        .winner-photo.show img {
-            transform: scale(1.025)
-        }
-
-        .winner-shimmer {
-            position: absolute;
-            z-index: 12;
-            inset: -20% -60%;
-            width: 35%;
-            transform: skewX(-18deg) translateX(-220%);
-            background: linear-gradient(90deg, transparent, rgba(255, 238, 200, .22), transparent);
-            pointer-events: none
-        }
-
-        .winner-photo.show .winner-shimmer {
-            animation: shimmer 2.4s 1s ease-in-out both
-        }
-
-        @keyframes shimmer {
-            to {
-                transform: skewX(-18deg) translateX(650%)
-            }
-        }
-
-        /* 05 — the two-ball trophy image, the number two, then Wembley takes over */
-        #legacy {
-            display: grid;
-            place-items: center;
-            text-align: center
-        }
-
-        .legacy-heading {
-            position: absolute;
-            top: 10%;
-            left: 0;
-            right: 0;
-            direction: ltr
-        }
-
-        .pair-stage {
-            position: absolute;
-            top: 22%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(66vw, 850px);
-            height: 43vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(24px, 8vw, 120px);
-            perspective: 1000px
-        }
-
-        .mini-award {
-            width: clamp(90px, 15vw, 210px);
-            height: clamp(150px, 29vh, 320px);
-            position: relative;
-            display: grid;
-            place-items: center;
-            opacity: 0;
-            transform: translateY(25px) rotateY(-10deg) scale(.92);
-            transition: opacity .75s, transform 1s cubic-bezier(.18, .72, .16, 1)
-        }
-
-        .mini-award.show {
-            opacity: 1;
-            transform: none
-        }
-
-        .mini-award img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            filter: drop-shadow(0 18px 24px #000b) sepia(.08) saturate(.9);
-            opacity: 0;
-            transition: opacity .5s
-        }
-
-        .mini-award.has-image img {
-            opacity: 1
-        }
-
-        .mini-award.has-image .trophy-silhouette {
-            opacity: 0
-        }
-
-        .mini-award .trophy-silhouette {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            filter: drop-shadow(0 18px 24px #000b);
-            transition: opacity .5s
-        }
-
-        .mini-award .trophy-silhouette .cup {
-            fill: url(#cupGold);
-            stroke: #f5dca9;
-            stroke-width: 1.5
-        }
-
-        .mini-award .trophy-silhouette .shine {
-            fill: none;
-            stroke: #fff1cf;
-            stroke-width: 2;
-            opacity: .5
-        }
-
-        .pair-caption {
-            position: absolute;
-            top: 67%;
-            left: 0;
-            right: 0;
-            font: 500 10px var(--sans);
-            letter-spacing: .22em;
-            color: var(--muted);
-            direction: ltr;
-            opacity: 0;
-            transition: opacity .5s
-        }
-
-        .pair-caption.show {
-            opacity: .85
-        }
-
-        .legacy-number {
-            position: absolute;
-            top: 68%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font: 300 clamp(115px, 22vw, 310px)/.8 var(--serif);
-            color: var(--gold2);
-            text-shadow: 0 0 65px rgba(229, 182, 106, .38);
-            opacity: 0;
-            filter: blur(14px);
-            transition: opacity .7s, filter .7s
-        }
-
-        .legacy-number.show {
-            opacity: 1;
-            filter: none
-        }
-
-        .legacy-label {
-            position: absolute;
-            top: 86%;
-            left: 0;
-            right: 0;
-            font: 500 clamp(9px, .9vw, 13px) var(--sans);
-            letter-spacing: .3em;
-            color: var(--cream);
-            direction: ltr;
-            opacity: 0;
-            transition: opacity .5s
-        }
-
-        .legacy-label.show {
-            opacity: .8
-        }
-
-        .wembley-photo {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            opacity: 0;
-            transform: scale(1.05);
-            transition: opacity 1s, transform 1.8s cubic-bezier(.18, .72, .16, 1);
-            overflow: hidden
-        }
-
-        .wembley-photo.show {
-            opacity: .78;
-            transform: scale(1)
-        }
-
-        .wembley-photo img {
-            filter: saturate(.65) sepia(.22) brightness(.42) contrast(1.12);
-            object-position: center 55%
-        }
-
-        .wembley-wash {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            background: linear-gradient(90deg, rgba(9, 5, 2, .78), rgba(9, 5, 2, .25), rgba(9, 5, 2, .8)), linear-gradient(0deg, rgba(9, 5, 2, .9), transparent 55%)
-        }
-
-        .wembley-title {
-            position: absolute;
-            z-index: 4;
-            left: 0;
-            right: 0;
-            bottom: 12%;
-            direction: ltr;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(15px);
-            transition: opacity .8s, transform .8s
-        }
-
-        .wembley-title.show {
-            opacity: 1;
-            transform: none
-        }
-
-        .wembley-title strong {
-            display: block;
-            font: 300 clamp(38px, 6vw, 90px) var(--serif);
-            letter-spacing: .16em;
-            color: var(--gold2)
-        }
-
-        .wembley-title span {
-            display: block;
-            margin-top: 10px;
-            font: 500 10px var(--sans);
-            letter-spacing: .3em;
-            color: var(--cream)
-        }
-
-        #shutter {
-            position: absolute;
-            inset: 0;
-            z-index: 100;
-            background: #fff1d7;
-            opacity: 0;
-            pointer-events: none
-        }
-
-        #shutter.go {
-            animation: shutterOut .8s ease-out both
-        }
-
-        @keyframes shutterOut {
-            0% {
-                opacity: .24
-            }
-
-            100% {
-                opacity: 0
-            }
-        }
-
-        #startOverlay {
-            position: absolute;
-            inset: 0;
-            z-index: 120;
-            display: grid;
-            place-items: center;
-            background: radial-gradient(ellipse 46% 55% at 50% 50%, rgba(44, 27, 13, .78), rgba(5, 3, 2, .96));
-            transition: opacity .6s, visibility .6s
-        }
-
-        #startOverlay.hide {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none
-        }
-
-        .start-card {
-            text-align: center
-        }
-
-        .start-title {
-            font: 500 clamp(18px, 2vw, 30px) var(--serif);
-            letter-spacing: .46em;
-            color: var(--gold2);
-            direction: ltr
-        }
-
-        .start-hint {
-            font: 500 10px var(--sans);
-            letter-spacing: .24em;
-            color: rgba(241, 235, 224, .65);
-            margin-top: 15px;
-            direction: ltr;
-            animation: hint 1.8s ease-in-out infinite alternate
-        }
-
-        @keyframes hint {
-            to {
-                opacity: .35;
-                transform: translateY(3px)
-            }
-        }
-
-        @media(max-width:800px) {
-            #season {
-                padding: 0 6%;
-                flex-direction: column;
-                justify-content: center;
-                gap: 12px
-            }
-
-            .season-copy {
-                width: 100%
-            }
-
-            .season-copy h2 {
-                font-size: clamp(38px, 8vw, 58px);
-                margin: 8px 0
-            }
-
-            .season-copy p {
-                font-size: 14px
-            }
-
-            .season-en {
-                margin-top: 6px
-            }
-
-            .action-stack {
-                width: 100%;
-                height: 53vh
-            }
-
-            .action-main {
-                width: 80%;
-                height: 88%
-            }
-
-            .action-inset {
-                width: 40%;
-                height: 41%
-            }
-
-            .action-third {
-                width: 36%;
-                height: 33%
-            }
-
-            #winner {
-                padding: 0 6%;
-                gap: 4%
-            }
-
-            .winner-copy {
-                width: 49%
-            }
-
-            .winner-copy h2 {
-                font-size: clamp(34px, 6vw, 52px)
-            }
-
-            .winner-copy p {
-                font-size: 13px
-            }
-
-            .winner-photo {
-                width: 45%;
-                height: 55vh
-            }
-
-            .pair-stage {
-                width: 84vw;
-                height: 36vh;
-                top: 25%
-            }
-
-            .mini-award {
-                width: clamp(85px, 22vw, 150px);
-                height: clamp(140px, 26vh, 240px)
-            }
-
-            .legacy-number {
-                top: 70%
-            }
-
-            .legacy-label {
-                top: 86%
-            }
-
-            .merge-line {
-                width: 92vw;
-                gap: 12px
-            }
-
-            .merge-brand {
-                font-size: clamp(16px, 3.5vw, 28px)
-            }
-
-            .merge-result {
-                font-size: clamp(20px, 4.8vw, 36px)
-            }
-        }
-
-        @media(max-width:560px) {
-            #topline {
-                top: 3.7%;
-                left: 7%;
-                right: 7%
-            }
-
-            #topline .chapter {
-                font-size: 7px
-            }
-
-            .page-label {
-                top: 18%;
-                font-size: 8px
-            }
-
-            .award-snapshot {
-                width: 45vw;
-                height: 42vh
-            }
-
-            .page-year {
-                font-size: 28vw
-            }
-
-            .page-sub {
-                top: 70%;
-                font-size: 9px
-            }
-
-            #season {
-                justify-content: center
-            }
-
-            .season-copy .eyebrow {
-                font-size: 8px
-            }
-
-            .season-copy h2 {
-                font-size: 38px
-            }
-
-            .season-copy p {
-                font-size: 12px
-            }
-
-            .action-stack {
-                height: 49vh
-            }
-
-            .action-main {
-                width: 85%;
-                height: 86%
-            }
-
-            .action-inset {
-                width: 43%;
-                height: 39%;
-                top: 11%
-            }
-
-            .action-third {
-                width: 38%;
-                height: 31%
-            }
-
-            .skill-word {
-                left: 2%;
-                bottom: 0;
-                font-size: 14px;
-                padding: 7px 10px
-            }
-
-            .merge-copy {
-                top: 21%
-            }
-
-            .merge-copy .arabic {
-                font-size: 17px
-            }
-
-            .merge-line {
-                top: 49%;
-                gap: 8px
-            }
-
-            .merge-brand {
-                font-size: 15px;
-                letter-spacing: .06em
-            }
-
-            .merge-plus {
-                font-size: 22px
-            }
-
-            .merge-result {
-                top: 66%;
-                font-size: 20px;
-                letter-spacing: .08em
-            }
-
-            .merge-note {
-                font-size: 7px;
-                bottom: 12%
-            }
-
-            #winner {
-                padding: 0 5%;
-                gap: 4%
-            }
-
-            .winner-copy {
-                width: 52%
-            }
-
-            .winner-copy .eyebrow {
-                font-size: 7px
-            }
-
-            .winner-copy h2 {
-                font-size: 31px;
-                margin: 12px 0
-            }
-
-            .winner-copy p {
-                font-size: 11px;
-                margin-bottom: 12px
-            }
-
-            .winner-meta {
-                gap: 7px;
-                padding-top: 9px
-            }
-
-            .winner-meta b {
-                font-size: 9px
-            }
-
-            .winner-meta span {
-                font-size: 7px
-            }
-
-            .winner-photo {
-                width: 43%;
-                height: 44vh
-            }
-
-            .legacy-heading {
-                top: 13%;
-                font-size: 8px
-            }
-
-            .pair-stage {
-                top: 28%;
-                height: 30vh;
-                gap: 7vw
-            }
-
-            .mini-award {
-                width: 25vw;
-                height: 24vh
-            }
-
-            .pair-caption {
-                top: 64%;
-                font-size: 7px
-            }
-
-            .legacy-number {
-                top: 70%;
-                font-size: 31vw
-            }
-
-            .legacy-label {
-                top: 85%;
-                font-size: 7px
-            }
-
-            .wembley-title {
-                bottom: 14%
-            }
-
-            .wembley-title strong {
-                font-size: 38px
-            }
-
-            .wembley-title span {
-                font-size: 7px
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-
-            *,
-            *:before,
-            *:after {
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120b06">
+<title>Lionel Messi — Scene 06 | The Second Ballon d'Or 2010</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;--ar:Tahoma,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:var(--ar);color:var(--cream);user-select:none}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 68% 79% at 50% 58%,#2c1b0d 0,#120b06 55%,#000 100%)}
+#leak,#dust,#grain,.vignette{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#leak{z-index:60;opacity:.55;background:
+ radial-gradient(ellipse 47% 56% at 88% 8%,rgba(255,168,84,.26),transparent 70%),
+ radial-gradient(ellipse 42% 65% at 4% 100%,rgba(70,150,170,.20),transparent 70%),
+ radial-gradient(ellipse 47% 56% at 70% 100%,rgba(255,150,60,.12),transparent 70%)}
+#dust{z-index:65;mix-blend-mode:screen;opacity:.8}
+#grain{z-index:82;opacity:.07}
+.vignette{z-index:70;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 45%,rgba(0,0,0,.85) 100%);opacity:.7}
+.frame{position:absolute;inset:2.4%;z-index:75;pointer-events:none;border:1px solid rgba(236,200,140,.16)}
+.frame:before,.frame:after{content:"";position:absolute;width:56px;height:56px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.frame:after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+#flash{position:absolute;inset:0;z-index:90;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:radial-gradient(circle at 50% 45%,#fff6e2 0,rgba(255,214,150,.9) 26%,rgba(255,170,90,.35) 60%,transparent 90%)}
+/* fixed 1600×900 design canvas, scaled to any screen */
+#world{position:absolute;left:50%;top:50%;width:1600px;height:900px;z-index:10;transform-origin:50% 50%}
+.sc{position:absolute;inset:0;visibility:hidden;opacity:0;will-change:transform,opacity}
+.a{position:absolute;white-space:nowrap;opacity:0}
+.c{left:0;right:0;text-align:center}
+.k{font:500 18px/1.4 var(--serif);letter-spacing:.42em;color:var(--gold);direction:ltr;text-transform:uppercase}
+.ar{font-family:var(--ar);direction:rtl;color:var(--cream);line-height:1.5;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.en{font-family:var(--serif);font-weight:300;direction:ltr;line-height:1.05;color:var(--cream);text-shadow:0 0 40px rgba(229,182,106,.22);font-variant-numeric:lining-nums}
+.gold{color:var(--gold2)}
+svg.full{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+.line{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-linejoin:round}
+.ball{position:absolute;overflow:visible;will-change:transform,opacity}
+/* optional photos: whole picture, never cropped */
+.ph{position:absolute;overflow:hidden;border:1px solid rgba(236,200,140,.55);background:#150e08;box-shadow:0 30px 90px rgba(0,0,0,.65);opacity:0;display:none;z-index:6}
+.ph.on{display:block}
+.ph i{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.5) sepia(.3)}
+.ph img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;filter:sepia(.12) contrast(1.05)}
+.ph figcaption{position:absolute;left:18px;bottom:14px;z-index:3;font:500 14px var(--serif);letter-spacing:.34em;color:var(--gold2);direction:ltr;text-shadow:0 2px 10px #000}
+/* album */
+#album{position:absolute;left:560px;top:150px;width:480px;height:590px;perspective:1800px}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;backface-visibility:hidden;border:1px solid rgba(236,200,140,.6);background:linear-gradient(120deg,#33200f,#150d07 70%);box-shadow:0 30px 80px rgba(0,0,0,.65);direction:ltr;text-align:center}
+.leaf:before{content:"";position:absolute;inset:18px;border:1px solid rgba(236,200,140,.25)}
+.leaf svg{display:block;margin:52px auto 0}
+.leaf b{display:block;font:300 132px/1 var(--serif);color:var(--gold2);font-variant-numeric:lining-nums;margin-top:8px}
+.leaf small{display:block;font:500 15px var(--serif);letter-spacing:.38em;color:var(--muted);margin-top:8px}
+/* word marks */
+.mark{position:absolute;top:318px;width:420px;height:170px;display:grid;place-content:center;text-align:center;direction:ltr;border:1px solid rgba(236,200,140,.6);background:linear-gradient(180deg,#2c1b0d,#100a05);box-shadow:0 24px 70px rgba(0,0,0,.6);opacity:0}
+.mark b{font:500 46px/1.15 var(--serif);letter-spacing:.14em;color:var(--cream);white-space:nowrap}
+.mark small{font:500 13px var(--serif);letter-spacing:.34em;color:var(--gold);margin-top:10px}
+.stat{position:absolute;width:300px;text-align:center;opacity:0;direction:ltr;border-top:1px solid rgba(236,200,140,.5);padding-top:10px}
+.stat b{display:block;font:300 74px/1.1 var(--serif);color:var(--gold2);font-variant-numeric:lining-nums tabular-nums}
+.stat span{display:block;font:400 22px var(--ar);direction:rtl;line-height:1.7}
+#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.8),rgba(5,3,2,.96));cursor:pointer}
+#startOverlay.hide{display:none}
+.st{text-align:center;direction:ltr}.st b{display:block;font:500 clamp(20px,2.4vw,36px) var(--serif);letter-spacing:.46em;color:var(--gold2)}
+.st span{display:block;margin-top:16px;font:500 12px var(--serif);letter-spacing:.34em;color:var(--muted)}
+</style>
 </head>
-
 <body>
-    <main id="stage" aria-label="Lionel Messi Scene 06 — The Second Ballon d'Or">
-        <div id="leak"></div><canvas id="dust"></canvas>
-        <div id="topline">
-            <div class="brand">LIONEL MESSI · THE GOLDEN YEARS</div>
-            <div class="chapter">CHAPTER 06 &nbsp; / &nbsp; 2010</div>
-        </div>
-        <section class="scene active" id="page">
-            <div class="page-glow"></div>
-            <div class="page-label kicker">ONE YEAR LATER · THE STORY CONTINUES</div>
-            <figure class="award-snapshot" id="firstAward"><img
-                    src="https://www.fcbarcelona.com/photo-resources/2019/11/30/d4f709aa-46f4-4751-a60c-f4c21ee49348/mini_555528_mounic_046.jpg?height=750&amp;width=1200"
-                    alt="Lionel Messi with his first Ballon d'Or in 2009">
-                <figcaption class="snapshot-caption">BALLON D'OR · 2009</figcaption>
-            </figure>
-            <div class="page-question arabic" id="pageQuestion">هل كانت الأولى مجرد لحظة استثنائية… ولا بداية سيطرة؟
-            </div>
-            <div class="page-year" id="pageYear">2010</div>
-            <div class="page-sub" id="pageSub">ONE YEAR LATER</div>
-            <div class="page-flip" id="pageFlip"></div>
-        </section>
-        <section class="scene" id="season">
-            <div class="season-copy">
-                <div class="eyebrow kicker">FC BARCELONA · SEASON 2009–10</div>
-                <h2>STILL<br>AT THE TOP.</h2>
-                <p class="arabic">بعد سنة واحدة… ميسي لسه في قمة مستواه.</p>
-                <div class="season-en" id="seasonEn">GOALS · DRIBBLES · PLAYMAKING</div>
-            </div>
-            <div class="action-stack">
-                <figure class="action-photo action-main" id="actionMain"><img id="actionImg1"
-                        alt="Lionel Messi in action against Arsenal in March 2010" referrerpolicy="no-referrer">
-                    <div class="photo-fallback"><b>MESSI · 2010</b><small>THE GAME STILL REVOLVES AROUND HIM</small>
-                    </div>
-                    <figcaption class="photo-label">BARCELONA · 2010 ARCHIVE</figcaption>
-                </figure>
-                <figure class="action-photo action-inset" id="actionInset"><img id="actionImg2"
-                        alt="Lionel Messi in Barcelona's 2010 season" referrerpolicy="no-referrer">
-                    <div class="photo-fallback"><b>CONTROL</b><small>THE NEXT TOUCH</small></div>
-                    <figcaption class="photo-label">CLOSE CONTROL</figcaption>
-                </figure>
-                <figure class="action-photo action-third" id="actionThird"><img id="actionImg3"
-                        alt="Lionel Messi during Barcelona's 2010 season" referrerpolicy="no-referrer">
-                    <div class="photo-fallback"><b>VISION</b><small>THE FINAL PASS</small></div>
-                    <figcaption class="photo-label">THE CREATOR</figcaption>
-                </figure>
-                <div class="skill-word" id="skillWord">أهداف · مراوغات · صناعة لعب</div>
-            </div>
-        </section>
-        <section class="scene" id="merger">
-            <div class="merge-copy">
-                <div class="eyebrow kicker">A NEW CHAPTER IN FOOTBALL HISTORY</div>
-                <div class="arabic">الجائزتين اتدمجوا… والاسم اتغيّر.</div>
-            </div>
-            <div class="merge-line" id="mergeLine"><span class="merge-brand">FRANCE FOOTBALL</span><span
-                    class="merge-plus">+</span><span class="merge-brand">FIFA</span></div>
-            <div class="merge-rule" id="mergeRule"></div>
-            <div class="merge-result" id="mergeResult">FIFA BALLON D'OR</div>
-            <div class="merge-note">THE TWO AWARDS MERGED FOR THE 2010 EDITION</div>
-        </section>
-        <section class="scene" id="winner">
-            <div class="winner-copy">
-                <div class="eyebrow kicker">ZURICH · 10 JANUARY 2011</div>
-                <h2>BALLON<br>D'OR 2010</h2>
-                <p class="arabic">الكرة الذهبية فضلت معاه… للمرة التانية على التوالي.</p>
-                <div class="winner-meta"><b>WINNER — LIONEL MESSI</b><span>2ND CONSECUTIVE WIN</span></div>
-            </div>
-            <figure class="winner-photo" id="winnerPhoto"><img id="winnerImg"
-                    alt="Messi, Xavi and Iniesta with the 2010 Ballon d'Or at Barcelona" referrerpolicy="no-referrer">
-                <div class="photo-fallback"><b>THE WINNER</b><small>FIFA BALLON D'OR · 2010</small></div>
-                <figcaption class="photo-label">MESSI · XAVI · INIESTA · THE BLAUGRANA PODIUM</figcaption>
-                <div class="winner-shimmer"></div>
-            </figure>
-        </section>
-        <section class="scene" id="legacy">
-            <div class="wembley-photo" id="wembleyPhoto"><img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Wembley_Stadium_interior.jpg?width=1800"
-                    alt="Wembley Stadium interior" referrerpolicy="no-referrer">
-                <div class="wembley-wash"></div>
-            </div>
-            <div class="legacy-heading kicker" id="legacyHeading">TWO YEARS · TWO GOLDEN BALLS</div>
-            <div class="pair-stage" id="pairStage">
-                <div class="mini-award" id="awardOne"><img
-                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Camp_Nou_Experience_%28Ank_Kumar%2C_INFOSYS%29_02.jpg?width=800"
-                        alt="Real Ballon d'Or trophy displayed at Camp Nou"><svg class="trophy-silhouette"
-                        viewBox="0 0 180 260" aria-label="Gold Ballon d'Or trophy illustration">
-                        <defs>
-                            <linearGradient id="cupGold" x1="0" y1="0" x2="1" y2="1">
-                                <stop stop-color="#fff0bd" />
-                                <stop offset=".28" stop-color="#d69a42" />
-                                <stop offset=".52" stop-color="#f6d98d" />
-                                <stop offset=".78" stop-color="#9e6728" />
-                                <stop offset="1" stop-color="#f1c878" />
-                            </linearGradient>
-                        </defs>
-                        <path class="cup"
-                            d="M90 20 C48 20 31 42 37 82 C43 118 63 139 82 146 L82 177 L58 188 L58 204 L122 204 L122 188 L98 177 L98 146 C117 139 137 118 143 82 C149 42 132 20 90 20Z" />
-                        <path class="cup"
-                            d="M40 43 C17 38 11 54 20 82 C27 104 40 113 54 115 L48 99 C37 94 32 79 31 64 C31 55 35 49 43 51Z" />
-                        <path class="cup"
-                            d="M140 43 C163 38 169 54 160 82 C153 104 140 113 126 115 L132 99 C143 94 148 79 149 64 C149 55 145 49 137 51Z" />
-                        <path class="cup" d="M55 211 H125 V224 H55Z M45 230 H135 V241 H45Z" />
-                        <path class="shine" d="M59 36 C48 61 55 104 76 127" />
-                    </svg></div>
-                <div class="mini-award" id="awardTwo"><img
-                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Camp_Nou_Experience_%28Ank_Kumar%2C_INFOSYS%29_02.jpg?width=800"
-                        alt="Real Ballon d'Or trophy displayed at Camp Nou"><svg class="trophy-silhouette"
-                        viewBox="0 0 180 260" aria-label="Second gold Ballon d'Or trophy illustration">
-                        <defs>
-                            <linearGradient id="cupGold2" x1="0" y1="0" x2="1" y2="1">
-                                <stop stop-color="#fff0bd" />
-                                <stop offset=".28" stop-color="#d69a42" />
-                                <stop offset=".52" stop-color="#f6d98d" />
-                                <stop offset=".78" stop-color="#9e6728" />
-                                <stop offset="1" stop-color="#f1c878" />
-                            </linearGradient>
-                        </defs>
-                        <path fill="url(#cupGold2)" stroke="#f5dca9" stroke-width="1.5"
-                            d="M90 20 C48 20 31 42 37 82 C43 118 63 139 82 146 L82 177 L58 188 L58 204 L122 204 L122 188 L98 177 L98 146 C117 139 137 118 143 82 C149 42 132 20 90 20Z M40 43 C17 38 11 54 20 82 C27 104 40 113 54 115 L48 99 C37 94 32 79 31 64 C31 55 35 49 43 51Z M140 43 C163 38 169 54 160 82 C153 104 140 113 126 115 L132 99 C143 94 148 79 149 64 C149 55 145 49 137 51Z M55 211 H125 V224 H55Z M45 230 H135 V241 H45Z" />
-                        <path fill="none" stroke="#fff1cf" stroke-width="2" opacity=".5"
-                            d="M59 36 C48 61 55 104 76 127" />
-                    </svg></div>
-            </div>
-            <div class="pair-caption" id="pairCaption">2009 &nbsp; · &nbsp; 2010</div>
-            <div class="legacy-number" id="legacyNumber">2</div>
-            <div class="legacy-label" id="legacyLabel">2ND CONSECUTIVE WIN</div>
-            <div class="wembley-title" id="wembleyTitle"><strong>WEMBLEY · 2011</strong><span>THE NEXT ANSWER IS
-                    WAITING</span></div>
-        </section>
-        <div class="vignette"></div>
-        <div class="frame"></div>
-        <div id="shutter"></div>
-        <div id="startOverlay">
-            <div class="start-card">
-                <div class="start-title">LIONEL MESSI</div>
-                <div class="start-hint">PRESS ENTER TO PLAY</div>
-            </div>
-        </div>
-    </main>
-    <audio id="voice" preload="auto" playsinline src="scene06.wav"></audio>
-    <script>
-        (() => {
-            'use strict';
-            const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-            const stage = $('#stage'), voice = $('#voice'), overlay = $('#startOverlay'), DURATION = 29;
-            const sections = ['page', 'season', 'merger', 'winner', 'legacy'].map(id => $('#' + id));
-            const phases = [{ start: 0, end: 5.3, id: 0 }, { start: 5.3, end: 11.4, id: 1 }, { start: 11.4, end: 17.2, id: 2 }, { start: 17.2, end: 24.1, id: 3 }, { start: 24.1, end: 29, id: 4 }];
-            const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ramp = (t, a, b) => clamp((t - a) / (b - a)), ease = t => t * t * (3 - 2 * t);
-            let started = false, finished = false, raf = 0, wallStart = 0, lastPhase = -1, muted = false, fired = {}, ctx = null, padGain = null, padOsc = [];
-            voice.volume = .92;
-            const imageSources = {
-                action1: { local: 'assets/messi-arsenal-2010.jpg', remote: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi.jpg?width=1500' },
-                action2: { local: 'assets/messi-barcelona-2010.jpg', remote: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_2010.jpg?width=1500' },
-                action3: { local: 'assets/messi-zaragoza-2010.jpg', remote: 'https://commons.wikimedia.org/wiki/Special:FilePath/Messi_en_Zaragoza_2..JPG?width=1400' },
-                winner: { local: 'assets/messi-xavi-iniesta-2010-podium.jpg', remote: 'https://www.fcbarcelona.com/photo-resources/2020/12/04/1454a317-5b96-487b-98ea-ae77cd8e6d2f/mini_www.fcbarcelona.cat-23.JPG?height=1000&width=1400' }
-            };
-            function loadImage(id, source) { const img = $('#' + id), frame = img.closest('figure'), candidates = [source.local, source.remote]; let index = 0; img.addEventListener('load', () => frame.classList.add('has-image')); img.addEventListener('error', () => { frame.classList.remove('has-image'); if (index < candidates.length) img.src = candidates[index++]; }); img.src = candidates[index++]; }
-            loadImage('actionImg1', imageSources.action1); loadImage('actionImg2', imageSources.action2); loadImage('actionImg3', imageSources.action3); loadImage('winnerImg', imageSources.winner);
-            $$('.mini-award img').forEach(img => { img.addEventListener('load', () => img.parentElement.classList.add('has-image')); img.addEventListener('error', () => img.parentElement.classList.remove('has-image')) });
-            const firstAwardImage = $('#firstAward img'); firstAwardImage.addEventListener('error', () => { if (!firstAwardImage.dataset.localTried) { firstAwardImage.dataset.localTried = '1'; firstAwardImage.src = 'assets/messi-first-ballon-dor-2009.jpg'; } });
-            // Award images only reveal once the scene reaches the two-award comparison.
-            const dustCanvas = $('#dust'), dctx = dustCanvas.getContext('2d'); let dust = [];
-            function sizeDust() { const dpr = Math.min(2, devicePixelRatio || 1); dustCanvas.width = Math.floor(innerWidth * dpr); dustCanvas.height = Math.floor(innerHeight * dpr); dustCanvas.style.width = innerWidth + 'px'; dustCanvas.style.height = innerHeight + 'px'; dctx.setTransform(dpr, 0, 0, dpr, 0, 0); dust = Array.from({ length: 110 }, (_, i) => ({ x: (i * 97.31) % innerWidth, y: (i * 61.73) % innerHeight, r: .35 + (i % 4) * .25, a: .12 + (i % 5) * .035, s: .08 + (i % 7) * .025, p: i * 1.7 })); }
-            function drawDust(t) { dctx.clearRect(0, 0, innerWidth, innerHeight); for (const d of dust) { const y = (d.y - t * d.s * 10 + innerHeight) % innerHeight; dctx.beginPath(); dctx.fillStyle = `rgba(243,217,164,${d.a})`; dctx.arc(d.x + Math.sin(t * .22 + d.p) * 2, y, d.r, 0, Math.PI * 2); dctx.fill(); } }
-            sizeDust(); addEventListener('resize', sizeDust);
-            function showScene(i) { if (i === lastPhase) return; lastPhase = i; sections.forEach((s, n) => s.classList.toggle('active', n === i)); }
-            function setPage(t) { $('#firstAward').classList.toggle('show', t < 1.55); $('#pageQuestion').classList.toggle('show', t < 1.5); $('#pageYear').classList.toggle('show', t >= 1.6); $('#pageSub').classList.toggle('show', t >= 3.45); if (t >= 1.55 && !$('#pageFlip').classList.contains('go')) $('#pageFlip').classList.add('go'); }
-            function setSeason(t) { $('#actionMain').classList.toggle('show', t >= 5.75); $('#actionInset').classList.toggle('show', t >= 7.25); $('#actionThird').classList.toggle('show', t >= 8.75); $('#skillWord').classList.toggle('show', t >= 6.2); const lines = [{ at: 6.2, txt: 'أهداف' }, { at: 7.8, txt: 'مراوغات' }, { at: 9.5, txt: 'صناعة لعب' }]; let active = lines[0]; for (const item of lines) if (t >= item.at) active = item; $('#skillWord').textContent = t < 6.2 ? 'أهداف · مراوغات · صناعة لعب' : active.txt; $('#seasonEn').textContent = t < 7.7 ? 'GOALS · CLINICAL FINISHING' : t < 9.4 ? 'DRIBBLES · CLOSE CONTROL' : 'VISION · PLAYMAKING'; }
-            function setMerger(t) { $('#mergeLine').classList.toggle('show', t >= 12.1); $('#mergeRule').classList.toggle('show', t >= 14.1); $('#mergeResult').classList.toggle('show', t >= 14.45); }
-            function setWinner(t) { $('#winnerPhoto').classList.toggle('show', t >= 17.55); }
-            function setLegacy(t) { $('#awardOne').classList.toggle('show', t >= 24.35); $('#awardTwo').classList.toggle('show', t >= 24.8); $('#pairCaption').classList.toggle('show', t >= 25.35); $('#legacyNumber').classList.toggle('show', t >= 26.15); $('#legacyLabel').classList.toggle('show', t >= 26.6); const handoff = t >= 27.55; $('#wembleyPhoto').classList.toggle('show', handoff); $('#wembleyTitle').classList.toggle('show', handoff); $('#legacyHeading').style.opacity = handoff ? '0' : '1'; $('#pairStage').style.opacity = handoff ? '0' : '1'; $('#pairCaption').style.opacity = handoff ? '0' : (t >= 25.35 ? '.85' : '0'); $('#legacyNumber').style.opacity = handoff ? '0' : (t >= 26.15 ? '1' : '0'); $('#legacyLabel').style.opacity = handoff ? '0' : (t >= 26.6 ? '.8' : '0'); }
-            function render(t) { t = clamp(t, 0, DURATION); const phase = phases.find(p => t >= p.start && t < p.end) || phases[phases.length - 1]; showScene(phase.id); if (phase.id === 0) setPage(t); if (phase.id === 1) setSeason(t); if (phase.id === 2) setMerger(t); if (phase.id === 3) setWinner(t); if (phase.id === 4) setLegacy(t); drawDust(t); }
-            function audioInit() { if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); }
-            function tone(freq, dur, gain = .02, type = 'sine', when = 0, slide = null) { if (!ctx || muted) return; const now = ctx.currentTime + when, o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = type; o.frequency.setValueAtTime(freq, now); if (slide) o.frequency.exponentialRampToValueAtTime(slide, now + dur); f.type = 'lowpass'; f.frequency.setValueAtTime(type === 'sawtooth' ? 850 : 2200, now); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(Math.max(.0002, gain), now + .05); g.gain.exponentialRampToValueAtTime(.0001, now + dur); o.connect(f); f.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + dur + .04); }
-            function noiseBurst(dur, gain, filterHz = 1400, when = 0) { if (!ctx || muted) return; const now = ctx.currentTime + when, n = Math.max(1, Math.floor(ctx.sampleRate * dur)), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++)d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 1.8); const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = b; f.type = 'bandpass'; f.frequency.value = filterHz; f.Q.value = .65; g.gain.value = gain; src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(now); }
-            function startScore() { if (!ctx || padGain) return; const now = ctx.currentTime, master = ctx.createGain(); master.gain.value = .0001; master.connect(ctx.destination); padGain = master;[110, 164.81, 220, 329.63].forEach((hz, i) => { const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = i === 0 ? 'triangle' : 'sine'; o.frequency.value = hz; f.type = 'lowpass'; f.frequency.value = 650; g.gain.value = i === 0 ? .32 : .12; o.connect(f); f.connect(g); g.connect(master); o.start(now); padOsc.push(o); }); master.gain.setTargetAtTime(.105, now, 1.8); }
-            function stopScore() { if (!ctx || !padGain) return; padGain.gain.setTargetAtTime(.0001, ctx.currentTime, .25); padOsc.forEach(o => { try { o.stop(ctx.currentTime + 1) } catch (e) { } }); padOsc = []; padGain = null; }
-            function scoreLevel(v, tc = .18) { if (padGain && ctx) padGain.gain.setTargetAtTime(v, ctx.currentTime, tc) }
-            function whoosh(g = .035, d = .55) { noiseBurst(d, g, 800); tone(120, d * .8, g * .45, 'triangle', 0, 460) }
-            function crowdRise() { if (!ctx || muted) return; scoreLevel(.075, .5); noiseBurst(2.2, .18, 430); noiseBurst(1.8, .12, 900, .08); tone(72, 1.1, .04, 'sine'); }
-            function cameraShutters() { for (let i = 0; i < 5; i++) { const delay = i * .18; noiseBurst(.07, .075, 3200, delay); tone(1250, .045, .014, 'triangle', delay); } }
-            function applause() { noiseBurst(1.8, .16, 2100); for (let i = 0; i < 18; i++)tone(800 + Math.random() * 1000, .055, .01, 'triangle', i * .065 + Math.random() * .04) }
-            const cues = [
-                [0.28, () => whoosh(.024, .45)],
-                [1.55, () => whoosh(.06, .55)],
-                [5.35, () => { tone(640, .28, .025, 'sine'); tone(820, .34, .018, 'sine', .1) }],
-                [6.1, crowdRise],
-                [11.55, () => scoreLevel(.07, .4)],
-                [14.3, () => { tone(520, .25, .024, 'sine'); tone(780, .38, .018, 'sine', .1) }],
-                [17.25, () => whoosh(.045, .5)],
-                [19.0, cameraShutters],
-                [20.2, applause],
-                [24.1, () => { scoreLevel(.09, .4); tone(660, .4, .03, 'sine') }],
-                [26.1, () => { tone(880, .55, .04, 'sine'); tone(1320, .8, .025, 'sine', .08) }],
-                [27.45, () => whoosh(.05, .7)]
-            ];
-            function fireCues(t) { cues.forEach(([at, fn], i) => { if (t >= at && !fired[i]) { fired[i] = true; fn() } }) }
-            function clock() { if (voice.dataset.usable === '1' && !voice.paused && !voice.ended && Number.isFinite(voice.duration) && voice.duration > 0) return clamp(voice.currentTime / voice.duration * DURATION, 0, DURATION); return (performance.now() - wallStart) / 1000; }
-            function tick() { const t = clock(); render(t); fireCues(t); if (t >= DURATION || (voice.dataset.usable === '1' && voice.ended)) { finish(); return } raf = requestAnimationFrame(tick) }
-            async function start() { if (started) return; started = true; finished = false; fired = {}; wallStart = performance.now(); overlay.classList.add('hide'); stage.classList.add('playing'); audioInit(); if (ctx && ctx.state === 'suspended') await ctx.resume(); startScore(); try { voice.currentTime = 0; await voice.play(); voice.dataset.usable = '1' } catch (e) { voice.dataset.usable = '0'; if (!voice.dataset.remoteTried) { voice.dataset.remoteTried = '1'; voice.src = 'https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene06/scene06.wav'; voice.load(); try { await voice.play(); voice.dataset.usable = '1' } catch (err) { voice.dataset.usable = '0' } } } const shutter = $('#shutter'); shutter.classList.remove('go'); void shutter.offsetWidth; shutter.classList.add('go'); render(0); raf = requestAnimationFrame(tick) }
-            function finish() { finished = true; cancelAnimationFrame(raf); try { voice.pause() } catch (e) { } stopScore() }
-            function reset() { cancelAnimationFrame(raf); try { voice.pause(); voice.currentTime = 0 } catch (e) { } stopScore(); voice.dataset.usable = '0'; started = false; finished = false; fired = {}; lastPhase = -1; overlay.classList.remove('hide'); $('#pageFlip').classList.remove('go'); $$('.show').forEach(el => el.classList.remove('show')); $$('.scene').forEach((el, i) => el.classList.toggle('active', i === 0)); $('#legacyHeading').style.opacity = '1'; $('#pairStage').style.opacity = '1'; render(0) }
-            function restart() { reset(); start() }
-            window.addEventListener('keydown', e => { if (e.key === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (e.repeat) return; if (finished) restart(); else if (!started) start() } else if (e.key.toLowerCase() === 'r') { e.preventDefault(); reset() } else if (e.key.toLowerCase() === 'f') { e.preventDefault(); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch?.(() => { }); else document.exitFullscreen?.().catch?.(() => { }) } else if (e.key.toLowerCase() === 'm') { muted = !muted; voice.muted = muted; if (ctx && padGain) padGain.gain.setTargetAtTime(muted ? .0001 : .105, ctx.currentTime, .08) } });
-            stage.addEventListener('pointerdown', () => { if (!started && !finished) start() });
-            voice.addEventListener('loadedmetadata', () => { if (Number.isFinite(voice.duration) && voice.duration > 0) voice.dataset.usable = '1' });
-            voice.addEventListener('error', () => { if (voice.dataset.remoteTried === '1') return; voice.dataset.remoteTried = '1'; voice.dataset.usable = '0'; voice.src = 'https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene06/scene06.wav'; voice.load() });
-            voice.addEventListener('canplay', () => { if (started && voice.paused) voice.play().then(() => voice.dataset.usable = '1').catch(() => voice.dataset.usable = '0') }); voice.addEventListener('ended', () => { if (started) finish() });
-            window.__scene06 = { render, reset, start, duration: DURATION }; render(0);
-        })();
-    </script>
-</body>
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs>
+<radialgradient cx="34%" cy="26%" id="bdBall" r="86%"><stop offset="0" stop-color="#fff6cf"></stop><stop offset=".16" stop-color="#f8dc84"></stop><stop offset=".42" stop-color="#dfa73a"></stop><stop offset=".72" stop-color="#a86d17"></stop><stop offset="1" stop-color="#4e2c06"></stop></radialgradient>
+<radialgradient cx="38%" cy="30%" id="bdVol" r="78%"><stop offset=".45" stop-color="#2a1500" stop-opacity="0"></stop><stop offset=".8" stop-color="#2a1500" stop-opacity=".32"></stop><stop offset="1" stop-color="#1a0c00" stop-opacity=".62"></stop></radialgradient>
+<radialgradient cx="50%" cy="100%" id="bdBounce" r="62%"><stop offset="0" stop-color="#ffc66e" stop-opacity=".55"></stop><stop offset="1" stop-color="#ffc66e" stop-opacity="0"></stop></radialgradient>
+<radialgradient cx="50%" cy="50%" id="bdSpec" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"></stop><stop offset=".45" stop-color="#fff8dc" stop-opacity=".45"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></radialgradient>
+<lineargradient id="bdRim" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff3c0" stop-opacity=".9"></stop><stop offset=".5" stop-color="#fff3c0" stop-opacity="0"></stop><stop offset="1" stop-color="#7a4a0e" stop-opacity=".7"></stop></lineargradient>
+<lineargradient id="bdBase" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#120d07"></stop><stop offset=".3" stop-color="#3a2d1c"></stop><stop offset=".55" stop-color="#1c1409"></stop><stop offset="1" stop-color="#0a0704"></stop></lineargradient>
+<lineargradient id="bdFacetA" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8d7448" stop-opacity=".75"></stop><stop offset="1" stop-color="#2b2112" stop-opacity=".2"></stop></lineargradient>
+<lineargradient id="bdBand" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7a5524"></stop><stop offset=".35" stop-color="#f0cd86"></stop><stop offset=".7" stop-color="#b98a3d"></stop><stop offset="1" stop-color="#6a4720"></stop></lineargradient>
+<filter height="260%" id="bdBlur" width="160%" x="-30%" y="-80%"><fegaussianblur stddeviation="2.6"></fegaussianblur></filter>
+<filter height="160%" id="bdBlur2" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.1"></fegaussianblur></filter>
+<clippath id="bdClip"><circle cx="60" cy="54" r="44"></circle></clippath>
+<symbol id="bdor" viewbox="0 0 120 150">
+<ellipse cx="60" cy="140" fill="#000" filter="url(#bdBlur)" opacity=".5" rx="42" ry="5.5"></ellipse>
+<path d="M33 103L45 96H75L87 103L94 128L85 135H35L26 128Z" fill="url(#bdBase)" stroke="#5b4526" stroke-width="1"></path>
+<path d="M45 96H75L87 103H33Z" fill="#6b5535" opacity=".9"></path>
+<path d="M33 103L45 112L40 135H35L26 128Z" fill="url(#bdFacetA)"></path>
+<path d="M45 112L60 108L58 135H40Z" fill="#000" opacity=".28"></path>
+<path d="M60 108L77 112L80 135H58Z" fill="#c9a766" opacity=".16"></path>
+<path d="M77 112L87 103L94 128L85 135H80Z" fill="#000" opacity=".4"></path>
+<path d="M26 128L35 135H85L94 128" fill="none" stroke="url(#bdBand)" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M33 103L45 96H75L87 103" fill="none" stroke="#e8c985" stroke-linejoin="round" stroke-opacity=".75" stroke-width="1.1"></path>
+<ellipse cx="60" cy="97.5" fill="#000" filter="url(#bdBlur2)" opacity=".6" rx="22" ry="4.2"></ellipse>
+<circle cx="60" cy="54" fill="url(#bdBall)" r="44"></circle>
+<g clip-path="url(#bdClip)">
+<path d="M48.2 57.7L46.0 56.6L43.9 55.4L41.8 54.2L39.8 53.0L37.8 51.8L35.9 50.7L34.1 49.5L34.5 47.0L35.0 44.5L35.6 42.0L36.2 39.6L36.9 37.2L37.8 34.9L38.6 32.6L40.9 32.1L43.2 31.6L45.6 31.2L48.1 30.9L50.5 30.7L53.0 30.5L55.6 30.5L56.4 32.5L57.2 34.6L58.1 36.8L58.9 39.0L59.8 41.3L60.6 43.6L61.5 46.0L59.6 47.6L57.6 49.3L55.7 51.0L53.8 52.6L51.9 54.3L50.0 56.0ZM51.6 74.6L50.0 76.1L48.4 77.5L46.8 78.8L45.2 80.1L43.7 81.2L42.3 82.3L40.9 83.3L42.2 85.1L43.6 86.9L45.0 88.5L46.4 90.0L47.9 91.4L49.4 92.6L51.0 93.8L53.4 93.9L55.8 93.8L58.2 93.6L60.7 93.3L63.1 92.9L65.5 92.3L67.9 91.6L68.1 90.2L68.2 88.8L68.3 87.2L68.3 85.5L68.3 83.7L68.3 81.8L68.3 79.8L65.9 79.3L63.6 78.7L61.2 78.0L58.8 77.3L56.4 76.5L54.0 75.6ZM23.4 58.1L23.5 60.7L23.8 63.2L24.1 65.6L24.6 68.1L25.2 70.5L26.0 72.8L26.8 75.0L25.9 75.6L25.1 76.1L24.4 76.5L23.8 76.8L23.3 77.0L23.0 77.2L22.8 77.3L21.5 75.3L20.4 73.1L19.4 71.0L18.6 68.7L17.8 66.5L17.2 64.2L16.7 61.8L16.5 60.1L16.3 58.5L16.1 56.8L16.2 55.1L16.4 53.4L16.7 51.7L17.2 50.0L17.7 51.1L18.3 52.3L19.1 53.5L19.9 54.6L21.0 55.8L22.1 57.0ZM80.8 91.7L83.0 90.3L85.0 88.9L87.0 87.3L88.9 85.6L90.8 83.8L92.5 81.9L94.1 79.9L95.0 79.4L95.9 78.9L96.6 78.2L97.2 77.5L97.6 76.7L98.1 75.9L98.6 75.1L97.6 76.7L96.6 78.4L95.5 80.0L94.3 81.5L92.9 83.1L91.5 84.7L90.0 86.2L88.2 87.7L86.4 89.2L84.5 90.5L82.7 91.6L80.8 92.7L78.9 93.7L77.0 94.5L77.6 94.3L78.2 94.0L78.9 93.7L79.4 93.4L80.0 93.0L80.4 92.4ZM66.3 20.1L65.5 18.5L64.6 17.1L63.8 15.8L62.9 14.6L62.0 13.6L61.1 12.7L60.2 11.9L62.1 11.5L64.0 11.2L65.8 11.1L67.7 11.1L69.5 11.2L71.3 11.5L73.0 12.0L75.3 12.8L77.4 13.7L79.5 14.7L81.5 15.9L83.5 17.2L85.4 18.7L87.2 20.2L86.8 20.6L86.4 21.1L85.9 21.7L85.3 22.4L84.6 23.3L83.9 24.2L83.0 25.2L80.8 24.2L78.5 23.2L76.2 22.4L73.8 21.6L71.3 21.0L68.8 20.5ZM32.5 24.5L30.6 25.4L28.9 26.5L27.2 27.6L25.7 28.9L24.3 30.2L23.0 31.6L21.8 33.1L22.0 32.2L22.3 31.3L22.8 30.5L23.4 29.7L23.9 28.9L24.4 28.2L25.0 27.4L26.7 25.4L28.4 23.4L30.3 21.6L32.3 19.9L34.4 18.3L36.5 16.8L38.8 15.5L39.4 15.2L40.0 14.9L40.6 14.6L41.1 14.3L41.8 14.1L42.5 14.0L43.3 14.1L41.5 15.2L39.8 16.4L38.2 17.8L36.6 19.3L35.2 20.9L33.8 22.6ZM78.2 51.1L78.9 53.5L79.5 56.0L80.0 58.4L80.5 60.9L80.9 63.3L81.3 65.7L81.6 68.0L83.7 68.1L85.7 68.3L87.7 68.3L89.5 68.3L91.3 68.3L92.9 68.2L94.5 68.1L95.5 65.7L96.4 63.4L97.2 61.0L97.8 58.5L98.3 56.1L98.7 53.7L99.0 51.2L97.9 49.7L96.7 48.1L95.4 46.6L93.9 45.1L92.4 43.6L90.7 42.1L88.9 40.7L87.6 42.1L86.3 43.5L84.8 45.0L83.3 46.5L81.6 48.0L79.9 49.5ZM103.8 58.1L103.9 56.4L104.0 54.6L103.9 52.9L103.9 51.2L103.7 49.5L103.5 47.9L103.1 46.2L102.7 43.8L102.2 41.5L101.4 39.3L100.6 37.0L99.6 34.9L98.5 32.7L97.3 30.7L97.2 30.7L97.2 30.6L97.2 30.6L97.2 30.6L97.2 30.5L97.1 30.5L97.1 30.5L98.5 32.8L99.7 35.2L100.8 37.8L101.8 40.4L102.6 43.2L103.2 46.1L103.7 49.0L103.8 50.5L103.9 52.0L104.0 53.3L104.0 54.6L103.9 55.8L103.9 57.0Z" fill="#6a3d08" fill-opacity=".34"></path>
+<path d="M48.2 57.7L48.6 60.2L49.0 62.7L49.5 65.2L50.0 67.6L50.5 70.0L51.0 72.3L51.6 74.6M34.1 49.5L32.3 50.7L30.5 51.9L28.9 53.2L27.3 54.4L25.9 55.7L24.6 56.9L23.4 58.1M55.6 30.5L57.1 28.7L58.6 27.0L60.2 25.4L61.7 23.9L63.3 22.6L64.8 21.3L66.3 20.1M38.6 32.6L37.5 31.2L36.5 29.9L35.5 28.6L34.6 27.4L33.8 26.3L33.1 25.4L32.5 24.5M61.5 46.0L63.9 46.6L66.4 47.3L68.8 48.0L71.2 48.8L73.6 49.5L75.9 50.3L78.2 51.1M40.9 83.3L38.7 82.4L36.5 81.4L34.4 80.3L32.3 79.1L30.4 77.8L28.5 76.5L26.8 75.0M67.9 91.6L69.9 92.0L71.8 92.2L73.7 92.4L75.6 92.4L77.4 92.3L79.1 92.0L80.8 91.7M68.3 79.8L70.3 78.3L72.3 76.7L74.3 75.1L76.2 73.4L78.1 71.7L79.9 69.9L81.6 68.0M51.0 93.8L50.3 94.5L49.7 95.1L49.0 95.6L48.5 95.9L47.9 96.1L47.4 96.1M17.2 50.0L17.5 47.4L17.8 45.0L18.4 42.5L19.0 40.1L19.8 37.7L20.7 35.4L21.8 33.1M22.8 77.3M94.1 79.9L94.5 78.4L94.8 76.9L94.9 75.2L95.0 73.5L94.9 71.8L94.8 69.9L94.5 68.1M60.2 11.9L57.7 11.8L55.2 11.8L52.8 12.0L50.3 12.3L47.9 12.8L45.6 13.4L43.3 14.1M83.0 25.2L84.1 27.2L85.1 29.3L86.1 31.4L86.9 33.7L87.7 36.0L88.4 38.3L88.9 40.7M87.2 20.2L88.9 21.4L90.6 22.7L92.1 24.1L93.6 25.6M99.0 51.2L100.0 50.5L100.9 49.7L101.6 49.0L102.2 48.2L102.7 47.5L103.0 46.9L103.1 46.2M48.2 57.7L46.0 56.6L43.9 55.4L41.8 54.2L39.8 53.0L37.8 51.8L35.9 50.7L34.1 49.5M34.1 49.5L34.5 47.0L35.0 44.5L35.6 42.0L36.2 39.6L36.9 37.2L37.8 34.9L38.6 32.6M38.6 32.6L40.9 32.1L43.2 31.6L45.6 31.2L48.1 30.9L50.5 30.7L53.0 30.5L55.6 30.5M55.6 30.5L56.4 32.5L57.2 34.6L58.1 36.8L58.9 39.0L59.8 41.3L60.6 43.6L61.5 46.0M61.5 46.0L59.6 47.6L57.6 49.3L55.7 51.0L53.8 52.6L51.9 54.3L50.0 56.0L48.2 57.7M51.6 74.6L50.0 76.1L48.4 77.5L46.8 78.8L45.2 80.1L43.7 81.2L42.3 82.3L40.9 83.3M40.9 83.3L42.2 85.1L43.6 86.9L45.0 88.5L46.4 90.0L47.9 91.4L49.4 92.6L51.0 93.8M51.0 93.8L53.4 93.9L55.8 93.8L58.2 93.6L60.7 93.3L63.1 92.9L65.5 92.3L67.9 91.6M67.9 91.6L68.1 90.2L68.2 88.8L68.3 87.2L68.3 85.5L68.3 83.7L68.3 81.8L68.3 79.8M68.3 79.8L65.9 79.3L63.6 78.7L61.2 78.0L58.8 77.3L56.4 76.5L54.0 75.6L51.6 74.6M23.4 58.1L23.5 60.7L23.8 63.2L24.1 65.6L24.6 68.1L25.2 70.5L26.0 72.8L26.8 75.0M26.8 75.0L25.9 75.6L25.1 76.1L24.4 76.5L23.8 76.8L23.3 77.0L23.0 77.2L22.8 77.3M22.8 77.3L21.5 75.3M16.1 56.8L16.2 55.1L16.4 53.4L16.7 51.7L17.2 50.0M17.2 50.0L17.7 51.1L18.3 52.3L19.1 53.5L19.9 54.6L21.0 55.8L22.1 57.0L23.4 58.1M80.8 91.7L83.0 90.3L85.0 88.9L87.0 87.3L88.9 85.6L90.8 83.8L92.5 81.9L94.1 79.9M94.1 79.9L95.0 79.4L95.9 78.9L96.6 78.2M79.4 93.4L80.0 93.0L80.4 92.4L80.8 91.7M66.3 20.1L65.5 18.5L64.6 17.1L63.8 15.8L62.9 14.6L62.0 13.6L61.1 12.7L60.2 11.9M60.2 11.9L62.1 11.5L64.0 11.2L65.8 11.1L67.7 11.1L69.5 11.2L71.3 11.5M75.3 12.8L77.4 13.7L79.5 14.7L81.5 15.9L83.5 17.2L85.4 18.7L87.2 20.2M87.2 20.2L86.8 20.6L86.4 21.1L85.9 21.7L85.3 22.4L84.6 23.3L83.9 24.2L83.0 25.2M83.0 25.2L80.8 24.2L78.5 23.2L76.2 22.4L73.8 21.6L71.3 21.0L68.8 20.5L66.3 20.1M32.5 24.5L30.6 25.4L28.9 26.5L27.2 27.6L25.7 28.9L24.3 30.2L23.0 31.6L21.8 33.1M21.8 33.1L22.0 32.2L22.3 31.3M41.8 14.1L42.5 14.0L43.3 14.1M43.3 14.1L41.5 15.2L39.8 16.4L38.2 17.8L36.6 19.3L35.2 20.9L33.8 22.6L32.5 24.5M78.2 51.1L78.9 53.5L79.5 56.0L80.0 58.4L80.5 60.9L80.9 63.3L81.3 65.7L81.6 68.0M81.6 68.0L83.7 68.1L85.7 68.3L87.7 68.3L89.5 68.3L91.3 68.3L92.9 68.2L94.5 68.1M94.5 68.1L95.5 65.7L96.4 63.4L97.2 61.0L97.8 58.5L98.3 56.1L98.7 53.7L99.0 51.2M99.0 51.2L97.9 49.7L96.7 48.1L95.4 46.6L93.9 45.1L92.4 43.6L90.7 42.1L88.9 40.7M88.9 40.7L87.6 42.1L86.3 43.5L84.8 45.0L83.3 46.5L81.6 48.0L79.9 49.5L78.2 51.1M103.5 47.9L103.1 46.2M103.1 46.2L102.7 43.8L102.2 41.5" fill="none" stroke="#ffe9a8" stroke-linecap="round" stroke-opacity=".5" stroke-width=".8" transform="translate(.7 .8)"></path>
+<path d="M48.2 57.7L48.6 60.2L49.0 62.7L49.5 65.2L50.0 67.6L50.5 70.0L51.0 72.3L51.6 74.6M34.1 49.5L32.3 50.7L30.5 51.9L28.9 53.2L27.3 54.4L25.9 55.7L24.6 56.9L23.4 58.1M55.6 30.5L57.1 28.7L58.6 27.0L60.2 25.4L61.7 23.9L63.3 22.6L64.8 21.3L66.3 20.1M38.6 32.6L37.5 31.2L36.5 29.9L35.5 28.6L34.6 27.4L33.8 26.3L33.1 25.4L32.5 24.5M61.5 46.0L63.9 46.6L66.4 47.3L68.8 48.0L71.2 48.8L73.6 49.5L75.9 50.3L78.2 51.1M40.9 83.3L38.7 82.4L36.5 81.4L34.4 80.3L32.3 79.1L30.4 77.8L28.5 76.5L26.8 75.0M67.9 91.6L69.9 92.0L71.8 92.2L73.7 92.4L75.6 92.4L77.4 92.3L79.1 92.0L80.8 91.7M68.3 79.8L70.3 78.3L72.3 76.7L74.3 75.1L76.2 73.4L78.1 71.7L79.9 69.9L81.6 68.0M51.0 93.8L50.3 94.5L49.7 95.1L49.0 95.6L48.5 95.9L47.9 96.1L47.4 96.1M17.2 50.0L17.5 47.4L17.8 45.0L18.4 42.5L19.0 40.1L19.8 37.7L20.7 35.4L21.8 33.1M22.8 77.3M94.1 79.9L94.5 78.4L94.8 76.9L94.9 75.2L95.0 73.5L94.9 71.8L94.8 69.9L94.5 68.1M60.2 11.9L57.7 11.8L55.2 11.8L52.8 12.0L50.3 12.3L47.9 12.8L45.6 13.4L43.3 14.1M83.0 25.2L84.1 27.2L85.1 29.3L86.1 31.4L86.9 33.7L87.7 36.0L88.4 38.3L88.9 40.7M87.2 20.2L88.9 21.4L90.6 22.7L92.1 24.1L93.6 25.6M99.0 51.2L100.0 50.5L100.9 49.7L101.6 49.0L102.2 48.2L102.7 47.5L103.0 46.9L103.1 46.2M48.2 57.7L46.0 56.6L43.9 55.4L41.8 54.2L39.8 53.0L37.8 51.8L35.9 50.7L34.1 49.5M34.1 49.5L34.5 47.0L35.0 44.5L35.6 42.0L36.2 39.6L36.9 37.2L37.8 34.9L38.6 32.6M38.6 32.6L40.9 32.1L43.2 31.6L45.6 31.2L48.1 30.9L50.5 30.7L53.0 30.5L55.6 30.5M55.6 30.5L56.4 32.5L57.2 34.6L58.1 36.8L58.9 39.0L59.8 41.3L60.6 43.6L61.5 46.0M61.5 46.0L59.6 47.6L57.6 49.3L55.7 51.0L53.8 52.6L51.9 54.3L50.0 56.0L48.2 57.7M51.6 74.6L50.0 76.1L48.4 77.5L46.8 78.8L45.2 80.1L43.7 81.2L42.3 82.3L40.9 83.3M40.9 83.3L42.2 85.1L43.6 86.9L45.0 88.5L46.4 90.0L47.9 91.4L49.4 92.6L51.0 93.8M51.0 93.8L53.4 93.9L55.8 93.8L58.2 93.6L60.7 93.3L63.1 92.9L65.5 92.3L67.9 91.6M67.9 91.6L68.1 90.2L68.2 88.8L68.3 87.2L68.3 85.5L68.3 83.7L68.3 81.8L68.3 79.8M68.3 79.8L65.9 79.3L63.6 78.7L61.2 78.0L58.8 77.3L56.4 76.5L54.0 75.6L51.6 74.6M23.4 58.1L23.5 60.7L23.8 63.2L24.1 65.6L24.6 68.1L25.2 70.5L26.0 72.8L26.8 75.0M26.8 75.0L25.9 75.6L25.1 76.1L24.4 76.5L23.8 76.8L23.3 77.0L23.0 77.2L22.8 77.3M22.8 77.3L21.5 75.3M16.1 56.8L16.2 55.1L16.4 53.4L16.7 51.7L17.2 50.0M17.2 50.0L17.7 51.1L18.3 52.3L19.1 53.5L19.9 54.6L21.0 55.8L22.1 57.0L23.4 58.1M80.8 91.7L83.0 90.3L85.0 88.9L87.0 87.3L88.9 85.6L90.8 83.8L92.5 81.9L94.1 79.9M94.1 79.9L95.0 79.4L95.9 78.9L96.6 78.2M79.4 93.4L80.0 93.0L80.4 92.4L80.8 91.7M66.3 20.1L65.5 18.5L64.6 17.1L63.8 15.8L62.9 14.6L62.0 13.6L61.1 12.7L60.2 11.9M60.2 11.9L62.1 11.5L64.0 11.2L65.8 11.1L67.7 11.1L69.5 11.2L71.3 11.5M75.3 12.8L77.4 13.7L79.5 14.7L81.5 15.9L83.5 17.2L85.4 18.7L87.2 20.2M87.2 20.2L86.8 20.6L86.4 21.1L85.9 21.7L85.3 22.4L84.6 23.3L83.9 24.2L83.0 25.2M83.0 25.2L80.8 24.2L78.5 23.2L76.2 22.4L73.8 21.6L71.3 21.0L68.8 20.5L66.3 20.1M32.5 24.5L30.6 25.4L28.9 26.5L27.2 27.6L25.7 28.9L24.3 30.2L23.0 31.6L21.8 33.1M21.8 33.1L22.0 32.2L22.3 31.3M41.8 14.1L42.5 14.0L43.3 14.1M43.3 14.1L41.5 15.2L39.8 16.4L38.2 17.8L36.6 19.3L35.2 20.9L33.8 22.6L32.5 24.5M78.2 51.1L78.9 53.5L79.5 56.0L80.0 58.4L80.5 60.9L80.9 63.3L81.3 65.7L81.6 68.0M81.6 68.0L83.7 68.1L85.7 68.3L87.7 68.3L89.5 68.3L91.3 68.3L92.9 68.2L94.5 68.1M94.5 68.1L95.5 65.7L96.4 63.4L97.2 61.0L97.8 58.5L98.3 56.1L98.7 53.7L99.0 51.2M99.0 51.2L97.9 49.7L96.7 48.1L95.4 46.6L93.9 45.1L92.4 43.6L90.7 42.1L88.9 40.7M88.9 40.7L87.6 42.1L86.3 43.5L84.8 45.0L83.3 46.5L81.6 48.0L79.9 49.5L78.2 51.1M103.5 47.9L103.1 46.2M103.1 46.2L102.7 43.8L102.2 41.5" fill="none" stroke="#5d3305" stroke-linecap="round" stroke-opacity=".85" stroke-width="1"></path>
+<circle cx="60" cy="54" fill="url(#bdVol)" r="44"></circle>
+<ellipse cx="60" cy="98" fill="url(#bdBounce)" rx="34" ry="22"></ellipse>
+<ellipse cx="42" cy="30" fill="url(#bdSpec)" opacity=".85" rx="19" ry="10" transform="rotate(-34 42 30)"></ellipse>
+<circle cx="37" cy="25.5" fill="#fff" opacity=".95" r="3.4"></circle>
+</g>
+<circle cx="60" cy="54" fill="none" r="43.6" stroke="url(#bdRim)" stroke-width="1.2"></circle>
+</symbol>
+</defs></svg>
+<main id="stage" aria-label="Lionel Messi — Scene 06">
+<div id="leak"></div>
+<div id="world">
 
+ <!-- A · the question -->
+ <section class="sc" id="sA">
+  <svg class="full" id="fork"></svg>
+  <div class="a c k" id="aK" style="top:52px">Paris · 2009 — The First Golden Ball</div>
+  <div class="a c ar" id="a1" style="top:88px;font-size:44px">بس هل كانت <span class="gold">الكرة الذهبية الأولى</span>…</div>
+  <svg class="ball" id="ballA" viewBox="0 0 120 150" style="left:640px;top:180px;width:320px;height:400px"><use href="#bdor"/></svg>
+  <figure class="ph" id="ph-first" style="left:580px;top:180px;width:440px;height:430px"><figcaption>THE FIRST · 2009</figcaption></figure>
+  <div class="a ar" id="a2" style="left:1090px;width:400px;text-align:center;top:590px;font-size:36px">مجرد <span class="gold">لحظة استثنائية</span>؟</div>
+  <div class="a k" id="a2k" style="left:1090px;width:400px;text-align:center;top:654px">A One-Off?</div>
+  <div class="a ar" id="a3" style="left:90px;width:440px;text-align:center;top:590px;font-size:36px">ولا <span class="gold">بداية سيطرة</span>؟</div>
+  <div class="a k" id="a3k" style="left:90px;width:440px;text-align:center;top:654px">Or The Start Of An Era?</div>
+  <div class="a c ar" id="a4" style="top:752px;font-size:42px">سيطرة <span class="gold">ميسي</span> على الجايزة؟</div>
+ </section>
+
+ <!-- B1 · album page 2009 → 2010 -->
+ <section class="sc" id="sB">
+  <div class="a c en gold" id="bT" style="top:48px;font-size:58px;letter-spacing:.16em">2010 – ONE YEAR LATER</div>
+  <div id="album">
+   <div class="leaf" id="leafNew"><svg viewBox="0 0 120 150" width="240" height="300"><use href="#bdor"/></svg><b>2010</b><small>THE NEXT PAGE</small></div>
+   <div class="leaf" id="leafOld"><svg viewBox="0 0 120 150" width="240" height="300"><use href="#bdor"/></svg><b>2009</b><small>THE FIRST ONE</small></div>
+  </div>
+  <div class="a c ar" id="b1" style="top:782px;font-size:46px">بعد <span class="gold">سنة واحدة</span>…</div>
+ </section>
+
+ <!-- B2 · same stage -->
+ <section class="sc" id="sP">
+  <svg class="full" id="podium"></svg>
+  <svg class="ball" id="ballP" viewBox="0 0 120 150" style="left:695px;top:236px;width:210px;height:262px"><use href="#bdor"/></svg>
+  <div class="a c k" id="pK" style="top:70px">Back On The Same Stage</div>
+  <div class="a c ar" id="p1" style="top:108px;font-size:52px">رجع ميسي <span class="gold">لنفس المنصة</span></div>
+ </section>
+
+ <!-- C · season 2010 -->
+ <section class="sc" id="sC">
+  <svg class="full" id="pitch"></svg>
+  <figure class="ph" id="ph-action" style="left:70px;top:230px;width:420px;height:500px"><figcaption>BARCELONA · 2010</figcaption></figure>
+  <div class="a c en gold" id="cY" style="top:34px;font-size:124px;letter-spacing:.08em">2010</div>
+  <div class="a c ar" id="c1" style="top:176px;font-size:40px">فاز <span class="gold">بالكرة الذهبية</span></div>
+  <div class="a c ar" id="c2" style="top:752px;font-size:50px">للمرة <span class="gold">التانية على التوالي</span></div>
+  <div class="a c k" id="cK" style="top:838px">Back To Back · 2009 — 2010</div>
+  <div class="a c en gold" id="goal" style="top:410px;font-size:130px;letter-spacing:.2em">GOAL</div>
+ </section>
+
+ <!-- D · the merge -->
+ <section class="sc" id="sD">
+  <svg class="full" id="merge"></svg>
+  <div class="a c k" id="dK" style="top:62px">A New Name · 2010 Edition</div>
+  <div class="a c ar" id="d1" style="top:100px;font-size:44px">نسخة مختلفة شوية <span class="gold">في اسمها</span></div>
+  <div class="a c en" id="dOld" style="top:362px;font-size:104px;letter-spacing:.12em">BALLON D’OR</div>
+  <div class="mark" id="mFF" style="left:960px"><b>FRANCE<br>FOOTBALL</b><small>BALLON D’OR</small></div>
+  <div class="mark" id="mFIFA" style="left:220px"><b style="font-size:86px">FIFA</b><small>WORLD PLAYER OF THE YEAR</small></div>
+  <svg class="ball" id="ballD" viewBox="0 0 120 150" style="left:680px;top:190px;width:240px;height:300px;opacity:0"><use href="#bdor"/></svg>
+  <div class="a c en gold" id="dNew" style="top:520px;font-size:118px;letter-spacing:.14em">FIFA BALLON D’OR</div>
+  <div class="a c ar" id="dLine" style="top:742px;font-size:34px">جايزة <bdi dir="ltr" class="gold">France Football</bdi> اتدمجت مع جايزة <bdi dir="ltr" class="gold">FIFA</bdi></div>
+ </section>
+
+ <!-- E · still at the peak -->
+ <section class="sc" id="sE">
+  <svg class="full" id="peak"></svg>
+  <div class="a c k" id="eK" style="top:56px">Still At The Summit</div>
+  <div class="a c ar" id="e1" style="top:92px;font-size:38px">المهم بالنسبة للحكاية…</div>
+  <div class="a c ar" id="e2" style="top:158px;font-size:54px">ميسي كان لسه في <span class="gold">قمة مستواه</span></div>
+  <div class="stat" id="st0" style="left:1140px;top:690px"><b id="n0">0</b><span>هدف في كل البطولات</span></div>
+  <div class="stat" id="st1" style="left:650px;top:690px"><b id="n1">0</b><span>هدف في الدوري · الحذاء الذهبي</span></div>
+  <div class="stat" id="st2" style="left:160px;top:690px"><b>LALIGA</b><span>بطل الدوري الإسباني</span></div>
+  <div class="a c k" id="eS" style="top:846px;font-size:14px">Season 2009 — 10</div>
+ </section>
+
+ <!-- F · winner -->
+ <section class="sc" id="sF">
+  <svg class="full" id="haloF"></svg>
+  <svg class="ball" id="ballF" viewBox="0 0 120 150" style="left:955px;top:120px;width:520px;height:650px"><use href="#bdor"/></svg>
+  <figure class="ph" id="ph-second" style="left:925px;top:120px;width:560px;height:660px"><figcaption>ZURICH · 10 JANUARY 2011</figcaption></figure>
+  <div class="a k" id="fK" style="left:150px;top:150px">Zurich · 10 January 2011</div>
+  <div class="a en gold" id="f1" style="left:150px;top:196px;font-size:104px">BALLON D’OR</div>
+  <div class="a en" id="f2" style="left:150px;top:310px;font-size:150px">2010</div>
+  <div class="a en" id="f3" style="left:150px;top:500px;width:650px;font-size:42px;letter-spacing:.14em;border-top:1px solid rgba(236,200,140,.5);padding-top:22px">WINNER – <span class="gold">LIONEL MESSI</span></div>
+  <div class="a k" id="f4" style="left:150px;top:592px;font-size:24px;border:1px solid rgba(236,200,140,.6);padding:12px 20px 12px 28px">2nd Consecutive Win</div>
+  <div class="a ar" id="f5" style="left:150px;top:690px;width:650px;font-size:40px;text-align:left">الكرة الذهبية <span class="gold">فضلت معاه</span></div>
+ </section>
+
+ <!-- G · two golden balls -->
+ <section class="sc" id="sG">
+  <svg class="full" id="haloG"></svg>
+  <div class="a c k" id="gK" style="top:56px">Two Years · Two Golden Balls</div>
+  <div class="a c ar" id="g1" style="top:92px;font-size:46px">بدل ما تبقى <span class="gold">لحظة عابرة</span>…</div>
+  <div class="a c ar" id="g2" style="top:92px;font-size:46px">بقت الناس <span class="gold">مستنية تشوف</span></div>
+  <div id="trio">
+   <svg class="ball" id="g09" viewBox="0 0 120 150" style="left:640px;top:200px;width:320px;height:400px"><use href="#bdor"/></svg>
+   <svg class="ball" id="g10" viewBox="0 0 120 150" style="left:640px;top:200px;width:320px;height:400px"><use href="#bdor"/></svg>
+   <svg class="ball" id="g11" viewBox="0 0 120 150" style="left:150px;top:200px;width:320px;height:400px;opacity:0"><use href="#bdor"/></svg>
+   <div class="a en gold" id="y09" style="left:960px;width:320px;text-align:center;top:605px;font-size:52px">2009</div>
+   <div class="a en gold" id="y10" style="left:560px;width:320px;text-align:center;top:605px;font-size:52px">2010</div>
+   <div class="a en gold" id="qm" style="left:150px;width:320px;text-align:center;top:265px;font-size:220px">?</div>
+  </div>
+  <figure class="ph" id="ph-both" style="left:390px;top:200px;width:820px;height:470px"><figcaption>2009 · 2010</figcaption></figure>
+  <div class="a c ar" id="g3" style="top:704px;font-size:60px">هل يقدر يعملها… <span class="gold" id="again" style="display:inline-block;margin-right:.3em">تاني؟</span></div>
+  <canvas id="crowd" width="1600" height="120" style="position:absolute;left:0;top:788px;opacity:0"></canvas>
+ </section>
+
+ <!-- H · the number 2 -->
+ <section class="sc" id="sH">
+  <svg class="full" id="ringH"></svg>
+  <div class="a en gold" id="two" style="left:800px;top:420px;font-size:560px;line-height:1;text-shadow:0 0 80px rgba(229,182,106,.55)">2</div>
+  <div class="a c k" id="hK" style="top:790px;font-size:26px">2nd Consecutive Ballon d’Or</div>
+ </section>
+
+ <!-- I · Wembley hand-off -->
+ <section class="sc" id="sW">
+  <svg class="full" id="wembley"></svg>
+  <div class="a c en gold" id="wT" style="top:598px;font-size:112px;letter-spacing:.24em">WEMBLEY</div>
+  <div class="a c k" id="wK" style="top:728px;font-size:24px">The Answer · 2011</div>
+  <div class="a c ar" id="wA" style="top:778px;font-size:40px">والإجابة… <span class="gold">هناك</span></div>
+ </section>
+</div>
+<canvas id="dust"></canvas><div class="vignette"></div><canvas id="grain"></canvas><div class="frame"></div><div id="flash"></div>
+<div id="startOverlay"><div class="st"><b>2010</b><span>PRESS ENTER TO PLAY</span></div></div>
+</main>
+<audio id="voice" preload="auto" playsinline src="scene06.wav"></audio>
+<script>
+(()=>{
+'use strict';
+/* Everything on screen is a pure function of one clock: seconds of scene06.wav (plus a short silent tail).
+   The only sound is the narration file, untouched. */
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const sm=x=>x*x*(3-2*x), out=x=>1-Math.pow(1-x,3), lerp=(a,b,p)=>a+(b-a)*p;
+const R=(t,a,b)=>out(ramp(t,a,b)), bump=(t,a,d)=>Math.sin(Math.PI*ramp(t,a,a+d));
+const set=(e,k,v)=>{if(e.style[k]!==String(v))e.style[k]=v};
+const op=(e,v)=>set(e,'opacity',clamp(v).toFixed(3));
+const tf=(e,v)=>set(e,'transform',v);
+/* blur-in reveal (same text language as Scenes 01–05) + optional fade-out */
+function rv(id,t,a,d=.45,gone){const e=typeof id==='string'?$('#'+id):id,p=R(t,a,a+d),q=gone?ramp(t,gone,gone+.25):0;
+ op(e,p*(1-q));tf(e,`translateY(${((1-p)*18-q*10).toFixed(2)}px)`);set(e,'filter',p<1?`blur(${(Math.round((1-p)*18)/2)}px)`:'none')}
+const NS='http://www.w3.org/2000/svg';
+function el(parent,tag,at={}){const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);parent.appendChild(n);return n}
+const at=(n,k,v)=>n.setAttribute(k,v);
+const path=(parent,d,w=2,extra={})=>el(parent,'path',{d,class:'line','stroke-width':w,pathLength:1,'stroke-dasharray':1,...extra});
+const draw=(n,p)=>{at(n,'stroke-dashoffset',(1-p).toFixed(4));set(n,'opacity',p>0?1:0)};
+let seed=17;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function glow(svg,id,cx,cy,r,a=.32){const d=el(svg,'defs'),g=el(d,'radialGradient',{id});el(g,'stop',{offset:0,'stop-color':'#ffd696','stop-opacity':a});el(g,'stop',{offset:1,'stop-color':'#ffd696','stop-opacity':0});return el(svg,'circle',{cx,cy,r,fill:`url(#${id})`})}
+function ring(svg,cx,cy,r,dash){return el(svg,'circle',{cx,cy,r,fill:'none',stroke:'#e5b66a','stroke-opacity':dash?.2:.34,'stroke-dasharray':dash||'none'})}
+
+/* ===== master timing — measured on the pauses of scene06.wav ===== */
+const T={q1:.12,q2:2.67,q3:5.05,q4:6.45,
+ year:8.92,flip:9.05,stage:10.38,
+ y2010:12.62,won:13.79,twice:15.64,
+ name:17.46,ff:20.07,fifa:21.57,fuse:22.75,newName:23.7,
+ peak:26.32,top:28.27,
+ win:30.86,kept:32.15,
+ pass:33.47,wait:35.2,ask:37.46,again:38.1,
+ two:39.0,wem:40.75,
+ VOICE:39.18,DUR:44.6};
+const SCENES=[['sA',-1,T.year],['sB',T.year,T.stage-.05],['sP',T.stage-.05,T.y2010-.06],['sC',T.y2010-.06,T.name-.08],['sD',T.name-.08,T.peak-.04],
+ ['sE',T.peak-.04,T.win-.04],['sF',T.win-.04,T.pass-.04],['sG',T.pass-.04,T.two],['sH',T.two,T.wem+.2],['sW',T.wem+.2,99]];
+
+/* ---------- build ---------- */
+/* A · fork: one spark on the right, a chain of balls on the left */
+const FK=$('#fork');glow(FK,'gA',800,390,400);const ringsA=[ring(FK,800,390,255),ring(FK,800,390,305,'2 9')];
+const brR=path(FK,'M985 390C1120 390 1170 420 1285 440',2.5),brL=path(FK,'M615 390C500 390 460 420 380 440',2.5);
+const spark=el(FK,'g',{transform:'translate(1290 440)'});for(let i=0;i<14;i++){const a=i*Math.PI/7,l=i%2?58:92;el(spark,'line',{x1:Math.cos(a)*18,y1:Math.sin(a)*18,x2:Math.cos(a)*l,y2:Math.sin(a)*l,stroke:'#f3d9a4','stroke-width':i%2?1.4:2.6,'stroke-linecap':'round'})}
+el(spark,'circle',{r:9,fill:'#fff3d6'});
+const chainA=[0,1,2,3].map(i=>el(FK,'use',{href:'#bdor',x:375-i*92,y:385-i*4,width:80-i*7,height:100-i*9}));
+
+/* B2 · podium */
+const PD=$('#podium');
+const beams=[[330,-1],[800,0],[1270,1]].map(([x])=>el(PD,'path',{d:`M${x-26} -20L${x+26} -20L${800+190} 700L${800-190} 700Z`,fill:'#ffd696','fill-opacity':.07}));
+const steps=el(PD,'g');[[640,500,320,230,'1'],[320,570,320,160,'2'],[960,600,320,130,'3']].forEach(([x,y,w,h,n])=>{el(steps,'rect',{x,y,width:w,height:h,fill:'#1c1208',stroke:'#e5b66a','stroke-opacity':.7,'stroke-width':1.5});el(steps,'rect',{x,y,width:w,height:9,fill:'#e5b66a','fill-opacity':.55});
+ el(steps,'text',{x:x+w/2,y:y+h/2+30,'text-anchor':'middle',fill:'#f3d9a4','fill-opacity':n==='1'?.95:.35,'font-size':n==='1'?110:76,'font-family':"'Cormorant Garamond',Georgia,serif"}).textContent=n});
+const floorP=path(PD,'M90 731H1510',1.6);
+
+/* C · pitch, dribble past three, goal on «على التوالي» */
+const P=$('#pitch'),pg=el(P,'g');
+el(pg,'rect',{x:300,y:250,width:1000,height:480,fill:'rgba(38,62,38,.34)'});
+for(let i=0;i<10;i+=2)el(pg,'rect',{x:300+i*100,y:250,width:100,height:480,fill:'rgba(255,230,180,.035)'});
+const pl=['M300 250H1300V730H300Z','M800 250V730','M800 410A80 80 0 1 1 799.9 410','M1300 350H1130V630H1300','M300 350H470V630H300','M1300 425H1235V555H1300','M1300 445H1338V535H1300','M1130 435Q1070 490 1130 545'].map(d=>path(pg,d,1.6,{'stroke-opacity':.75}));
+const RUN=[[560,560],[660,505],[735,540],[815,590],[885,520],[935,430],[1010,465],[1060,545],[1130,500]];
+const bez=(a,p)=>{const n=a.length-1,s=clamp(p)*n,i=Math.min(n-1,Math.floor(s)),f=s-i;return[lerp(a[i][0],a[i+1][0],f),lerp(a[i][1],a[i+1][1],f)]};
+const trail=el(P,'path',{class:'line','stroke-width':3,'stroke-dasharray':'3 10',stroke:'#f3d9a4'});
+[[730,490],[890,575],[1010,418]].forEach(p=>el(P,'circle',{cx:p[0],cy:p[1],r:15,fill:'#2a3d55',stroke:'#8fb0d0','stroke-width':2}));
+const spot=el(P,'circle',{r:56,fill:'rgba(243,217,164,.15)'});
+const hero=el(P,'g');el(hero,'circle',{r:27,fill:'#8c1d36',stroke:'#f3d9a4','stroke-width':3});el(hero,'text',{y:9,'text-anchor':'middle',fill:'#f1ebe0','font-size':27,'font-family':'Georgia,serif'}).textContent='10';
+const pball=el(P,'circle',{r:9,fill:'#fff6df',stroke:'#e5b66a','stroke-width':2});
+const netFx=el(P,'circle',{cx:1318,cy:490,r:10,fill:'none',stroke:'#f3d9a4','stroke-width':3,opacity:0});
+
+/* D · merge streams */
+const MG=$('#merge');glow(MG,'gD',800,360,430,.26);const ringD=ring(MG,800,340,230,'2 9');
+const flows=[path(MG,'M1170 488C1170 640 800 520 800 400',2.4),path(MG,'M430 488C430 640 800 520 800 400',2.4)];
+const burst=el(MG,'circle',{cx:800,cy:400,r:20,fill:'none',stroke:'#fff0c8','stroke-width':3,opacity:0});
+const underD=path(MG,'M300 682H1300',1.6);
+
+/* E · the climb */
+const PK=$('#peak');glow(PK,'gE',1225,360,260,.3);
+for(let i=0;i<5;i++)el(PK,'line',{x1:180,y1:650-i*90,x2:1420,y2:650-i*90,stroke:'#e5b66a','stroke-opacity':.1});
+const PTS=[[220,640],[400,590],[560,610],[720,510],[860,535],[1030,420],[1225,330]];
+const climbD='M'+PTS.map(p=>p.join(' ')).join('L');
+const area=el(PK,'path',{d:climbD+'L1225 660L220 660Z',fill:'rgba(229,182,106,.10)'});
+const clipR=el(el(el(PK,'defs'),'clipPath',{id:'climbClip'}),'rect',{x:0,y:0,width:0,height:900});
+at(area,'clip-path','url(#climbClip)');
+const climb=el(PK,'path',{d:climbD,class:'line','stroke-width':4,'clip-path':'url(#climbClip)'}),after=path(PK,'M1225 330L1400 318',3,{stroke:'#fff3dc'});
+const marks=[[400,590,'2007'],[720,510,'2008'],[1030,420,'2009'],[1225,330,'2010']].map(([x,y,s])=>{const g=el(PK,'g');el(g,'circle',{cx:x,cy:y,r:8,fill:'#120b06',stroke:'#f3d9a4','stroke-width':2.5});el(g,'text',{x,y:y+44,'text-anchor':'middle',fill:'#e5b66a','font-size':24,'letter-spacing':4,'font-family':"'Cormorant Garamond',Georgia,serif"}).textContent=s;return[g,x]});
+const flag=el(PK,'g');el(flag,'path',{d:'M1225 330V268',stroke:'#f1ebe0','stroke-width':3});el(flag,'path',{d:'M1225 268L1282 283L1225 299Z',fill:'#8c1d36',stroke:'#f3d9a4','stroke-width':1.5});
+const climber=el(PK,'circle',{r:13,fill:'#fff0c8'});
+
+/* F · halo + sparks */
+const HF=$('#haloF');glow(HF,'gF',1215,430,470);const ringsF=[ring(HF,1215,430,300),ring(HF,1215,430,360,'2 9')];
+const sparks=[...Array(36)].map(()=>({n:el(HF,'circle',{fill:'#fff0c8'}),a:rnd()*6.28,d:200+rnd()*320,s:rnd(),r:1+rnd()*2.6}));
+/* G */
+const HG=$('#haloG'),gl09=glow(HG,'gG1',1120,400,330),gl10=glow(HG,'gG2',720,400,330);
+const slot=el(HG,'rect',{x:175,y:215,width:270,height:380,rx:6,fill:'none',stroke:'#e5b66a','stroke-opacity':.6,'stroke-width':1.6,'stroke-dasharray':'8 10',opacity:0});
+const floorG=path(HG,'M120 662H1480',1.4);
+const cx2=$('#crowd').getContext('2d');cx2.fillStyle='#2a1a0c';cx2.strokeStyle='rgba(229,182,106,.55)';cx2.lineWidth=1.5;
+for(let i=0;i<64;i++){const x=i*26+rnd()*12,y=44+rnd()*36;cx2.beginPath();cx2.arc(x,y,13+rnd()*5,0,7);cx2.fill();cx2.stroke();cx2.fillRect(x-21,y+17,42,80)}
+/* H */
+const HH=$('#ringH');glow(HH,'gH',800,420,520,.34);const ringsH=[ring(HH,800,420,330),ring(HH,800,420,390,'2 10')];
+const wave=el(HH,'circle',{cx:800,cy:420,r:100,fill:'none',stroke:'#fff0c8','stroke-width':3,opacity:0});
+/* I · Wembley: original line art — arch, bowl, floodlights, pitch */
+const W=$('#wembley');
+glow(W,'gW',800,470,640,.3);
+const bg=el(el(W,'defs'),'linearGradient',{id:'beam',gradientUnits:'userSpaceOnUse',x1:0,y1:300,x2:0,y2:590});
+el(bg,'stop',{offset:0,'stop-color':'#ffe3b0','stop-opacity':.16});el(bg,'stop',{offset:1,'stop-color':'#ffe3b0','stop-opacity':0});
+const lights=[[190,300],[470,345],[1130,345],[1410,300]].map(([x,y])=>{const g=el(W,'g');el(g,'path',{d:`M${x} ${y}L${x+(800-x)*.5-150} 590L${x+(800-x)*.5+150} 590Z`,fill:'url(#beam)'});
+ for(let i=0;i<8;i++)el(g,'circle',{cx:x-28+i*8,cy:y,r:3,fill:'#fff6df'});el(g,'circle',{cx:x,cy:y,r:48,fill:'rgba(255,230,180,.14)'});return g});
+el(W,'path',{d:'M90 470Q800 300 1510 470L1440 575Q800 505 160 575Z',fill:'#140c06'});
+const dots=el(W,'g',{fill:'#e5b66a'});for(let i=0;i<260;i++){const u=rnd(),v=rnd(),x=170+u*1260,top=470-170*4*u*(1-u)*.5,bot=567-70*4*u*(1-u)*.5;el(dots,'circle',{cx:x,cy:lerp(top+12,bot-6,v),r:1.2+rnd()*1.4,'fill-opacity':(.15+rnd()*.5).toFixed(2)})}
+const bowl=[path(W,'M90 470Q800 300 1510 470',2.6),path(W,'M160 575Q800 505 1440 575',1.8),path(W,'M90 470L160 575M1510 470L1440 575',1.8)];
+const archG=path(W,'M230 548C390 -10 1210 -10 1370 548',16,{'stroke-opacity':.16}),arch=path(W,'M230 548C390 -10 1210 -10 1370 548',4,{stroke:'#fff0c8'});
+const cables=[...Array(13)].map((_,i)=>{const u=(i+1)/14,q=1-u,x=q*q*q*230+3*q*q*u*390+3*q*u*u*1210+u*u*u*1370,y=q*q*q*548+3*q*q*u*-10+3*q*u*u*-10+u*u*u*548;return path(W,`M${x} ${y}L${lerp(420,1180,u)} 508`,1,{'stroke-opacity':.4})});
+
+/* ---------- render ---------- */
+const flashes=[[T.flip+.55,.2,.5],[T.stage,.22,.45],[T.twice+.2,.5,.55],[T.fuse+.55,.75,.6],[T.win,.85,.8],[31.55,.14,.18],[32.2,.12,.18],[32.75,.1,.18],[T.two,.5,.6],[T.wem+.2,.45,.7]];
+function render(t){
+ t=clamp(t,0,T.DUR);
+ for(const [id,a,b] of SCENES){const e=$('#'+id),o=Math.min(ramp(t,a-.14,a+.14),1-ramp(t,b-.14,b+.14));
+  set(e,'visibility',o>0?'visible':'hidden');op(e,o);if(o>0)tf(e,`scale(${(1+.024*ramp(t,a,Math.min(b,T.DUR))).toFixed(4)})`)}
+ const on=(a,b)=>t>a-.3&&t<b+.3, has=k=>$('#ph-'+k).classList.contains('on');
+
+ if(on(0,T.year)){
+  rv('aK',t,.05,.4);rv('a1',t,T.q1,.5);rv('a2',t,T.q2,.45);rv('a2k',t,T.q2+.35,.45);rv('a3',t,T.q3,.45);rv('a3k',t,T.q3+.35,.45);rv('a4',t,T.q4,.5);
+  const b=$('#ballA'),q=R(t,0,1.6);tf(b,`translateY(${((1-q)*50+Math.sin(t*1.2)*6).toFixed(1)}px) scale(${(.86+.14*q).toFixed(3)})`);
+  const p=has('first')?R(t,.3,.9):0;op($('#ph-first'),p);op(b,q*(1-p));
+  draw(brR,R(t,T.q2-.1,T.q2+.5));draw(brL,R(t,T.q3-.1,T.q3+.5));
+  const dim=1-.65*R(t,T.q3,T.q3+.6),s=R(t,T.q2+.3,T.q2+.7);op(spark,s*dim);tf(spark,'');at(spark,'transform',`translate(1290 440) rotate(${(t*14).toFixed(1)}) scale(${(.4+.6*s+.25*bump(t,T.q2+.3,.8)).toFixed(3)})`);
+  chainA.forEach((u,i)=>op(u,R(t,T.q3+.3+i*.32,T.q3+.75+i*.32)*(1-i*.17)));
+  ringsA.forEach((r,i)=>at(r,'transform',`rotate(${(t*(i?-5:4)).toFixed(2)} 800 390)`));
+ }
+ if(on(T.year,T.stage)){
+  const f=sm(ramp(t,T.flip,T.flip+.85)),o=$('#leafOld');
+  tf(o,`rotateY(${(-168*f).toFixed(2)}deg)`);op(o,1-ramp(f,.55,.9));set($('#leafNew'),'filter',`brightness(${(.45+.55*f).toFixed(2)})`);op($('#leafNew'),1);
+  tf($('#album'),`rotate(${(-2.5+2.5*f).toFixed(2)}deg) scale(${(.96+.04*R(t,T.year,T.year+.5)).toFixed(3)})`);
+  rv('b1',t,T.year+.06,.35);rv('bT',t,T.flip+.35,.4);
+ }
+ if(on(T.stage,T.y2010)){
+  const q=R(t,T.stage,T.stage+.7);tf(steps,`translateY(${((1-q)*90).toFixed(1)}px)`);op(steps,q);draw(floorP,q);
+  beams.forEach((b,i)=>op(b,R(t,T.stage+.1+i*.2,T.stage+.5+i*.2)));
+  const b=$('#ballP'),r=R(t,T.stage+.55,T.stage+1.15);op(b,r);tf(b,`translateY(${((1-r)*-60).toFixed(1)}px)`);set(b,'filter',`drop-shadow(0 0 ${Math.round(30*r)}px rgba(243,217,164,.55))`);
+  rv('pK',t,T.stage,.35);rv('p1',t,T.stage+.05,.45);
+ }
+ if(on(T.y2010,T.name)){
+  pl.forEach((l,i)=>draw(l,R(t,T.y2010-.1+i*.05,T.y2010+.45+i*.05)));
+  const run=ramp(t,T.y2010+.35,T.twice-.25),shot=ramp(t,T.twice-.2,T.twice+.2),h=bez(RUN,run);
+  const b=shot>0?[lerp(1158,1318,shot),lerp(508,490,shot)]:[h[0]+28,h[1]+8+Math.sin(run*48)*8];
+  at(hero,'transform',`translate(${h[0].toFixed(1)} ${h[1].toFixed(1)})`);at(spot,'cx',h[0]);at(spot,'cy',h[1]);at(pball,'cx',b[0].toFixed(1));at(pball,'cy',b[1].toFixed(1));
+  let d='';if(run>0)for(let k=0;k<=48;k++){const q=bez(RUN,run*k/48);d+=(k?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}if(shot>0)d+=`L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;at(trail,'d',d||'M0 0');
+  const n=ramp(t,T.twice+.2,T.twice+.75);at(netFx,'r',12+110*out(n));at(netFx,'opacity',t>=T.twice+.2?(1-n).toFixed(2):0);
+  rv('cY',t,T.y2010,.4);rv('c1',t,T.won,.45);rv('c2',t,T.twice,.45);rv('cK',t,T.twice+.3,.4);rv('goal',t,T.twice+.2,.2,T.twice+.95);
+  op($('#ph-action'),has('action')?R(t,T.won,T.won+.5):0);const mv=has('action')?R(t,T.won-.1,T.won+.5):0;P.style.transformOrigin='800px 490px';tf(P,`translate(${(190*mv).toFixed(1)}px,0) scale(${(1-.16*mv).toFixed(3)})`);
+ }
+ if(on(T.name,T.peak)){
+  rv('dK',t,T.name,.4);rv('d1',t,T.name+.1,.45,T.newName-.3);
+  rv('dOld',t,T.name+.25,.5,T.ff-.2);
+  const a=R(t,T.ff,T.ff+.55),b=R(t,T.fifa,T.fifa+.55),m=sm(ramp(t,T.fuse,T.fuse+.65));
+  [[$('#mFF'),a,1],[$('#mFIFA'),b,-1]].forEach(([e,p,s])=>{op(e,p*(1-ramp(m,.55,1)));tf(e,`translateX(${(s*(1-p)*220-s*370*m).toFixed(1)}px) scale(${(1-.45*m).toFixed(3)})`)});
+  flows.forEach((f,i)=>{draw(f,R(t,i?T.fifa+.5:T.ff+.5,i?T.fifa+1.1:T.ff+1.1));if(m>0)op(f,1-m)});
+  const k=R(t,T.fuse+.5,T.fuse+1.2),bd=$('#ballD');op(bd,k);tf(bd,`scale(${(1.35-.35*k).toFixed(3)})`);set(bd,'filter',`brightness(${(1.7-.7*k).toFixed(2)})`);
+  const w=ramp(t,T.fuse+.55,T.fuse+1.3);at(burst,'r',30+520*out(w));at(burst,'opacity',t>=T.fuse+.55?(1-w).toFixed(2):0);
+  /* the new name lands inside the narrator's breath before «اسمها FIFA Ballon d'Or» */
+  const nm=$('#dNew');rv(nm,t,T.newName-.12,.5);if(t>=T.newName+.4)tf(nm,`scale(${(1+.05*bump(t,T.newName+.55,1.2)).toFixed(3)})`);
+  draw(underD,R(t,T.newName+.35,T.newName+1.1));rv('dLine',t,T.ff+.15,.5);
+  at(ringD,'transform',`rotate(${(t*6).toFixed(2)} 800 340)`);
+ }
+ if(on(T.peak,T.win)){
+  rv('eK',t,T.peak,.35);rv('e1',t,T.peak+.1,.4);rv('e2',t,T.top,.5);
+  const p=sm(ramp(t,T.peak+.1,T.top+.55)),x=lerp(220,1225,p);at(clipR,'width',x.toFixed(1));
+  let i=0;while(i<PTS.length-2&&x>PTS[i+1][0])i++;const [ax,ay]=PTS[i],[bx,by]=PTS[i+1],y=lerp(ay,by,clamp((x-ax)/(bx-ax)));at(climber,'cx',x.toFixed(1));at(climber,'cy',y.toFixed(1));at(climber,'r',(12+4*Math.sin(t*7)).toFixed(1));
+  marks.forEach(([g,mx])=>set(g,'opacity',x>=mx-4?1:.18));
+  draw(after,R(t,T.top+.6,T.top+1.3));const fl=R(t,T.top+.5,T.top+.9);op(flag,fl);tf(flag,'');at(flag,'transform',`translate(0 ${((1-fl)*-40).toFixed(1)})`);
+  [0,1,2].forEach(k=>{const a=T.peak+.5+k*.75;rv('st'+k,t,a,.4)});
+  $('#n0').textContent=Math.round(47*R(t,T.peak+.5,T.peak+1.7));$('#n1').textContent=Math.round(34*R(t,T.peak+1.25,T.peak+2.4));rv('eS',t,T.peak+.6,.4);
+ }
+ if(on(T.win,T.pass)){
+  const q=R(t,T.win,T.win+1.1),b=$('#ballF'),p=has('second')?R(t,31.3,31.8):0;
+  op(b,1-p);op($('#ph-second'),p);tf(b,`translateY(${(Math.sin(t*1.1)*6).toFixed(1)}px) scale(${(1.15-.15*q+.03*ramp(t,T.win,T.pass)).toFixed(3)})`);
+  set(b,'filter',`brightness(${(1.65-.63*q).toFixed(2)}) drop-shadow(0 0 40px rgba(243,217,164,.45))`);
+  rv('fK',t,T.win,.35);rv('f1',t,T.win+.05,.4);rv('f2',t,T.win+.25,.4);rv('f3',t,T.win+.55,.4);rv('f4',t,T.win+.9,.4);rv('f5',t,T.kept,.45);
+  ringsF.forEach((r,i)=>at(r,'transform',`rotate(${(t*(i?-5:4)).toFixed(2)} 1215 430)`));
+  for(const s of sparks){const k=(t*.16+s.s)%1;at(s.n,'cx',1215+Math.cos(s.a)*s.d*(.5+k*.7));at(s.n,'cy',430+Math.sin(s.a)*s.d*(.5+k*.7)-k*60);at(s.n,'r',s.r);at(s.n,'opacity',(Math.sin(Math.PI*k)*.8).toFixed(2))}
+ }
+ if(on(T.pass,T.two)){
+  rv('gK',t,T.pass,.35);rv('g1',t,T.pass,.45,T.wait-.25);rv('g2',t,T.wait,.45);rv('g3',t,T.ask,.4);
+  /* one ball alone, then the second one joins it (2009 on the right, 2010 to its left) */
+  const j=sm(ramp(t,T.pass+.85,T.pass+1.55)),slide=sm(ramp(t,T.ask-.15,T.ask+.45));
+  const a=$('#g09'),b=$('#g10'),c=$('#g11');
+  const x09=lerp(0,320,j)+40*slide,x10=lerp(0,-80,j)+40*slide;
+  op(a,R(t,T.pass,T.pass+.5));tf(a,`translateX(${x09.toFixed(1)}px)`);op(b,j);tf(b,`translateX(${x10.toFixed(1)}px) scale(${(.75+.25*j).toFixed(3)})`);
+  rv('y09',t,T.pass+.5,.4);rv('y10',t,T.pass+1.4,.4);
+  $('#y09').style.marginLeft=(x09-320).toFixed(1)+'px';$('#y10').style.marginLeft=(x10+80).toFixed(1)+'px';
+  at(gl09,'cx',800+x09);at(gl10,'cx',800+x10);op(gl10,j);draw(floorG,R(t,T.pass,T.pass+1));
+  const g=R(t,T.ask,T.ask+.5),beat=bump(t,T.again,.6);op(slot,g);op(c,g*.17);set(c,'filter','grayscale(1)');rv('qm',t,T.again,.35);
+  if(t>=T.again+.35)tf($('#qm'),`scale(${(1+.08*Math.abs(Math.sin((t-T.again)*5))).toFixed(3)})`);
+  tf($('#again'),`scale(${(1+.22*R(t,T.again,T.again+.7)+.08*beat).toFixed(3)})`);
+  const ph=has('both')?R(t,34.4,35)*(1-ramp(t,T.ask-.3,T.ask)):0;op($('#ph-both'),ph);op($('#trio'),1-ph);
+  const cr=R(t,T.wait,T.wait+.8),cv=$('#crowd');op(cv,cr);tf(cv,`translateY(${((1-cr)*80).toFixed(1)}px)`);
+ }
+ if(on(T.two,T.wem+.2)){
+  const q=R(t,T.two,T.two+.4),z=Math.pow(ramp(t,T.wem-.25,T.wem+.35),3),e=$('#two');
+  op(e,q*(1-ramp(z,.6,1)));tf(e,`translate(-50%,-50%) scale(${(2.1-1.1*q+.04*ramp(t,T.two,T.wem)+7*z).toFixed(3)})`);
+  rv('hK',t,T.two+.35,.4,T.wem-.3);const w=ramp(t,T.two+.15,T.two+1.1);at(wave,'r',140+620*out(w));at(wave,'opacity',(1-w).toFixed(2));
+  ringsH.forEach((r,i)=>at(r,'transform',`rotate(${(t*(i?-8:6)).toFixed(2)} 800 420)`));
+ }
+ if(t>T.wem-.2){
+  const a=T.wem+.25;draw(arch,sm(ramp(t,a,a+1.5)));draw(archG,sm(ramp(t,a,a+1.5)));
+  bowl.forEach((l,i)=>draw(l,R(t,a+i*.15,a+.9+i*.15)));cables.forEach((l,i)=>draw(l,R(t,a+.8+i*.06,a+1.3+i*.06)));
+  op(dots,R(t,a+.4,a+1.6)*(.8+.2*Math.sin(t*3)));lights.forEach((g,i)=>op(g,R(t,a+.5+[0,1,1,0][i]*.35,a+.9+[0,1,1,0][i]*.35)));
+  rv('wT',t,a+.7,.6);rv('wK',t,a+1.2,.5);rv('wA',t,a+1.7,.6);
+ }
+ let f=0;for(const [a,k,d] of flashes)if(t>=a&&t<a+d)f=Math.max(f,k*Math.pow(1-(t-a)/d,2));
+ op($('#flash'),f);drawDust(t);
+}
+
+/* ---------- atmosphere ---------- */
+const stage=$('#stage'),dc=$('#dust'),dx=dc.getContext('2d'),gc=$('#grain');
+const motes=[...Array(90)].map(()=>({x:rnd(),y:rnd(),r:.4+rnd()*1.6,s:.004+rnd()*.016,p:rnd()*6.28}));
+function drawDust(t){const w=dc.width,h=dc.height;dx.clearRect(0,0,w,h);dx.fillStyle='rgba(243,217,164,.22)';dx.beginPath();for(const d of motes){const x=d.x*w+Math.sin(t*.4+d.p)*4,y=(((d.y-t*d.s)%1)+1)%1*h;dx.moveTo(x+d.r,y);dx.arc(x,y,d.r,0,6.29)}dx.fill()}
+function fit(){$('#world').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`;dc.width=960;dc.height=540;
+ gc.width=480;gc.height=270;const g=gc.getContext('2d'),im=g.createImageData(480,270);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=150}g.putImageData(im,0,0)}
+
+/* optional photos: used only if the file exists in full_scene/assets/ */
+for(const k of ['first','action','second','both']){const f=$('#ph-'+k);let n=0;const ext=['jpg','jpeg','png','webp'],img=new Image();
+ img.onload=()=>{const bg=document.createElement('i');bg.style.backgroundImage=`url("${img.src}")`;f.prepend(img);f.prepend(bg);f.classList.add('on')};
+ img.onerror=()=>{if(n<ext.length)img.src=`../assets/s06-${k}.${ext[n++]}`};img.onerror()}
+
+/* ---------- playback: the narration WAV is the master clock ---------- */
+const voice=$('#voice'),overlay=$('#startOverlay'),params=new URLSearchParams(location.search);
+let started=false,finished=false,starting=false,paused=false,raf=0,sent=0,now=0,last=0,muted=params.get('muted')==='1';
+voice.muted=muted;
+function tick(ts){
+ if(voice.ended){/* silent tail after the narration: number 2 → Wembley */
+  if(now<T.VOICE)now=T.VOICE;if(!paused&&last)now+=Math.min(.1,(ts-last)/1000)}
+ else now=voice.currentTime;
+ last=ts;render(now);
+ if(now>=T.DUR){finish();return}
+ raf=requestAnimationFrame(tick)}
+async function start(){
+ if(started||starting)return;starting=true;
+ try{voice.currentTime=0;await voice.play();started=true;finished=false;paused=false;now=0;last=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+ catch(e){overlay.classList.remove('hide')} /* autoplay blocked → wait for Enter / click */
+ starting=false}
+function finish(){finished=true;render(T.DUR);clearTimeout(sent);sent=setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'06'},'*')}catch(e){}},500)}
+function reset(){cancelAnimationFrame(raf);clearTimeout(sent);voice.pause();voice.currentTime=0;started=finished=paused=false;now=0;overlay.classList.remove('hide');render(0)}
+function togglePause(){if(!started||finished)return;paused=!paused;if(voice.ended)return;paused?voice.pause():voice.play()}
+function setMute(m){muted=m;voice.muted=m}
+addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
+ else if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='KeyR')reset();
+ else if(e.code==='KeyM')setMute(!muted);
+ else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}});
+stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE')setMute(!!d.muted)});
+addEventListener('resize',()=>{fit();render(now)});
+fit();render(0);
+if(params.get('autoplay')==='1')setTimeout(start,350);
+window.__scene06={render,start,reset,T};
+})();
+</script>
+</body>
 </html>
