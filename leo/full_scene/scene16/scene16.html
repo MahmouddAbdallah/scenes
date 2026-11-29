@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080604">
+<title>Lionel Messi — Scene 16 | The Record That Waits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Amiri:wght@400;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;--dark:#120b06;--brown:#2c1b0d;--serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;--ar:'Amiri','El Messiri','Noto Naskh Arabic','Segoe UI',Tahoma,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-select:none}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 68% 79% at 50% 54%,#2c1b0d 0,#120b06 55%,#000 100%)}
+#stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 44% 52% at 86% 8%,rgba(255,171,85,.16),transparent 72%),radial-gradient(ellipse 45% 60% at 4% 100%,rgba(67,116,142,.12),transparent 72%),radial-gradient(ellipse 55% 45% at 60% 110%,rgba(185,103,48,.12),transparent 76%)}
+#stage:after{content:"";position:absolute;inset:0;z-index:84;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+#leak{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.75;background:radial-gradient(ellipse 38% 42% at 92% 12%,rgba(255,180,100,.2),transparent 72%),radial-gradient(ellipse 34% 55% at 0% 100%,rgba(73,132,151,.12),transparent 75%);animation:leakDrift 16s ease-in-out infinite alternate}
+@keyframes leakDrift{to{transform:translate(-2%,2%) scale(1.06)}}
+#dust{position:absolute;inset:0;z-index:76;pointer-events:none;overflow:hidden;opacity:.8;mix-blend-mode:screen}
+#dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e8c782;box-shadow:0 0 9px 2px rgba(229,182,106,.5);animation:dustRise 9s linear infinite}
+@keyframes dustRise{0%{transform:translate3d(0,22px,0);opacity:0}15%{opacity:.7}85%{opacity:.45}100%{transform:translate3d(16px,-95px,0);opacity:0}}
+.vignette{position:absolute;inset:0;z-index:78;pointer-events:none;background:radial-gradient(ellipse 78% 78% at 50% 48%,transparent 44%,rgba(0,0,0,.82) 100%)}
+.frame{position:absolute;inset:2.4%;z-index:82;pointer-events:none;border:1px solid rgba(236,200,140,.16);transition:opacity .3s}
+.frame:before,.frame:after{content:"";position:absolute;width:56px;height:56px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}
+.frame:after{right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px}
+#world{position:absolute;left:50%;top:50%;width:1600px;height:900px;z-index:10;transform-origin:50% 50%}
+#ballRow{position:absolute;left:50%;top:94px;width:1240px;height:190px;display:flex;direction:ltr;align-items:flex-end;justify-content:space-between;gap:12px;transform:translateX(-50%);filter:drop-shadow(0 20px 22px rgba(0,0,0,.35));will-change:transform,opacity}
+.trophy{width:136px;height:172px;flex:0 1 136px;opacity:0;transform:translateY(28px) scale(.86);transform-origin:50% 85%;will-change:transform,opacity;filter:drop-shadow(0 0 13px rgba(229,182,106,.14))}
+.trophy svg{display:block;width:100%;height:100%;overflow:visible}
+#introCopy,#recordCopy,#closingCopy,#soloEight,#blackout,#channelMark{position:absolute;inset:0;pointer-events:none;will-change:opacity,transform}
+#introEyebrow{position:absolute;top:390px;left:0;right:0;text-align:center;direction:ltr;font:500 17px/1.3 var(--serif);letter-spacing:.46em;color:var(--gold);opacity:0}
+#introLead{position:absolute;top:438px;left:130px;right:130px;text-align:center;font:700 48px/1.45 var(--ar);color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.75);opacity:0}
+#introQuestion{position:absolute;top:530px;left:120px;right:120px;text-align:center;font:700 42px/1.55 var(--ar);color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.8);opacity:0}
+.gold-word{color:var(--gold2);text-shadow:0 0 28px rgba(229,182,106,.2)}
+#recordEyebrow{position:absolute;top:324px;left:0;right:0;text-align:center;direction:ltr;font:500 17px/1.2 var(--serif);letter-spacing:.45em;color:var(--gold);opacity:0}
+#recordMark{position:absolute;top:392px;left:0;right:0;text-align:center;direction:ltr;font:300 220px/.9 var(--serif);letter-spacing:-.04em;color:var(--gold2);text-shadow:0 0 70px rgba(229,182,106,.36),0 4px 28px rgba(0,0,0,.65);opacity:0}
+#recordMark span{font-size:.56em;vertical-align:top;margin-left:10px;color:var(--gold)}
+#playerName{position:absolute;top:592px;left:0;right:0;text-align:center;direction:ltr;font:500 36px/1.2 var(--serif);letter-spacing:.38em;color:var(--cream);text-shadow:0 2px 16px #000;opacity:0}
+#recordLabel{position:absolute;top:642px;left:0;right:0;text-align:center;direction:ltr;font:500 14px/1.2 var(--serif);letter-spacing:.5em;color:var(--gold);opacity:0}
+#recordArabic{position:absolute;top:690px;left:120px;right:120px;text-align:center;direction:rtl;font:700 34px/1.55 var(--ar);color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.8);opacity:0}
+#years{position:absolute;top:354px;left:0;right:0;text-align:center;direction:ltr;font:500 18px/1.2 var(--serif);letter-spacing:.19em;color:rgba(243,217,164,.78);opacity:0}
+#closingEyebrow{position:absolute;top:312px;left:0;right:0;text-align:center;direction:ltr;font:500 16px/1.2 var(--serif);letter-spacing:.48em;color:var(--gold);opacity:0}
+#closingPhrase{position:absolute;top:385px;left:100px;right:100px;text-align:center;font:700 57px/1.65 var(--ar);color:var(--cream);text-shadow:0 3px 26px rgba(0,0,0,.75);opacity:0}
+#soloEight{display:grid;place-items:center;opacity:0;direction:ltr;font:300 360px/.9 var(--serif);color:var(--gold2);text-shadow:0 0 90px rgba(229,182,106,.34),0 4px 35px rgba(0,0,0,.7)}
+#blackout{z-index:100;background:#000;opacity:0}
+#channelMark{z-index:110;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#000;opacity:0;transform:scale(.97);gap:12px}
+#channelMark svg{width:88px;height:88px;filter:drop-shadow(0 0 22px rgba(229,182,106,.22))}
+#channelMark .brand{direction:ltr;font:500 31px/1 var(--serif);letter-spacing:.48em;color:var(--gold2);padding-left:.48em}
+#channelMark .subbrand{direction:ltr;font:500 10px/1 var(--serif);letter-spacing:.42em;color:var(--muted);padding-left:.42em}
+#startOverlay{position:absolute;inset:0;z-index:130;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.82),rgba(5,3,2,.97));cursor:pointer;transition:opacity .45s ease}
+#startOverlay.hide{opacity:0;pointer-events:none}
+#startOverlay b{display:block;direction:ltr;text-align:center;font:500 clamp(20px,2.4vw,36px) var(--serif);letter-spacing:.43em;color:var(--gold2)}
+#startOverlay span{display:block;margin-top:15px;direction:ltr;text-align:center;font:500 12px var(--serif);letter-spacing:.35em;color:var(--muted)}
+#startOverlay small{display:block;margin-top:22px;text-align:center;font:14px var(--ar);color:rgba(241,235,224,.72)}
+@media(prefers-reduced-motion:reduce){#leak,#dust i{animation:none}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lionel Messi — Scene 16: The record that waits">
+ <div id="leak"></div><div id="dust" aria-hidden="true"></div>
+ <div id="world">
+  <div id="ballRow" aria-label="Eight golden Ballon d'Or trophies"></div>
+  <div id="introCopy">
+   <div id="introEyebrow">THE QUESTION AFTER THE STORY</div>
+   <div id="introLead">وبعد ما الحكاية وصلت لنهايتها...</div>
+   <div id="introQuestion">يفضل سؤال واحد:<br>هل هييجي لاعب يقدر يوصل ل<span class="gold-word">ثمان كرات ذهبية</span>...<br>أو حتى يكسر الرقم ده؟</div>
+  </div>
+  <div id="recordCopy">
+   <div id="recordEyebrow">ONE RECORD · EIGHT GOLDEN BALLS</div>
+   <div id="years">2009 · 2010 · 2011 · 2012 · 2015 · 2019 · 2021 · 2023</div>
+   <div id="recordMark">8<span>×</span></div>
+   <div id="playerName">LIONEL MESSI</div>
+   <div id="recordLabel">ALL-TIME RECORD HOLDER</div>
+   <div id="recordArabic">لحد النهارده، مفيش لاعب حقق الرقم ده غير <span class="gold-word">ميسي</span>...<br>ليو ميسي، صاحب الرقم القياسي بثمان كرات ذهبية.</div>
+  </div>
+  <div id="closingCopy">
+   <div id="closingEyebrow">THE STORY ENDS · THE RECORD REMAINS</div>
+   <div id="closingPhrase">الحكاية خلصت...<br>لكن الرقم لسه مستني اللي يقدر يتحداه.</div>
+  </div>
+  <div id="soloEight" aria-label="8">8</div>
+ </div>
+ <div class="vignette"></div><div class="frame" id="frame"></div>
+ <div id="blackout"></div>
+ <div id="channelMark" aria-label="LEO Football Stories end mark">
+  <svg viewBox="0 0 100 100" role="img" aria-label="LEO monogram">
+   <defs><linearGradient id="markGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d9a4"/><stop offset=".52" stop-color="#e5b66a"/><stop offset="1" stop-color="#8f642d"/></linearGradient></defs>
+   <circle cx="50" cy="50" r="43" fill="none" stroke="url(#markGold)" stroke-width="1.2" opacity=".8"/>
+   <path d="M32 24V75H68" fill="none" stroke="url(#markGold)" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+   <path d="M24 83H76" stroke="#e5b66a" stroke-width=".8" opacity=".5"/>
+  </svg>
+  <div class="brand">LEO</div>
+  <div class="subbrand">FOOTBALL STORIES</div>
+ </div>
+ <div id="startOverlay"><div><b>THE RECORD THAT WAITS</b><span>PRESS ENTER TO PLAY</span><small>النهاية... والسؤال اللي بعديها</small></div></div>
+</main>
+<audio id="voice" preload="auto" playsinline src="scene16.wav"></audio>
+<script>
+(()=>{
+'use strict';
+/* The WAV playback position is the only visual clock. Every reveal, fade and final card
+   is rendered from voice.currentTime; no independent timers drive the montage. */
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const smooth=(t,a,b)=>{const p=clamp((t-a)/(b-a));return p*p*(3-2*p)};
+const lerp=(a,b,p)=>a+(b-a)*p;
+const BASE_VOICE=28.39; // proportional cue map; actual duration is read from the WAV metadata below
+let voiceEnd=BASE_VOICE,END=BASE_VOICE+4.35,scale=1;
+const voice=$('#voice'),overlay=$('#startOverlay'),world=$('#world'),stage=$('#stage');
+let started=false,starting=false,finished=false,muted=false,paused=false,noAudio=false,raf=0,tailStart=0,fallbackStart=0,lastTime=0,notifyTimer=0;
+const params=new URLSearchParams(location.search);muted=params.get('muted')==='1';voice.muted=muted;
+
+/* Eight self-contained golden football trophies: no remote image dependency. */
+const row=$('#ballRow');
+function trophySvg(i){
+ const n=`t${i}`;
+ return `<svg viewBox="0 0 140 172" aria-hidden="true" focusable="false">
+ <defs>
+  <radialGradient id="${n}ball" cx="32%" cy="23%" r="78%"><stop offset="0" stop-color="#fff4c8"/><stop offset=".18" stop-color="#f6d98e"/><stop offset=".48" stop-color="#d79a3d"/><stop offset=".76" stop-color="#8d571e"/><stop offset="1" stop-color="#f0c36c"/></radialGradient>
+  <linearGradient id="${n}base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d68e"/><stop offset=".42" stop-color="#a96d28"/><stop offset=".72" stop-color="#58391b"/><stop offset="1" stop-color="#e7b85d"/></linearGradient>
+  <filter id="${n}shine" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+ </defs>
+ <ellipse cx="70" cy="157" rx="43" ry="7" fill="#000" opacity=".38"/>
+ <path d="M48 110L92 110L102 127Q70 141 38 127Z" fill="url(#${n}base)" stroke="#f2d28c" stroke-opacity=".55" stroke-width="1.2"/>
+ <path d="M40 126Q70 137 100 126L98 138Q70 150 42 138Z" fill="#493019" stroke="#dca64f" stroke-width="1.4"/>
+ <path d="M45 139Q70 148 95 139L90 150Q70 158 50 150Z" fill="url(#${n}base)" stroke="#e9bd68" stroke-width="1"/>
+ <circle cx="70" cy="61" r="47" fill="url(#${n}ball)" stroke="#f8dfa2" stroke-width="1.8"/>
+ <path d="M70 34L84 44L79 61L61 61L56 44Z" fill="#70431b" opacity=".72" stroke="#f5d58f" stroke-width="1.2"/>
+ <g fill="#79501f" opacity=".64" stroke="#f4d189" stroke-width="1.1">
+  <path d="M70 14L82 20L84 35L70 39L56 35L58 20Z"/>
+  <path d="M23 50L37 43L53 51L56 66L44 76L28 68Z"/>
+  <path d="M117 50L103 43L87 51L84 66L96 76L112 68Z"/>
+  <path d="M39 91L54 82L68 91L67 108L52 115L39 105Z"/>
+  <path d="M101 91L86 82L72 91L73 108L88 115L101 105Z"/>
+ </g>
+ <path d="M41 24Q27 42 28 62" fill="none" stroke="#fff0bd" stroke-width="4" stroke-linecap="round" opacity=".62" filter="url(#${n}shine)"/>
+ <path d="M43 28Q31 47 34 62" fill="none" stroke="#fff5d2" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+ <path d="M87 18Q112 34 115 58" fill="none" stroke="#fff0bd" stroke-width="1.4" opacity=".45"/>
+ <path d="M52 117Q70 123 88 117" fill="none" stroke="#fff0bd" stroke-width="1" opacity=".48"/>
+ </svg>`;
+}
+for(let i=0;i<8;i++){const item=document.createElement('div');item.className='trophy';item.innerHTML=trophySvg(i);row.appendChild(item)}
+const trophies=[...row.children];
+const dust=$('#dust');
+for(let i=0;i<34;i++){const p=document.createElement('i');p.style.left=`${(i*37+9)%100}%`;p.style.top=`${(i*53+17)%100}%`;p.style.animationDelay=`-${(i%9)*.83}s`;p.style.animationDuration=`${7+(i%5)}s`;p.style.opacity=String(.2+(i%4)*.14);dust.appendChild(p)}
+
+voice.addEventListener('loadedmetadata',()=>{
+ if(Number.isFinite(voice.duration)&&voice.duration>1){voiceEnd=voice.duration;scale=voiceEnd/BASE_VOICE;END=voiceEnd+4.35}
+});
+voice.addEventListener('error',()=>{noAudio=true;console.error('scene16: narration WAV could not be loaded')});
+function cue(seconds){return seconds*scale}
+function render(t){
+ const end=voiceEnd;
+ const intro=smooth(t,cue(0),cue(.55))*(1-smooth(t,cue(9.0),cue(9.85)));
+ const record=smooth(t,cue(9.1),cue(9.95))*(1-smooth(t,cue(21.0),cue(21.85)));
+ const closing=smooth(t,cue(21.05),cue(21.9))*(1-smooth(t,cue(25.1),cue(25.95)));
+ const rowFade=1-smooth(t,cue(21.3),cue(24.7));
+ const solo=smooth(t,cue(24.55),cue(25.4))*(1-smooth(t,end+.18,end+.92));
+ const black=smooth(t,end+.55,end+1.24);
+ const logo=smooth(t,end+1.72,end+2.42);
+ $('#introCopy').style.opacity=intro.toFixed(3);
+ $('#recordCopy').style.opacity=record.toFixed(3);
+ $('#closingCopy').style.opacity=closing.toFixed(3);
+ row.style.opacity=(Math.max(intro,record)*rowFade).toFixed(3);
+ row.style.transform=`translateX(-50%) translateY(${lerp(0,-20,smooth(t,cue(8.8),cue(10.2))).toFixed(1)}px) scale(${lerp(1,.74,smooth(t,cue(8.8),cue(10.2))).toFixed(4)})`;
+ trophies.forEach((el,i)=>{
+  const appear=smooth(t,cue(.22+i*.13),cue(.72+i*.13));
+  el.style.opacity=appear.toFixed(3);
+  const drift=Math.sin((t*1.1)+i*.8)*3;
+  el.style.transform=`translateY(${lerp(26,0,appear)+drift}px) scale(${lerp(.84,1,appear).toFixed(4)})`;
+ });
+ $('#introEyebrow').style.opacity=(smooth(t,cue(.12),cue(.75))*(1-smooth(t,cue(3.2),cue(3.8)))).toFixed(3);
+ $('#introLead').style.opacity=(smooth(t,cue(.35),cue(1.05))*(1-smooth(t,cue(3.0),cue(3.65)))).toFixed(3);
+ $('#introQuestion').style.opacity=(smooth(t,cue(3.1),cue(3.8))*(1-smooth(t,cue(9.0),cue(9.65)))).toFixed(3);
+ $('#recordEyebrow').style.opacity=(record*smooth(t,cue(9.4),cue(10.2))).toFixed(3);
+ $('#years').style.opacity=(record*smooth(t,cue(10.0),cue(10.7))).toFixed(3);
+ $('#recordMark').style.opacity=(record*smooth(t,cue(10.0),cue(10.9))).toFixed(3);
+ $('#recordMark').style.transform=`translateY(${lerp(22,0,smooth(t,cue(10.0),cue(11.1))).toFixed(1)}px) scale(${lerp(.94,1,smooth(t,cue(10.0),cue(11.1))).toFixed(4)})`;
+ $('#playerName').style.opacity=(record*smooth(t,cue(12.0),cue(13.0))).toFixed(3);
+ $('#recordLabel').style.opacity=(record*smooth(t,cue(13.0),cue(13.8))).toFixed(3);
+ $('#recordArabic').style.opacity=(record*smooth(t,cue(14.1),cue(15.0))).toFixed(3);
+ $('#closingEyebrow').style.opacity=(closing*smooth(t,cue(21.3),cue(22.0))).toFixed(3);
+ $('#closingPhrase').style.opacity=(closing*smooth(t,cue(21.6),cue(22.35))).toFixed(3);
+ $('#closingPhrase').style.transform=`translateY(${lerp(18,0,smooth(t,cue(21.5),cue(22.4))).toFixed(1)}px)`;
+ $('#soloEight').style.opacity=solo.toFixed(3);
+ $('#soloEight').style.transform=`scale(${lerp(.94,1.02,smooth(t,cue(24.5),cue(26.0))).toFixed(4)})`;
+ $('#blackout').style.opacity=black.toFixed(3);
+ $('#channelMark').style.opacity=logo.toFixed(3);
+ $('#channelMark').style.transform=`scale(${lerp(.97,1,smooth(t,end+1.7,end+2.5)).toFixed(4)})`;
+ $('#frame').style.opacity=(1-black).toFixed(3);
+ lastTime=t;
+}
+function fit(){world.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+function tick(ts){
+ let t;
+ if(noAudio){t=paused?lastTime:(ts-fallbackStart)/1000}
+ else if(!voice.ended){t=voice.currentTime}
+ else{if(!tailStart)tailStart=ts;t=voiceEnd+(ts-tailStart)/1000}
+ render(t);
+ if(t>=END){finish();return}
+ raf=requestAnimationFrame(tick);
+}
+async function start(){
+ if(started||starting)return;starting=true;
+ try{
+  voice.currentTime=0;
+  if(!noAudio)await voice.play();
+  started=true;finished=false;paused=false;tailStart=0;fallbackStart=performance.now();overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+ }catch(err){if(noAudio||voice.error){started=true;finished=false;fallbackStart=performance.now();overlay.classList.add('hide');raf=requestAnimationFrame(tick)}else{overlay.classList.remove('hide');console.warn('scene16: press Enter to allow narration playback',err)}}
+ starting=false;
+}
+function finish(){if(finished)return;finished=true;cancelAnimationFrame(raf);render(END);clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'16'},'*')}catch(e){}},350)}
+function reset(){cancelAnimationFrame(raf);clearTimeout(notifyTimer);voice.pause();try{voice.currentTime=0}catch(e){}started=finished=paused=false;tailStart=0;lastTime=0;fallbackStart=0;overlay.classList.remove('hide');render(0)}
+function togglePause(){if(!started||finished)return;paused=!paused;if(!noAudio&&!voice.ended){paused?voice.pause():voice.play().catch(()=>{})}if(!paused&&!raf)raf=requestAnimationFrame(tick)}
+function setMute(value){muted=!!value;voice.muted=muted}
+addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
+ else if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='KeyR')reset();
+ else if(e.code==='KeyM'){setMute(!muted);try{parent.postMessage({type:'leo_MUTE',muted},'*')}catch(_){}}
+ else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE')setMute(d.muted)});
+addEventListener('resize',fit);
+fit();render(0);
+if(params.get('autoplay')==='1')setTimeout(start,350);
+window.__scene16={start,reset,render,get duration(){return voiceEnd},get totalDuration(){return END}};
+})();
+</script>
+</body>
+</html>

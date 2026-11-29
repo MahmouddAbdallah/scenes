@@ -1,0 +1,50 @@
+SCENE 16 — INDEX.HTML PATCH
+===========================
+
+Apply these small edits inside leo/index.html.
+
+1) Update the project count in the page title:
+   OLD: <title>ثمان كرات ذهبية — رحلة ليونيل ميسي في 15 مشهد</title>
+   NEW: <title>ثمان كرات ذهبية — رحلة ليونيل ميسي في 16 مشهد</title>
+
+2) Update the eyebrow and intro paragraph:
+   Replace "FOOTBALL STORY PROJECT · 15 SCENES · EGYPTIAN ARABIC"
+   with   "FOOTBALL STORY PROJECT · 16 SCENES · EGYPTIAN ARABIC"
+
+   Replace "رحلة سردية من 15 مشهد"
+   with   "رحلة سردية من 16 مشهد"
+
+3) Update the all-scenes filter:
+   Replace "كل المشاهد الـ15" with "كل المشاهد الـ16".
+
+4) In makeScene(), change the visual-card subline from:
+   المشهد ${esc(s.id.slice(1))} من 15
+   to:
+   المشهد ${esc(s.id.slice(1))} من 16
+
+5) Add this object as the LAST item in the `scenes` array, immediately before its closing `];`.
+   Keep the comma after the previous scene15 object.
+
+{
+  "id": "s16",
+  "start": "07:50",
+  "end": "08:23",
+  "duration": "33 ثانية",
+  "kind": "award",
+  "phase": "الخاتمة والسؤال المفتوح",
+  "year": "2026",
+  "count": "08 / 08",
+  "title": "المشهد 16 — الرقم اللي مستني اللي يتحداه",
+  "voice": "وبعد ما الحكاية وصلت لنهايتها... يفضل سؤال واحد: هل هييجي لاعب يقدر يوصل لثمان كرات ذهبية... أو حتى يكسر الرقم ده؟ لحد النهارده، مفيش لاعب حقق الرقم ده غير ميسي... ليو ميسي، صاحب الرقم القياسي بثمان كرات ذهبية. الحكاية خلصت... لكن الرقم لسه مستني اللي يقدر يتحداه.",
+  "visual": "ابدأ بثمان كرات ذهبية جنب بعض، تظهر واحدة واحدة بتوهج ذهبي هادئ. عند إعلان الرقم القياسي، صغّر صف الكرات إلى أعلى الكادر وافتح مساحة مركزية ضخمة لرقم 8×، وأسفله LIONEL MESSI ثم ALL-TIME RECORD HOLDER. اعرض سنوات التتويج الثماني: 2009، 2010، 2011، 2012، 2015، 2019، 2021، 2023. مع الجملة الأخيرة اختفِ كل العناصر تدريجيًا واترك الرقم 8 وحده، ثم سواد كامل وبعده علامة القناة.",
+  "edit": "نبرة المشهد تبدأ بتأمل هادئ، ثم يتصاعد السؤال مع وقفة صغيرة بعد ثمان كرات ذهبية. اجعل ظهور 8× لحظة كشف فخمة لكن غير صاخبة. لا تضع انتقالات سريعة فوق الجملة الأخيرة؛ اترك الرقم 8 ثابتًا للحظة بعد آخر كلمة، ثم اقطع إلى الأسود وأظهر علامة القناة.",
+  "sound": "ملف الراوي scene16.wav هو المرجع الزمني الوحيد. لا تضف موسيقى أو مؤثرات فوق الكلام؛ اترك الوقفة الأخيرة صافية ثم اسمح بصمت قصير قبل شعار القناة.",
+  "handoff": "الخاتمة النهائية للفيلم: ثبّت شعار القناة على الشاشة بعد السواد، ولا تنتقل إلى مشهد آخر."
+}
+
+6) Optional: add this source object at the end of the `sources` array (before its `];`):
+   ["UEFA — Ballon d'Or 2026", "https://www.uefa.com/ballondor/", "سجل الجائزة ونتائج نسخة 2026؛ تحقق من عدد مرات تتويج ميسي قبل النشر." ]
+
+7) The `selectedPhotos` map needs no s16 entry. Scene 16 uses its own locally generated trophy SVGs and has no external image dependencies.
+
+Expected result: the timeline, scene list, filters, and copy-all button all include Scene 16 automatically because they are generated from the `scenes` array.
