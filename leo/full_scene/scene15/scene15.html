@@ -377,7 +377,7 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const ramp=(t,a,b)=>clamp((t-a)/(b-a));
 const ease=x=>x*x*(3-2*x), out=x=>1-Math.pow(1-x,3);
 const lerp=(a,b,p)=>a+(b-a)*p;
-const F=.5;
+const F=.5, OUTD=.18; /* OUTD = text fade-out time: short, so a headline is gone before the next one lands on top of it */
 let END=71.4; /* narration is 68.8s + a 2s hold on the last picture; updated from the real file length */
 
 /* where each picture lives on the voice timeline (seconds). Sections that share one photo crossfade without a jump. */
@@ -435,13 +435,27 @@ const SLOT=[720,100,820,700]; /* x,y,w,h area (in the 1600x900 canvas) where a f
 
 /* build backdrop + frame for every section */
 const bgs=$('#bgs');
+const LAYERS={col:[],bd:[]}; /* text columns share one spot on screen; match boards share another */
 for(const s of SEC){
  s.sc=$('#'+s.id);
  s.bg=document.createElement('div');s.bg.className='bgp';s.bg.innerHTML='<i></i><img alt=""><div class="wash"></div>';bgs.appendChild(s.bg);
  s.ph=document.createElement('figure');s.ph.className='ph';s.ph.innerHTML='<img alt="">';s.sc.prepend(s.ph);
  s.txt=[...s.sc.querySelectorAll('[data-at]')];
  s.txt.forEach(e=>{e.dataset.t=e.dataset.at});
+ s.sc.querySelectorAll(':scope > .col, :scope > .bd').forEach(g=>{
+  const els=[...g.querySelectorAll('[data-at]')].concat(g.dataset.at?[g]:[]);
+  const at=Math.min(...els.map(e=>+e.dataset.at));
+  LAYERS[g.classList.contains('bd')?'bd':'col'].push({els,at});
+ });
  s.za=s.a;s.zb=s.b===Infinity?END:s.b;
+}
+for(const L of Object.values(LAYERS)){
+ L.sort((x,y)=>x.at-y.at);
+ L.forEach((g,i)=>{
+  const nx=L[i+1]; if(!nx)return;
+  const lim=nx.at-OUTD-.02; /* last moment this group may start leaving */
+  g.els.forEach(e=>{if(e.dataset.off&&+e.dataset.off>lim)e.dataset.off=Math.max(lim,+e.dataset.at+.7).toFixed(3)});
+ });
 }
 const CARD={lost:'The Long Wait',entrance:'Lusail · 2022',goals:'The Final',pens:'Penalties',golden:'The Golden Ball',lift:'World Champions',
  ballon:'The Eighth Ballon d’Or',win21:'Copa América 2021',youth:'Rosario',debut:'Barcelona',prime:'Barcelona',kid:'La Masia'};
@@ -467,8 +481,14 @@ function tryLoad(key,ok,seen=[key]){
  };
  next();
 }
+let pending=SEC.length,ready=false,onReady=[];
+const markReady=()=>{if(ready)return;ready=true;overlay2&&(overlay2.textContent='PRESS ENTER TO PLAY');onReady.splice(0).forEach(f=>f())};
+const overlay2=document.querySelector('#startOverlay span');
+if(overlay2)overlay2.textContent='LOADING PICTURES…';
+setTimeout(markReady,9000);
 for(const s of SEC){
  tryLoad(s.key,im=>{
+  if(!s.done){s.done=true;if(--pending<=0)markReady()}
   const w=im.naturalWidth,h=im.naturalHeight,ar=w/h;
   /* a sharp picture already shaped like the screen fills the background as it is;
      any other shape (portrait, square, 3:2, 4:3…) — or a small low-resolution one — is shown WHOLE at its own
@@ -503,7 +523,7 @@ function render(t){
   }
   for(const e of s.txt){
    let q=out(ramp(t,+e.dataset.t,+e.dataset.t+.55));
-   if(e.dataset.off)q*=1-ramp(t,+e.dataset.off,+e.dataset.off+.4);
+   if(e.dataset.off)q*=1-ramp(t,+e.dataset.off,+e.dataset.off+OUTD);
    e.style.opacity=q.toFixed(3);
    e.style.transform=`translateY(${((1-q)*16).toFixed(1)}px)`;
   }
@@ -528,9 +548,9 @@ addEventListener('load',fitText);
 function draw(){render(now)}
 function tick(ts){
  if(!noAudio&&!voice.ended){now=voice.currentTime;tailT0=0}
- else if(!paused){ /* silent hold on the last picture after the last word */
+ else{ /* silent hold on the last picture after the last word */
   if(!tailT0){tailT0=ts;tailBase=voice.ended?(voice.duration||now):now}
-  if(paused&&lastTs)tailT0+=ts-lastTs;
+  if(paused&&lastTs)tailT0+=ts-lastTs; /* frozen while paused: push the start forward by the time spent paused */
   now=tailBase+(ts-tailT0)/1000;
  }
  lastTs=ts;
@@ -540,6 +560,7 @@ function tick(ts){
 }
 async function start(){
  if(started||starting)return;starting=true;
+ if(!ready)await new Promise(r=>onReady.push(r));
  const go=()=>{started=true;finished=false;paused=false;now=0;tailT0=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
  try{voice.currentTime=0;if(!noAudio)await voice.play();go()}
  catch(e){if(noAudio||voice.error)go();else overlay.classList.remove('hide')}
@@ -553,7 +574,7 @@ function reset(){
  cancelAnimationFrame(raf);clearTimeout(sent);voice.pause();try{voice.currentTime=0}catch(e){}
  started=finished=paused=false;now=0;tailT0=0;overlay.classList.remove('hide');render(0);
 }
-function togglePause(){if(!started||finished)return;paused=!paused;if(voice.ended||noAudio)return;paused?voice.pause():voice.play()}
+function togglePause(){if(!started||finished)return;paused=!paused;lastTs=0;if(voice.ended||noAudio)return;paused?voice.pause():voice.play()}
 function setMute(m){muted=m;voice.muted=m}
 function fit(){$('#world').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
 
