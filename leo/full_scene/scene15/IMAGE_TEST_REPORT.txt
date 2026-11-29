@@ -1,0 +1,81 @@
+SCENE 15 — IMAGE TEST REPORT
+============================
+
+IMAGE FALLBACKS / VISUAL SOURCE CHECK
+------------------------------------
+1) Argentina walkout / pre-final:
+   https://media.diariouno.com.ar/p/b470784ea066ee4a975027acab0e4eb5/adjuntos/298/imagenes/009/091/0009091233/1200x0/smart/seleccion-argentinajpg.jpg
+   Visual result surfaced in image search as Messi leading Argentina onto the pitch before the 2022 final.
+
+2) Final goal / celebration:
+   https://f.rpp-noticias.io/2022/12/18/1363249000-334e7mmjpg.jpg
+   Visual result surfaced in image search as Messi and Argentina celebrating the second goal in the final.
+
+3) Penalty shootout:
+   https://static.grupojoly.com/clip/64d87ea2-e9f1-43d9-92b8-056e33be8319_source-aspect-ratio_1600w_0.jpg
+   Visual result surfaced in image search as Montiel's decisive penalty against France.
+   Secondary:
+   https://images.livemint.com/img/2022/12/19/original/SOCCER-WORLDCUP-ARG-FRA-REPORT-938_1671429350260_1671429350260.JPG
+   Visual result surfaced as Emiliano Martínez saving a penalty in the shootout.
+
+4) World Cup trophy lift:
+   https://static.euronews.com/articles/stories/07/25/82/12/1200x713_cmsv2_81e4c9f3-46c3-54d2-8cab-ce25f4cf424b-7258212.jpg
+   Visual result surfaced as Messi celebrating with the World Cup trophy in Lusail.
+   Secondary AP syndication image:
+   https://cloudfront-us-east-1.images.arcpublishing.com/gmg/5LQEJA5UHVGDZCTO7DIYGTPJLE.jpg
+
+5) FIFA World Cup Golden Ball 2022 (separate from France Football Ballon d'Or):
+   https://cloudfront-us-east-1.images.arcpublishing.com/copesa/NQ47KMMVOKEM34OU6SNELFT4TU.jpg
+   Visual result surfaced as Messi holding the 2022 World Cup best-player Golden Ball.
+
+6) Ballon d'Or 2023:
+   https://media.revistagq.com/photos/6540c885e18b0ded9b161f0f/1%3A1/w_2240%2Ch_2240%2Cc_limit/Messi%20Balon%20oro%202023%20GettyImages-1754429776.jpg
+   Visual result surfaced as Messi holding his eighth Ballon d'Or.
+   Secondary Reuters:
+   https://cloudfront-us-east-2.images.arcpublishing.com/reuters/HSB24EJNANIXXF5FO7LVY4KG54.jpg
+
+7) Rosario / Newell's childhood:
+   https://www.directvsports.com/__export/1750873495841/sites/dsports/img/2025/06/25/gumxrbkxcaaukoq.jpeg_132702825.jpeg
+   Visual result surfaced as a childhood image of Messi at Newell's Old Boys.
+
+8) Copa América 2021:
+   https://cdn-images.vtv.vn/thumb_w/640/2021/7/11/20210711t022631z1774267943up1eh7b06s5f0rtrmadp3soccercopabraargreport-1625973816759436491197.jpg
+   Visual result surfaced as Messi and Argentina celebrating with the Copa América trophy.
+   Secondary:
+   https://cdn.unitycms.io/images/DEtOr28e4RNAqrrURsHGmm.jpg?op=ocroped&sum=MgdOi0fsk3E&val=1200%2C600%2C1000%2C1000%2C0%2C0
+
+9) 2014 World Cup final flashback:
+   https://upload.wikimedia.org/wikipedia/commons/2/27/Lionel_Messi_in_tears_after_the_final.jpg
+   Visual result surfaced as Messi after Argentina's 2014 final defeat. Check the Commons licence before reuse.
+
+LOCAL ASSETS CHECKED AGAINST THE REPOSITORY
+-------------------------------------------
+../assets/messi-youth-portrait.jpg
+../assets/messi-youth-training.jpg
+../assets/messi-official-debut-2004.jpg
+../assets/messi-early-match.jpg
+../assets/messi-2005.jpg
+../assets/messi-2006.jpg
+../assets/messi-2007.jpg
+All listed files exist in leo/full_scene/assets on the linked GitHub project.
+
+AUTOMATED CHECKS
+----------------
+- JavaScript parse check: PASS (node --check).
+- Image timeout and fallback path: added; image load attempts advance after 7 seconds.
+- Stale-load race prevention: added with monotonically increasing request token.
+- Offline final fallback: SVG title card prevents an empty/black photo area.
+- Direct HTTP check from this runtime: BLOCKED — DNS/network resolution to external image hosts is unavailable here. Image URL entries above were instead visually confirmed in image-search results; that is not the same as a successful direct browser HTTP test.
+- Headless Chromium smoke test: NOT COMPLETED — the browser process stalled on this runner's D-Bus/zygote startup and did not produce a screenshot. This is an environment limitation, not a pass result.
+
+FULL MOVIE INTEGRATION (manual edit still required in full_scene.html)
+-----------------------------------------------------------------------
+In the paths object add:
+'15': 'scene15/scene15.html?autoplay=1',
+In sceneOrder change the ending to:
+'13', '14', '15'
+The current scene15 sends leo_SCENE_ENDED with scene:'15' after holding the final shot for two seconds.
+
+RIGHTS NOTE
+-----------
+Images are archival assets owned by their photographers, agencies or publishers. Visual verification is not a reuse licence. Obtain permission or use a licence covering the intended publication and monetization.

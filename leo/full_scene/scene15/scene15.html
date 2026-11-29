@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#090806">
+<title>Lionel Messi — Scene 15 | The Eighth Ballon d’Or</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--serif:'Cormorant Garamond',Georgia,serif;--ar:'Amiri',serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--cream);user-select:none}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#080604}
+#blur{position:absolute;inset:-35px;background-position:center;background-size:cover;filter:blur(28px) brightness(.28);transform:scale(1.08)}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.67) 36%,rgba(0,0,0,.1) 78%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 45%)}
+#photo{position:absolute;right:2%;top:5%;width:66%;height:88%;object-fit:contain;opacity:0;transform:scale(1);transition:opacity .7s,transform 8s}
+#photo.show{opacity:1;transform:scale(1.045)}
+#copy{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:43%;direction:ltr;text-align:left}
+.k{font:500 15px var(--serif);letter-spacing:.32em;color:var(--gold);margin-bottom:22px}
+h1{font:300 clamp(42px,5.6vw,86px)/.98 var(--serif);letter-spacing:.02em;text-transform:uppercase;margin:0;text-shadow:0 4px 28px #000}
+h1 em{font-style:normal;color:var(--gold2)}
+.sub{font:500 18px var(--serif);letter-spacing:.22em;margin-top:22px;color:#e8ddca}
+.ar{direction:rtl;text-align:left;font:700 36px/1.4 var(--ar);margin-top:17px;text-shadow:0 2px 15px #000}
+.ar b{color:var(--gold2)}
+.rule{width:72px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:25px}
+#score{position:absolute;left:7%;bottom:8%;direction:ltr;font:500 16px var(--serif);letter-spacing:.2em;display:none}
+#score strong{font-size:30px;color:var(--gold2)}
+#years{display:none;position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:84%;direction:ltr}
+#years .label{text-align:center;color:var(--gold);font:500 17px var(--serif);letter-spacing:.35em;margin-bottom:28px}
+.row{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.year{text-align:center;opacity:0;transform:translateY(15px);transition:.5s}
+.year.show{opacity:1;transform:none}
+.ball{width:clamp(48px,5.4vw,82px);aspect-ratio:1;border-radius:50%;margin:auto auto 12px;background:radial-gradient(circle at 30% 25%,#fff2c5,#e9c477 18%,#986729 52%,#3b2712 78%,#e7bd70);box-shadow:0 0 24px #d9a64b44,inset -8px -8px 15px #21150699}
+.year b{font:600 clamp(16px,1.8vw,27px) var(--serif);color:var(--gold2)}
+#record{display:none;position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);width:100%;text-align:center;direction:ltr}
+#record h2{font:400 clamp(36px,4vw,66px) var(--serif);letter-spacing:.2em;color:var(--gold2);margin:0}
+#record p{font:500 14px var(--serif);letter-spacing:.35em;margin-top:12px}
+#label{display:none;position:absolute;bottom:8%;left:50%;transform:translateX(-50%);font:500 16px var(--serif);letter-spacing:.35em;color:var(--gold2);white-space:nowrap;text-shadow:0 2px 15px #000}
+#final{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90%;text-align:center;direction:ltr;text-shadow:0 3px 24px #000}
+#final .from{font:500 clamp(15px,1.8vw,26px) var(--serif);letter-spacing:.3em;color:var(--gold2)}
+#final h2{font:300 clamp(40px,5.8vw,88px)/1.05 var(--serif);margin:22px 0 12px}
+#final h2 em{font-style:normal;color:var(--gold2)}
+#final p{font:500 clamp(13px,1.5vw,21px) var(--serif);letter-spacing:.22em}
+#final .arabic{direction:rtl;font:700 clamp(24px,2.5vw,38px) var(--ar);letter-spacing:0;margin-top:20px}
+#start{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse, #352313dd,#030201f5);cursor:pointer;text-align:center;direction:ltr}
+#start.hide{display:none}#start b{display:block;color:var(--gold2);font:500 clamp(22px,2.5vw,38px) var(--serif);letter-spacing:.4em}
+#start span{display:block;color:#b9ab92;font:12px var(--serif);letter-spacing:.3em;margin-top:15px}
+#photoCredit{position:absolute;left:2%;bottom:2%;z-index:5;max-width:42%;font:10px/1.4 var(--serif);letter-spacing:.05em;color:#e6d4b277;direction:ltr;text-shadow:0 1px 6px #000}
+#help{position:absolute;right:2%;bottom:2%;font:10px var(--serif);letter-spacing:.1em;color:#b9ab9270;direction:ltr}
+@media(max-width:700px){#photo{top:2%;left:0;right:0;width:100%;height:65%}#copy{left:6%;top:auto;bottom:8%;width:88%;transform:none}.k{font-size:11px;margin-bottom:9px}h1{font-size:clamp(34px,8vw,52px)}.sub{font-size:12px;margin-top:10px}.ar{font-size:26px;margin-top:7px}.rule{margin-top:12px}#years{width:96%;top:45%}.row{gap:4px}.ball{width:clamp(26px,8vw,50px)}.year b{font-size:clamp(10px,3vw,16px)}#years .label{font-size:10px}#final h2{font-size:38px}#final .from{font-size:11px}#final p{font-size:10px}#final .arabic{font-size:23px}}
+</style></head>
+<body><main id="stage">
+<div id="blur"></div><div id="shade"></div><img id="photo" alt="Messi archival photograph">
+<section id="copy"><div class="k" id="k">THE DREAM · QATAR 2022</div><h1 id="title">The Dream<br><em>Was Waiting.</em></h1><div class="sub" id="sub">LUSAIL · ARGENTINA</div><div class="rule"></div><div class="ar" id="ar">بعد كل السنين دي… <b>الحلم قرب</b></div></section>
+<div id="score"><strong>3 — 3</strong> AFTER EXTRA TIME</div>
+<section id="years"><div class="label">THE EIGHT YEARS · ONE EXTRAORDINARY CAREER</div><div class="row"><div class="year"><div class="ball"></div><b>2009</b></div><div class="year"><div class="ball"></div><b>2010</b></div><div class="year"><div class="ball"></div><b>2011</b></div><div class="year"><div class="ball"></div><b>2012</b></div><div class="year"><div class="ball"></div><b>2015</b></div><div class="year"><div class="ball"></div><b>2019</b></div><div class="year"><div class="ball"></div><b>2021</b></div><div class="year"><div class="ball"></div><b>2023</b></div></div></section>
+<section id="record"><h2>8 BALLON D'OR</h2><p>THE RECORD · LIONEL MESSI</p></section><div id="label"></div>
+<section id="final"><div class="from">FROM ROSARIO TO THE TOP OF THE WORLD</div><h2>EIGHT <em>BALLON D'OR</em></h2><p>ONE LEGEND. ONE INCREDIBLE JOURNEY.</p><p class="arabic">ثمان كرات ذهبية… وحكاية لسه في الذاكرة</p></section>
+<div id="photoCredit"></div><div id="help">ENTER PLAY · SPACE PAUSE · R RESTART · M MUTE · F FULLSCREEN</div>
+<div id="start"><div><b>THE EIGHTH · 2023</b><span>PRESS ENTER TO PLAY THE FINAL CHAPTER</span></div></div>
+<audio id="voice" preload="auto" playsinline src="scene15.wav"></audio>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),voice=$('#voice'),photo=$('#photo'),blur=$('#blur'),start=$('#start');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const SAFE_LIFT='https://static.euronews.com/articles/stories/07/25/82/12/1200x713_cmsv2_81e4c9f3-46c3-54d2-8cab-ce25f4cf424b-7258212.jpg';
+const SAFE_AP_LIFT='https://cloudfront-us-east-1.images.arcpublishing.com/gmg/5LQEJA5UHVGDZCTO7DIYGTPJLE.jpg';
+const SAFE_BALLON='https://media.revistagq.com/photos/6540c885e18b0ded9b161f0f/1%3A1/w_2240%2Ch_2240%2Cc_limit/Messi%20Balon%20oro%202023%20GettyImages-1754429776.jpg';
+const sets={
+ entrance:[
+  'https://media.diariouno.com.ar/p/b470784ea066ee4a975027acab0e4eb5/adjuntos/298/imagenes/009/091/0009091233/1200x0/smart/seleccion-argentinajpg.jpg',
+  'https://www.aljazeera.com/wp-content/uploads/2022/12/SSS17918_1.jpg?fit=1170%2C780&quality=80',
+  '../assets/messi-early-match.jpg'
+ ],
+ goals:[
+  'https://f.rpp-noticias.io/2022/12/18/1363249000-334e7mmjpg.jpg',
+  'https://s.yimg.com/ny/api/res/1.2/aeyQZcJf7r7.Pbo1wI513w--/YXBwaWQ9aGlnaGxhbmRlcjt3PTI0MDA7aD0xNjAwO2NmPXdlYnAt/https%3A/s.yimg.com/os/creatr-uploaded-images/2022-12/540e01f0-7ee8-11ed-bfbe-8040bc0b342b',
+  'https://www.aljazeera.com/wp-content/uploads/2022/12/SOR1661.jpg?fit=1170%2C781&quality=80'
+ ],
+ penalties:[
+  'https://static.grupojoly.com/clip/64d87ea2-e9f1-43d9-92b8-056e33be8319_source-aspect-ratio_1600w_0.jpg',
+  'https://images.livemint.com/img/2022/12/19/original/SOCCER-WORLDCUP-ARG-FRA-REPORT-938_1671429350260_1671429350260.JPG',
+  'https://www.aljazeera.com/wp-content/uploads/2022/12/SSS17918_1.jpg?fit=1170%2C780&quality=80',
+  'https://derivates.kicker.de/image/fetch/w_617%2Cq_auto%3Abest/https%3A/mediadb.kicker.de/wcms/7975/90166/BA4DE448-8DD4-4C9A-A0DC-1235C89CD7D9.jpg',
+  SAFE_AP_LIFT
+ ],
+ lift:[
+  SAFE_LIFT,
+  SAFE_AP_LIFT,
+  'https://static1.purepeople.com/articles/1/50/19/01/%40/7308822-lionel-messi-arg-soulevant-le-trophee-1200x0-2.jpg'
+ ],
+ goldenball:[
+  'https://cloudfront-us-east-1.images.arcpublishing.com/copesa/NQ47KMMVOKEM34OU6SNELFT4TU.jpg',
+  'https://www.aljazeera.com/wp-content/uploads/2022/12/SSS18990.jpg?fit=1170%2C780&quality=80',
+  'https://www.japantimes.co.jp/uploads/imported_images/uploads/2022/12/np_file_200317.jpeg',
+  SAFE_AP_LIFT
+ ],
+ ballon:[
+  SAFE_BALLON,
+  'https://cloudfront-us-east-2.images.arcpublishing.com/reuters/HSB24EJNANIXXF5FO7LVY4KG54.jpg',
+  'https://cloudfront-us-east-1.images.arcpublishing.com/infobae/BNW26DBRWVCMPNKIFZ22CYTXXE.jpg'
+ ],
+ rosario:[
+  'https://www.directvsports.com/__export/1750873495841/sites/dsports/img/2025/06/25/gumxrbkxcaaukoq.jpeg_132702825.jpeg',
+  '../assets/messi-youth-portrait.jpg','../assets/messi-youth-training.jpg',
+  'https://cloudfront-us-east-1.images.arcpublishing.com/artear/C7QNA74R33GEGP75HYM3I4UTYM.jpg'
+ ],
+ barca:['../assets/messi-official-debut-2004.jpg','../assets/messi-2005.jpg','../assets/messi-2006.jpg','../assets/messi-2007.jpg','../assets/messi-early-match.jpg'],
+ four:[
+  'https://www.fcbarcelona.com/photo-resources/2020/12/04/1454a317-5b96-487b-98ea-ae77cd8e6d2f/mini_www.fcbarcelona.cat-23.JPG?height=750&width=1200',
+  '../assets/messi-2007.jpg','../assets/messi-2006.jpg'
+ ],
+ lost:[
+  'https://upload.wikimedia.org/wikipedia/commons/2/27/Lionel_Messi_in_tears_after_the_final.jpg',
+  '../assets/messi-early-match.jpg'
+ ],
+ copa:[
+  'https://cdn-images.vtv.vn/thumb_w/640/2021/7/11/20210711t022631z1774267943up1eh7b06s5f0rtrmadp3soccercopabraargreport-1625973816759436491197.jpg',
+  'https://cdn.unitycms.io/images/DEtOr28e4RNAqrrURsHGmm.jpg?op=ocroped&sum=MgdOi0fsk3E&val=1200%2C600%2C1000%2C1000%2C0%2C0',
+  'https://media.assettype.com/gulfnews%2Fimport%2F2021%2F07%2F11%2FCopy-of-292597-01-02-1625972898137_17a93897959_medium.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100'
+ ]
+};
+const slides=[
+[0,.12,'entrance','THE DREAM · QATAR 2022','The Dream<br><em>Was Waiting.</em>','LUSAIL · ARGENTINA','بعد كل السنين دي… <b>الحلم قرب</b>'],
+[.12,.27,'goals','FIFA WORLD CUP FINAL','Argentina<br><em>vs France.</em>','18 DECEMBER 2022','نهائي <b>ما يتنسيش</b>'],
+[.27,.42,'penalties','THE MOMENT EVERYTHING HELD ITS BREATH','The Penalty<br><em>Shootout.</em>','ARGENTINA 4 — 2 FRANCE','لحظة الحسم… <b>والاستاد كله واقف</b>'],
+[.42,.53,'lift','WORLD CUP CHAMPIONS','The Dream<br><em>Came True.</em>','ARGENTINA · 2022','الأرجنتين أبطال العالم <b>2022</b>'],
+[.53,.62,'goldenball','FIFA WORLD CUP GOLDEN BALL','Best Player<br><em>Of The Tournament.</em>','ADIDAS GOLDEN BALL · 2022','أفضل لاعب في البطولة — <b>جائزة مختلفة</b>'],
+[.62,.75,'ballon','PARIS · 30 OCTOBER 2023','Ballon d’Or<br><em>Number Eight.</em>','8-TIME WINNER','وفي باريس… <b>الكرة الذهبية الثامنة</b>']
+];
+const montage=[['rosario','ROSARIO · THE BEGINNING'],['barca','BARCELONA · THE FIRST DREAM'],['four','2009 — 2012 · FOUR IN A ROW'],['lost','2014 · THE WAIT CONTINUES'],['copa','2021 · COPA AMÉRICA'],['lift','2022 · THE WORLD CUP'],['ballon','2023 · THE EIGHTH']];
+let D=58.5,now=0,started=false,paused=false,finished=false,muted=false,active='',last=-1,raf=0,imageRequest=0;
+const credits={entrance:'Diario Uno · Qatar 2022 final walkout',goals:'RPP Noticias · Argentina vs France final',penalties:'Grupo Joly / LiveMint · World Cup final shootout',lift:'Euronews · AFP / AP archival coverage',goldenball:'Al Jazeera · Qatar 2022 Golden Ball',ballon:'GQ España / Reuters · Paris, 30 October 2023',rosario:'DSPORTS · Newell’s Old Boys youth archive',barca:'FC Barcelona project archive',four:'FC Barcelona archive',lost:'Wikimedia Commons · 2014 World Cup final',copa:'VTV / Tribune de Genève · Copa América 2021'};
+const fallbackSvg='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs><radialGradient id="g"><stop stop-color="#493019"/><stop offset="1" stop-color="#050403"/></radialGradient></defs><rect width="1600" height="900" fill="url(#g)"/><circle cx="800" cy="390" r="130" fill="none" stroke="#e5b66a" stroke-opacity=".45" stroke-width="3"/><text x="800" y="420" fill="#f3d9a4" font-family="Georgia" font-size="54" text-anchor="middle" letter-spacing="12">LIONEL MESSI</text><text x="800" y="500" fill="#e5b66a" font-family="Georgia" font-size="25" text-anchor="middle" letter-spacing="9">THE FINAL CHAPTER</text></svg>');
+function photoFor(key){
+ if(active===key&&photo.classList.contains('show'))return;
+ active=key;const token=++imageRequest;let list=[...(sets[key]||sets.lift),SAFE_LIFT,SAFE_AP_LIFT,SAFE_BALLON];let i=0,settled=false;photo.classList.remove('show');$('#photoCredit').textContent=credits[key]||'Archival image · verify usage rights';
+ function accept(src){if(token!==imageRequest||settled)return;settled=true;photo.src=src;blur.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';photo.alt='Lionel Messi archival photograph — '+key;requestAnimationFrame(()=>photo.classList.add('show'));}
+ function next(){if(token!==imageRequest||settled)return;if(i>=list.length){accept(fallbackSvg);return}const src=list[i++],im=new Image();im.referrerPolicy='no-referrer';let timer=setTimeout(()=>{im.onload=im.onerror=null;next()},7000);im.onload=()=>{clearTimeout(timer);accept(src)};im.onerror=()=>{clearTimeout(timer);next()};im.src=src;}
+ next();
+}
+function hide(){['copy','years','record','final'].forEach(id=>$('#'+id).style.display='none')}
+function draw(t){let p=clamp(t/D),s=slides.find(x=>p>=x[0]&&p<x[1]);hide();$('#score').style.display='none';$('#label').style.display='none';
+if(s){photoFor(s[2]);$('#copy').style.display='block';$('#k').textContent=s[3];$('#title').innerHTML=s[4];$('#sub').textContent=s[5];$('#ar').innerHTML=s[6];if(s[2]==='penalties')$('#score').style.display='block';return}
+if(p>=.75&&p<.82){photoFor('ballon');$('#years').style.display='block';let q=(p-.75)/.07;document.querySelectorAll('.year').forEach((e,i)=>e.classList.toggle('show',q>(i+.5)/8));return}
+if(p>=.82){let idx=Math.min(montage.length-1,Math.floor((p-.82)/.18*montage.length));if(idx!==last){last=idx;photoFor(montage[idx][0]);$('#label').textContent=montage[idx][1]}if(p<.94)$('#label').style.display='block';else{$('#final').style.display='block';photoFor('lift')}}}
+function tick(){if(!started||paused||finished)return;now=voice.currentTime;D=isFinite(voice.duration)&&voice.duration>1?voice.duration:58.5;draw(now);if(voice.ended){finish();return}raf=requestAnimationFrame(tick)}
+async function play(){if(started||finished)return;try{voice.currentTime=0;voice.muted=muted;await voice.play();started=true;start.classList.add('hide');raf=requestAnimationFrame(tick)}catch(e){console.warn('Press play to allow narration audio.',e)}}
+function finish(){if(finished)return;finished=true;cancelAnimationFrame(raf);voice.pause();$('#stage').classList.add('final-hold');hide();$('#label').style.display='none';photoFor('lift');photo.style.position='absolute';photo.style.inset='0';photo.style.width='100%';photo.style.height='100%';photo.style.objectFit='cover';photo.classList.add('show');$('#final').style.display='block';setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'15'},'*')}catch(e){}},2000)}
+function reset(){cancelAnimationFrame(raf);voice.pause();voice.currentTime=0;started=paused=finished=false;now=0;last=-1;active='';imageRequest++;$('#stage').classList.remove('final-hold');photo.removeAttribute('style');photo.classList.remove('show');hide();$('#label').style.display='none';$('#score').style.display='none';$('#start').classList.remove('hide');draw(0)}
+function pause(){if(!started||finished)return;paused=!paused;if(paused){voice.pause();cancelAnimationFrame(raf)}else{voice.play().then(()=>raf=requestAnimationFrame(tick)).catch(()=>{})}}
+addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(finished)reset();play()}else if(e.code==='Space'){e.preventDefault();pause()}else if(e.code==='KeyR')reset();else if(e.code==='KeyM'){muted=!muted;voice.muted=muted;try{parent.postMessage({type:'leo_MUTE',muted},'*')}catch(_){}}else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{})}});
+$('#stage').addEventListener('pointerdown',()=>{if(!started&&!finished)play()});
+addEventListener('message',e=>{if(e.data?.type==='leo_START')play();if(e.data?.type==='leo_MUTE'){muted=!!e.data.muted;voice.muted=muted}});
+voice.addEventListener('loadedmetadata',()=>{if(voice.duration>1)D=voice.duration});
+const params=new URLSearchParams(location.search);muted=params.get('muted')==='1';voice.muted=muted;draw(0);if(params.get('autoplay')==='1')setTimeout(play,350);
+})();
+</script></body></html>
