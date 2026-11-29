@@ -39,10 +39,11 @@ const paths={
  '13':'scene13/scene13.html?autoplay=1',
  '14':'scene14/scene14.html?autoplay=1',
  '15':'scene15/scene15.html?autoplay=1',
- '16':'scene16/scene16.html?autoplay=1'
+ '16':'scene16/scene16.html?autoplay=1',
+ '17':'cta/cta.html?autoplay=1'
 };
 // Keep this explicit: integer-like object keys are not reliably in story order.
-const sceneOrder=['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16'];
+const sceneOrder=['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17'];
 let activeScene='01',muted=false,transitioning=false;
 function focusCurrentScene(){try{frame.focus({preventScroll:true});frame.contentWindow?.focus()}catch(error){console.debug('Scene focus fallback:',error)}}
 function tryStartScene01(){if(activeScene!=='01')return;try{frame.contentWindow?.postMessage({type:'leo_START'},'*')}catch(error){console.debug('Start message failed:',error)}focusCurrentScene()}
@@ -71,7 +72,7 @@ function resetFullScene(){
 window.addEventListener('message',event=>{
  if(event.source!==frame.contentWindow)return;
  const data=event.data||{};
- if(data.type==='leo_SCENE_ENDED'&&data.scene===activeScene){const index=sceneOrder.indexOf(activeScene);const next=sceneOrder[index+1];if(next)swapTo(next);/* Scene 16 is the final hold. */}
+ if(data.type==='leo_SCENE_ENDED'&&data.scene===activeScene){const index=sceneOrder.indexOf(activeScene);const next=sceneOrder[index+1];if(next)swapTo(next);/* Scene 17 (CTA) is the final hold. */}
  else if(data.type==='leo_FULL_RESET')resetFullScene();
  else if(data.type==='leo_MUTE')muted=!!data.muted;
 });
