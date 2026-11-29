@@ -1,61 +1,500 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050608"><title>Lionel Messi — Scene 13 | 2020: No Winner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120b06">
+<title>Lionel Messi — Scene 13 | 2020: No Winner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Amiri:wght@400;700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070809;--ivory:#f1eee7;--gold:#e2b66c;--gold2:#f2d9a7;--blue:#8dbbd5;--muted:#a8a39a;--ar:'El Messiri','Segoe UI',sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030405;color:var(--ivory)}body{font-family:var(--sans);user-select:none}#stage{position:fixed;inset:0;background:#050607;overflow:hidden;isolation:isolate}#world{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center;overflow:hidden;background:#070809}
-.beat{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity}.beat.on{visibility:visible}.photo{position:absolute;inset:0;overflow:hidden;background:#101214}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);filter:saturate(.5) contrast(1.08) brightness(.62);will-change:transform,filter}.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,7,.92),rgba(3,5,7,.62) 39%,rgba(3,5,7,.12) 82%),linear-gradient(0deg,rgba(0,0,0,.62),transparent 55%)}
-#topline{position:absolute;z-index:30;top:4.3%;left:5.2%;right:5.2%;display:flex;justify-content:space-between;direction:ltr;font:600 11px var(--sans);letter-spacing:.22em;color:#d4d0c5a8}#topline b{color:#e2b66ccc}.copy{position:absolute;z-index:5;left:8.5%;top:48%;width:49%;transform:translateY(-50%);direction:ltr;text-align:left}.kicker{font:600 13px var(--sans);letter-spacing:.27em;color:var(--gold);margin-bottom:19px}.headline{margin:0;font:500 94px/.88 var(--serif);letter-spacing:.035em;color:var(--ivory);text-transform:uppercase;text-shadow:0 12px 42px #000a}.headline em{font-style:normal;color:var(--gold);font-weight:400}.arabic{font:500 26px/1.72 var(--ar);direction:rtl;text-align:left;color:#f2eee6;margin:24px 0 0;max-width:630px}.rule{width:75px;height:1px;margin-top:22px;background:linear-gradient(90deg,var(--gold),transparent)}.meta{margin-top:18px;font:500 10px var(--sans);letter-spacing:.2em;color:#e8dcc2a1}.vignette{position:absolute;inset:0;z-index:24;pointer-events:none;background:radial-gradient(ellipse 80% 82% at 50% 47%,transparent 42%,rgba(0,0,0,.78) 100%)}.frame{position:absolute;z-index:25;inset:2.1%;border:1px solid #e2b66c26;pointer-events:none}.frame:before,.frame:after{content:"";position:absolute;width:50px;height:50px;border-color:#e2b66caa;border-style:solid}.frame:before{top:-1px;left:-1px;border-width:2px 0 0 2px}.frame:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-#opening .photo img{object-position:center 43%;filter:saturate(.38) contrast(1.1) brightness(.65)}#opening .headline{font-size:102px}#opening .orbit{position:absolute;right:8%;top:17%;width:410px;height:410px;border:1px solid #e2b66c2e;border-radius:50%;box-shadow:0 0 80px #e2b66c12,inset 0 0 70px #e2b66c0d}#opening .orbit:before,#opening .orbit:after{content:"";position:absolute;inset:38px;border:1px solid #e2b66c25;border-radius:50%}#opening .orbit:after{inset:82px;border-color:#e2b66c18}
-#impact{background:radial-gradient(ellipse 60% 70% at 50% 48%,#191a1b,#090a0b 62%,#030405)}#impact .year{position:absolute;top:20%;left:0;right:0;text-align:center;direction:ltr;font:300 195px/.8 var(--serif);letter-spacing:.08em}#impact .line{position:absolute;left:13%;right:13%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#e2b66caa,transparent);box-shadow:0 0 25px #e2b66c33}#impact .winner{position:absolute;top:53%;left:0;right:0;text-align:center;direction:ltr;font:500 59px var(--serif);letter-spacing:.24em;color:var(--gold2)}#impact .ar{position:absolute;top:69%;left:0;right:0;text-align:center;font:500 27px var(--ar)}#impact .corner{position:absolute;top:12%;left:8%;direction:ltr;font:600 10px var(--sans);letter-spacing:.25em;color:#e2b66c99}
-#covid .photo img{filter:saturate(.1) contrast(1.1) brightness(.48)}#covid .headline{font-size:116px}#covid .stamp{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:11px 16px;border:1px solid #c6dbe455;direction:ltr;font:600 12px var(--sans);letter-spacing:.25em;color:#d6e5ec}#covid .stamp i{width:7px;height:7px;border-radius:50%;background:#b8d8e7;box-shadow:0 0 12px #8cb5c8}
-#stopped .photo img{filter:saturate(.12) contrast(1.1) brightness(.4)}#stopped .headline{font-size:84px}#stopped .arabic{font-size:24px}#stopped .goal{position:absolute;right:7%;bottom:10%;width:39%;height:33%;border:1px solid #dce4e04d;overflow:hidden;box-shadow:0 22px 70px #000b}#stopped .goal img{width:100%;height:100%;object-fit:cover;filter:saturate(.1) contrast(1.1) brightness(.7)}#stopped .tag{display:inline-block;margin-top:23px;border-left:2px solid var(--blue);padding:9px 13px;direction:ltr;font:600 11px var(--sans);letter-spacing:.2em;color:#d6e7ef}
-#cancelled{background:radial-gradient(ellipse 70% 75% at 50% 48%,#1a160f,#090a0b 60%,#030405)}#cancelled .seal{position:absolute;left:50%;top:50%;width:550px;height:550px;transform:translate(-50%,-50%);border:1px solid #e2b66c33;border-radius:50%;box-shadow:0 0 100px #e2b66c0c,inset 0 0 70px #e2b66c0b}#cancelled .seal:before,#cancelled .seal:after{content:"";position:absolute;inset:26px;border:1px solid #e2b66c22;border-radius:50%}#cancelled .seal:after{inset:78px;border-style:dashed;opacity:.5}#cancelled .center{position:absolute;top:47%;left:0;right:0;transform:translateY(-50%);text-align:center;direction:ltr}#cancelled .eyebrow{font:600 12px var(--sans);letter-spacing:.34em;color:#e2b66cc9}#cancelled h2{margin:18px 0 0;font:400 64px var(--serif);letter-spacing:.15em}#cancelled h2 em{font-style:normal;color:var(--gold)}#cancelled .word{margin-top:14px;font:600 17px var(--sans);letter-spacing:.46em;color:#d3cec2}#cancelled .reason{margin:27px auto 0;max-width:700px;font:500 28px/1.65 var(--ar);color:#f0ece3}#cancelled .no{margin-top:17px;font:500 12px var(--sans);letter-spacing:.36em;color:#e2b66cbf}
-#six{background:radial-gradient(ellipse 75% 72% at 50% 45%,#21190f,#0b0c0c 62%,#030405)}#six .head{position:absolute;top:8%;left:0;right:0;text-align:center;direction:ltr}#six .head .kicker{margin-bottom:7px}#six .head h2{margin:0;font:400 54px var(--serif);letter-spacing:.14em}#six .head em{font-style:normal;color:var(--gold)}#six .display{position:absolute;left:12%;right:12%;top:22%;height:48%;overflow:hidden;border:1px solid #e2b66c4a;box-shadow:0 26px 85px #000b}#six .display img{width:100%;height:100%;object-fit:cover;object-position:center 78%;filter:saturate(.58) contrast(1.1) brightness(.68)}#six .display:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 50%)}#six .years{position:absolute;left:8%;right:8%;bottom:11%;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;direction:ltr}#six .year{min-height:77px;border-top:1px solid #e2b66c66;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 23px var(--serif);color:var(--gold2)}#six .year small{margin-top:5px;font:600 8px var(--sans);letter-spacing:.13em;color:#eee5d77a}#six .empty{border:1px dashed #e2b66c66;background:#e2b66c08}#six .empty b{font:300 30px var(--serif);color:#e2b66caa}#six .count{position:absolute;bottom:4%;left:0;right:0;text-align:center;direction:ltr;font:600 10px var(--sans);letter-spacing:.28em;color:#eee9df8c}#six .count strong{font:400 28px var(--serif);color:var(--gold2)}
-#argentina .photo img{filter:saturate(.72) contrast(1.08) brightness(.55);object-position:center 40%}#argentina .photo:after{background:linear-gradient(90deg,#030609e8,#030609a8 38%,#03060912 82%),linear-gradient(0deg,#0009,transparent 58%)}#argentina .copy{width:52%;top:46%}#argentina .kicker{color:#b8dced}#argentina .headline{font-size:82px}#argentina .headline em{color:#a8d0e5}#argentina .arabic{font-size:27px}#argentina .flag{position:absolute;right:12%;bottom:13%;width:300px;height:360px;opacity:0;transform:translateY(100px);transform-origin:bottom center;filter:drop-shadow(0 20px 25px #0009)}#argentina .pole{position:absolute;right:22px;bottom:0;width:5px;height:350px;background:linear-gradient(90deg,#645b4f,#e0d3b7 50%,#675d4f);border-radius:4px}#argentina .cloth{position:absolute;right:27px;top:10px;width:250px;height:158px;overflow:hidden;transform-origin:right center;animation:wave 2.8s ease-in-out infinite;box-shadow:0 12px 20px #0005}#argentina .stripe{height:33.333%;background:#75addf}#argentina .stripe.white{background:#f4f2e9;display:grid;place-items:center}#argentina .sun{color:#e2a83e;font:30px Arial}#argentina .final{position:absolute;left:8%;bottom:10%;direction:ltr;font:500 17px var(--sans);letter-spacing:.3em;color:#e5f1f6;text-shadow:0 4px 25px #000}@keyframes wave{0%,100%{transform:perspective(420px) rotateY(-8deg) skewY(1deg)}50%{transform:perspective(420px) rotateY(8deg) skewY(-2deg)}}
-#grain{position:absolute;z-index:27;inset:0;width:100%;height:100%;opacity:.09;mix-blend-mode:soft-light;pointer-events:none}#caption{position:absolute;z-index:35;left:10%;right:10%;bottom:8%;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 22px/1.5 var(--ar);color:#faf7ef;text-shadow:0 2px 18px #000;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}#caption.show{opacity:1;transform:translateY(0)}#loading{position:absolute;z-index:36;left:5.2%;bottom:4.2%;direction:ltr;font:600 9px var(--sans);letter-spacing:.18em;color:#e8dfcc70}#keys{position:absolute;z-index:36;right:5.2%;bottom:4.2%;direction:ltr;font:600 9px var(--sans);letter-spacing:.13em;color:#e8dfcc70}#keys b{color:#e2b66ccc}#overlay{position:absolute;z-index:50;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#14120fce,#000f);cursor:pointer;transition:opacity .5s,visibility .5s}#overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}#overlay .card{padding:34px 48px;border:1px solid #e2b66c59;background:#070809b8;text-align:center;box-shadow:0 25px 90px #0009;backdrop-filter:blur(9px)}#overlay .brand{direction:ltr;font:600 10px var(--sans);letter-spacing:.24em;color:#e2b66ccc}#overlay .title{direction:ltr;margin-top:15px;font:400 43px var(--serif);letter-spacing:.1em}#overlay .hint{direction:ltr;margin-top:15px;font:600 10px var(--sans);letter-spacing:.2em;color:#eee9df99}@media(max-width:700px){#topline{font-size:8px;letter-spacing:.1em}#caption{font-size:17px;bottom:10%}#keys{display:none}}
-</style></head>
-<body><main id="stage"><div id="world">
-<div id="topline"><span>THE MAKING OF A LEGACY</span><b>MESSI · CHAPTER 13</b></div>
-<section class="beat" id="opening"><div class="photo"><img src="https://cdn-s-www.ledauphine.com/images/0E8B5330-0A17-4C89-BF43-140788482FC9/NW_raw/photo-franck-fife-afp-1575323130.jpg" alt="The 2019 Ballon d'Or moment" referrerpolicy="no-referrer"></div><div class="orbit"></div><div class="copy"><div class="kicker">PARIS · 2019 / THE SIXTH</div><h1 class="headline">THE YEAR<br><em>AFTER.</em></h1><p class="arabic">بعد ست كرات ذهبية… كانت المفاجأة إن السنة دي مفيهاش فائز أصلًا.</p><div class="rule"></div><div class="meta">A PAUSE THE WORLD DID NOT EXPECT</div></div></section>
-<section class="beat" id="impact"><div class="corner">FRANCE FOOTBALL · OFFICIAL DECISION</div><div class="year">2020</div><div class="line"></div><div class="winner">NO WINNER</div><div class="ar">مفيش فائز أصلًا.</div></section>
-<section class="beat" id="covid"><div class="photo"><img src="https://www.japantimes.co.jp/uploads/imported_images/uploads/2020/05/np_file_13975.jpeg" alt="Empty streets during the COVID-19 lockdown" referrerpolicy="no-referrer"></div><div class="copy"><div class="kicker">2020 · THE PANDEMIC</div><h2 class="headline">COVID<em>-19</em></h2><p class="arabic">سنة 2020 كانت مختلفة على العالم كله… الشوارع فضيت، والحياة اتغيّرت.</p><div class="stamp"><i></i> GLOBAL LOCKDOWN</div></div></section>
-<section class="beat" id="stopped"><div class="photo"><img src="https://static.dw.com/image/52703283_804.jpg" alt="Football stadium with empty stands during the pandemic" referrerpolicy="no-referrer"></div><div class="copy"><div class="kicker">THE GAME WENT QUIET</div><h2 class="headline">FOOTBALL<br><em>STOPPED.</em></h2><p class="arabic">وكرة القدم نفسها اتوقفت… استاد من غير جمهور، ومرمى مستني ماتش مش بييجي.</p><div class="tag">NO CROWD · NO MATCHDAY</div></div><div class="goal"><img src="https://img.europapress.es/fotoweb/fotonoticia_20200428201642_1200.jpg" alt="An empty football goal during lockdown" referrerpolicy="no-referrer"></div></section>
-<section class="beat" id="cancelled"><div class="seal"></div><div class="center"><div class="eyebrow">FRANCE FOOTBALL · OFFICIAL DECISION</div><h2>BALLON D'<em>OR</em> 2020</h2><div class="word">CANCELLED</div><div class="reason">ظروف الجائحة وعدم تكافؤ الموسم</div><div class="no">NO WINNER · NO CEREMONY</div></div></section>
-<section class="beat" id="six"><div class="head"><div class="kicker">THE SIX BEFORE THE PAUSE</div><h2>SIX AWARDS. <em>NO SEVENTH.</em></h2></div><div class="display"><img src="https://a.espncdn.com/photo/2019/1202/r636315_1296x729_16-9.jpg" alt="Lionel Messi's Ballon d'Or trophies up to 2019" referrerpolicy="no-referrer"></div><div class="years"><div class="year">2009<small>FIRST</small></div><div class="year">2010<small>SECOND</small></div><div class="year">2011<small>THIRD</small></div><div class="year">2012<small>FOURTH</small></div><div class="year">2015<small>FIFTH</small></div><div class="year">2019<small>SIXTH</small></div><div class="year empty"><b>—</b><small>2020 · NO AWARD</small></div></div><div class="count"><strong>06</strong> BALLON D'OR AWARDS · THE NEXT ONE HAD TO WAIT</div></section>
-<section class="beat" id="argentina"><div class="photo"><img src="https://assets.goal.com/images/v3/bltcdac6c2463c4d5ad/68eeae6872442ad6d0a25e0b218884e39045653c.jpg?auto=webp&format=pjpg&quality=60&width=2400" alt="Argentina national team celebration" referrerpolicy="no-referrer"></div><div class="copy"><div class="kicker">A NEW CHAPTER · ARGENTINA</div><h2 class="headline">THE WAIT<br><em>IS ALMOST OVER.</em></h2><p class="arabic">بس الغياب ده ما كانش نهاية الطريق… ولسه فيه فرصة جاية.</p><div class="rule"></div><div class="meta">THE NEXT STEP IS WITH THE NATIONAL TEAM</div></div><div class="flag" id="flag"><div class="pole"></div><div class="cloth"><div class="stripe"></div><div class="stripe white"><span class="sun">✹</span></div><div class="stripe"></div></div></div><div class="final">THE WAIT IS ALMOST OVER</div></section>
-</div><canvas id="grain" width="480" height="270"></canvas><div class="vignette"></div><div class="frame"></div><div id="caption"></div><div id="loading">VOICE-LOCKED TIMELINE · SCENE 13</div><div id="keys"><b>ENTER</b> PLAY · <b>R</b> RESTART · <b>F</b> FULLSCREEN · <b>C</b> CAPTIONS · <b>M</b> MUTE</div><div id="overlay"><div class="card"><div class="brand">THE MAKING OF A LEGACY · LIONEL MESSI</div><div class="title">2020 · NO WINNER</div><div class="hint">PRESS ENTER TO BEGIN</div></div></div><audio id="voice" src="./scene13.wav" preload="auto" playsinline></audio></main>
+:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;
+ --ar:'Amiri','El Messiri','Noto Naskh Arabic','Segoe UI',Tahoma,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:var(--serif);color:var(--cream);user-select:none}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 68% 79% at 50% 58%,#2c1b0d 0,#120b06 55%,#000 100%)}
+.vignette,.frame{position:absolute;inset:0;pointer-events:none}
+.vignette{z-index:70;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 100%);opacity:.7}
+.frame{inset:2.4%;z-index:75;border:1px solid rgba(236,200,140,.16)}
+.frame:before,.frame:after{content:"";position:absolute;width:56px;height:56px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.frame:after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+
+/* ---- backdrops: the real photos, natural colours, only dimmed a little so the text reads ---- */
+#bgs{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bgp{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;will-change:opacity}
+.bgp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;will-change:transform;
+ filter:saturate(.95) contrast(1.04) brightness(.72)}
+.bgp i{position:absolute;inset:-40px;display:none;background-size:cover;background-position:center;filter:blur(28px) saturate(.9) brightness(.42)}
+.bgp .wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,3,.9) 0,rgba(10,6,3,.6) 36%,rgba(10,6,3,.08) 74%,rgba(10,6,3,.3) 100%),
+ linear-gradient(0deg,rgba(10,6,3,.55),transparent 45%)}
+.bgp.full img{display:block}
+.bgp.fit i{display:block}
+.bgp.fit .wash{background:linear-gradient(90deg,rgba(10,6,3,.55),rgba(10,6,3,.15) 55%,rgba(10,6,3,.25))}
+
+/* ---- fixed 1600x900 design canvas, scaled to any screen ---- */
+#world{position:absolute;left:50%;top:50%;width:1600px;height:900px;z-index:10;transform-origin:50% 50%}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.col{position:absolute;left:110px;top:0;height:900px;width:620px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;direction:ltr;text-align:left}
+.a{opacity:0;will-change:opacity,transform}
+.k{font:500 17px/1.4 var(--serif);letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:24px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.big{white-space:nowrap;font:300 80px/.96 var(--serif);letter-spacing:.035em;text-transform:uppercase;color:var(--cream);text-shadow:0 0 40px rgba(229,182,106,.2),0 4px 24px rgba(0,0,0,.65)}
+.big em{font-style:normal;color:var(--gold2)}
+.yr{font:300 210px/.9 var(--serif);letter-spacing:.03em;color:var(--gold2);text-shadow:0 0 70px rgba(229,182,106,.4),0 4px 24px rgba(0,0,0,.6);font-variant-numeric:lining-nums}
+.nm{font:500 26px/1.3 var(--serif);letter-spacing:.24em;color:var(--cream);text-transform:uppercase;margin-top:18px;text-shadow:0 2px 12px #000}
+.sub{font:500 17px/1.5 var(--serif);letter-spacing:.3em;color:rgba(241,235,224,.78);text-transform:uppercase;margin-top:22px;text-shadow:0 2px 12px #000}
+.line{width:70px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:26px}
+/* Arabic display line: part of the layout (like Scene 01), not a subtitle */
+.ar{width:620px;direction:rtl;text-align:left;font:700 54px/1.4 var(--ar);letter-spacing:0;color:var(--cream);margin-top:20px;
+ text-shadow:0 2px 16px rgba(0,0,0,.85),0 0 40px rgba(229,182,106,.15)}
+.ar b{font-weight:700;color:var(--gold2)}
+.ar.sm{font-size:42px;margin-top:10px}
+/* two lines that take turns in the same spot */
+.swap{display:grid;width:620px}
+.swap>*{grid-area:1/1}
+.yrs{display:flex;gap:18px;margin-top:30px;font:500 28px/1 var(--serif);letter-spacing:.08em;color:rgba(241,235,224,.82);font-variant-numeric:lining-nums;text-shadow:0 2px 12px #000}
+.yrs span{opacity:0}
+.yrs .hot{color:var(--gold2);font-size:34px;margin-top:-4px}
+.yrs .none{color:rgba(241,235,224,.5);border-bottom:1px dashed rgba(229,182,106,.6);padding-bottom:4px}
+
+/* framed photo: shown whole, at its own proportions (never cropped) */
+.ph{position:absolute;opacity:0;display:none;background:#150e08;outline:1px solid rgba(236,200,140,.55);outline-offset:12px;box-shadow:0 30px 90px rgba(0,0,0,.65);will-change:transform}
+.ph img{display:block;width:100%;height:100%}
+.fit .ph{display:block}
+
+/* opening animation (0 -> COVID): stage, ball, particles, odometer */
+svg.full{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+#fx{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at 72% 48%,#fff3d6 0,rgba(255,206,130,.55) 30%,transparent 70%)}
+.col.wide{width:780px}
+.odo{display:flex;direction:ltr;height:150px;margin-top:6px;filter:drop-shadow(0 0 22px rgba(229,182,106,.4))}
+.odo .dg{position:relative;width:88px;height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.odo .st{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.odo i{display:block;height:150px;font:300 150px/150px var(--serif);font-style:normal;text-align:center;color:var(--gold2);font-variant-numeric:lining-nums}
+.stack2{display:grid;margin-top:22px;width:780px}
+.stack2>*{grid-area:1/1}
+.w2 .ar2{display:block;font:700 70px/1.25 var(--ar);direction:rtl;text-align:left;color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 50px rgba(229,182,106,.2);white-space:nowrap}
+.w2 .ar2 b{color:var(--gold2);font-weight:700}
+.w2 .ar2.s{font-size:56px}
+.w2 .en2{display:block;font:500 22px/1.2 var(--serif);letter-spacing:.34em;text-transform:uppercase;color:rgba(241,235,224,.8);margin-top:8px;text-shadow:0 2px 12px #000}
+
+/* the cancelled seal
+/* (old centred opening, unused) */
+/* opening: centred kinetic words (no photo) */
+.mid{position:absolute;left:0;right:0;top:0;height:900px;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:ltr;text-align:center}
+.stack{display:grid;margin-top:34px;width:1360px;justify-items:center}
+.stack>*{grid-area:1/1}
+.w .ar2{display:block;font:700 130px/1.3 var(--ar);direction:rtl;color:var(--cream);text-shadow:0 2px 20px rgba(0,0,0,.85),0 0 60px rgba(229,182,106,.2)}
+.w .ar2 b{color:var(--gold2);font-weight:700}
+.w .ar2.md{font-size:104px}
+.w .en2{display:block;font:300 32px/1.2 var(--serif);letter-spacing:.36em;text-transform:uppercase;color:rgba(241,235,224,.82);margin-top:8px;text-shadow:0 2px 12px #000}
+.plate{display:flex;align-items:center;gap:34px;margin-top:46px;padding:16px 46px;border:1px solid rgba(229,182,106,.6);background:rgba(20,12,5,.55);box-shadow:0 0 70px rgba(229,182,106,.12)}
+.plate .pl{font:500 15px/1 var(--serif);letter-spacing:.5em;color:var(--gold)}
+.plate .qs{display:flex;gap:22px;font:300 64px/1 var(--serif);color:var(--gold2)}
+.plate .qs span{opacity:0}
+
+/* the cancelled seal (Ballon d'Or 2020) */
+.seal{position:absolute;left:880px;top:150px;width:600px;height:600px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:ltr;
+ border:1px solid rgba(229,182,106,.38);box-shadow:0 0 110px rgba(229,182,106,.1),inset 0 0 80px rgba(229,182,106,.07)}
+.seal:before,.seal:after{content:"";position:absolute;border-radius:50%}
+.seal:before{inset:28px;border:1px solid rgba(229,182,106,.22)}
+.seal:after{inset:84px;border:1px dashed rgba(229,182,106,.3)}
+.seal .s1{font:500 17px/1 var(--serif);letter-spacing:.42em;color:var(--gold);text-shadow:0 2px 12px #000}
+.seal .s2{font:300 190px/1 var(--serif);letter-spacing:.03em;color:var(--cream);margin:22px 0 18px;font-variant-numeric:lining-nums;text-shadow:0 0 60px rgba(229,182,106,.25),0 4px 24px rgba(0,0,0,.6)}
+.seal .s3{font:500 17px/1 var(--serif);letter-spacing:.5em;color:rgba(241,235,224,.8);text-shadow:0 2px 12px #000}
+.strike{position:absolute;left:11%;right:11%;top:50%;height:3px;margin-top:-4px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 22px rgba(229,182,106,.7)}
+
+#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.8),rgba(5,3,2,.96));cursor:pointer}
+#startOverlay.hide{display:none}
+.st{text-align:center;direction:ltr}
+.st b{display:block;font:500 clamp(20px,2.4vw,36px) var(--serif);letter-spacing:.46em;color:var(--gold2)}
+.st span{display:block;margin-top:16px;font:500 12px var(--serif);letter-spacing:.34em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lionel Messi — Scene 13">
+<div id="bgs"></div>
+<div id="world">
+
+<!-- 1+2 · intro animation: the golden ball waits on its pedestal… then there is no winner -->
+ <section class="sc" id="sIntro" data-key="none">
+  <svg class="full" id="introSvg" viewBox="0 0 1600 900">
+   <defs>
+    <radialGradient id="gBall" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".32" stop-color="#f2cd82"/><stop offset=".72" stop-color="#b9822f"/><stop offset="1" stop-color="#5e3a10"/></radialGradient>
+    <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0cc" stop-opacity=".6"/><stop offset="1" stop-color="#e5b66a" stop-opacity=".02"/></linearGradient>
+    <linearGradient id="gBeamC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7ecff" stop-opacity=".5"/><stop offset="1" stop-color="#8dbbd5" stop-opacity=".02"/></linearGradient>
+    <radialGradient id="gFloor"><stop offset="0" stop-color="#e5b66a" stop-opacity=".6"/><stop offset="1" stop-color="#e5b66a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gFloorC"><stop offset="0" stop-color="#8dbbd5" stop-opacity=".5"/><stop offset="1" stop-color="#8dbbd5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gHalo"><stop offset="0" stop-color="#ffdca0" stop-opacity=".55"/><stop offset="1" stop-color="#ffdca0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gPed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3418"/><stop offset="1" stop-color="#150d06"/></linearGradient>
+    <clipPath id="ballClip"><circle r="96"/></clipPath>
+   </defs>
+   <polygon id="beam" points="1120,-10 1200,-10 1400,772 920,772" fill="url(#gBeam)" opacity="0"/>
+   <polygon id="beamC" points="1120,-10 1200,-10 1400,772 920,772" fill="url(#gBeamC)" opacity="0"/>
+   <ellipse id="floor" cx="1160" cy="770" rx="250" ry="26" fill="url(#gFloor)" opacity="0"/>
+   <ellipse id="floorC" cx="1160" cy="770" rx="250" ry="26" fill="url(#gFloorC)" opacity="0"/>
+   <g id="ped" opacity="0">
+    <rect x="990" y="748" width="340" height="22" fill="url(#gPed)" stroke="rgba(229,182,106,.55)"/>
+    <rect x="1015" y="618" width="290" height="130" fill="url(#gPed)" stroke="rgba(229,182,106,.45)"/>
+    <rect x="995" y="600" width="330" height="18" fill="#6b4d22" stroke="rgba(243,217,167,.7)"/>
+    <rect x="1030" y="640" width="260" height="92" fill="rgba(10,6,3,.55)" stroke="rgba(229,182,106,.6)"/>
+    <text x="1160" y="664" text-anchor="middle" fill="#e5b66a" font-size="13" letter-spacing="6" font-family="Cormorant Garamond,Georgia,serif" font-weight="500">THE WINNER</text>
+    <g id="cells"></g>
+   </g>
+   <circle id="halo" cx="1160" cy="430" r="230" fill="url(#gHalo)" opacity="0"/>
+   <g id="rings"></g>
+   <g id="ball" opacity="0"><circle r="96" fill="url(#gBall)"/><g clip-path="url(#ballClip)"><g id="ballPat"></g></g><ellipse cx="-32" cy="-44" rx="38" ry="22" fill="#fff" opacity=".28" transform="rotate(-32 -32 -44)"/><circle r="96" fill="none" stroke="rgba(255,236,190,.55)" stroke-width="1.5"/></g>
+   <g id="shock"><circle id="sr0" fill="none" stroke="#f3d9a7" stroke-width="2" opacity="0"/><circle id="sr1" fill="none" stroke="#f3d9a7" stroke-width="2" opacity="0"/><circle id="sr2" fill="none" stroke="#e5b66a" stroke-width="3" opacity="0"/><circle id="sr3" fill="none" stroke="#bfe0ff" stroke-width="2" opacity="0"/></g>
+   <g id="dots"></g>
+  </svg>
+  <canvas id="fx" width="1600" height="900"></canvas>
+  <div id="flash"></div>
+  <div class="col wide">
+   <div class="k a" data-at="0.2">Ballon d’Or · 2020</div>
+   <div class="odo a" id="odo" data-at="1.35"></div>
+   <div class="stack2">
+    <div class="w2 a" data-at="0.1" data-off="1.3"><span class="ar2">بس</span><span class="en2">But…</span></div>
+    <div class="w2 a" data-at="1.4" data-off="3.55"><span class="ar2">السنة <b>دي</b></span><span class="en2">This Year</span></div>
+    <div class="w2 a" data-at="3.8" data-off="4.75"><span class="ar2"><b>المفاجأة</b></span><span class="en2">The Surprise</span></div>
+    <div class="w2 a" data-at="4.85" data-off="7.0"><span class="ar2">ما كانتش في <b>اسم الفائز</b></span><span class="en2">Was Not The Winner’s Name</span></div>
+    <div class="w2 a" data-at="7.7"><span class="ar2 s">المفاجأة إن <b>مفيش فائز</b> أصلًا</span><span class="en2">No Winner. At All.</span></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 3 · the pandemic -->
+ <section class="sc" id="sCovid" data-key="covid">
+  <div class="col">
+   <div class="k a" data-at="11.85">2020 · The Pandemic</div>
+   <div class="big a" data-at="12.0" style="font-size:96px">Covid<em>-19</em></div>
+   <div class="swap">
+    <div class="ar a" data-at="13.2" data-off="15.3">العالم كله <b>اتغيّر</b></div>
+    <div class="ar a" data-at="15.5">الشوارع <b>فضيت</b></div>
+   </div>
+   <div class="sub a" data-at="14.4">Global Lockdown</div>
+  </div>
+ </section>
+
+ <!-- 4+5 · football stopped / the empty stadium (one photo, two text beats) -->
+ <section class="sc" id="sStop" data-key="stop">
+  <div class="col">
+   <div class="k a" data-at="18.2" data-off="21.1">The Game Went Quiet</div>
+   <div class="big a" data-at="18.35" data-off="21.1">Football<br><em>Stopped.</em></div>
+   <div class="ar a" data-at="19.5" data-off="21.1">كرة القدم <b>اتوقفت</b></div>
+   <div class="sub a" data-at="20.3" data-off="21.1">No Crowd · No Matchday</div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="21.55">An Empty Stadium</div>
+   <div class="big a" data-at="21.7" style="font-size:72px">No Crowd.<br><em>No Match.</em></div>
+   <div class="ar sm a" data-at="23.0">مرمى <b>مستني</b> ماتش مش بييجي</div>
+   <div class="sub a" data-at="24.5">The Pitch Stood Still</div>
+  </div>
+ </section>
+
+ <!-- 6 · Ballon d'Or 2020 cancelled -->
+ <section class="sc" id="sCancel" data-key="none">
+  <div class="col">
+   <div class="k a" data-at="26.7">France Football</div>
+   <div class="big a" data-at="26.85" style="font-size:72px">Ballon d’Or<br><em>2020.</em></div>
+   <div class="nm a" data-at="27.5">Cancelled.</div>
+   <div class="ar a" data-at="28.3">ظروف <b>الجائحة</b></div>
+   <div class="ar sm a" data-at="29.3">وعدم تكافؤ <b>الموسم</b></div>
+   <div class="sub a" data-at="30.4">No Winner · No Ceremony</div>
+  </div>
+  <div class="seal a" data-at="26.8">
+   <div class="s1">BALLON D’OR</div>
+   <div class="s2">2020</div>
+   <div class="s3">CANCELLED</div>
+   <i class="strike a" data-at="28.0"></i>
+  </div>
+ </section>
+
+ <!-- 7 · six awards, no seventh -->
+ <section class="sc" id="sSix" data-key="six">
+  <div class="col">
+   <div class="k a" data-at="32.4">The Six Before The Pause</div>
+   <div class="big a" data-at="32.55" style="font-size:66px">Six Awards.<br><em>No Seventh.</em></div>
+   <div class="swap">
+    <div class="ar a" data-at="33.5" data-off="35.0">مفيش <b>حفل</b></div>
+    <div class="ar sm a" data-at="35.2">ومفيش كرة <b>سابعة</b> لميسي</div>
+   </div>
+   <div class="yrs"><span class="a" data-at="35.5">2009</span><span class="a" data-at="35.7">2010</span><span class="a" data-at="35.9">2011</span><span class="a" data-at="36.1">2012</span><span class="a" data-at="36.3">2015</span><span class="a hot" data-at="36.55">2019</span><span class="a none" data-at="37.0">2020</span></div>
+  </div>
+ </section>
+
+ <!-- 8 · the wait is almost over -->
+ <section class="sc" id="sArg" data-key="arg">
+  <div class="col">
+   <div class="k a" data-at="38.0">A New Chapter · Argentina</div>
+   <div class="big a" data-at="38.2" style="font-size:64px">The Wait<br><em>Is Almost Over.</em></div>
+   <div class="ar a" data-at="38.7">ولسه فيه <b>فرصة جاية</b></div>
+   <div class="sub a" data-at="39.6">The Next Step Is With The National Team</div>
+  </div>
+ </section>
+
+</div>
+<div class="vignette"></div><div class="frame"></div>
+<div id="startOverlay"><div class="st"><b>2020 · NO WINNER</b><span>PRESS ENTER TO PLAY</span></div></div>
+</main>
+<audio id="voice" preload="auto" playsinline src="scene13.wav"></audio>
 <script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id),voice=$('voice'),overlay=$('overlay'),caption=$('caption'),flag=$('flag'),params=new URLSearchParams(location.search);
-const FALLBACK=26;let duration=FALLBACK,started=false,finished=false,muted=params.get('muted')==='1',captionsOn=false,raf=0,wallStart=0,voiceReady=false,ctx=null,master=null,crowdGain=null,whistleGain=null,padGain=null,crowdSource=null,crowdFilter=null,fired={},current=0,returnStart=0;
-const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)},lerp=(a,b,p)=>a+(b-a)*p,smooth=(t,a,b)=>ease((t-a)/(b-a));
-const MARKS={opening:[0,.14],impact:[.12,.29],covid:[.27,.45],stopped:[.43,.61],cancelled:[.59,.77],six:[.75,.90],argentina:[.875,1]};
-const CAPTIONS=[[0,.13,'بس السنة دي… المفاجأة ما كانتش اسم الفائز'],[.13,.27,'المفاجأة إن مفيش فائز أصلًا'],[.27,.43,'2020 · جائحة غيّرت العالم كله'],[.43,.59,'وكرة القدم نفسها اتوقفت…'],[.59,.75,'ظروف الجائحة وعدم تكافؤ الموسم'],[.75,.875,'مفيش فائز… ومفيش حفل… ومفيش كرة سابعة لميسي'],[.875,1,'بس الغياب ده ما كانش نهاية الطريق… ولسه فيه فرصة جاية']];
-function fit(){ $('world').style.setProperty('--fit',String(Math.min(innerWidth/1600,innerHeight/900)));}addEventListener('resize',fit,{passive:true});fit();
-function range(n,k){const [a,b]=MARKS[k];return clamp((n-a)/(b-a));}
-function setBeat(id,n,k){const [a,b]=MARKS[k],v=smooth(n,a,a+.035)*(1-smooth(n,b-.035,b)),el=$(id);el.style.opacity=v;el.classList.toggle('on',v>.003);return v;}
-function moveImage(sel,from,to,p,brightness,saturation){const img=document.querySelector(sel);if(!img)return;img.style.transform=`scale(${lerp(from,to,ease(p))})`;img.style.filter=`saturate(${saturation}) contrast(1.08) brightness(${brightness})`;}
-function render(n){current=clamp(n,0,1);Object.keys(MARKS).forEach(k=>setBeat(k,n,k));moveImage('#opening .photo img',1.035,1.12,range(n,'opening'),lerp(.68,.58,range(n,'opening')),.4);moveImage('#covid .photo img',1.05,1.13,range(n,'covid'),lerp(.48,.40,range(n,'covid')),.1);moveImage('#stopped .photo img',1.035,1.12,range(n,'stopped'),lerp(.43,.36,range(n,'stopped')),.14);moveImage('#stopped .goal img',1.02,1.1,range(n,'stopped'),.72,.12);moveImage('#argentina .photo img',1.07,1.015,range(n,'argentina'),lerp(.48,.7,range(n,'argentina')),.72);const f=smooth(n,.87,.965);flag.style.opacity=f;flag.style.transform=`translateY(${lerp(100,0,f)}px)`;if(captionsOn)captionAt(n);}
-function captionAt(n){const c=CAPTIONS.find(x=>n>=x[0]&&n<x[1]);caption.textContent=c?c[2]:'';caption.classList.toggle('show',!!c);}
-// Procedural stadium ambience: a filtered crowd-like roar, a distant whistle, and a restrained hopeful pad.
-function initSound(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{ctx=new AC();master=ctx.createGain();master.gain.value=muted?.0001:.6;master.connect(ctx.destination);const buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),d=buffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(.35+Math.random()*.65);crowdSource=ctx.createBufferSource();crowdSource.buffer=buffer;crowdSource.loop=true;crowdFilter=ctx.createBiquadFilter();crowdFilter.type='bandpass';crowdFilter.frequency.value=620;crowdFilter.Q.value=.42;crowdGain=ctx.createGain();crowdGain.gain.value=.0001;crowdSource.connect(crowdFilter);crowdFilter.connect(crowdGain);crowdGain.connect(master);crowdSource.start();whistleGain=ctx.createGain();whistleGain.gain.value=.0001;whistleGain.connect(master);padGain=ctx.createGain();padGain.gain.value=.0001;const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=500;filter.connect(padGain);padGain.connect(master);[110,164.81,220].forEach((freq,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=[.14,.08,.045][i];o.connect(g);g.connect(filter);o.start();});}catch(e){ctx=null;}}
-function ramp(g,v,sec=.5){if(!ctx||!g)return;const t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),t);g.gain.linearRampToValueAtTime(muted?.0001:v,t+sec);}
-function whistle(){if(!ctx||muted)return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(620,t+1.5);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.028,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g);g.connect(master);o.start(t);o.stop(t+1.85);}
-function soundCues(n){if(n>=.12&&!fired.cut){fired.cut=1;ramp(crowdGain,.0001,.015);}if(n>=.535&&!fired.whistle){fired.whistle=1;whistle();}if(n>=.795&&!fired.return){fired.return=1;returnStart=n;ramp(crowdGain,.052,3.2);}if(n>=.875&&!fired.pad){fired.pad=1;ramp(padGain,.018,2.6);}if(n>=.795&&!muted&&ctx&&crowdGain){const p=smooth(n,.795,1);crowdGain.gain.setTargetAtTime(.052*p,ctx.currentTime,.14);}}
-function clock(){if(voiceReady&&!voice.paused&&!voice.ended&&Number.isFinite(voice.duration)&&voice.duration>0)return voice.currentTime;return(performance.now()-wallStart)/1000;}
-function tick(){if(!started||finished)return;const t=clock(),n=clamp(t/duration,0,1);render(n);soundCues(n);if(t>=duration||(voiceReady&&voice.ended)){finish();return;}raf=requestAnimationFrame(tick);}
-async function loadVoice(){return new Promise(resolve=>{let done=false;const end=ok=>{if(done)return;done=true;clearTimeout(timer);voice.removeEventListener('loadedmetadata',ready);voice.removeEventListener('error',fail);if(ok&&Number.isFinite(voice.duration)&&voice.duration>0){duration=voice.duration;voiceReady=true;resolve(true);}else resolve(false);},ready=()=>end(true),fail=()=>end(false),timer=setTimeout(()=>end(false),4500);voice.addEventListener('loadedmetadata',ready,{once:true});voice.addEventListener('error',fail,{once:true});voice.load();if(voice.readyState>=1)ready();});}
-async function start(){if(started&&!finished)return;started=true;finished=false;fired={};wallStart=performance.now();overlay.classList.add('hidden');$('loading').style.opacity='.85';initSound();if(ctx&&ctx.state==='suspended')try{await ctx.resume();}catch(e){}const ok=await loadVoice();if(!ok){voiceReady=false;duration=FALLBACK;$('loading').textContent='PREVIEW CLOCK · scene13.wav COULD NOT LOAD';}else $('loading').style.opacity='0';try{if(ok){voice.currentTime=0;voice.muted=muted;await voice.play();}}catch(e){voiceReady=false;wallStart=performance.now();$('loading').textContent='PREVIEW CLOCK · PRESS ENTER TO RETRY AUDIO';}if(ctx&&!muted)ramp(crowdGain,.052,.12);render(0);raf=requestAnimationFrame(tick);}
-function finish(){if(finished)return;finished=true;cancelAnimationFrame(raf);render(1);try{voice.pause();}catch(e){}ramp(crowdGain,.0001,.5);ramp(padGain,.0001,.5);try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'13'},'*');}catch(e){}}
-function reset(){cancelAnimationFrame(raf);try{voice.pause();voice.currentTime=0;}catch(e){}started=false;finished=false;voiceReady=false;duration=FALLBACK;fired={};captionsOn=false;caption.classList.remove('show');$('loading').style.opacity='0';overlay.classList.remove('hidden');ramp(crowdGain,.0001,.2);ramp(padGain,.0001,.2);render(0);}
-function toggleMute(){muted=!muted;voice.muted=muted;if(master)master.gain.setTargetAtTime(muted?.0001:.6,ctx.currentTime,.06);try{parent.postMessage({type:'leo_MUTE',muted},'*');}catch(e){}}
-const grain=$('grain'),g=grain.getContext('2d');function grainLoop(){const im=g.createImageData(grain.width,grain.height),d=im.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.random()*18;}g.putImageData(im,0,0);requestAnimationFrame(grainLoop);}grainLoop();
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(finished)reset();if(!started||finished)start();}else if(k==='r'){e.preventDefault();reset();}else if(k==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{});}else if(k==='m'){e.preventDefault();toggleMute();}else if(k==='c'){e.preventDefault();captionsOn=!captionsOn;if(captionsOn)captionAt(current);else caption.classList.remove('show');}});
-overlay.addEventListener('click',()=>{if(finished)reset();if(!started)start();});addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_MUTE'){muted=!!d.muted;voice.muted=muted;if(master&&ctx)master.gain.setTargetAtTime(muted?.0001:.6,ctx.currentTime,.06);}});if(params.get('autoplay')==='1')setTimeout(()=>{if(!started)start();},350);window.__leoScene13={start,reset,render,get duration(){return duration;}};render(0);
+(()=>{
+'use strict';
+/* Everything on screen is a pure function of ONE clock: the playback position of scene13.wav, in real seconds.
+   (No stretching, no preview clock, no generated sound.) Only the narration plays — like Scenes 01–12.
+   Times below were set from the pauses of the real narration file.
+   To nudge a moment: edit SEC (when each picture shows) or data-at / data-off (when a text appears / leaves). */
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x*x*(3-2*x), out=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const F=.5;
+const HOLD=2.2; /* seconds the last picture stays after the last word */
+let END=42; /* updated from the real file length */
+
+/* where each picture lives on the voice timeline (seconds) */
+const SEC=[
+ {id:'sIntro', key:'none',  a:-0.5, b:11.7, noimg:true, glow:'center'},
+ {id:'sCovid', key:'covid', a:11.4, b:17.4},
+ {id:'sStop',  key:'stop',  a:17.2, b:26.2},
+ {id:'sCancel',key:'none',  a:26.0, b:32.1, noimg:true},
+ {id:'sSix',   key:'six',   a:31.9, b:38.0},
+ {id:'sArg',   key:'arg',   a:37.8, b:Infinity, zoom:1.08}
+];
+
+/* the real photos (same ones as before). To use your own copy drop it in full_scene/assets/ as
+   s13-stop / s13-covid / s13-six / s13-arg (jpg, jpeg, png or webp):
+   a local file is tried first, the web link is the fallback. */
+const REMOTE={
+ stop:[], /* local file: assets/s13-stop.jpg (the empty stadium photo) */
+ covid:["https://www.japantimes.co.jp/uploads/imported_images/uploads/2020/05/np_file_13975.jpeg"],
+ six:["https://a.espncdn.com/photo/2019/1202/r636315_1296x729_16-9.jpg"],
+ arg:["https://assets.goal.com/images/v3/bltcdac6c2463c4d5ad/68eeae6872442ad6d0a25e0b218884e39045653c.jpg?auto=webp&format=pjpg&quality=60&width=2400"]
+};
+const SLOT=[720,100,820,700]; /* x,y,w,h area (in the 1600x900 canvas) where a framed photo is centred */
+const DARK_C='radial-gradient(ellipse 55% 55% at 50% 50%,rgba(60,38,16,.6),rgba(0,0,0,0) 72%)';
+const DARK='radial-gradient(ellipse 60% 60% at 62% 52%,rgba(60,38,16,.55),rgba(0,0,0,.0) 70%)';
+
+/* build backdrop + frame for every section */
+const bgs=$('#bgs');
+for(const s of SEC){
+ s.sc=$('#'+s.id);
+ s.bg=document.createElement('div');s.bg.className='bgp';s.bg.innerHTML='<i></i><img alt=""><div class="wash"></div>';bgs.appendChild(s.bg);
+ s.ph=document.createElement('figure');s.ph.className='ph';s.ph.innerHTML='<img alt="">';s.sc.prepend(s.ph);
+ s.txt=[...s.sc.querySelectorAll('[data-at]')];
+ s.txt.forEach(e=>{e.dataset.t=e.dataset.at});
+ if(s.noimg){s.bg.querySelector('.wash').style.background=s.glow==='center'?DARK_C:DARK;s.mode='none'}
+}
+function tryLoad(key,ok,fail){
+ const list=['jpg','jpeg','png','webp'].map(e=>`../assets/s13-${key}.${e}`).concat(REMOTE[key]);
+ let i=0;const im=new Image();im.referrerPolicy='no-referrer';
+ im.onload=()=>ok(im);
+ im.onerror=()=>{if(i<list.length)im.src=list[i++];else fail()};
+ im.onerror();
+}
+for(const s of SEC){
+ if(s.noimg)continue;
+ tryLoad(s.key,im=>{
+  const w=im.naturalWidth,h=im.naturalHeight,ar=w/h;
+  /* a sharp picture already shaped like the screen fills the background as it is;
+     any other shape (portrait, square, 3:2…) — or a small low-resolution one — is shown WHOLE at its own
+     proportions over a soft blurred copy of itself. Nothing is ever cropped or stretched. */
+  if(ar>=1.65&&ar<=1.95&&w>=1000){
+   s.mode='full';s.bg.classList.add('full');s.bg.querySelector('img').src=im.src;
+  }else{
+   s.mode='fit';s.bg.classList.add('fit');s.sc.classList.add('fit');
+   s.bg.querySelector('i').style.backgroundImage=`url("${im.src}")`;
+   const [sx,sy,sw,sh]=SLOT;let fw=Math.min(sw,w*1.8),fh=fw/ar;if(fh>sh){fh=sh;fw=fh*ar}
+   Object.assign(s.ph.style,{width:fw+'px',height:fh+'px',left:(sx+(sw-fw)/2)+'px',top:(sy+(sh-fh)/2)+'px'});
+   s.ph.querySelector('img').src=im.src;
+  }
+  draw();
+ },()=>{ /* picture could not be loaded: keep the dark backdrop, the text still plays on time */
+  s.mode='none';s.bg.querySelector('.wash').style.background=DARK;draw();
+ });
+}
+
+
+/* ---------- intro animation (0 -> COVID): everything is a function of the narration clock ---------- */
+const NS='http://www.w3.org/2000/svg';
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const BX=1160,BY=430;
+const I={};
+function introInit(){
+ const $i=id=>document.getElementById(id);
+ I.ball=$i('ball');I.pat=$i('ballPat');I.rings=$i('rings');I.beam=$i('beam');I.beamC=$i('beamC');I.floor=$i('floor');I.floorC=$i('floorC');
+ I.ped=$i('ped');I.halo=$i('halo');I.flash=$i('flash');I.sr=[0,1,2,3].map(i=>$i('sr'+i));
+ I.canvas=$i('fx');I.g=I.canvas.getContext('2d');
+ /* football pattern on the golden ball */
+ const pent=(cx,cy,r,rot)=>{let d='';for(let k=0;k<5;k++){const a=rot+k*Math.PI*2/5;d+=(k?'L':'M')+(cx+Math.cos(a)*r).toFixed(1)+' '+(cy+Math.sin(a)*r).toFixed(1)}return d+'Z'};
+ mk('path',{d:pent(0,0,32,-Math.PI/2),fill:'#6a4413',opacity:.9},I.pat);
+ for(let k=0;k<5;k++){const a=-Math.PI/2+k*Math.PI*2/5;
+  mk('path',{d:pent(Math.cos(a)*98,Math.sin(a)*98,34,a+Math.PI),fill:'#6a4413',opacity:.9},I.pat);
+  mk('line',{x1:Math.cos(a)*32,y1:Math.sin(a)*32,x2:Math.cos(a)*66,y2:Math.sin(a)*66,stroke:'#6a4413','stroke-width':3,opacity:.85},I.pat);
+  const b=a+Math.PI/5;mk('line',{x1:Math.cos(b)*66,y1:Math.sin(b)*66,x2:Math.cos(a)*66,y2:Math.sin(a)*66,stroke:'#6a4413','stroke-width':2,opacity:.6},I.pat)}
+ /* orbit rings */
+ I.orb=[];
+ [[178,50,-18,.55],[150,150,0,.28],[205,70,24,.35]].forEach(([rx,ry,rot,op],i)=>{
+  const g=mk('g',{transform:`rotate(${rot})`},I.rings);
+  mk('ellipse',{rx,ry,fill:'none',stroke:'#e5b66a','stroke-opacity':op,'stroke-width':1.5,'stroke-dasharray':i===1?'3 9':'none'},g);
+  const dot=mk('circle',{r:i===0?5:3.5,fill:'#fff0cc'},g);I.orb.push({dot,rx,ry,sp:[0.9,-0.5,0.65][i],ph:i*2.1})});
+ I.ringEls=[...I.rings.querySelectorAll('ellipse,circle')];
+ /* plaque cells (the winner's name) */
+ const cells=document.getElementById('cells');I.cells=[];
+ for(let i=0;i<8;i++)I.cells.push(mk('text',{x:1160-105+i*30,y:714,'text-anchor':'middle','font-size':40,'font-family':'Cormorant Garamond,Georgia,serif',fill:'#f3d9a7'},cells));
+ /* the six awards + the empty seventh */
+ const dots=document.getElementById('dots');I.dots=[];
+ const YEARS=['2009','2010','2011','2012','2015','2019','2020'];
+ I.dline=mk('line',{x1:900,y1:822,x2:1470,y2:822,stroke:'#e5b66a','stroke-opacity':.35,'stroke-width':1},dots);
+ YEARS.forEach((y,i)=>{const x=900+i*95,six=i<6;
+  const c=mk('circle',{cx:x,cy:822,r:11,fill:six?'url(#gBall)':'none',stroke:six?'#fff0cc':'#e5b66a','stroke-width':six?1:1.5,'stroke-dasharray':six?'none':'4 4',opacity:0},dots);
+  const t=mk('text',{x,y:858,'text-anchor':'middle','font-size':15,'font-family':'Cormorant Garamond,Georgia,serif','letter-spacing':2,fill:six?'#e9dcc0':'#a89f8d',opacity:0},dots);t.textContent=y;
+  I.dots.push({c,t,six,x})});
+ I.x1=mk('path',{d:'M889 811 L911 833 M911 811 L889 833',stroke:'#e5b66a','stroke-width':2,opacity:0,transform:'translate(570 0)'},dots);
+ /* odometer 2019 -> 2020 */
+ const odo=document.getElementById('odo');I.st=[];
+ [[2,2],[0,0],[1,2],[9,10]].forEach(([from,to])=>{const dg=document.createElement('div');dg.className='dg';const st=document.createElement('div');st.className='st';
+  for(let d=0;d<11;d++){const i=document.createElement('i');i.textContent=d%10;st.appendChild(i)}dg.appendChild(st);odo.appendChild(dg);I.st.push({st,from,to})});
+ /* particles */
+ const R=rng(7);I.motes=Array.from({length:120},()=>({x:840+R()*700,y:R()*900,v:9+R()*26,s:.8+R()*1.9,ph:R()*6.28,a:.25+R()*.45}));
+ const R2=rng(21);I.spark=Array.from({length:44},()=>({a:R2()*6.283,v:170+R2()*330,l:.9+R2()*.9,s:1+R2()*2.2}));
+ const R3=rng(99);I.burst=Array.from({length:240},()=>{const a=R3()*6.283,r=Math.sqrt(R3())*92;return{x:Math.cos(a)*r,y:Math.sin(a)*r,a,v:30+R3()*260,l:1.4+R3()*1.4,s:1+R3()*2.8}});
+}
+const ALPHA='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function introFX(t){
+ if(!I.ball)introInit();
+ const sv=(el,k,v)=>el.setAttribute(k,v);
+ const cool=ease(ramp(t,10.2,11.4));
+ const gone=ease(ramp(t,8.0,8.9));
+ const stage=ease(ramp(t,0,.9));
+ /* light */
+ let beam=stage;
+ if(t>7.95)beam=lerp(1,.2,ease(ramp(t,8.0,8.7)))*(t<8.5?(.65+.35*Math.sin(t*85)):1);
+ sv(I.beam,'opacity',(beam*(1-cool)).toFixed(3));sv(I.beamC,'opacity',(.2*cool+0).toFixed(3));
+ sv(I.floor,'opacity',(beam*(1-cool)).toFixed(3));sv(I.floorC,'opacity',(.55*cool).toFixed(3));
+ sv(I.ped,'opacity',stage.toFixed(3));
+ /* the golden ball: drops into the light, floats, then dissolves when the winner is missing */
+ const drop=1-out(ramp(t,.1,1.3));
+ const by=BY+Math.sin(t*1.7)*8-drop*300;
+ const sc=1+.12*ease(ramp(t,7.8,8.5));
+ const ba=ramp(t,.1,.7)*(1-gone);
+ sv(I.ball,'transform',`translate(${BX} ${by.toFixed(1)}) scale(${sc.toFixed(3)})`);sv(I.ball,'opacity',ba.toFixed(3));
+ sv(I.pat,'transform',`rotate(${(t*24).toFixed(1)})`);
+ sv(I.rings,'transform',`translate(${BX} ${by.toFixed(1)})`);I.ringEls.forEach(e=>e.setAttribute('opacity',(ba*.95).toFixed(3)));
+ I.orb.forEach(o=>{const a=t*o.sp+o.ph;o.dot.setAttribute('cx',(Math.cos(a)*o.rx).toFixed(1));o.dot.setAttribute('cy',(Math.sin(a)*o.ry).toFixed(1))});
+ sv(I.halo,'cy',by.toFixed(1));sv(I.halo,'opacity',(ba*(.7+.3*Math.sin(t*2.2))).toFixed(3));
+ /* shock rings: "the surprise" (3.8) and the vanishing (8.0) */
+ [0,1,2].forEach(k=>{const p=ramp(t,3.8+k*.17,4.9+k*.17);sv(I.sr[k],'cx',BX);sv(I.sr[k],'cy',BY);sv(I.sr[k],'r',lerp(100,540,out(p)).toFixed(1));sv(I.sr[k],'opacity',(p>0&&p<1?(1-p)*.6:0).toFixed(3))});
+ {const p=ramp(t,8.0,9.4);sv(I.sr[3],'cx',BX);sv(I.sr[3],'cy',BY);sv(I.sr[3],'r',lerp(90,620,out(p)).toFixed(1));sv(I.sr[3],'opacity',(p>0&&p<1?(1-p)*.5:0).toFixed(3))}
+ I.flash.style.opacity=(Math.max(t>=3.8?.22*(1-ramp(t,3.8,4.25)):0,t>=8.0?.3*(1-ramp(t,8.0,8.5)):0)).toFixed(3);
+ /* the winner's name: letters spin like a slot machine, collapse to "?", then nothing */
+ I.cells.forEach((c,i)=>{
+  let ch='—',op=.35;
+  if(t>=4.95&&t<6.5+i*.07){ch=ALPHA[(Math.floor(t*18)+i*7+i*i*3)%26];op=1}
+  else if(t>=6.5+i*.07&&t<8.3){ch='?';op=.9}
+  else if(t>=8.3){ch='—';op=.3}
+  c.textContent=ch;c.setAttribute('opacity',op)});
+ /* six awards in a row + the empty seventh */
+ const lt=ramp(t,.5,1.4);sv(I.dline,'opacity',(.35*lt).toFixed(3));
+ I.dots.forEach((d,i)=>{
+  const v=d.six?ramp(t,.5+i*.14,.9+i*.14):ramp(t,9.2,9.8);
+  sv(d.c,'opacity',v.toFixed(3));sv(d.t,'opacity',(v*(d.six?.9:.7)).toFixed(3));
+  if(!d.six)sv(d.c,'transform',`rotate(${(t*30).toFixed(1)} ${d.x} 822)`)});
+ sv(I.x1,'opacity',ramp(t,9.6,10.0).toFixed(3));
+ /* odometer: 2019 -> 2020 */
+ const p=ease(ramp(t,1.6,2.55));
+ I.st.forEach((o,i)=>{o.st.style.transform=`translateY(${-lerp(o.from,o.to,i>=2?p:1)*150}px)`});
+ /* particles */
+ const g=I.g;g.clearRect(0,0,1600,900);g.globalCompositeOperation='source-over';
+ const col=(a)=>`rgba(${Math.round(lerp(255,190,cool))},${Math.round(lerp(214,222,cool))},${Math.round(lerp(140,255,cool))},${a})`;
+ const dot=(x,y,r,a)=>{g.beginPath();g.fillStyle=col(a);g.arc(x,y,r,0,6.283);g.fill()};
+ I.motes.forEach(m=>{const y=((m.y-m.v*t)%900+900)%900,x=m.x+Math.sin(t*.6+m.ph)*14,tw=.55+.45*Math.sin(t*2.1+m.ph*3);dot(x,y,m.s,m.a*tw*stage)});
+ const s1=t-3.8;if(s1>0)I.spark.forEach(q=>{if(s1>q.l)return;const d=q.v*(1-Math.exp(-3*s1))/3;dot(BX+Math.cos(q.a)*d,BY+Math.sin(q.a)*d,q.s,(1-s1/q.l)*.9)});
+ const s2=t-8.0;if(s2>0)I.burst.forEach(q=>{if(s2>q.l)return;const d=q.v*(1-Math.exp(-2.4*s2))/2.4;dot(BX+q.x+Math.cos(q.a)*d,BY+q.y+Math.sin(q.a)*d-26*s2,q.s,Math.pow(1-s2/q.l,1.4)*.95)});
+ g.globalCompositeOperation='source-over';
+}
+
+/* ---------- drawing ---------- */
+function render(t){
+ for(const s of SEC){
+  const b=s.b===Infinity?END+5:s.b;
+  const v=Math.min(ramp(t,s.a,s.a+F),s.b===Infinity?1:1-ramp(t,b-F,b));
+  const on=v>.003;
+  for(const el of [s.sc,s.bg]){el.style.opacity=v.toFixed(3);el.style.visibility=on?'visible':'hidden'}
+  if(!on)continue;
+  if(s.id==='sIntro')introFX(t);
+  const p=ease(ramp(t,s.a,s.b===Infinity?END:s.b));
+  if(s.mode==='full'){s.bg.querySelector('img').style.transform=`scale(${lerp(1.0,s.zoom?1.14:1.06,p).toFixed(4)})`}
+  else if(s.mode==='fit'){
+   s.ph.style.opacity='1';
+   s.ph.style.transform=`scale(${lerp(.975,s.zoom||1,p).toFixed(4)})`;
+   s.bg.querySelector('i').style.transform=`scale(${lerp(1,1.06,p).toFixed(4)})`;
+  }
+  for(const e of s.txt){
+   let q=out(ramp(t,+e.dataset.t,+e.dataset.t+.55));
+   if(e.dataset.off)q*=1-ramp(t,+e.dataset.off,+e.dataset.off+.4);
+   e.style.opacity=q.toFixed(3);
+   e.style.transform=`translateY(${((1-q)*16).toFixed(1)}px)`;
+  }
+ }
+}
+
+/* ---------- playback: the narration WAV is the master clock ---------- */
+const voice=$('#voice'),overlay=$('#startOverlay'),stage=$('#stage'),params=new URLSearchParams(location.search);
+let started=false,finished=false,starting=false,paused=false,noAudio=false,raf=0,sent=0,now=0,tailT0=0,tailBase=0,muted=params.get('muted')==='1';
+voice.muted=muted;
+voice.addEventListener('error',()=>{noAudio=true});
+voice.addEventListener('loadedmetadata',()=>{if(isFinite(voice.duration)&&voice.duration>1)END=voice.duration+HOLD});
+function draw(){render(now)}
+function tick(ts){
+ if(!noAudio&&!voice.ended){now=voice.currentTime;tailT0=0}
+ else if(!paused){ /* silent hold after the last word */
+  if(!tailT0){tailT0=ts;tailBase=voice.ended?(voice.duration||now):now}
+  now=tailBase+(ts-tailT0)/1000;
+ }
+ draw();
+ if(now>=END){finish();return}
+ raf=requestAnimationFrame(tick);
+}
+async function start(){
+ if(started||starting)return;starting=true;
+ const go=()=>{started=true;finished=false;paused=false;now=0;tailT0=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
+ try{voice.currentTime=0;if(!noAudio)await voice.play();go()}
+ catch(e){if(noAudio||voice.error)go();else overlay.classList.remove('hide')}
+ starting=false;
+}
+function finish(){
+ finished=true;render(END);clearTimeout(sent);
+ sent=setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'13'},'*')}catch(e){}},400);
+}
+function reset(){
+ cancelAnimationFrame(raf);clearTimeout(sent);voice.pause();try{voice.currentTime=0}catch(e){}
+ started=finished=paused=false;now=0;tailT0=0;overlay.classList.remove('hide');render(0);
+}
+function togglePause(){if(!started||finished)return;paused=!paused;if(voice.ended||noAudio)return;paused?voice.pause():voice.play()}
+function setMute(m){muted=m;voice.muted=m}
+function fit(){$('#world').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+
+addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
+ else if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='KeyR')reset();
+ else if(e.code==='KeyM'){setMute(!muted);try{parent.postMessage({type:'leo_MUTE',muted},'*')}catch(_){}}
+ else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE')setMute(!!d.muted)});
+addEventListener('resize',()=>{fit();draw()});
+fit();render(0);
+if(params.get('autoplay')==='1')setTimeout(start,350);
+window.__scene13={render,start,reset,SEC};
 })();
-</script></body></html>
+</script>
+</body>
+</html>
