@@ -91,6 +91,12 @@ body{font-family:var(--sans);user-select:none}
 #six .count span{font:600 13px var(--sans);letter-spacing:.28em;color:rgba(241,235,224,.74)}
 #six .count i{width:1px;height:28px;background:rgba(229,182,106,.5);align-self:center}
 #six .count small{font:500 10px var(--sans);letter-spacing:.2em;color:rgba(241,235,224,.45)}
+#six .six-photo{position:absolute;left:50%;top:49%;width:76%;height:58%;transform:translate(-50%,-50%);overflow:hidden;border:1px solid rgba(229,182,106,.26);box-shadow:0 30px 90px #000b;background:#15100a}
+#six .six-photo img{width:100%;height:100%;object-fit:cover;object-position:center 43%;filter:saturate(.68) contrast(1.07) brightness(.68);transform:scale(1.025)}
+#six .six-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,4,4,.76),transparent 44%,rgba(4,4,4,.15)),linear-gradient(90deg,rgba(4,4,4,.18),transparent 50%,rgba(4,4,4,.18))}
+#six #trophy-row{display:none}
+#six .section-head{top:7%;text-shadow:0 3px 24px #000}
+#six .count{bottom:7%;text-shadow:0 3px 24px #000}
 /* 06 — lights extinguish one by one */
 #fadeAwards{background:#050505}
 #fadeAwards .six-label{position:absolute;top:13%;left:0;right:0;text-align:center;direction:ltr;font:400 18px var(--serif);letter-spacing:.32em;color:rgba(229,182,106,.68)}
@@ -153,6 +159,7 @@ body{font-family:var(--sans);user-select:none}
   </section>
   <section class="beat" id="six">
    <div class="section-head"><div class="kicker">A CAREER MEASURED IN GOLD</div><h2>SIX <em>OF EIGHT.</em></h2></div>
+   <div class="six-photo"><img src="https://www.thenationalnews.com/resizer/v2/LQ2IOEOCSUSEW57TAAGSQ4RMUM.jpg?auth=06afda7d103cad31f5b8746db5af5d6b0219a0426ab8a79dd0f9c4515be34392&height=225&smart=true&width=400" alt="Lionel Messi pictured with his six Ballon d’Or trophies in Paris, 2019" referrerpolicy="no-referrer"></div>
    <div id="trophy-row">
     <div class="trophy"><div class="orb"></div><div class="neck"></div><div class="base"></div><div class="plinth"></div><div class="year">2009</div></div>
     <div class="trophy"><div class="orb"></div><div class="neck"></div><div class="base"></div><div class="plinth"></div><div class="year">2010</div></div>
