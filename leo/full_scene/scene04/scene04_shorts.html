@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#120b06">
+    <title>Lionel Messi — Scene 04 | From La Masia to the First Team (Shorts 1080×1920)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=El+Messiri:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #e5b66a;
+            --gold2: #f3d9a4;
+            --cream: #f1ebe0;
+            --muted: #b9ab92;
+            --glide: cubic-bezier(.65, 0, .35, 1);
+            --serif: 'Cormorant Garamond', 'Didot', 'Bodoni 72', Georgia, serif;
+            --ar: 'El Messiri', 'Alexandria', Tahoma, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: #000
+        }
+
+        body {
+            color: var(--cream);
+            font-family: var(--ar);
+            user-select: none;
+            -webkit-user-select: none
+        }
+
+        /* ═════════ fixed 1080×1920 canvas, scaled to fit any window (letterboxed) ═════════ */
+        #stage {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1080px;
+            height: 1920px;
+            margin: -960px 0 0 -540px;
+            transform-origin: 50% 50%;
+            overflow: hidden;
+            isolation: isolate;
+            background: radial-gradient(ellipse 90% 62% at 50% 44%, #2c1b0d 0%, #170e08 56%, #050302 100%)
+        }
+
+        #stage:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 70% 30% at 92% 4%, rgba(255, 171, 85, .17), transparent 72%),
+                radial-gradient(ellipse 70% 30% at 4% 100%, rgba(67, 116, 142, .13), transparent 72%),
+                radial-gradient(ellipse 80% 26% at 60% 104%, rgba(185, 103, 48, .13), transparent 76%)
+        }
+
+        #stage:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 85;
+            pointer-events: none;
+            opacity: .14;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")
+        }
+
+        #leak {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            opacity: .7;
+            background: radial-gradient(ellipse 60% 22% at 92% 6%, rgba(255, 180, 100, .22), transparent 72%), radial-gradient(ellipse 55% 30% at 0% 100%, rgba(73, 132, 151, .14), transparent 75%);
+            animation: leakDrift 16s ease-in-out infinite alternate
+        }
+
+        @keyframes leakDrift {
+            to {
+                transform: translate(-2%, 1.5%) scale(1.06)
+            }
+        }
+
+        #dust {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 60;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            opacity: .85
+        }
+
+        .shade {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 62%;
+            z-index: 15;
+            pointer-events: none;
+            background: linear-gradient(180deg, transparent, rgba(5, 3, 2, .62) 55%, rgba(5, 3, 2, .8))
+        }
+
+        .vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 80;
+            pointer-events: none;
+            background: radial-gradient(ellipse 85% 70% at 50% 48%, transparent 46%, rgba(0, 0, 0, .78) 100%)
+        }
+
+        .frame {
+            position: absolute;
+            inset: 28px;
+            z-index: 84;
+            pointer-events: none;
+            border: 1px solid rgba(236, 200, 140, .16)
+        }
+
+        .frame:before,
+        .frame:after {
+            content: "";
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border: 0 solid rgba(236, 200, 140, .76)
+        }
+
+        .frame:before {
+            left: -1px;
+            top: -1px;
+            border-left-width: 3px;
+            border-top-width: 3px
+        }
+
+        .frame:after {
+            right: -1px;
+            bottom: -1px;
+            border-right-width: 3px;
+            border-bottom-width: 3px
+        }
+
+        #bar {
+            position: absolute;
+            z-index: 86;
+            left: 28px;
+            top: 28px;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, transparent, var(--gold));
+            opacity: .75;
+            pointer-events: none
+        }
+
+        .hint {
+            position: absolute;
+            z-index: 90;
+            left: 0;
+            right: 0;
+            bottom: 110px;
+            text-align: center;
+            direction: ltr;
+            font: 500 24px var(--serif);
+            letter-spacing: .4em;
+            padding-left: .4em;
+            color: var(--gold);
+            text-shadow: 0 2px 14px #000;
+            transition: opacity .5s;
+            animation: pulse 2s ease-in-out infinite
+        }
+
+        .started .hint {
+            opacity: 0;
+            animation: none
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .4
+            }
+        }
+
+        /* ═════════ type ═════════ */
+        .kicker {
+            font: 600 25px/1.2 var(--serif);
+            letter-spacing: .36em;
+            padding-left: .36em;
+            color: var(--gold);
+            direction: ltr;
+            text-align: center;
+            text-transform: uppercase;
+            text-shadow: 0 2px 15px #000
+        }
+
+        .arabic {
+            font-family: var(--ar);
+            font-weight: 600;
+            letter-spacing: 0;
+            line-height: 1.4;
+            color: var(--cream);
+            text-shadow: 0 3px 18px rgba(0, 0, 0, .6)
+        }
+
+        .gold-line {
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 28px auto 0
+        }
+
+        .goldtxt {
+            background: linear-gradient(180deg, #f8e3b8, #e5b66a 52%, #9b6f35);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent
+        }
+
+        /* ═════════ stadium canvas ═════════ */
+        #arena {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            opacity: 0;
+            transform: scale(1.14);
+            transform-origin: 50% 36%;
+            pointer-events: none;
+            transition: opacity .9s ease
+        }
+
+        .m-arena #arena {
+            opacity: 1
+        }
+
+        /* ═════════ ONE photo card — it only glides, never stacks ═════════ */
+        #card {
+            position: absolute;
+            z-index: 18;
+            margin: 0;
+            overflow: hidden;
+            background: #130d08;
+            left: 72px;
+            width: 936px;
+            top: 190px;
+            height: 900px;
+            border: 1px solid rgba(236, 200, 140, .5);
+            box-shadow: 0 34px 110px rgba(0, 0, 0, .7), 0 0 0 10px rgba(229, 182, 106, .04);
+            transition: top 1.3s var(--glide), height 1.3s var(--glide), box-shadow 1.2s ease
+        }
+
+        .m-arena #card {
+            top: 170px;
+            height: 600px;
+            box-shadow: 0 0 0 8px rgba(229, 182, 106, .07), 0 0 110px rgba(255, 200, 120, .3), 0 34px 100px rgba(0, 0, 0, .75)
+        }
+
+        .m-y2003 #card,
+        .m-y2004 #card {
+            top: 190px;
+            height: 620px
+        }
+
+        .m-skill #card {
+            top: 190px;
+            height: 860px
+        }
+
+        .m-years #card {
+            top: 190px;
+            height: 760px
+        }
+
+        .m-final #card {
+            top: 190px;
+            height: 760px;
+            box-shadow: 0 0 0 10px rgba(229, 182, 106, .07), 0 0 130px rgba(229, 182, 106, .32), 0 34px 110px rgba(0, 0, 0, .7)
+        }
+
+        /* every photo is "mounted": blurred copy fills the frame, real photo sits inside uncropped → any size works */
+        .ph {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            overflow: hidden;
+            clip-path: inset(0 0 0 100%);
+            background: #130d08
+        }
+
+        .ph i {
+            position: absolute;
+            inset: -10%;
+            background-size: cover;
+            background-position: center;
+            filter: blur(26px) brightness(.42) saturate(1.1)
+        }
+
+        .ph img {
+            position: absolute;
+            left: 4%;
+            top: 4%;
+            width: 92%;
+            height: 92%;
+            object-fit: contain;
+            display: block;
+            box-shadow: 0 12px 46px rgba(0, 0, 0, .55)
+        }
+
+        .ph.on {
+            opacity: 1;
+            z-index: 2;
+            clip-path: inset(0);
+            transition: clip-path .6s var(--glide)
+        }
+
+        .ph.off {
+            opacity: 1;
+            z-index: 1;
+            clip-path: inset(0)
+        }
+
+        .ph.instant {
+            transition: none
+        }
+
+        .kb {
+            animation: kb 9s linear both
+        }
+
+        @keyframes kb {
+            from {
+                transform: scale(1)
+            }
+
+            to {
+                transform: scale(1.06)
+            }
+        }
+
+        #card:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(255, 185, 110, .08), transparent 38%, rgba(12, 7, 4, .4));
+            mix-blend-mode: soft-light
+        }
+
+        #plabel {
+            position: absolute;
+            z-index: 6;
+            left: 28px;
+            bottom: 22px;
+            direction: ltr;
+            font: 600 19px var(--serif);
+            letter-spacing: .24em;
+            color: rgba(255, 238, 207, .9);
+            text-shadow: 0 2px 12px #000;
+            text-transform: uppercase
+        }
+
+        #plabel:before {
+            content: "";
+            display: inline-block;
+            width: 36px;
+            height: 2px;
+            background: var(--gold);
+            vertical-align: middle;
+            margin-right: 12px
+        }
+
+        /* ═════════ text blocks (below the card, appear after it has glided) ═════════ */
+        .tb {
+            position: absolute;
+            z-index: 20;
+            left: 80px;
+            right: 80px;
+            direction: rtl;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(24px);
+            filter: blur(8px);
+            pointer-events: none;
+            transition: opacity .4s ease, transform .5s ease, filter .4s ease
+        }
+
+        .tb-open {
+            top: 1150px
+        }
+
+        .tb-2003 {
+            top: 880px
+        }
+
+        .tb-2004 {
+            top: 900px
+        }
+
+        .tb-skill {
+            top: 1110px
+        }
+
+        .tb-years {
+            top: 1010px
+        }
+
+        .tb-final {
+            top: 1050px
+        }
+
+        .m-open .tb-open,
+        .m-y2003 .tb-2003,
+        .m-y2004 .tb-2004,
+        .m-skill .tb-skill,
+        .m-years .tb-years,
+        .m-final .tb-final {
+            opacity: 1;
+            transform: none;
+            filter: none;
+            transition: opacity .9s ease .35s, transform .9s ease .35s, filter .9s ease .35s
+        }
+
+        .h-ar {
+            font-size: 74px;
+            margin-top: 26px
+        }
+
+        .sub {
+            margin-top: 26px;
+            font: 500 26px var(--serif);
+            letter-spacing: .26em;
+            padding-left: .26em;
+            direction: ltr;
+            text-align: center;
+            color: var(--muted);
+            text-transform: uppercase
+        }
+
+        .tb-open .title {
+            font-size: 200px;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-top: 28px
+        }
+
+        .bigyear {
+            direction: ltr;
+            text-align: center;
+            font: 600 330px/.9 var(--serif);
+            margin-top: 18px;
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .8s ease, transform .8s ease
+        }
+
+        .s2003 .tb-2003 .bigyear {
+            opacity: 1;
+            transform: none
+        }
+
+        .date {
+            display: flex;
+            direction: rtl;
+            justify-content: center;
+            align-items: baseline;
+            gap: .3em;
+            margin-top: 60px;
+            font-family: var(--ar);
+            font-weight: 600;
+            color: var(--cream)
+        }
+
+        .date span {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .5s ease, transform .5s ease;
+            font-size: 150px;
+            line-height: 1
+        }
+
+        .date .d1,
+        .date .d3 {
+            font-family: var(--serif);
+            font-weight: 600;
+            color: var(--gold2)
+        }
+
+        .date .d2 {
+            font-size: 108px
+        }
+
+        .date.a .d1,
+        .date.b .d2,
+        .date.c .d3 {
+            opacity: 1;
+            transform: none
+        }
+
+        .capwrap {
+            position: relative;
+            height: 380px;
+            margin-top: 34px
+        }
+
+        .cap {
+            position: absolute;
+            right: 0;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .28s ease, transform .38s ease
+        }
+
+        .cap.on {
+            opacity: 1;
+            transform: none
+        }
+
+        .cap .ar {
+            font-family: var(--ar);
+            font-weight: 700;
+            font-size: 98px;
+            line-height: 1.2;
+            text-wrap: balance;
+            color: var(--cream);
+            text-shadow: 0 3px 20px rgba(0, 0, 0, .6)
+        }
+
+        .cap .en {
+            margin-top: 22px;
+            font: 600 27px var(--serif);
+            letter-spacing: .3em;
+            padding-left: .3em;
+            direction: ltr;
+            text-align: center;
+            color: var(--gold)
+        }
+
+        .yrwrap {
+            position: relative;
+            height: 330px;
+            margin-top: 26px
+        }
+
+        .yr {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            text-align: center;
+            direction: ltr;
+            font: 600 350px/.95 var(--serif);
+            opacity: 0;
+            transform: translateY(24px) scale(.98);
+            transition: opacity .3s ease, transform .45s ease
+        }
+
+        .yr.on {
+            opacity: 1;
+            transform: none
+        }
+
+        .q {
+            direction: ltr;
+            text-align: center;
+            font: 600 172px/1.02 var(--serif);
+            letter-spacing: .01em;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .8s ease, transform .8s ease
+        }
+
+        .m-final .q {
+            opacity: 1;
+            transform: none
+        }
+
+        .m-final .q1 {
+            transition-delay: .7s
+        }
+
+        .m-final .q2 {
+            transition-delay: 1.2s
+        }
+
+        .m-final .q3 {
+            transition-delay: 1.7s
+        }
+
+        /* stadium caption */
+        .arena-cap {
+            position: absolute;
+            z-index: 20;
+            left: 90px;
+            right: 90px;
+            top: 1240px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .5s ease, transform .6s ease;
+            pointer-events: none
+        }
+
+        .arena-cap .kicker {
+            margin-bottom: 26px
+        }
+
+        .arena-cap .arabic {
+            font-size: 62px;
+            text-wrap: balance
+        }
+
+        .m-arena .arena-cap {
+            opacity: 1;
+            transform: none;
+            transition: opacity .9s ease 1.3s, transform .9s ease 1.3s
+        }
+    </style>
+</head>
+
+<body>
+    <div id="stage" class="m-open">
+        <div id="leak"></div>
+        <canvas id="arena" width="1080" height="1920"></canvas>
+        <div class="shade"></div>
+
+        <figure id="card">
+            <div class="ph" id="phA"><i></i><img alt=""></div>
+            <div class="ph" id="phB"><i></i><img alt=""></div>
+            <figcaption id="plabel"></figcaption>
+        </figure>
+
+        <!-- 0:00 La Masia -->
+        <div class="tb tb-open">
+            <div class="kicker">FROM LA MASIA TO THE FIRST TEAM</div>
+            <div class="arabic title goldtxt">لاماسيا</div>
+            <div class="gold-line"></div>
+            <div class="sub">La Masia · Spain</div>
+        </div>
+
+        <!-- stadium caption -->
+        <div class="arena-cap">
+            <div class="kicker">The world begins to see</div>
+            <div class="arabic">العالم يبدأ يشوف موهبة ميسي بنفسه</div>
+        </div>
+
+        <!-- 2003 -->
+        <div class="tb tb-2003">
+            <div class="kicker">First-team debut · Friendly</div>
+            <div class="arabic h-ar">أول ظهور مع الفريق الأول<br>في مباراة ودية</div>
+            <div class="bigyear goldtxt">2003</div>
+        </div>
+
+        <!-- 2004 -->
+        <div class="tb tb-2004">
+            <div class="kicker">La Liga debut</div>
+            <div class="arabic h-ar">أول مباراة رسمية في الدوري</div>
+            <div class="date" id="date"><span class="d1">16</span><span class="d2">أكتوبر</span><span
+                    class="d3">2004</span></div>
+        </div>
+
+        <!-- young talent -->
+        <div class="tb tb-skill">
+            <div class="kicker">Small frame · Big talent</div>
+            <div class="capwrap">
+                <div class="cap">
+                    <div class="ar">لسه صغير</div>
+                    <div class="en">YOUNG</div>
+                </div>
+                <div class="cap">
+                    <div class="ar">جسمه خفيف</div>
+                    <div class="en">LIGHT FRAME</div>
+                </div>
+                <div class="cap">
+                    <div class="ar">أول ما الكرة توصل له</div>
+                    <div class="en">THE BALL ARRIVES</div>
+                </div>
+                <div class="cap">
+                    <div class="ar">فيه حاجة مختلفة</div>
+                    <div class="en">SOMETHING DIFFERENT</div>
+                </div>
+                <div class="cap">
+                    <div class="ar">مراوغة سريعة</div>
+                    <div class="en">QUICK DRIBBLE</div>
+                </div>
+                <div class="cap">
+                    <div class="ar">لمسة هادية</div>
+                    <div class="en">SOFT TOUCH</div>
+                </div>
+                <div class="cap">
+                    <div class="ar">قرار في جزء من الثانية</div>
+                    <div class="en">SPLIT-SECOND DECISION</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- year after year -->
+        <div class="tb tb-years">
+            <div class="kicker">Year after year</div>
+            <div class="yrwrap">
+                <div class="yr goldtxt">2004</div>
+                <div class="yr goldtxt">2005</div>
+                <div class="yr goldtxt">2006</div>
+                <div class="yr goldtxt">2007</div>
+            </div>
+            <div class="arabic" style="font-size:68px;margin-top:6px">سنة ورا سنة</div>
+        </div>
+
+        <!-- the question -->
+        <div class="tb tb-final">
+            <div class="q q1 goldtxt">HOW FAR</div>
+            <div class="q q2 goldtxt">CAN HE</div>
+            <div class="q q3 goldtxt">GO?</div>
+        </div>
+
+        <canvas id="dust" width="1080" height="1920"></canvas>
+        <div id="bar"></div>
+        <div class="hint">PRESS ENTER · TAP TO START</div>
+        <div class="vignette"></div>
+        <div class="frame"></div>
+    </div>
+    <audio id="voice" preload="auto" playsinline src="scene04.wav"></audio>
+
+    <script>
+        (() => {
+            'use strict';
+            const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+            const stage = $('#stage'), audio = $('#voice'), plabel = $('#plabel'), bar = $('#bar'), dateEl = $('#date');
+            const params = new URLSearchParams(location.search);
+            const DURATION = 40.57;
+            const W = 1080, H = 1920;
+
+            /* ───────── fit the 1080×1920 canvas into any window ───────── */
+            function fit() { const s = Math.min(innerWidth / W, innerHeight / H); stage.style.transform = 'scale(' + s + ')' }
+            addEventListener('resize', fit); fit();
+
+            /* ───────── photos (all local, in ../assets) ───────── */
+            const PH = {
+                lm1: 'lamasia-archive.jpg', lm2: 'lamasia-training.jpg', lm3: 'messi-youth-training.jpg',
+                debut: 'messi-official-debut-2004.jpg', porto: 'messi-porto-2003.jpg', portrait: 'messi-youth-portrait.jpg',
+                early: 'messi-early-match.jpg', y05: 'messi-2005.jpg', y06: 'messi-2006.jpg', y07: 'messi-2007.jpg'
+            };
+            Object.values(PH).forEach(f => { const i = new Image(); i.src = '../assets/' + f });
+
+            /* ───────── timeline (seconds on the narration clock, measured from scene04.wav) ───────── */
+            const T = { arena: 3.05, y2003: 7.85, big2003: 11.45, y2004: 13.0, d1: 15.95, d2: 16.6, d3: 17.4, skill: 19.1, years: 31.6, fin: 38.05 };
+            /* photo cues: [time, photo, label] */
+            const cues = [
+                [0, 'lm1', 'La Masia · Archive'],
+                [0.95, 'lm2', 'La Masia · Training'],
+                [1.8, 'lm3', 'La Masia · Training'],
+                [T.arena, 'debut', 'FC Barcelona · 2004'],
+                [T.y2003, 'porto', '2003 · Friendly'],
+                [T.y2004, 'debut', '16 Oct 2004 · La Liga'],
+                [T.skill, 'portrait', 'Young talent'],
+                [20.4, 'early', 'Light frame'],
+                [21.85, 'lm2', 'The first touch'],
+                [24.1, 'lm3', 'Something different'],
+                [26.55, 'y07', 'Quick dribble'],
+                [27.85, 'lm1', 'Soft touch'],
+                [28.98, 'porto', 'Split-second decision'],
+                [T.years, 'early', '2004'],
+                [33.1, 'y05', '2005'],
+                [34.8, 'y06', '2006'],
+                [36.5, 'y07', '2007'],
+                [T.fin, 'portrait', 'Barcelona'],
+            ];
+            const capTimes = [19.1, 20.4, 21.85, 24.1, 26.55, 27.85, 28.98];
+            const yrTimes = [31.6, 33.1, 34.8, 36.5];
+
+            /* ───────── photo card: two layers, new photo wipes in over the old one ───────── */
+            const layers = [$('#phA'), $('#phB')]; let cur = 0, curCue = -1;
+            function setLayer(L, file) {
+                L.querySelector('i').style.backgroundImage = 'url("../assets/' + file + '")';
+                const im = L.querySelector('img'); im.src = '../assets/' + file;
+                im.classList.remove('kb'); void im.offsetWidth; im.classList.add('kb');
+            }
+            function showCue(k, instant) {
+                if (k === curCue) return; curCue = k;
+                const next = layers[1 - cur], prev = layers[cur];
+                setLayer(next, PH[cues[k][1]]); plabel.textContent = cues[k][2];
+                if (instant) { next.className = 'ph on instant'; prev.className = 'ph'; }
+                else {
+                    next.className = 'ph'; void next.offsetWidth; next.className = 'ph on'; prev.className = 'ph off';
+                    setTimeout(() => { if (prev !== layers[cur]) prev.className = 'ph'; }, 750);
+                }
+                cur = 1 - cur;
+            }
+            function cueAt(t) { let k = 0; for (let i = 0; i < cues.length; i++) if (t >= cues[i][0]) k = i; return k }
+            function idxAt(arr, t) { let k = -1; for (let i = 0; i < arr.length; i++) if (t >= arr[i]) k = i; return k }
+
+            /* ───────── stadium (canvas 1080×1920): seated crowd, floodlights, pitch, camera flashes ───────── */
+            const arena = $('#arena'), actx = arena.getContext('2d'), off = document.createElement('canvas');
+            let flashes = [], sprite = null, built = false;
+            function rnd(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+            function rrect(c, x, y, w, h, r) { if (c.roundRect) { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill() } else c.fillRect(x, y, w, h) }
+            function buildArena() {
+                arena.width = off.width = W; arena.height = off.height = H;
+                const c = off.getContext('2d'), r = rnd(11); flashes = [];
+                let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#060403'); g.addColorStop(.55, '#150c07'); g.addColorStop(1, '#050302'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+                /* stands */
+                const N = 17, shirts = ['#722b34', '#722b34', '#193d66', '#193d66', '#2b2018', '#e5b66a', '#f1ebe0', '#3a2a1c'], skins = ['#7a5238', '#a6745a', '#c49a78', '#5a3a28', '#8a6046'];
+                let y = H * .06;
+                for (let i = 0; i < N; i++) {
+                    const hh = H * (.0165 + .0011 * i), dark = .3 + .6 * (i / (N - 1));
+                    c.fillStyle = 'rgba(8,5,3,.92)'; c.fillRect(0, y, W, hh);
+                    const step = hh * .86; let x = r() * step;
+                    while (x < W + step) {
+                        const f = x / W, aisle = Math.abs(f - .25) < .008 || Math.abs(f - .5) < .008 || Math.abs(f - .75) < .008;
+                        if (!aisle && r() > .045) {
+                            const jy = (r() - .5) * hh * .08;
+                            c.globalAlpha = dark;
+                            c.fillStyle = shirts[(r() * shirts.length) | 0]; rrect(c, x - hh * .36, y + hh * .52 + jy, hh * .72, hh * .5, hh * .2);
+                            c.fillStyle = skins[(r() * skins.length) | 0]; c.beginPath(); c.arc(x, y + hh * .36 + jy, hh * .2, 0, 7); c.fill();
+                            c.globalAlpha = 1;
+                            if (r() < .03) flashes.push({ x: x, y: y + hh * .38, s: hh * 1.2, ph: r() * 60, sp: .7 + r() * 1.6 });
+                        }
+                        x += step * (.9 + r() * .25);
+                    }
+                    if (i === 7 || i === 12) { c.fillStyle = 'rgba(229,182,106,.10)'; c.fillRect(0, y + hh - 1, W, 2) }
+                    y += hh;
+                }
+                const y0 = y;
+                /* pitch */
+                g = c.createLinearGradient(0, y0, 0, H); g.addColorStop(0, '#12281a'); g.addColorStop(1, '#07130c'); c.fillStyle = g; c.fillRect(0, y0, W, H - y0);
+                let by = y0, bh = (H - y0) * .05, k = 0; while (by < H) { c.fillStyle = k % 2 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.10)'; c.fillRect(0, by, W, bh); by += bh; bh *= 1.25; k++ }
+                c.fillStyle = 'rgba(229,182,106,.24)'; c.fillRect(0, y0, W, 3);
+                c.save(); c.translate(W / 2, H * .86); c.scale(1, .5);
+                g = c.createRadialGradient(0, 0, 0, 0, 0, W * .75); g.addColorStop(0, 'rgba(255,214,150,.24)'); g.addColorStop(1, 'rgba(255,214,150,0)');
+                c.fillStyle = g; c.fillRect(-W, -H, 2 * W, 2 * H); c.restore();
+                /* roof + floodlights */
+                g = c.createLinearGradient(0, 0, 0, H * .07); g.addColorStop(0, '#020101'); g.addColorStop(1, 'rgba(2,1,1,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H * .07);
+                c.globalCompositeOperation = 'screen';
+                [.12, .38, .62, .88].forEach(fx => {
+                    const cx = W * fx, cy = H * .035;
+                    const tx = W / 2 + (cx - W / 2) * .35, ty = y0 + (H - y0) * .35;
+                    const beam = c.createLinearGradient(cx, cy, tx, ty);
+                    beam.addColorStop(0, 'rgba(255,225,170,.17)'); beam.addColorStop(1, 'rgba(255,225,170,0)');
+                    c.fillStyle = beam; c.beginPath(); c.moveTo(cx - W * .03, cy); c.lineTo(cx + W * .03, cy); c.lineTo(tx + W * .2, ty); c.lineTo(tx - W * .2, ty); c.closePath(); c.fill();
+                    const rr = H * .1, rg = c.createRadialGradient(cx, cy, 0, cx, cy, rr); rg.addColorStop(0, 'rgba(255,238,200,.9)'); rg.addColorStop(.18, 'rgba(255,214,150,.38)'); rg.addColorStop(1, 'rgba(255,214,150,0)');
+                    c.fillStyle = rg; c.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
+                    c.fillStyle = '#fff3d6'; for (let a = 0; a < 4; a++)for (let b = 0; b < 2; b++) c.fillRect(cx - W * .03 + a * W * .016, cy - H * .008 + b * H * .01, W * .01, H * .006);
+                });
+                c.globalCompositeOperation = 'source-over';
+                /* flash sprite */
+                sprite = document.createElement('canvas'); sprite.width = sprite.height = 48; const s = sprite.getContext('2d');
+                g = s.createRadialGradient(24, 24, 0, 24, 24, 24); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,236,190,.55)'); g.addColorStop(1, 'rgba(255,236,190,0)'); s.fillStyle = g; s.fillRect(0, 0, 48, 48);
+                built = true;
+            }
+            function drawArena(t) {
+                if (!built) return;
+                actx.globalCompositeOperation = 'source-over'; actx.clearRect(0, 0, W, H); actx.drawImage(off, 0, 0);
+                actx.globalCompositeOperation = 'lighter';
+                for (const f of flashes) {
+                    const v = Math.sin(t * f.sp * 3 + f.ph);
+                    if (v > .93) { const a = (v - .93) / .07, sz = f.s * (1.2 + a * 1.6); actx.globalAlpha = a * .95; actx.drawImage(sprite, f.x - sz / 2, f.y - sz / 2, sz, sz) }
+                }
+                actx.globalAlpha = 1; actx.globalCompositeOperation = 'source-over';
+            }
+
+            /* ───────── floating gold dust (ambient polish, always alive) ───────── */
+            const dust = $('#dust'), dctx = dust.getContext('2d'), dr = rnd(7);
+            const motes = Array.from({ length: 46 }, () => ({ x: dr() * W, y: dr() * H, r: .8 + dr() * 2.4, v: 6 + dr() * 16, d: (dr() - .5) * 10, p: dr() * 6.28, s: .5 + dr() * 1.2 }));
+            let lastD = performance.now();
+            function dustLoop(now) {
+                const dt = Math.min(.05, (now - lastD) / 1000); lastD = now;
+                dctx.clearRect(0, 0, W, H);
+                for (const m of motes) {
+                    m.y -= m.v * dt; m.x += m.d * dt; if (m.y < -10) { m.y = H + 10; m.x = dr() * W }
+                    const a = (.25 + .45 * Math.sin(now / 1000 * m.s + m.p) ** 2) * .8;
+                    dctx.globalAlpha = a; dctx.fillStyle = '#f3d9a4'; dctx.beginPath(); dctx.arc(m.x, m.y, m.r, 0, 7); dctx.fill();
+                }
+                dctx.globalAlpha = 1; requestAnimationFrame(dustLoop);
+            }
+            requestAnimationFrame(dustLoop);
+
+            /* ───────── render(t): everything is a function of the narration clock ───────── */
+            let mode = '', dateCls = '', capIdx = -2, yrIdx = -2;
+            function modeAt(t) { return t < T.arena ? 'open' : t < T.y2003 ? 'arena' : t < T.y2004 ? 'y2003' : t < T.skill ? 'y2004' : t < T.years ? 'skill' : t < T.fin ? 'years' : 'final' }
+            function render(t, instant) {
+                window.__t = t;
+                const m = modeAt(t);
+                if (m !== mode) { mode = m; stage.className = 'm-' + m + (stage.classList.contains('started') ? ' started' : '') + (stage.classList.contains('s2003') ? ' s2003' : '') }
+                stage.classList.toggle('s2003', t >= T.big2003 && t < T.y2004);
+                showCue(cueAt(t), instant);
+                const dc = 'date' + (t >= T.d1 ? ' a' : '') + (t >= T.d2 ? ' b' : '') + (t >= T.d3 ? ' c' : '');
+                if (dc !== dateCls) { dateCls = dc; dateEl.className = dc }
+                const ci = idxAt(capTimes, t); if (ci !== capIdx) { capIdx = ci; $$('.cap').forEach((e, i) => e.classList.toggle('on', i === ci)) }
+                const yi = idxAt(yrTimes, t); if (yi !== yrIdx) { yrIdx = yi; $$('.yr').forEach((e, i) => e.classList.toggle('on', i === yi)) }
+                if (t > T.arena - .3 && t < T.y2003 + 1.2) {
+                    const p = Math.min(1, Math.max(0, (t - T.arena) / 5)); arena.style.transform = 'scale(' + (1.14 - .14 * (1 - Math.pow(1 - p, 3))) + ')';
+                    drawArena(t);
+                }
+                bar.style.width = (Math.min(1, t / DURATION) * (W - 56)) + 'px';
+            }
+
+            /* ───────── playback ───────── */
+            let started = false, finished = false, silent = false, clockStart = 0, raf = 0, muted = params.get('muted') === '1';
+            audio.muted = muted;
+            const clock = () => silent ? (performance.now() - clockStart) / 1000 : audio.currentTime;
+            function loop() { if (!started || finished) return; render(clock(), false); raf = requestAnimationFrame(loop) }
+            let sent = false;
+            function notify() { if (sent) return; sent = true; try { parent.postMessage({ type: 'leo_SCENE_ENDED', scene: '04' }, '*') } catch (e) { } }
+            function finish() { if (finished) return; finished = true; cancelAnimationFrame(raf); render(DURATION, false); notify() }
+            function start() {
+                if (started || finished) return; started = true; sent = false; stage.classList.add('started');
+                try { audio.currentTime = 0 } catch (e) { }
+                const p = audio.play();
+                if (p && p.then) { p.then(() => { loop() }).catch(() => { if (audio.error) { silentRun() } else { started = false; stage.classList.remove('started') } }) } else loop();
+            }
+            function silentRun() { silent = true; clockStart = performance.now(); started = true; stage.classList.add('started'); loop(); setTimeout(finish, DURATION * 1000) }
+            function reset() {
+                cancelAnimationFrame(raf); started = false; finished = false; silent = false; sent = false; mode = ''; curCue = -1; dateCls = ''; capIdx = -2; yrIdx = -2;
+                audio.pause(); try { audio.currentTime = 0 } catch (e) { } stage.classList.remove('started', 's2003'); render(0, true);
+            }
+            function restart() { reset(); start() }
+            audio.addEventListener('ended', () => { if (started) finish() });
+            audio.addEventListener('error', () => { if (started && !silent) silentRun() });
+            addEventListener('keydown', e => {
+                const k = (e.key || '').toLowerCase();
+                if (e.key === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (e.repeat) return; if (finished) restart(); else if (!started) start() }
+                else if (k === 'r') { e.preventDefault(); reset() }
+                else if (k === 'm') { muted = !muted; audio.muted = muted }
+                else if (k === 'f') { e.preventDefault(); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch?.(() => { }); else document.exitFullscreen?.().catch?.(() => { }) }
+            });
+            document.body.addEventListener('pointerdown', () => { if (!started && !finished) start() });
+
+            /* bridge to full_scene.html (same protocol as the other scenes) */
+            addEventListener('message', e => { const d = e.data || {}; if (d.type === 'leo_START' && !started && !finished) start(); else if (d.type === 'leo_MUTE') { muted = !!d.muted; try { audio.muted = muted } catch (x) { } } });
+
+            buildArena();
+            render(0, true);                       // poster frame before Enter
+            if (params.get('autoplay') === '1') setTimeout(() => { if (!started) start() }, 400);
+            window.__scene04 = { render, start, reset, T, cues, capTimes, yrTimes };
+        })();
+    </script>
+</body>
+
+</html>

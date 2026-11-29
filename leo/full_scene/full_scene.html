@@ -10,15 +10,91 @@
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
 #player{position:fixed;inset:0;background:#000}
 #scene-frame{display:block;width:100vw;height:100vh;border:0;background:#000}
-#transition{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 48%,rgba(220,172,105,.13),transparent 42%),linear-gradient(180deg,#020304,#08090a 55%,#020304);transition:opacity 1.05s ease}
-#transition:before{content:"";position:absolute;left:50%;top:50%;width:min(34vw,560px);height:1px;transform:translate(-50%,-50%) scaleX(.2);background:linear-gradient(90deg,transparent,#e5b66a,transparent);box-shadow:0 0 22px rgba(229,182,106,.55);transition:transform 1.15s cubic-bezier(.2,.7,.2,1)}
+#transition{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:0;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,rgba(220,172,105,.16),transparent 46%),linear-gradient(180deg,#020304,#08090a 55%,#020304);transition:opacity .35s ease;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif}
 #transition.active{opacity:1}
-#transition.active:before{transform:translate(-50%,-50%) scaleX(1)}
+#transition:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 55%,rgba(0,0,0,.65));pointer-events:none}
+.ccard{position:relative;z-index:2;padding:0 6vw;max-width:900px;color:#f3e7cf}
+.cnum{font-size:clamp(70px,16vw,190px);font-weight:800;line-height:1;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px rgba(229,182,106,.55);opacity:0;transform:scale(1.12);filter:blur(8px)}
+.cyear{margin-top:1.2vh;font-size:clamp(14px,2.1vw,24px);letter-spacing:.35em;color:#e5b66a;opacity:0;transform:translateY(12px)}
+.cline{width:min(34vw,420px);height:1px;margin:2.6vh auto;background:linear-gradient(90deg,transparent,#e5b66a,transparent);box-shadow:0 0 22px rgba(229,182,106,.55);transform:scaleX(0)}
+.ctitle{font-size:clamp(24px,4.4vw,54px);font-weight:700;line-height:1.35;opacity:0;transform:translateY(16px)}
+.chook{margin-top:2vh;font-size:clamp(16px,2.3vw,28px);line-height:1.7;color:#cdbb99;opacity:0;transform:translateY(14px)}
+.cdots{margin-top:4vh;display:flex;gap:7px;justify-content:center;direction:ltr;opacity:0}
+.cdots i{width:6px;height:6px;border-radius:50%;background:rgba(229,182,106,.25)}
+.cdots i.on{background:#e5b66a;box-shadow:0 0 10px rgba(229,182,106,.8)}
+#transition.active .cnum{animation:cSlam .5s .2s cubic-bezier(.1,.9,.2,1) forwards}
+#transition.active .ccard{animation:cShake .35s .62s linear}
+#transition.active .cyear{animation:cUp .45s .62s ease forwards}
+#transition.active .cline{animation:cLine .6s .5s cubic-bezier(.2,.7,.2,1) forwards}
+#transition.active .ctitle{animation:cUp .45s .78s cubic-bezier(.2,.9,.2,1) forwards}
+#transition.active .chook{animation:cUp .5s 1.05s ease forwards}
+#transition.active .cdots{animation:cFade .4s .9s ease forwards}
+#transition.active .cflash{animation:cFlash .5s .55s ease-out forwards}
+#transition.active .csweep{animation:cSweep 1.1s .55s ease-out forwards}
+#transition.active .cspark i{animation:cSpark 1.2s .6s ease-out forwards}
+.cflash{position:absolute;inset:0;z-index:1;opacity:0;background:radial-gradient(circle at 50% 42%,rgba(255,226,160,.85),rgba(229,182,106,.25) 35%,transparent 65%)}
+.csweep{position:absolute;top:0;bottom:0;left:-40%;width:35%;z-index:3;opacity:0;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,231,176,.22),transparent)}
+.cspark{position:absolute;inset:0;z-index:2}
+.cspark i{position:absolute;left:50%;top:42%;width:3px;height:3px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px #ffcb6b;opacity:0}
+.cspark i:nth-child(1){--x:-300px;--y:-140px}.cspark i:nth-child(2){--x:280px;--y:-170px}.cspark i:nth-child(3){--x:-180px;--y:150px}
+.cspark i:nth-child(4){--x:220px;--y:130px}.cspark i:nth-child(5){--x:-420px;--y:10px}.cspark i:nth-child(6){--x:410px;--y:30px}
+.cspark i:nth-child(7){--x:-90px;--y:-210px}.cspark i:nth-child(8){--x:120px;--y:200px}
+@keyframes cSlam{0%{opacity:0;transform:scale(2.4);filter:blur(14px)}60%{opacity:1;transform:scale(.97);filter:blur(0)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes cShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,3px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,2px)}}
+@keyframes cFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@keyframes cSweep{0%{opacity:0;left:-40%}20%{opacity:1}100%{opacity:0;left:120%}}
+@keyframes cSpark{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@keyframes cUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cLine{to{transform:scaleX(1)}}
+@keyframes cFade{to{opacity:1}}
+
+/* ---- Player controls ---- */
+#hot{position:fixed;left:0;right:0;bottom:0;height:120px;z-index:19}
+#controls{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);z-index:20;width:min(920px,94vw);padding:12px 18px 14px;border-radius:18px;background:linear-gradient(180deg,rgba(14,12,9,.72),rgba(8,7,5,.88));border:1px solid rgba(229,182,106,.22);box-shadow:0 14px 44px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,226,160,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif;color:#f3e7cf;direction:rtl}
+body.show-controls #controls{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+body:not(.show-controls){cursor:none}
+#segs{display:flex;gap:4px;direction:rtl;margin-bottom:12px}
+.seg{flex:1;height:18px;display:flex;align-items:center;cursor:pointer;position:relative}
+.seg b{display:block;width:100%;height:4px;border-radius:3px;background:rgba(229,182,106,.2);overflow:hidden;position:relative;transition:height .15s}
+.seg:hover b{height:7px}
+.seg b i{position:absolute;inset:0;transform-origin:100% 50%;transform:scaleX(0);background:linear-gradient(90deg,#c9923f,#f0c978)}
+.seg.done b i{transform:scaleX(1)}
+.seg.cur b{background:rgba(229,182,106,.32)}
+.seg .tip{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding:4px 9px;border-radius:7px;background:#14110c;border:1px solid rgba(229,182,106,.3);opacity:0;pointer-events:none;transition:opacity .15s}
+.seg:hover .tip{opacity:1}
+#row{display:flex;align-items:center;gap:6px;direction:rtl}
+.cb{width:44px;height:44px;border-radius:50%;border:1px solid transparent;background:transparent;color:#f3e7cf;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.cb:hover{background:rgba(229,182,106,.14);border-color:rgba(229,182,106,.35)}
+.cb:active{transform:scale(.92)}
+.cb:disabled{opacity:.3;cursor:not-allowed}
+.cb svg{width:22px;height:22px;fill:currentColor}
+#bPlay{width:52px;height:52px;background:linear-gradient(180deg,#f0c978,#c9923f);color:#1a1208}
+#bPlay:hover{background:linear-gradient(180deg,#ffd98a,#d6a04a)}
+#label{flex:1;text-align:center;font-size:clamp(13px,1.6vw,17px);font-weight:600;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#label small{display:block;font-weight:400;font-size:.78em;color:#bba886;letter-spacing:.08em}
+#pauseBadge{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);z-index:15;width:96px;height:96px;border-radius:50%;background:rgba(10,8,5,.6);border:1px solid rgba(229,182,106,.4);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;backdrop-filter:blur(6px)}
+#pauseBadge svg{width:44px;height:44px;fill:#f0c978}
+body.is-paused #pauseBadge{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (max-width:560px){.cb{width:38px;height:38px}#bPlay{width:46px;height:46px}.cb svg{width:19px;height:19px}#row{gap:2px}}
 </style>
 </head>
 <body>
 <main id="player"><iframe id="scene-frame" title="leo cinematic documentary" tabindex="0" allow="autoplay; fullscreen" allowfullscreen></iframe></main>
-<div id="transition" aria-hidden="true"></div>
+<div id="transition" aria-hidden="true"><div class="cflash"></div><div class="csweep"></div><div class="cspark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ccard"><div class="cnum" id="c-num"></div><div class="cyear" id="c-year"></div><div class="cline"></div><div class="ctitle" id="c-title"></div><div class="chook" id="c-hook"></div><div class="cdots" id="c-dots"></div></div></div>
+<div id="hot"></div>
+<div id="pauseBadge"><svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></div>
+<div id="controls" role="toolbar" aria-label="تحكم المشغّل">
+ <div id="segs"></div>
+ <div id="row">
+  <button class="cb" id="bPrev" title="المشهد السابق (→)" aria-label="المشهد السابق"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM14.5 12 6 18V6z"/></svg></button>
+  <button class="cb" id="bPlay" title="إيقاف / تشغيل (Space)" aria-label="إيقاف مؤقت"><svg id="icPlay" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+  <button class="cb" id="bNext" title="المشهد التالي (←)" aria-label="المشهد التالي"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg></button>
+  <div id="label"><small id="lblNum"></small><span id="lblTitle"></span></div>
+  <button class="cb" id="bRestart" title="إعادة من البداية (R)" aria-label="إعادة من البداية"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+  <button class="cb" id="bMute" title="كتم الصوت (M)" aria-label="كتم الصوت"><svg id="icMute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16.5 12A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+  <button class="cb" id="bFull" title="ملء الشاشة (F)" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zM14 5h5v5h-2V7h-3zM5 14h2v3h3v2H5zM17 14h2v5h-5v-2h3z"/></svg></button>
+ </div>
+</div>
 <script>
 'use strict';
 const frame=document.getElementById('scene-frame');
@@ -56,17 +132,74 @@ window.addEventListener('keydown',event=>{
  else if(event.code==='KeyM'){muted=!muted;frame.contentWindow?.postMessage({type:'leo_MUTE',muted},'*')}
  else if(event.code==='KeyR')resetFullScene();
 },true);
-function swapTo(scene,delay=820){
+// ---- Chapter cards shown between scenes: number, year, title, and a short hook ----
+const CARDS={
+ '02':{y:'1987',t:'روزاريو',h:'قبل الأضواء والكؤوس… كان هناك طفل وكرة فقط'},
+ '03':{y:'2000',t:'الطريق إلى لاماسيا',h:'الموهبة وحدها لا تكفي… فما الذي حدث بعد ذلك؟'},
+ '04':{y:'2004',t:'من لاماسيا إلى الفريق الأول',h:'طفل صغير يقف أخيراً أمام الكبار'},
+ '05':{y:'2009',t:'السنة التي لا تتكرر',h:'ست بطولات في عام واحد… هل تصدّق؟'},
+ '06':{y:'2010',t:'الكرة الذهبية الثانية',h:'هل كانت الأولى صدفة؟ الجواب هنا'},
+ '07':{y:'2011',t:'الثالثة',h:'والعالم كله يسأل: هل هناك حدّ لهذا الرجل؟'},
+ '08':{y:'2012',t:'٩١ هدفاً',h:'رقم لم يصل إليه أحد من قبل'},
+ '09':{y:'2013 – 2014',t:'وقفة قبل العودة',h:'حتى العظماء يتعثّرون… لكن القصة لم تنتهِ'},
+ '10':{y:'2015',t:'العودة',h:'حين ظنّ الجميع أن الأوج قد مضى'},
+ '11':{y:'2016 – 2018',t:'ثلاث سنوات بلا كرة ذهبية',h:'هل انتهى زمنه فعلاً؟'},
+ '12':{y:'2019',t:'السادسة',h:'ومعها يتغيّر تاريخ الجائزة كله'},
+ '13':{y:'2020',t:'سنة بلا فائز',h:'سنة توقف فيها كل شيء… إلا الحكاية'},
+ '14':{y:'2021',t:'كوبا أمريكا',h:'اللقب الذي انتظره مع بلاده طويلاً'},
+ '15':{y:'2022',t:'كأس العالم',h:'الحلم الأخير… وكل شيء على المحك'},
+ '16':{y:'الفصل الأخير',t:'الرقم الذي ينتظر',h:'هل تكتمل القصة؟'},
+ '17':{y:'قبل أن تذهب',t:'كلمة أخيرة',h:'هناك شيء صغير نطلبه منك'}
+};
+const CARD_HOLD=1700; // how long the card stays fully visible (ms)
+let audioCtx=null;
+function cardSound(){
+ if(muted)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const t=audioCtx.currentTime,hit=t+0.55;
+  // 1) short rising whoosh (filtered noise)
+  const len=Math.floor(audioCtx.sampleRate*0.7),buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const n=audioCtx.createBufferSource();n.buffer=buf;
+  const f=audioCtx.createBiquadFilter();f.type='bandpass';f.Q.value=2.5;
+  f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(5200,hit);
+  const ng=audioCtx.createGain();ng.gain.setValueAtTime(0.0001,t);ng.gain.exponentialRampToValueAtTime(0.22,hit-0.03);ng.gain.exponentialRampToValueAtTime(0.0001,hit+0.12);
+  n.connect(f).connect(ng).connect(audioCtx.destination);n.start(t);
+  // 2) deep impact on the number slam
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='sine';o.frequency.setValueAtTime(110,hit);o.frequency.exponentialRampToValueAtTime(34,hit+0.9);
+  g.gain.setValueAtTime(0.0001,hit);g.gain.exponentialRampToValueAtTime(0.5,hit+0.02);g.gain.exponentialRampToValueAtTime(0.0001,hit+1.0);
+  o.connect(g).connect(audioCtx.destination);o.start(hit);o.stop(hit+1.1);
+ }catch(e){console.debug('card sound skipped',e)}
+}
+function fillCard(scene){
+ const c=CARDS[scene]||{y:'',t:'',h:''};
+ const n=sceneOrder.indexOf(scene)+1,total=sceneOrder.length;
+ document.getElementById('c-num').textContent=String(n).padStart(2,'0');
+ document.getElementById('c-year').textContent=c.y;
+ document.getElementById('c-title').textContent=c.t;
+ document.getElementById('c-hook').textContent=c.h;
+ document.getElementById('c-dots').innerHTML=Array.from({length:total},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('');
+}
+function swapTo(scene,delay=450){
  if(transitioning||!paths[scene])return;
- transitioning=true;transition.classList.add('active');
+ transitioning=true;if(typeof setUiScene==='function')setUiScene(scene);
+ fillCard(scene);
+ // restart the CSS animations every time
+ transition.classList.remove('active');void transition.offsetWidth;
+ transition.classList.add('active');
+ cardSound();
+ // the card holds on screen, then the next scene loads behind it
  setTimeout(()=>{
   activeScene=scene;const base=paths[scene];const join=base.includes('?')?'&':'?';
   frame.src=base+join+'muted='+(muted?'1':'0');
   setTimeout(()=>{if(transitioning){transition.classList.remove('active');transitioning=false;focusCurrentScene()}},2200);
- },delay);
+ },delay+CARD_HOLD);
 }
 function resetFullScene(){
- if(transitioning)return;transitioning=true;transition.classList.add('active');
+ if(transitioning)return;transitioning=true;if(typeof setUiScene==='function')setUiScene('01');transition.classList.add('active');
  setTimeout(()=>{activeScene='01';frame.src=paths['01']+'?muted='+(muted?'1':'0');setTimeout(()=>{if(transitioning){transition.classList.remove('active');transitioning=false;focusCurrentScene()}},2200)},500);
 }
 window.addEventListener('message',event=>{
@@ -77,6 +210,158 @@ window.addEventListener('message',event=>{
  else if(data.type==='leo_MUTE')muted=!!data.muted;
 });
 frame.src=paths['01']+'?muted='+(muted?'1':'0');
+
+// ================= Player controls =================
+const TITLES={'01':'المقدمة'};
+for(const k in CARDS)TITLES[k]=CARDS[k].t;
+const $=id=>document.getElementById(id);
+const segsEl=$('segs');
+let uiScene='01',paused=false,canFreeze=false,hideTimer=null,st=null;
+
+// progress segments (one per scene)
+sceneOrder.forEach((sc,i)=>{
+ const d=document.createElement('div');d.className='seg';d.dataset.scene=sc;
+ d.innerHTML='<span class="tip">'+(i+1)+' · '+(TITLES[sc]||'')+'</span><b><i></i></b>';
+ d.addEventListener('click',()=>goTo(sc));
+ segsEl.appendChild(d);
+});
+
+function updateUi(){
+ const idx=sceneOrder.indexOf(uiScene);
+ [...segsEl.children].forEach((el,i)=>{el.classList.toggle('done',i<idx);el.classList.toggle('cur',i===idx);if(i!==idx)el.firstChild&&0});
+ [...segsEl.children].forEach((el,i)=>{if(i!==idx)el.querySelector('i').style.transform=''});
+ $('lblNum').textContent='المشهد '+(idx+1)+' من '+sceneOrder.length;
+ $('lblTitle').textContent=TITLES[uiScene]||'';
+ $('bPrev').disabled=idx<=0;$('bNext').disabled=idx>=sceneOrder.length-1;
+}
+function setUiScene(sc){uiScene=sc;updateUi()}
+function updatePlayBtn(){
+ document.body.classList.toggle('is-paused',paused);
+ $('icPlay').innerHTML=paused?'<path d="M8 5v14l11-7z"/>':'<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>';
+ $('bPlay').title=paused?'تشغيل (Space)':'إيقاف مؤقت (Space)';
+}
+function updateMuteBtn(){
+ $('icMute').innerHTML=muted?'<path d="M3 9v6h4l5 4V5L7 9zM16 9.4 17.4 8 19.5 10.1 21.6 8 23 9.4 20.9 11.5 23 13.6 21.6 15 19.5 12.9 17.4 15 16 13.6 18.1 11.5z"/>':'<path d="M3 9v6h4l5 4V5L7 9zM16.5 12A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/>';
+}
+
+// show / auto-hide
+function showControls(){
+ document.body.classList.add('show-controls');
+ clearTimeout(hideTimer);
+ hideTimer=setTimeout(()=>{if(!paused&&!$('controls').matches(':hover'))document.body.classList.remove('show-controls')},2800);
+}
+['mousemove','mousedown','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,showControls,{passive:true}));
+$('hot').addEventListener('mousemove',showControls);
+$('controls').addEventListener('mouseenter',()=>{clearTimeout(hideTimer);document.body.classList.add('show-controls')});
+$('controls').addEventListener('mouseleave',showControls);
+
+// ---- freeze / unfreeze the scene inside the iframe (same-origin only) ----
+function installFreeze(w){
+ if(w.__leoFreeze)return w.__leoFreeze;
+ const f={paused:false,offset:0,t0:0,nid:0,m:new Map(),ctx:[],mediaHeld:[],animHeld:[]};
+ const rafReal=w.requestAnimationFrame.bind(w),cafReal=w.cancelAnimationFrame.bind(w),nowReal=w.performance.now.bind(w.performance);
+ const tick=id=>t=>{const r=f.m.get(id);if(!r||r.c)return;if(f.paused){r.held=true;return}f.m.delete(id);r.cb(t-f.offset)};
+ w.requestAnimationFrame=cb=>{const id=++f.nid;const r={cb,c:false,held:false};f.m.set(id,r);r.real=rafReal(tick(id));return id};
+ w.cancelAnimationFrame=id=>{const r=f.m.get(id);if(r){r.c=true;f.m.delete(id);try{cafReal(r.real)}catch(e){}}};
+ w.performance.now=()=>{const n=nowReal();return n-f.offset-(f.paused?n-f.t0:0)};
+ const AC=w.AudioContext||w.webkitAudioContext;
+ if(AC){const Wrapped=class extends AC{constructor(...a){super(...a);f.ctx.push(this)}};try{w.AudioContext=Wrapped;if(w.webkitAudioContext)w.webkitAudioContext=Wrapped}catch(e){}}
+ f.pause=()=>{
+  if(f.paused)return;f.paused=true;f.t0=nowReal();
+  const d=w.document;
+  f.mediaHeld=[...d.querySelectorAll('audio,video')].filter(m=>!m.paused&&!m.ended);f.mediaHeld.forEach(m=>{try{m.pause()}catch(e){}});
+  try{f.animHeld=d.getAnimations().filter(a=>a.playState==='running');f.animHeld.forEach(a=>a.pause())}catch(e){f.animHeld=[]}
+  f.ctx.forEach(c=>{try{c.suspend()}catch(e){}});
+ };
+ f.resume=()=>{
+  if(!f.paused)return;f.offset+=nowReal()-f.t0;f.paused=false;
+  const d=w.document;
+  f.mediaHeld.forEach(m=>{try{m.play().catch(()=>{})}catch(e){}});f.mediaHeld=[];
+  f.animHeld.forEach(a=>{try{a.play()}catch(e){}});f.animHeld=[];
+  f.ctx.forEach(c=>{try{c.resume()}catch(e){}});
+  [...f.m.values()].forEach(r=>{if(r.held&&!r.c){r.held=false;const id=[...f.m.entries()].find(e=>e[1]===r)[0];r.real=rafReal(tick(id))}});
+ };
+ w.__leoFreeze=f;return f;
+}
+function setPaused(v){
+ if(transitioning||!canFreeze||!st)return;
+ paused=v;
+ try{v?st.pause():st.resume()}catch(e){console.debug('pause failed',e)}
+ updatePlayBtn();showControls();
+}
+function togglePause(){setPaused(!paused)}
+
+// attach to every freshly loaded scene
+function attachToScene(){
+ paused=false;st=null;canFreeze=false;
+ try{
+  const w=frame.contentWindow;void w.document.body;
+  st=installFreeze(w);canFreeze=true;
+  // keys + mouse inside the scene frame
+  const doc=w.document;
+  if(!doc.__leoKeys){
+   doc.__leoKeys=1;
+   w.addEventListener('keydown',e=>{
+    if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();togglePause()}
+    else if(e.code==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();step(-1)}   // RTL: right = back
+    else if(e.code==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();step(1)}
+    showControls();
+   },true);
+   ['mousemove','mousedown','touchstart'].forEach(ev=>w.addEventListener(ev,showControls,{passive:true}));
+  }
+ }catch(err){canFreeze=false}
+ $('bPlay').disabled=!canFreeze;
+ $('bPlay').title=canFreeze?'إيقاف مؤقت (Space)':'الإيقاف المؤقت يحتاج تشغيل الملف من سيرفر (http)';
+ updatePlayBtn();
+}
+frame.addEventListener('load',attachToScene);
+
+// ---- navigation ----
+function goTo(sc){
+ if(transitioning)return;
+ if(sc===activeScene){restartCurrent();return}
+ if(paused)setPaused(false);
+ setUiScene(sc);
+ if(sc==='01'){resetFullScene();return}
+ swapTo(sc);
+}
+function step(d){const i=sceneOrder.indexOf(uiScene)+d;if(i>=0&&i<sceneOrder.length)goTo(sceneOrder[i])}
+function restartCurrent(){
+ if(transitioning)return;
+ if(paused)setPaused(false);
+ transitioning=true;transition.classList.add('active');
+ setTimeout(()=>{frame.src=paths[activeScene]+(paths[activeScene].includes('?')?'&':'?')+'muted='+(muted?'1':'0')+'&r='+Date.now();
+  setTimeout(()=>{if(transitioning){transition.classList.remove('active');transitioning=false;focusCurrentScene()}},2200)},350);
+}
+$('bPlay').addEventListener('click',togglePause);
+$('bNext').addEventListener('click',()=>step(1));
+$('bPrev').addEventListener('click',()=>step(-1));
+$('bRestart').addEventListener('click',()=>goTo('01'));
+$('bMute').addEventListener('click',()=>{muted=!muted;try{frame.contentWindow?.postMessage({type:'leo_MUTE',muted},'*')}catch(e){}updateMuteBtn()});
+$('bFull').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})});
+// keys when focus is on the page itself (not inside the scene)
+window.addEventListener('keydown',e=>{
+ if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='ArrowRight'){e.preventDefault();step(-1)}
+ else if(e.code==='ArrowLeft'){e.preventDefault();step(1)}
+ else if(e.code==='KeyM')setTimeout(updateMuteBtn,0);
+},true);
+// keep UI in sync when the scene finishes by itself or the scene mutes itself
+window.addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow)return;const d=e.data||{};
+ if(d.type==='leo_MUTE'){setTimeout(updateMuteBtn,0)}
+});
+// per-scene progress inside the active segment (uses the scene's voice track)
+setInterval(()=>{
+ if(transitioning)return;
+ try{
+  const a=frame.contentWindow.document.querySelector('audio');
+  const seg=segsEl.querySelector('.seg.cur i');
+  if(a&&seg&&isFinite(a.duration)&&a.duration>0)seg.style.transform='scaleX('+Math.min(1,a.currentTime/a.duration)+')';
+ }catch(e){}
+},250);
+updateUi();updateMuteBtn();updatePlayBtn();showControls();
+
 </script>
 </body>
 </html>
