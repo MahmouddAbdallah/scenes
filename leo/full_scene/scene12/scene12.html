@@ -1,1189 +1,356 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#080807">
-    <title>Lionel Messi · Scene 12 — The Sixth Ballon d'Or</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --ink: #080807;
-            --ink2: #11100e;
-            --ivory: #f1ebe0;
-            --cream: #ded3c0;
-            --muted: #a99b84;
-            --gold: #e5b66a;
-            --gold2: #f3d9a4;
-            --blue: #7e9fb0;
-            --line: rgba(236, 200, 140, .2);
-            --serif: 'Cormorant Garamond', Georgia, serif;
-            --sans: 'DM Sans', Arial, sans-serif;
-            --ar: 'El Messiri', 'Segoe UI', sans-serif
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        html,
-        body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            overflow: hidden;
-            background: #030303;
-            color: var(--ivory)
-        }
-
-        body {
-            font-family: var(--sans);
-            user-select: none
-        }
-
-        #stage {
-            position: fixed;
-            inset: 0;
-            overflow: hidden;
-            isolation: isolate;
-            background: radial-gradient(ellipse 68% 78% at 50% 48%, #261b0f 0, #100d09 48%, #030303 100%)
-        }
-
-        #ambient {
-            position: absolute;
-            inset: -12%;
-            z-index: 1;
-            pointer-events: none;
-            background: radial-gradient(ellipse at 19% 27%, rgba(229, 182, 106, .13), transparent 38%), radial-gradient(ellipse at 82% 75%, rgba(94, 129, 145, .09), transparent 38%);
-            transition: opacity .7s
-        }
-
-        #grain {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 80;
-            opacity: .1;
-            mix-blend-mode: soft-light;
-            pointer-events: none
-        }
-
-        .vignette {
-            position: absolute;
-            inset: 0;
-            z-index: 70;
-            pointer-events: none;
-            background: radial-gradient(ellipse 78% 78% at 50% 48%, transparent 44%, rgba(0, 0, 0, .78) 100%)
-        }
-
-        .frame {
-            position: absolute;
-            inset: 2.1%;
-            z-index: 75;
-            border: 1px solid rgba(236, 200, 140, .14);
-            pointer-events: none
-        }
-
-        .frame:before,
-        .frame:after {
-            content: "";
-            position: absolute;
-            width: 52px;
-            height: 52px;
-            border-color: rgba(229, 182, 106, .7);
-            border-style: solid
-        }
-
-        .frame:before {
-            top: -1px;
-            left: -1px;
-            border-width: 2px 0 0 2px
-        }
-
-        .frame:after {
-            bottom: -1px;
-            right: -1px;
-            border-width: 0 2px 2px 0
-        }
-
-        #topline {
-            position: absolute;
-            z-index: 90;
-            top: 4.2%;
-            left: 5.2%;
-            right: 5.2%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            direction: ltr;
-            font: 600 clamp(8px, .72vw, 11px) var(--sans);
-            letter-spacing: .2em;
-            color: rgba(236, 226, 207, .56);
-            text-transform: uppercase
-        }
-
-        #topline b {
-            font-weight: 600;
-            color: rgba(229, 182, 106, .86)
-        }
-
-        #world {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            width: 1600px;
-            height: 900px;
-            transform: translate(-50%, -50%) scale(var(--fit, 1));
-            transform-origin: center center
-        }
-
-        .beat {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            will-change: opacity, transform
-        }
-
-        .beat.on {
-            visibility: visible
-        }
-
-        .photo {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            background: #0a0a09
-        }
-
-        .photo img {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            inset: 0;
-            object-fit: cover;
-            display: block;
-            filter: saturate(.72) contrast(1.06) brightness(.68);
-            transform: scale(1.04);
-            will-change: transform, filter
-        }
-
-        .photo:after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(4, 4, 4, .92) 0%, rgba(4, 4, 4, .72) 35%, rgba(4, 4, 4, .2) 76%, rgba(4, 4, 4, .38) 100%), linear-gradient(0deg, rgba(4, 4, 4, .64), transparent 52%, rgba(4, 4, 4, .22))
-        }
-
-        .copy {
-            position: absolute;
-            z-index: 5;
-            left: 9%;
-            top: 49%;
-            width: 43%;
-            transform: translateY(-50%);
-            direction: ltr;
-            text-align: left
-        }
-
-        .kicker {
-            font: 600 15px var(--sans);
-            letter-spacing: .27em;
-            color: var(--gold);
-            text-transform: uppercase;
-            margin-bottom: 20px
-        }
-
-        .headline {
-            font: 500 92px/.88 var(--serif);
-            letter-spacing: .035em;
-            color: var(--ivory);
-            text-transform: uppercase;
-            text-shadow: 0 12px 42px #0009
-        }
-
-        .headline em {
-            font-style: normal;
-            color: var(--gold);
-            font-weight: 400
-        }
-
-        .arabic {
-            font: 500 26px/1.75 var(--ar);
-            direction: rtl;
-            text-align: left;
-            color: rgba(245, 239, 228, .93);
-            margin-top: 25px;
-            max-width: 560px
-        }
-
-        .rule {
-            width: 72px;
-            height: 1px;
-            margin-top: 23px;
-            background: linear-gradient(90deg, var(--gold), transparent)
-        }
-
-        .meta {
-            margin-top: 22px;
-            font: 500 11px var(--sans);
-            letter-spacing: .2em;
-            color: rgba(232, 218, 195, .62);
-            text-transform: uppercase
-        }
-
-        /* 01 — fifth award / four-year rewind */
-        #opening .photo img {
-            object-position: 58% 43%;
-            filter: saturate(.46) contrast(1.08) brightness(.72)
-        }
-
-        #opening .copy {
-            width: 47%
-        }
-
-        #opening .headline {
-            font-size: 84px
-        }
-
-        #timeline {
-            position: absolute;
-            z-index: 8;
-            left: 9%;
-            right: 9%;
-            bottom: 11%;
-            display: flex;
-            align-items: center;
-            gap: 0;
-            direction: ltr
-        }
-
-        #timeline .year {
-            font: 500 19px var(--serif);
-            letter-spacing: .12em;
-            color: rgba(241, 235, 224, .62)
-        }
-
-        #timeline .year.hot {
-            color: var(--gold2);
-            text-shadow: 0 0 18px rgba(229, 182, 106, .28)
-        }
-
-        #timeline .line {
-            height: 1px;
-            flex: 1;
-            margin: 0 18px;
-            background: linear-gradient(90deg, rgba(229, 182, 106, .15), rgba(229, 182, 106, .7), rgba(229, 182, 106, .15));
-            position: relative
-        }
-
-        #timeline .line:after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: -3px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--gold);
-            box-shadow: 0 0 14px var(--gold)
-        }
-
-        /* 02 — 2019 football */
-        #football {
-            background: #080807
-        }
-
-        #football .photo {
-            inset: 0 0 0 37%;
-            width: 63%
-        }
-
-        #football .photo:after {
-            background: linear-gradient(90deg, #080807 0%, rgba(8, 8, 7, .35) 28%, rgba(8, 8, 7, .02) 70%), linear-gradient(0deg, rgba(0, 0, 0, .45), transparent 45%)
-        }
-
-        #football .copy {
-            left: 8.5%;
-            width: 39%;
-            top: 47%
-        }
-
-        #football .headline {
-            font-size: 74px
-        }
-
-        #football .arabic {
-            font-size: 24px
-        }
-
-        #football .mini-strip {
-            position: absolute;
-            right: 7%;
-            bottom: 8%;
-            z-index: 8;
-            display: flex;
-            gap: 12px;
-            direction: ltr
-        }
-
-        #football .mini {
-            width: 174px;
-            height: 112px;
-            overflow: hidden;
-            border: 1px solid rgba(229, 182, 106, .35);
-            box-shadow: 0 15px 35px #0009;
-            background: #16120d
-        }
-
-        #football .mini img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: saturate(.7) contrast(1.04)
-        }
-
-        #football .mini:nth-child(2) {
-            transform: translateY(-16px)
-        }
-
-        #football .mini:nth-child(3) {
-            transform: translateY(-3px)
-        }
-
-        /* 03 — Liverpool */
-        #liverpool .photo img {
-            object-position: 58% 40%;
-            filter: saturate(.35) contrast(1.08) brightness(.53)
-        }
-
-        #liverpool .copy {
-            left: 8.5%;
-            width: 46%
-        }
-
-        #liverpool .headline {
-            font-size: 67px
-        }
-
-        #liverpool .match-tag {
-            display: inline-block;
-            margin-top: 24px;
-            padding: 10px 15px;
-            border: 1px solid rgba(229, 182, 106, .46);
-            font: 600 12px var(--sans);
-            letter-spacing: .19em;
-            color: var(--gold2);
-            direction: ltr
-        }
-
-        #liverpool .score {
-            position: absolute;
-            right: 9%;
-            bottom: 12%;
-            z-index: 8;
-            direction: ltr;
-            text-align: right;
-            font: 500 18px var(--sans);
-            letter-spacing: .18em;
-            color: rgba(241, 235, 224, .7)
-        }
-
-        #liverpool .score strong {
-            display: block;
-            font: 400 58px/.9 var(--serif);
-            color: var(--ivory);
-            letter-spacing: .06em;
-            margin-top: 8px
-        }
-
-        /* 04 — Paris ceremony */
-        #paris .photo img {
-            object-position: 61% 43%;
-            filter: saturate(.7) contrast(1.07) brightness(.72)
-        }
-
-        #paris .copy {
-            left: 8%;
-            width: 40%
-        }
-
-        #paris .headline {
-            font-size: 82px
-        }
-
-        #paris .award-chip {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-top: 27px;
-            direction: ltr
-        }
-
-        #paris .award-chip .six {
-            font: 400 78px/.8 var(--serif);
-            color: var(--gold2)
-        }
-
-        #paris .award-chip .labels {
-            font: 600 12px/1.8 var(--sans);
-            letter-spacing: .18em;
-            color: var(--ivory)
-        }
-
-        #paris .award-chip .labels small {
-            display: block;
-            color: var(--muted);
-            font-size: 9px;
-            letter-spacing: .23em
-        }
-
-        /* 05 — Six awards, all six are visible */
-        #six {
-            background: radial-gradient(ellipse 70% 70% at 50% 47%, #302316 0, #110e0a 56%, #050505 100%)
-        }
-
-        #six .section-head {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 10%;
-            z-index: 7;
-            text-align: center;
-            direction: ltr
-        }
-
-        #six .section-head .kicker {
-            margin: 0 0 9px
-        }
-
-        #six .section-head h2 {
-            font: 400 55px/.95 var(--serif);
-            letter-spacing: .12em;
-            color: var(--ivory);
-            margin: 0;
-            text-transform: uppercase
-        }
-
-        #six .section-head h2 em {
-            font-style: normal;
-            color: var(--gold)
-        }
-
-        #trophy-row {
-            position: absolute;
-            left: 7%;
-            right: 7%;
-            top: 28%;
-            height: 46%;
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            align-items: end;
-            gap: 12px;
-            direction: ltr
-        }
-
-        .trophy {
-            height: 100%;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            opacity: 0;
-            transform: translateY(24px) scale(.96);
-            filter: drop-shadow(0 12px 15px rgba(0, 0, 0, .5))
-        }
-
-        .trophy .orb {
-            width: 105px;
-            height: 105px;
-            border-radius: 50%;
-            position: relative;
-            background: radial-gradient(circle at 32% 24%, #fff6c9 0 4%, #f4d98e 10%, #d99b35 31%, #98601b 62%, #3c230a 100%);
-            box-shadow: inset -12px -15px 22px rgba(0, 0, 0, .42), inset 5px 6px 12px rgba(255, 255, 255, .48), 0 0 30px rgba(229, 182, 106, .13);
-            border: 1px solid rgba(255, 230, 170, .55)
-        }
-
-        .trophy .orb:before {
-            content: "";
-            position: absolute;
-            inset: 13px 18px 22px 14px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 242, 196, .42);
-            transform: rotate(-24deg)
-        }
-
-        .trophy .orb:after {
-            content: "";
-            position: absolute;
-            left: 17%;
-            top: 17%;
-            width: 22%;
-            height: 12%;
-            border-radius: 50%;
-            background: rgba(255, 255, 232, .48);
-            filter: blur(5px);
-            transform: rotate(-35deg)
-        }
-
-        .trophy .neck {
-            width: 37px;
-            height: 22px;
-            background: linear-gradient(90deg, #654016, #e6b957 28%, #fff0b0 52%, #a66a20 78%, #4a2c10);
-            clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
-            margin-top: -2px
-        }
-
-        .trophy .base {
-            width: 67px;
-            height: 28px;
-            background: linear-gradient(90deg, #382414, #b77c2a 18%, #f0cf7d 50%, #9c6525 82%, #342010);
-            clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
-            box-shadow: 0 5px 16px #0008
-        }
-
-        .trophy .plinth {
-            width: 78px;
-            height: 10px;
-            background: linear-gradient(90deg, #2b1d12, #d0a04e 40%, #f0d18a 52%, #4a2b12);
-            margin-top: 1px
-        }
-
-        .trophy .year {
-            margin-top: 14px;
-            font: 500 20px var(--serif);
-            letter-spacing: .12em;
-            color: var(--gold2)
-        }
-
-        #six .count {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 8%;
-            z-index: 8;
-            display: flex;
-            justify-content: center;
-            align-items: baseline;
-            gap: 15px;
-            direction: ltr
-        }
-
-        #six .count strong {
-            font: 400 72px/.8 var(--serif);
-            color: var(--gold2)
-        }
-
-        #six .count span {
-            font: 600 13px var(--sans);
-            letter-spacing: .28em;
-            color: rgba(241, 235, 224, .74)
-        }
-
-        #six .count i {
-            width: 1px;
-            height: 28px;
-            background: rgba(229, 182, 106, .5);
-            align-self: center
-        }
-
-        #six .count small {
-            font: 500 10px var(--sans);
-            letter-spacing: .2em;
-            color: rgba(241, 235, 224, .45)
-        }
-
-        #six .six-photo {
-            position: absolute;
-            left: 50%;
-            top: 49%;
-            width: 76%;
-            height: 58%;
-            transform: translate(-50%, -50%);
-            overflow: hidden;
-            border: 1px solid rgba(229, 182, 106, .26);
-            box-shadow: 0 30px 90px #000b;
-            background: #15100a
-        }
-
-        #six .six-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 43%;
-            filter: saturate(.68) contrast(1.07) brightness(.68);
-            transform: scale(1.025)
-        }
-
-        #six .six-photo:after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(0deg, rgba(4, 4, 4, .76), transparent 44%, rgba(4, 4, 4, .15)), linear-gradient(90deg, rgba(4, 4, 4, .18), transparent 50%, rgba(4, 4, 4, .18))
-        }
-
-        #six #trophy-row {
-            display: none
-        }
-
-        #six .section-head {
-            top: 7%;
-            text-shadow: 0 3px 24px #000
-        }
-
-        #six .count {
-            bottom: 7%;
-            text-shadow: 0 3px 24px #000
-        }
-
-        /* 06 — lights extinguish one by one */
-        #fadeAwards {
-            background: #050505
-        }
-
-        #fadeAwards .six-label {
-            position: absolute;
-            top: 13%;
-            left: 0;
-            right: 0;
-            text-align: center;
-            direction: ltr;
-            font: 400 18px var(--serif);
-            letter-spacing: .32em;
-            color: rgba(229, 182, 106, .68)
-        }
-
-        #fadeRow {
-            position: absolute;
-            left: 10%;
-            right: 10%;
-            top: 34%;
-            height: 37%;
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 12px;
-            direction: ltr
-        }
-
-        .fade-trophy {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative
-        }
-
-        .fade-trophy .glow {
-            position: absolute;
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(229, 182, 106, .26), rgba(229, 182, 106, .05) 42%, transparent 72%);
-            filter: blur(5px)
-        }
-
-        .fade-trophy .dot {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 25%, #fff3c2, #d8a04a 38%, #70471b 78%);
-            box-shadow: 0 0 30px 8px rgba(229, 182, 106, .45);
-            position: relative
-        }
-
-        #fadeAwards .closing-line {
-            position: absolute;
-            bottom: 16%;
-            left: 0;
-            right: 0;
-            text-align: center;
-            font: 400 27px var(--serif);
-            letter-spacing: .18em;
-            color: rgba(241, 235, 224, .72);
-            direction: ltr
-        }
-
-        /* 07 — full stands collapse into empty Camp Nou */
-        #world-shift .photo img {
-            object-position: 50% 47%;
-            filter: saturate(.58) contrast(1.05) brightness(.56)
-        }
-
-        #world-shift .photo:after {
-            background: linear-gradient(90deg, rgba(3, 4, 5, .66), rgba(3, 4, 5, .15) 50%, rgba(3, 4, 5, .66)), linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 45%)
-        }
-
-        #world-shift .empty {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            opacity: 0
-        }
-
-        #world-shift .empty img {
-            filter: saturate(.22) contrast(1.1) brightness(.42)
-        }
-
-        #world-shift .empty:after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(2, 3, 4, .2)
-        }
-
-        #world-shift .world-title {
-            position: absolute;
-            z-index: 9;
-            left: 0;
-            right: 0;
-            top: 44%;
-            text-align: center;
-            direction: ltr;
-            opacity: 0
-        }
-
-        #world-shift .world-title b {
-            display: block;
-            font: 400 100px/.85 var(--serif);
-            letter-spacing: .1em;
-            color: var(--ivory);
-            text-shadow: 0 10px 45px #000
-        }
-
-        #world-shift .world-title span {
-            display: block;
-            margin-top: 20px;
-            font: 600 14px var(--sans);
-            letter-spacing: .38em;
-            color: var(--gold2)
-        }
-
-        #world-shift .silence {
-            position: absolute;
-            z-index: 10;
-            left: 0;
-            right: 0;
-            bottom: 11%;
-            text-align: center;
-            font: 500 10px var(--sans);
-            letter-spacing: .35em;
-            color: rgba(241, 235, 224, .55);
-            opacity: 0;
-            direction: ltr
-        }
-
-        #startOverlay {
-            position: absolute;
-            inset: 0;
-            z-index: 120;
-            display: grid;
-            place-items: center;
-            background: radial-gradient(ellipse 48% 56% at 50% 50%, rgba(48, 34, 17, .78), rgba(4, 3, 2, .97));
-            cursor: pointer;
-            transition: opacity .55s, visibility .55s
-        }
-
-        #startOverlay.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none
-        }
-
-        .start-card {
-            text-align: center;
-            direction: ltr
-        }
-
-        .start-brand {
-            font: 600 10px var(--sans);
-            letter-spacing: .32em;
-            color: rgba(229, 182, 106, .75)
-        }
-
-        .start-title {
-            font: 400 clamp(28px, 4vw, 56px) var(--serif);
-            letter-spacing: .22em;
-            color: var(--ivory);
-            margin-top: 18px
-        }
-
-        .start-hint {
-            font: 600 10px var(--sans);
-            letter-spacing: .25em;
-            color: var(--muted);
-            margin-top: 24px
-        }
-
-        #caption {
-            position: absolute;
-            z-index: 100;
-            left: 12%;
-            right: 12%;
-            bottom: 7%;
-            min-height: 36px;
-            text-align: center;
-            direction: rtl;
-            font: 500 18px/1.7 var(--ar);
-            color: rgba(245, 239, 228, .92);
-            text-shadow: 0 2px 12px #000;
-            opacity: 0;
-            transition: opacity .2s;
-            pointer-events: none
-        }
-
-        #caption.show {
-            opacity: 1
-        }
-
-        #keyhint {
-            position: absolute;
-            z-index: 100;
-            bottom: 3.5%;
-            left: 0;
-            right: 0;
-            text-align: center;
-            direction: ltr;
-            font: 500 9px var(--sans);
-            letter-spacing: .16em;
-            color: rgba(232, 218, 195, .32);
-            pointer-events: none
-        }
-
-        #keyhint b {
-            color: rgba(229, 182, 106, .65);
-            font-weight: 600
-        }
-
-        #loading {
-            position: absolute;
-            z-index: 100;
-            top: 7.2%;
-            left: 0;
-            right: 0;
-            text-align: center;
-            direction: ltr;
-            font: 500 9px var(--sans);
-            letter-spacing: .2em;
-            color: rgba(229, 182, 106, .7);
-            opacity: 0;
-            pointer-events: none
-        }
-
-        @media(max-width:760px) {
-            .copy {
-                left: 7%;
-                width: 66%
-            }
-
-            .headline {
-                font-size: 64px
-            }
-
-            .arabic {
-                font-size: 21px
-            }
-
-            #football .copy {
-                width: 52%
-            }
-
-            #football .headline {
-                font-size: 58px
-            }
-
-            #trophy-row {
-                left: 3%;
-                right: 3%;
-                gap: 2px
-            }
-
-            .trophy .orb {
-                width: 72px;
-                height: 72px
-            }
-
-            .trophy .base {
-                width: 48px
-            }
-
-            #six .section-head h2 {
-                font-size: 39px
-            }
-
-            #six .count strong {
-                font-size: 56px
-            }
-
-            #world-shift .world-title b {
-                font-size: 72px
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120b06">
+<title>Lionel Messi — Scene 12 | The Sixth Ballon d'Or 2019</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Amiri:wght@400;700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;
+ --ar:'Amiri','El Messiri','Noto Naskh Arabic','Segoe UI',Tahoma,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:var(--serif);color:var(--cream);user-select:none}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 68% 79% at 50% 58%,#2c1b0d 0,#120b06 55%,#000 100%)}
+.vignette,.frame{position:absolute;inset:0;pointer-events:none}
+.vignette{z-index:70;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 100%);opacity:.7}
+.frame{inset:2.4%;z-index:75;border:1px solid rgba(236,200,140,.16)}
+.frame:before,.frame:after{content:"";position:absolute;width:56px;height:56px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.frame:after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+
+/* ---- backdrops: the real photos, natural colours, only dimmed a little so the text reads ---- */
+#bgs{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bgp{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;will-change:opacity}
+.bgp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;will-change:transform;
+ filter:saturate(.95) contrast(1.04) brightness(.72)}
+.bgp i{position:absolute;inset:-40px;display:none;background-size:cover;background-position:center;filter:blur(28px) saturate(.9) brightness(.42)}
+.bgp .wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,3,.9) 0,rgba(10,6,3,.6) 36%,rgba(10,6,3,.08) 74%,rgba(10,6,3,.3) 100%),
+ linear-gradient(0deg,rgba(10,6,3,.55),transparent 45%)}
+.bgp.full img{display:block}
+.bgp.fit i{display:block}
+.bgp.fit .wash{background:linear-gradient(90deg,rgba(10,6,3,.55),rgba(10,6,3,.15) 55%,rgba(10,6,3,.25))}
+
+/* ---- fixed 1600x900 design canvas, scaled to any screen ---- */
+#world{position:absolute;left:50%;top:50%;width:1600px;height:900px;z-index:10;transform-origin:50% 50%}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.col{position:absolute;left:110px;top:0;height:900px;width:620px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;direction:ltr;text-align:left}
+.col.abs{position:absolute}
+.a{opacity:0;will-change:opacity,transform}
+.k{font:500 17px/1.4 var(--serif);letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:24px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.big{white-space:nowrap;font:300 80px/.96 var(--serif);letter-spacing:.035em;text-transform:uppercase;color:var(--cream);text-shadow:0 0 40px rgba(229,182,106,.2),0 4px 24px rgba(0,0,0,.65)}
+.big em{font-style:normal;color:var(--gold2)}
+.yr{font:300 210px/.9 var(--serif);letter-spacing:.03em;color:var(--gold2);text-shadow:0 0 70px rgba(229,182,106,.4),0 4px 24px rgba(0,0,0,.6);font-variant-numeric:lining-nums}
+.nm{font:500 26px/1.3 var(--serif);letter-spacing:.24em;color:var(--cream);text-transform:uppercase;margin-top:18px;text-shadow:0 2px 12px #000}
+.sub{font:500 17px/1.5 var(--serif);letter-spacing:.3em;color:rgba(241,235,224,.78);text-transform:uppercase;margin-top:22px;text-shadow:0 2px 12px #000}
+.line{width:70px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:26px}
+/* Arabic display line: part of the layout (like Scene 01), not a subtitle */
+.ar{width:620px;direction:rtl;text-align:left;font:700 54px/1.4 var(--ar);letter-spacing:0;color:var(--cream);margin-top:20px;
+ text-shadow:0 2px 16px rgba(0,0,0,.85),0 0 40px rgba(229,182,106,.15)}
+.ar b{font-weight:700;color:var(--gold2)}
+.ar.sm{font-size:42px;margin-top:10px}
+.yrs{display:flex;gap:24px;margin-top:30px;font:500 32px/1 var(--serif);letter-spacing:.1em;color:rgba(241,235,224,.82);font-variant-numeric:lining-nums;text-shadow:0 2px 12px #000}
+.yrs span{opacity:0}
+.yrs .hot{color:var(--gold2);font-size:40px;margin-top:-5px}
+
+/* framed photo: shown whole, at its own proportions (never cropped) */
+.ph{position:absolute;opacity:0;display:none;background:#150e08;outline:1px solid rgba(236,200,140,.55);outline-offset:12px;box-shadow:0 30px 90px rgba(0,0,0,.65);will-change:transform}
+.ph img{display:block;width:100%;height:100%}
+.fit .ph{display:block}
+
+/* six golden lights (Scene 12 → 13 handoff) */
+.lights{position:absolute;left:790px;top:330px;width:700px;display:flex;justify-content:space-between}
+.lt{width:90px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.lt .o{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff4d2,#e5b66a 55%,#8a5d1f);box-shadow:0 0 46px rgba(229,182,106,.75),0 0 110px rgba(229,182,106,.35)}
+.lt .y{font:500 20px/1 var(--serif);letter-spacing:.14em;color:var(--gold2);font-variant-numeric:lining-nums}
+
+#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.8),rgba(5,3,2,.96));cursor:pointer}
+#startOverlay.hide{display:none}
+.st{text-align:center;direction:ltr}
+.st b{display:block;font:500 clamp(20px,2.4vw,36px) var(--serif);letter-spacing:.46em;color:var(--gold2)}
+.st span{display:block;margin-top:16px;font:500 12px var(--serif);letter-spacing:.34em;color:var(--muted)}
+</style>
 </head>
-
 <body>
-    <main id="stage">
-        <div id="ambient"></div>
-        <div id="topline"><span>THE MAKING OF A LEGACY</span><b>MESSI · CHAPTER 12</b></div>
-        <div id="world">
-            <section class="beat" id="opening">
-                <div class="photo"><img
-                        src="https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/blt91c2ff2a1047f757/69887886196cf4679f039cbe/lionel-messi-trophy-2015-fifa-ballon-dor-award.jpg?auto=webp&branch=production&crop=3%3A2&quality=75&width=3840"
-                        alt="Messi with his fifth Ballon d'Or, Paris 2015 archive reference"
-                        referrerpolicy="no-referrer"></div>
-                <div class="copy">
-                    <div class="kicker">THE WAIT · 2015—2019</div>
-                    <h1 class="headline">FOUR YEARS<br><em>LATER.</em></h1>
-                    <p class="arabic">أربع سنين بعيد عن منصة التتويج… لكن الحكاية ما خلصتش.</p>
-                    <div class="rule"></div>
-                    <div class="meta">FROM THE FIFTH · TO THE SIXTH</div>
-                </div>
-                <div id="timeline"><span class="year">2015</span><i class="line"></i><span class="year">2016</span><i
-                        class="line"></i><span class="year">2017</span><i class="line"></i><span
-                        class="year">2018</span><i class="line"></i><span class="year hot">2019</span></div>
-            </section>
-            <section class="beat" id="football">
-                <div class="photo"><img id="goalHero"
-                        src="https://img.championat.com/news/big/q/i/igraj-kak-messi-trenirovka-napadajuschego-snjataja-ot-pervogo-lica_1558516540954601110.jpg"
-                        alt="Messi in Barcelona colours during 2019" referrerpolicy="no-referrer"></div>
-                <div class="copy">
-                    <div class="kicker">FC BARCELONA · 2019</div>
-                    <h2 class="headline">THE MAGIC<br><em>RETURNS.</em></h2>
-                    <p class="arabic">في 2019، ميسي رجع يقدّم كرة من عالم تاني… جودة، رؤية، ولمسة تحسم أي لحظة.</p>
-                    <div class="rule"></div>
-                    <div class="meta">VISION · CONTROL · FINISH</div>
-                </div>
-                <div class="mini-strip">
-                    <div class="mini"><img
-                            src="https://img.championat.com/news/big/q/i/igraj-kak-messi-trenirovka-napadajuschego-snjataja-ot-pervogo-lica_1558516540954601110.jpg"
-                            alt="Messi in action, Barcelona 2019"></div>
-                    <div class="mini"><img
-                            src="https://images.rtl.fr/~c/2000v2000/rtl/www/1278414-lionel-messi-a-paris-le-2-decembre-2019.jpg"
-                            alt="Messi 2019 archive portrait"></div>
-                    <div class="mini"><img
-                            src="https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/2VN5IY2PGRDGPJDBITR3O6O6PA.jpg"
-                            alt="Ballon d'Or 2019 ceremony archive"></div>
-                </div>
-            </section>
-            <section class="beat" id="liverpool">
-                <div class="photo"><img
-                        src="https://cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JXCUBGW2IBFQVLHROH34BNS57U.jpg"
-                        alt="Messi at the 2019 Ballon d'Or ceremony" referrerpolicy="no-referrer"></div>
-                <div class="copy">
-                    <div class="kicker">UEFA CHAMPIONS LEAGUE · 2019</div>
-                    <h2 class="headline">A GREAT<br><em>SEASON.</em><br>A PAINFUL<br>NIGHT.</h2>
-                    <p class="arabic">حتى مع إن برشلونة ما وصلش للقب دوري الأبطال… قيمة الموسم ما كانتش في عدد الأهداف
-                        بس.</p>
-                    <div class="match-tag">BARCELONA 3 — 0 LIVERPOOL · FIRST LEG</div>
-                </div>
-                <div class="score">THE SEMI-FINAL<br><strong>4 — 0</strong><span
-                        style="display:block;font:500 9px var(--sans);letter-spacing:.22em;color:rgba(229,182,106,.72);margin-top:8px">ANFIELD
-                        · SECOND LEG</span></div>
-            </section>
-            <section class="beat" id="paris">
-                <div class="photo"><img
-                        src="https://cdn.shopify.com/s/files/1/2017/7541/files/2019-12-02t205834z-1703487012-rc28nd9jd013-rtrmadp-3-soccer-ballon_2048x2048.jpg?v=1576331957"
-                        alt="Messi receiving the 2019 Ballon d'Or in Paris" referrerpolicy="no-referrer"></div>
-                <div class="copy">
-                    <div class="kicker">PARIS · 2 DECEMBER 2019</div>
-                    <h2 class="headline">THE SIXTH<br><em>IS HIS.</em></h2>
-                    <p class="arabic">وفي باريس… رجع ميسي للقمة من جديد.</p>
-                    <div class="rule"></div>
-                    <div class="award-chip"><strong class="six">6</strong>
-                        <div class="labels">BALLON D'OR 2019<small>6-TIME WINNER</small></div>
-                    </div>
-                </div>
-            </section>
-            <section class="beat" id="six">
-                <div class="section-head">
-                    <div class="kicker">A CAREER MEASURED IN GOLD</div>
-                    <h2>SIX <em>OF EIGHT.</em></h2>
-                </div>
-                <div class="six-photo"><img
-                        src="https://www.thenationalnews.com/resizer/v2/LQ2IOEOCSUSEW57TAAGSQ4RMUM.jpg?auth=06afda7d103cad31f5b8746db5af5d6b0219a0426ab8a79dd0f9c4515be34392&height=225&smart=true&width=400"
-                        alt="Lionel Messi pictured with his six Ballon d’Or trophies in Paris, 2019"
-                        referrerpolicy="no-referrer"></div>
-                <div id="trophy-row">
-                    <div class="trophy">
-                        <div class="orb"></div>
-                        <div class="neck"></div>
-                        <div class="base"></div>
-                        <div class="plinth"></div>
-                        <div class="year">2009</div>
-                    </div>
-                    <div class="trophy">
-                        <div class="orb"></div>
-                        <div class="neck"></div>
-                        <div class="base"></div>
-                        <div class="plinth"></div>
-                        <div class="year">2010</div>
-                    </div>
-                    <div class="trophy">
-                        <div class="orb"></div>
-                        <div class="neck"></div>
-                        <div class="base"></div>
-                        <div class="plinth"></div>
-                        <div class="year">2011</div>
-                    </div>
-                    <div class="trophy">
-                        <div class="orb"></div>
-                        <div class="neck"></div>
-                        <div class="base"></div>
-                        <div class="plinth"></div>
-                        <div class="year">2012</div>
-                    </div>
-                    <div class="trophy">
-                        <div class="orb"></div>
-                        <div class="neck"></div>
-                        <div class="base"></div>
-                        <div class="plinth"></div>
-                        <div class="year">2015</div>
-                    </div>
-                    <div class="trophy">
-                        <div class="orb"></div>
-                        <div class="neck"></div>
-                        <div class="base"></div>
-                        <div class="plinth"></div>
-                        <div class="year">2019</div>
-                    </div>
-                </div>
-                <div class="count"><strong>6</strong><span>OF</span><strong>8</strong><i></i><small>BALLON D'OR
-                        AWARDS</small></div>
-            </section>
-            <section class="beat" id="fadeAwards">
-                <div class="six-label">SIX MOMENTS. ONE LEGACY.</div>
-                <div id="fadeRow">
-                    <div class="fade-trophy">
-                        <div class="glow"></div>
-                        <div class="dot"></div>
-                    </div>
-                    <div class="fade-trophy">
-                        <div class="glow"></div>
-                        <div class="dot"></div>
-                    </div>
-                    <div class="fade-trophy">
-                        <div class="glow"></div>
-                        <div class="dot"></div>
-                    </div>
-                    <div class="fade-trophy">
-                        <div class="glow"></div>
-                        <div class="dot"></div>
-                    </div>
-                    <div class="fade-trophy">
-                        <div class="glow"></div>
-                        <div class="dot"></div>
-                    </div>
-                    <div class="fade-trophy">
-                        <div class="glow"></div>
-                        <div class="dot"></div>
-                    </div>
-                </div>
-                <div class="closing-line">THE STORY WAS NOT OVER.</div>
-            </section>
-            <section class="beat" id="world-shift">
-                <div class="photo"><img
-                        src="https://img.championat.com/news/big/q/i/igraj-kak-messi-trenirovka-napadajuschego-snjataja-ot-pervogo-lica_1558516540954601110.jpg"
-                        alt="Camp Nou crowd atmosphere before the pandemic" referrerpolicy="no-referrer"></div>
-                <div class="empty photo"><img
-                        src="https://img.asmedia.epimg.net/resizer/v2/RI2AFO43JZIX3JEDBEKOPXX7PI.jpg?auth=f12b453663a525152cdc9b25a5861267b583dce40cc85e3a376d0cc1382d4515&height=828&smart=true&width=1472"
-                        alt="Empty Camp Nou during the 2020 lockdown" referrerpolicy="no-referrer"></div>
-                <div class="world-title"><b>2020</b><span>THE WORLD STOPS</span></div>
-                <div class="silence">A MOMENT OF SILENCE</div>
-            </section>
-        </div>
-        <canvas id="grain" width="480" height="270"></canvas>
-        <div class="vignette"></div>
-        <div class="frame"></div>
-        <div id="caption"></div>
-        <div id="loading">VOICE-LOCKED TIMELINE · SCENE 12</div>
-        <div id="keyhint"><b>ENTER</b> PLAY · <b>R</b> RESTART · <b>F</b> FULLSCREEN · <b>C</b> CAPTIONS · <b>M</b> MUTE
-        </div>
-        <div id="startOverlay">
-            <div class="start-card">
-                <div class="start-brand">THE MAKING OF A LEGACY · LIONEL MESSI</div>
-                <div class="start-title">THE SIXTH BALLON D'OR</div>
-                <div class="start-hint">PRESS ENTER TO BEGIN</div>
-            </div>
-        </div>
-        <audio id="voice" src="./scene12.wav" preload="auto" playsinline></audio>
-    </main>
-    <script>
-        (() => {
-            'use strict';
-            const $ = id => document.getElementById(id), stage = $('stage'), world = $('world'), voice = $('voice'), overlay = $('startOverlay'), caption = $('caption');
-            const params = new URLSearchParams(location.search), FALLBACK_DURATION = 36;
-            let duration = FALLBACK_DURATION, started = false, finished = false, muted = params.get('muted') === '1', captionsOn = false, raf = 0, ctx = null, master = null, music = null, sfx = null, ambience = null, fired = {}, currentT = 0, wallStart = 0, voiceReady = false, remoteTried = false;
-            const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v) }, lerp = (a, b, p) => a + (b - a) * p, smooth = (t, a, b) => ease((t - a) / (b - a));
-            const beats = ['opening', 'football', 'liverpool', 'paris', 'six', 'fadeAwards', 'world-shift'].map($);
-            // Relative anchors keep every visual and generated cue locked to the narration clock,
-            // even if the supplied WAV is replaced with a differently mastered version.
-            const MARKS = { opening: [0, .19], football: [.16, .43], liverpool: [.40, .55], paris: [.53, .68], six: [.66, .83], fadeAwards: [.81, .91], world: [.88, 1] };
-            const CAPTIONS = [
-                [0, .16, 'أربع سنين بعيد عن منصة التتويج…'],
-                [.16, .40, 'في 2019، ميسي رجع يقدّم كرة من عالم تاني.'],
-                [.40, .53, 'حتى مع إن برشلونة ما وصلش للقب دوري الأبطال.'],
-                [.53, .66, 'وفي باريس… رجع ميسي للقمة من جديد.'],
-                [.66, .81, 'الرقم بقى ستة.'],
-                [.81, .89, 'ناس كتير كانت فاكرة إن القصة وصلت لنهايتها.'],
-                [.89, 1, 'لكن العالم كله هيقف ويعيد ترتيب حياته.']
-            ];
-            function fit() { const s = Math.min(innerWidth / 1600, innerHeight / 900); world.style.setProperty('--fit', String(s)) }
-            addEventListener('resize', fit, { passive: true }); fit();
-            function opacity(el, v) { if (el) el.style.opacity = String(clamp(v)) }
-            function range(t, key) { const [a, b] = MARKS[key]; return clamp((t - a) / (b - a)) }
-            function setBeat(el, t, key, fade = .035) { const [a, b] = MARKS[key], v = smooth(t, a, a + fade) * (1 - smooth(t, b - fade, b)); opacity(el, v); el.classList.toggle('on', v > .003); return v }
-            function motion(img, from, to, p, brightness = null) { if (!img) return; img.style.transform = 'scale(' + lerp(from, to, ease(p)) + ')'; if (brightness !== null) img.style.filter = 'saturate(' + lerp(.65, .85, p) + ') contrast(1.06) brightness(' + brightness + ')' }
-            function renderOpening(t) { const p = range(t, 'opening'); motion($('opening').querySelector('.photo img'), 1.035, 1.12, p, lerp(.72, .55, p)) }
-            function renderFootball(t) { const p = range(t, 'football'), img = $('goalHero'); motion(img, 1.07, 1.015, p, lerp(.6, .84, p)); $('football').querySelectorAll('.mini').forEach((el, i) => { el.style.opacity = String(smooth(p, .18 + i * .12, .42 + i * .12)); el.style.transform = 'translateY(' + lerp(18 - i * 4, 0, ease(p)) + 'px)' }) }
-            function renderLiverpool(t) { const p = range(t, 'liverpool'), img = $('liverpool').querySelector('.photo img'); motion(img, 1.04, 1.12, p, lerp(.54, .43, p)) }
-            function renderParis(t) { const p = range(t, 'paris'), img = $('paris').querySelector('.photo img'); motion(img, 1.04, 1.1, p, lerp(.68, .83, p)) }
-            function renderSix(t) { const p = range(t, 'six'), cards = [...document.querySelectorAll('.trophy')]; cards.forEach((el, i) => { const q = clamp((p - i * .075) / .34); el.style.opacity = String(ease(q)); el.style.transform = 'translateY(' + lerp(26, 0, ease(q)) + 'px) scale(' + lerp(.94, 1, ease(q)) + ')' }) }
-            function renderFade(t) { const p = range(t, 'fadeAwards'), dots = [...document.querySelectorAll('.fade-trophy')]; dots.forEach((el, i) => { const off = i / 6 * .72 + .08; const light = 1 - smooth(p, off, off + .16); el.style.opacity = String(light); el.querySelector('.glow').style.opacity = String(light); el.querySelector('.dot').style.opacity = String(light); el.querySelector('.dot').style.transform = 'scale(' + lerp(.78, 1, light) + ')' }) }
-            function renderWorld(t) { const p = range(t, 'world'), el = $('world-shift'), empty = el.querySelector('.empty'), title = el.querySelector('.world-title'); opacity(empty, smooth(p, .17, .54)); const crowd = el.querySelector('.photo img'); if (crowd) crowd.style.filter = 'saturate(' + lerp(.72, .12, p) + ') contrast(1.06) brightness(' + lerp(.58, .27, p) + ')'; opacity(title, smooth(p, .48, .66)); opacity(el.querySelector('.silence'), smooth(p, .82, .94)); }
-            function render(t) { currentT = clamp(t, 0, duration); const n = currentT / duration; for (const [id, key] of [['opening', 'opening'], ['football', 'football'], ['liverpool', 'liverpool'], ['paris', 'paris'], ['six', 'six'], ['fadeAwards', 'fadeAwards'], ['world-shift', 'world']]) setBeat($(id), n, key, .025); renderOpening(n); renderFootball(n); renderLiverpool(n); renderParis(n); renderSix(n); renderFade(n); renderWorld(n); if (captionsOn) captionAt(n) }
-            function captionAt(n) { const c = CAPTIONS.find(([a, b]) => n >= a && n < b); caption.textContent = c ? c[2] : ''; caption.classList.toggle('show', !!c) }
-            function audioInit() { if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); master = ctx.createGain(); music = ctx.createGain(); sfx = ctx.createGain(); ambience = ctx.createGain(); music.gain.value = muted ? .0001 : .025; sfx.gain.value = muted ? .0001 : .35; ambience.gain.value = .0001; music.connect(master); sfx.connect(master); ambience.connect(master); master.connect(ctx.destination) }
-            function ramp(g, v, d = .3) { if (!ctx || !g) return; const now = ctx.currentTime; g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(Math.max(.0001, g.gain.value), now); g.gain.linearRampToValueAtTime(Math.max(.0001, v), now + d) }
-            function tone(freq, dur, gain = .018, type = 'sine', endFreq = null, delay = 0) { if (!ctx || muted) return; const now = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq, now); if (endFreq) o.frequency.exponentialRampToValueAtTime(Math.max(24, endFreq), now + dur); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(Math.max(.0002, gain), now + .035); g.gain.exponentialRampToValueAtTime(.0001, now + dur); o.connect(g); g.connect(sfx); o.start(now); o.stop(now + dur + .04) }
-            function noise(dur, gain, filterHz = 900, delay = 0) { if (!ctx || muted) return; const now = ctx.currentTime + delay, n = Math.max(1, Math.floor(ctx.sampleRate * dur)), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++)d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * i / n), .7); const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = buf; f.type = 'bandpass'; f.frequency.value = filterHz; f.Q.value = .65; g.gain.setValueAtTime(.0001, now); g.gain.linearRampToValueAtTime(gain, now + .12); g.gain.linearRampToValueAtTime(.0001, now + dur); src.connect(f); f.connect(g); g.connect(sfx); src.start(now) }
-            function crowdBed() { if (!ctx || muted) return; const n = ctx.sampleRate * 2, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++)d[i] = (Math.random() * 2 - 1) * (.45 + Math.random() * .55); const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = buf; src.loop = true; f.type = 'bandpass'; f.frequency.value = 540; f.Q.value = .45; g.gain.value = .0001; src.connect(f); f.connect(g); g.connect(ambience); src.start(); ambience._src = src; ambience._gain = g; ramp(g, .035, 1) }
-            function applause() { noise(2.8, .055, 1450); noise(2.3, .035, 850, .18); tone(110, .7, .012, 'sine', 76, .05) }
-            function goldChime() { tone(880, 1.15, .035, 'sine', 1320); tone(1320, 1.35, .022, 'sine', 1760, .09); tone(1760, .9, .012, 'sine', 1480, .18) }
-            function hush() { if (!ctx) return; ramp(ambience._gain, .0001, 1.2); tone(62, 1.6, .014, 'sine', 35, .1) }
-            const CUES = [
-                [.025, () => { noise(.7, .025, 380); tone(62, .8, .018, 'sine', 40) }],
-                [.16, () => { crowdBed(); noise(.65, .025, 900); tone(130, .25, .014, 'triangle', 90) }],
-                [.39, () => { noise(.9, .025, 500); tone(48, .45, .02, 'sine', 31); ramp(music, .018, .7) }],
-                [.54, () => { applause(); tone(196, .6, .015, 'sine', 220, .1) }],
-                [.665, () => { goldChime(); applause(); ramp(music, .04, .6) }],
-                [.815, () => { ramp(music, .012, 1.2); noise(1.1, .018, 650) }],
-                [.895, () => { hush(); ramp(music, .0001, 1.5) }],
-                [.975, () => { tone(46, 1.4, .012, 'sine', 28); }]
-            ];
-            function fire(n) { CUES.forEach(([at, fn], i) => { if (n >= at && !fired[i]) { fired[i] = true; fn() } }) }
-            function clock() { if (voiceReady && !voice.paused && !voice.ended && Number.isFinite(voice.duration) && voice.duration > 0) return voice.currentTime; return (performance.now() - wallStart) / 1000 }
-            function tick() { if (!started || finished) return; const t = clock(); render(t); fire(t / duration); if (t >= duration || (voiceReady && voice.ended)) { finish(); return } raf = requestAnimationFrame(tick) }
-            async function loadVoice() { return new Promise(resolve => { let done = false; const finish = ok => { if (done) return; done = true; clearTimeout(timer); voice.removeEventListener('loadedmetadata', ready); voice.removeEventListener('error', fail); if (ok && Number.isFinite(voice.duration) && voice.duration > 0) { duration = voice.duration; voiceReady = true; resolve(true) } else resolve(false) }; const ready = () => finish(true), fail = () => finish(false), timer = setTimeout(() => finish(false), 4000); voice.addEventListener('loadedmetadata', ready, { once: true }); voice.addEventListener('error', fail, { once: true }); voice.load(); if (voice.readyState >= 1) ready() }) }
-            async function start() { if (started && !finished) return; started = true; finished = false; fired = {}; wallStart = performance.now(); overlay.classList.add('hidden'); $('loading').style.opacity = '.85'; audioInit(); if (ctx && ctx.state === 'suspended') try { await ctx.resume() } catch (e) { } const ok = await loadVoice(); if (!ok) { voiceReady = false; duration = FALLBACK_DURATION; $('loading').textContent = 'PREVIEW CLOCK · scene12.wav COULD NOT LOAD'; } else $('loading').style.opacity = '0'; try { if (ok) { voice.currentTime = 0; voice.muted = muted; await voice.play() } } catch (e) { voiceReady = false; wallStart = performance.now(); $('loading').textContent = 'PREVIEW CLOCK · PRESS ENTER TO RETRY AUDIO' } render(0); raf = requestAnimationFrame(tick) }
-            function finish() { if (finished) return; finished = true; cancelAnimationFrame(raf); render(duration); try { voice.pause() } catch (e) { } if (ambience._src) try { ambience._src.stop() } catch (e) { } ramp(music, .0001, .35); ramp(sfx, .0001, .25); try { window.parent.postMessage({ type: 'leo_SCENE_ENDED', scene: '12' }, '*') } catch (e) { } }
-            function reset() { cancelAnimationFrame(raf); try { voice.pause(); voice.currentTime = 0 } catch (e) { } if (ambience._src) try { ambience._src.stop() } catch (e) { } started = false; finished = false; voiceReady = false; duration = FALLBACK_DURATION; fired = {}; currentT = 0; captionsOn = false; caption.classList.remove('show'); $('loading').style.opacity = '0'; overlay.classList.remove('hidden'); render(0) }
-            function toggleMute() { muted = !muted; voice.muted = muted; ramp(music, muted ? .0001 : .025, .12); ramp(sfx, muted ? .0001 : .35, .12); ramp(ambience._gain, muted ? .0001 : .035, .12); try { window.parent.postMessage({ type: 'leo_MUTE', muted }, '*') } catch (e) { } }
-            const canvas = $('grain'), g = canvas.getContext('2d'); function grain() { const w = canvas.width, h = canvas.height, id = g.createImageData(w, h), d = id.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = Math.random() * 20 } g.putImageData(id, 0, 0); requestAnimationFrame(grain) } grain();
-            addEventListener('keydown', e => { if (e.key === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (finished) reset(); if (!started || finished) start() } else if (e.key.toLowerCase() === 'r') { e.preventDefault(); reset() } else if (e.key.toLowerCase() === 'f') { e.preventDefault(); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch?.(() => { }); else document.exitFullscreen?.().catch?.(() => { }) } else if (e.key.toLowerCase() === 'm') toggleMute(); else if (e.key.toLowerCase() === 'c') { captionsOn = !captionsOn; if (captionsOn) captionAt(currentT / duration); else caption.classList.remove('show') } });
-            overlay.addEventListener('click', () => { if (finished) reset(); if (!started) start() });
-            addEventListener('message', e => { const d = e.data || {}; if (d.type === 'leo_MUTE') { muted = !!d.muted; voice.muted = muted; ramp(music, muted ? .0001 : .025, .1); ramp(sfx, muted ? .0001 : .35, .1); ramp(ambience._gain, muted ? .0001 : .035, .1) } });
-            if (params.get('autoplay') === '1') setTimeout(() => { if (!started) start() }, 350);
-            window.__leoScene12 = { start, reset, render, get duration() { return duration } };
-            render(0);
-        })();
-    </script>
-</body>
+<main id="stage" aria-label="Lionel Messi — Scene 12">
+<div id="bgs"></div>
+<div id="world">
 
+ <!-- 1+2 · four years… can he do it again? (one photo, two text beats) -->
+ <section class="sc" id="sOpen" data-key="open">
+  <div class="col">
+   <div class="k a" data-at="0.3" data-off="2.95">The Wait · 2015 — 2019</div>
+   <div class="big a" data-at="0.5" data-off="2.95">Four Years<br><em>Later.</em></div>
+   <div class="ar a" data-at="0.45" data-off="2.95"><b>أربع سنين</b> بعيد عن المنصة</div>
+   <div class="yrs"><span class="a" data-at="1.0" data-off="2.95">2015</span><span class="a" data-at="1.45" data-off="2.95">2016</span><span class="a" data-at="1.85" data-off="2.95">2017</span><span class="a" data-at="2.2" data-off="2.95">2018</span><span class="a hot" data-at="2.5" data-off="2.95">2019</span></div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="3.45">The Question</div>
+   <div class="big a" data-at="3.6" style="font-size:72px">Can He<br><em>Do It Again?</em></div>
+   <div class="ar a" data-at="4.7">هل لسه <b>قادر يرجع</b>؟</div>
+   <div class="line a" data-at="5.6"></div>
+  </div>
+ </section>
+
+ <!-- 3 · 2019 he is back -->
+ <section class="sc" id="sBack" data-key="back">
+  <div class="col">
+   <div class="k a" data-at="7.6">Ballon d’Or · 2019</div>
+   <div class="yr a" data-at="7.75">2019</div>
+   <div class="nm a" data-at="8.3">He’s Back.</div>
+   <div class="ar a" data-at="9.2">رجع <b>يمسك الكرة الذهبية</b></div>
+   <div class="line a" data-at="10.2"></div>
+  </div>
+ </section>
+
+ <!-- 4 · the sixth, the first in four years -->
+ <section class="sc" id="sSixth" data-key="sixth">
+  <div class="col">
+   <div class="k a" data-at="12.4">Paris · 2 December 2019</div>
+   <div class="yr a" data-at="12.55">06</div>
+   <div class="nm a" data-at="12.95">The Sixth Ballon d’Or</div>
+   <div class="ar a" data-at="12.5" style="margin-top:14px">الكرة الذهبية <b>السادسة</b></div>
+   <div class="ar sm a" data-at="14.0">والأولى بعد <b>أربع سنين</b></div>
+   <div class="sub a" data-at="14.5">First since 2015</div>
+  </div>
+ </section>
+
+ <!-- 5+6 · the season, and the Champions League night (one photo, two text beats) -->
+ <section class="sc" id="sSeason" data-key="season">
+  <div class="col">
+   <div class="k a" data-at="17.3" data-off="22.0">The Season · Barcelona</div>
+   <div class="big a" data-at="17.45" data-off="22.0" style="font-size:72px">Still In<br><em>The Race.</em></div>
+   <div class="ar sm a" data-at="18.35" data-off="22.0"><b>أرقام وأداء</b></div>
+   <div class="ar sm a" data-at="20.1" data-off="22.0">اسمه <b>حاضر</b> في السباق</div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="22.45">UEFA Champions League · 2019</div>
+   <div class="big a" data-at="22.55" style="font-size:58px">No Champions<br>League <em>Title.</em></div>
+   <div class="ar a" data-at="23.6">من غير <b>لقب</b> الأبطال</div>
+   <div class="sub a" data-at="24.2">Barcelona · Semi-final exit</div>
+  </div>
+ </section>
+
+ <!-- 7 · the night: the number is six -->
+ <section class="sc" id="sNight" data-key="night">
+  <div class="col">
+   <div class="k a" data-at="25.7">The Ceremony</div>
+   <div class="big a" data-at="26.85">The Number<br>Is <em>Six.</em></div>
+   <div class="ar a" data-at="26.95">الرقم بقى <b>ستة</b></div>
+   <div class="yrs"><span class="a" data-at="27.15">2009</span><span class="a" data-at="27.35">2010</span><span class="a" data-at="27.55">2011</span><span class="a" data-at="27.75">2012</span><span class="a" data-at="27.95">2015</span><span class="a hot" data-at="28.2">2019</span></div>
+  </div>
+ </section>
+
+ <!-- 8 · many thought the story was over -->
+ <section class="sc" id="sOver" data-key="over">
+  <div class="col">
+   <div class="k a" data-at="29.0">Six Of Eight</div>
+   <div class="big a" data-at="29.2" style="font-size:58px">Many Thought<br>The Story<br>Was <em>Over.</em></div>
+   <div class="ar a" data-at="30.0">ناس كتير <b>فاكرة</b> إنها النهاية</div>
+  </div>
+ </section>
+
+ <!-- 9 · but what came next was different — the six lights go out one by one -->
+ <section class="sc" id="sLights" data-key="lights">
+  <div class="col">
+   <div class="k a" data-at="32.0">Six Moments · One Legacy</div>
+   <div class="big a" data-at="32.2" style="font-size:58px">What Came Next<br>Was <em>Different.</em></div>
+   <div class="ar a" data-at="33.25">اللي جاي <b>مختلف تمامًا</b></div>
+  </div>
+  <div class="lights" id="lights">
+   <div class="lt"><div class="o"></div><div class="y">2009</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2010</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2011</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2012</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2015</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2019</div></div>
+  </div>
+ </section>
+
+ <!-- 10 · one year later the world stops -->
+ <section class="sc" id="sWorld" data-key="world">
+  <div class="col">
+   <div class="k a" data-at="35.45">One Year Later</div>
+   <div class="yr a" data-at="36.0">2020</div>
+   <div class="nm a" data-at="36.85">The World Stops</div>
+   <div class="ar a" data-at="37.2">العالم كله <b>هيقف</b></div>
+   <div class="sub a" data-at="38.5">A moment of silence</div>
+  </div>
+ </section>
+
+</div>
+<div class="vignette"></div><div class="frame"></div>
+<div id="startOverlay"><div class="st"><b>THE SIXTH · 2019</b><span>PRESS ENTER TO PLAY</span></div></div>
+</main>
+<audio id="voice" preload="auto" playsinline src="scene12.wav"></audio>
+<script>
+(()=>{
+'use strict';
+/* Everything on screen is a pure function of ONE clock: the playback position of scene12.wav, in real seconds.
+   (No stretching, no preview clock, no generated sound.) Only the narration plays — like Scenes 01–11.
+   Times below were set from the pauses of the real narration file (what is said, and when).
+   To nudge a moment: edit SEC (when each picture shows) or data-at / data-off (when a text appears / leaves). */
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x*x*(3-2*x), out=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const F=.5;
+let END=40.5; /* narration is 39.86s + a short hold; updated from the real file length */
+
+/* where each picture lives on the voice timeline (seconds) */
+const SEC=[
+ {id:'sOpen',  key:'open',   a:0,    b:7.5 },
+ {id:'sBack',  key:'back',   a:7.3,  b:12.2},
+ {id:'sSixth', key:'sixth',  a:12.0, b:17.0},
+ {id:'sSeason',key:'season', a:16.8, b:25.6},
+ {id:'sNight', key:'night',  a:25.4, b:29.0},
+ {id:'sOver',  key:'over',   a:28.8, b:32.0},
+ {id:'sLights',key:'lights', a:31.8, b:35.5,noimg:true},
+ {id:'sWorld', key:'world',  a:35.2, b:Infinity,zoom:1.08}
+];
+/* the six lights go out one by one; the last one stays a moment, then goes */
+const LIGHT_OFF=[32.6,33.05,33.5,33.95,34.4,35.05];
+
+/* the real photos (same ones as before). To use your own copy drop it in full_scene/assets/ as
+   s12-open / s12-back / s12-sixth / s12-season / s12-night / s12-over / s12-world (jpg, jpeg, png or webp):
+   a local file is tried first, the web link is the fallback. */
+const REMOTE={
+ open:["https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/blt91c2ff2a1047f757/69887886196cf4679f039cbe/lionel-messi-trophy-2015-fifa-ballon-dor-award.jpg?auto=webp&branch=production&quality=75&width=3840",
+       "https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/blt91c2ff2a1047f757/69887886196cf4679f039cbe/lionel-messi-trophy-2015-fifa-ballon-dor-award.jpg?auto=webp&branch=production&crop=3%3A2&quality=75&width=3840"],
+ back:["https://cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JXCUBGW2IBFQVLHROH34BNS57U.jpg"],
+ sixth:["https://cdn.shopify.com/s/files/1/2017/7541/files/2019-12-02t205834z-1703487012-rc28nd9jd013-rtrmadp-3-soccer-ballon_2048x2048.jpg?v=1576331957"],
+ season:["https://img.championat.com/news/big/q/i/igraj-kak-messi-trenirovka-napadajuschego-snjataja-ot-pervogo-lica_1558516540954601110.jpg"],
+ night:["https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/2VN5IY2PGRDGPJDBITR3O6O6PA.jpg"],
+ over:["https://www.thenationalnews.com/resizer/v2/LQ2IOEOCSUSEW57TAAGSQ4RMUM.jpg?auth=06afda7d103cad31f5b8746db5af5d6b0219a0426ab8a79dd0f9c4515be34392&height=225&smart=true&width=400"],
+ world:["https://img.asmedia.epimg.net/resizer/v2/RI2AFO43JZIX3JEDBEKOPXX7PI.jpg?auth=f12b453663a525152cdc9b25a5861267b583dce40cc85e3a376d0cc1382d4515&height=828&smart=true&width=1472"]
+};
+const SLOT=[720,100,820,700]; /* x,y,w,h area (in the 1600x900 canvas) where a framed photo is centred */
+
+/* build backdrop + frame for every section */
+const bgs=$('#bgs');
+for(const s of SEC){
+ s.sc=$('#'+s.id);
+ s.bg=document.createElement('div');s.bg.className='bgp';s.bg.innerHTML='<i></i><img alt=""><div class="wash"></div>';bgs.appendChild(s.bg);
+ s.ph=document.createElement('figure');s.ph.className='ph';s.ph.innerHTML='<img alt="">';s.sc.prepend(s.ph);
+ s.txt=[...s.sc.querySelectorAll('[data-at]')];
+ s.txt.forEach(e=>{e.dataset.t=e.dataset.at});
+ if(s.noimg){s.bg.querySelector('.wash').style.background='radial-gradient(ellipse 60% 60% at 62% 52%,rgba(60,38,16,.55),rgba(0,0,0,.0) 70%)';s.mode='none'}
+}
+const lightEls=[...document.querySelectorAll('#lights .lt')];
+function tryLoad(key,ok){
+ const list=['jpg','jpeg','png','webp'].map(e=>`../assets/s12-${key}.${e}`).concat(REMOTE[key]);
+ let i=0;const im=new Image();im.referrerPolicy='no-referrer';
+ im.onload=()=>ok(im);
+ im.onerror=()=>{if(i<list.length)im.src=list[i++]};
+ im.onerror();
+}
+for(const s of SEC){
+ if(s.noimg)continue;
+ tryLoad(s.key,im=>{
+  const w=im.naturalWidth,h=im.naturalHeight,ar=w/h;
+  /* a sharp picture already shaped like the screen fills the background as it is;
+     any other shape (portrait, square, 3:2…) — or a small low-resolution one — is shown WHOLE at its own
+     proportions over a soft blurred copy of itself. Nothing is ever cropped or stretched. */
+  if(ar>=1.65&&ar<=1.95&&w>=1000){
+   s.mode='full';s.bg.classList.add('full');s.bg.querySelector('img').src=im.src;
+  }else{
+   s.mode='fit';s.bg.classList.add('fit');s.sc.classList.add('fit');
+   s.bg.querySelector('i').style.backgroundImage=`url("${im.src}")`;
+   const [sx,sy,sw,sh]=SLOT;let fw=Math.min(sw,w*1.8),fh=fw/ar;if(fh>sh){fh=sh;fw=fh*ar}
+   Object.assign(s.ph.style,{width:fw+'px',height:fh+'px',left:(sx+(sw-fw)/2)+'px',top:(sy+(sh-fh)/2)+'px'});
+   s.ph.querySelector('img').src=im.src;
+  }
+  draw();
+ });
+}
+
+/* ---------- drawing ---------- */
+function render(t){
+ for(const s of SEC){
+  const b=s.b===Infinity?END+5:s.b;
+  const v=Math.min(ramp(t,s.a,s.a+F),s.b===Infinity?1:1-ramp(t,b-F,b));
+  const on=v>.003;
+  for(const el of [s.sc,s.bg]){el.style.opacity=v.toFixed(3);el.style.visibility=on?'visible':'hidden'}
+  if(!on)continue;
+  const p=ease(ramp(t,s.a,s.b===Infinity?END:s.b));
+  if(s.mode==='full'){s.bg.querySelector('img').style.transform=`scale(${lerp(1.0,s.zoom?1.14:1.06,p).toFixed(4)})`}
+  else if(s.mode==='fit'){
+   s.ph.style.opacity='1';
+   s.ph.style.transform=`scale(${lerp(.975,s.zoom||1,p).toFixed(4)})`;
+   s.bg.querySelector('i').style.transform=`scale(${lerp(1,1.06,p).toFixed(4)})`;
+  }
+  for(const e of s.txt){
+   let q=out(ramp(t,+e.dataset.t,+e.dataset.t+.55));
+   if(e.dataset.off)q*=1-ramp(t,+e.dataset.off,+e.dataset.off+.4);
+   e.style.opacity=q.toFixed(3);
+   e.style.transform=`translateY(${((1-q)*16).toFixed(1)}px)`;
+  }
+  if(s.id==='sLights'){
+   lightEls.forEach((el,i)=>{
+    const k=ease(ramp(t,LIGHT_OFF[i],LIGHT_OFF[i]+.4));
+    el.style.opacity=lerp(1,.06,k).toFixed(3);
+    el.style.transform=`scale(${lerp(1,.9,k).toFixed(3)})`;
+   });
+  }
+ }
+}
+
+/* ---------- playback: the narration WAV is the master clock ---------- */
+const voice=$('#voice'),overlay=$('#startOverlay'),stage=$('#stage'),params=new URLSearchParams(location.search);
+let started=false,finished=false,starting=false,paused=false,noAudio=false,raf=0,sent=0,now=0,tailT0=0,tailBase=0,muted=params.get('muted')==='1';
+voice.muted=muted;
+voice.addEventListener('error',()=>{noAudio=true});
+voice.addEventListener('loadedmetadata',()=>{if(isFinite(voice.duration)&&voice.duration>1)END=voice.duration+.6});
+function draw(){render(now)}
+function tick(ts){
+ if(!noAudio&&!voice.ended){now=voice.currentTime;tailT0=0}
+ else if(!paused){ /* silent hold after the last word */
+  if(!tailT0){tailT0=ts;tailBase=voice.ended?(voice.duration||now):now}
+  now=tailBase+(ts-tailT0)/1000;
+ }
+ draw();
+ if(now>=END){finish();return}
+ raf=requestAnimationFrame(tick);
+}
+async function start(){
+ if(started||starting)return;starting=true;
+ const go=()=>{started=true;finished=false;paused=false;now=0;tailT0=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
+ try{voice.currentTime=0;if(!noAudio)await voice.play();go()}
+ catch(e){if(noAudio||voice.error)go();else overlay.classList.remove('hide')}
+ starting=false;
+}
+function finish(){
+ finished=true;render(END);clearTimeout(sent);
+ sent=setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'12'},'*')}catch(e){}},400);
+}
+function reset(){
+ cancelAnimationFrame(raf);clearTimeout(sent);voice.pause();try{voice.currentTime=0}catch(e){}
+ started=finished=paused=false;now=0;tailT0=0;overlay.classList.remove('hide');render(0);
+}
+function togglePause(){if(!started||finished)return;paused=!paused;if(voice.ended||noAudio)return;paused?voice.pause():voice.play()}
+function setMute(m){muted=m;voice.muted=m}
+function fit(){$('#world').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+
+addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
+ else if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='KeyR')reset();
+ else if(e.code==='KeyM'){setMute(!muted);try{parent.postMessage({type:'leo_MUTE',muted},'*')}catch(_){}}
+ else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE')setMute(!!d.muted)});
+addEventListener('resize',()=>{fit();draw()});
+fit();render(0);
+if(params.get('autoplay')==='1')setTimeout(start,350);
+window.__scene12={render,start,reset,SEC};
+})();
+</script>
+</body>
 </html>
