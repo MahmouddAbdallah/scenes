@@ -2,7 +2,7 @@ SCENE 03 — LIONEL MESSI | THE ROAD TO LA MASIA
 
 Files
 - scene03.html : standalone cinematic scene, synced to the supplied narration.
-- scene03.wav  : original narration audio (40.11 seconds), unchanged.
+- scene03.wav  : original narration audio (40.11 seconds), unchanged. (Synthesized sound effects have been removed; narration only.)
 - assets/      : optional local image overrides.
 
 Playback

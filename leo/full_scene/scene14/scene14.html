@@ -63,6 +63,32 @@ body{font-family:var(--serif);color:var(--cream);user-select:none}
 .ph img{display:block;width:100%;height:100%}
 .fit .ph{display:block}
 
+.flagslot{width:480px;height:320px}
+.panel{position:absolute;left:840px;top:0;height:900px;width:660px;display:flex;flex-direction:column;justify-content:center;align-items:center;direction:ltr;text-align:center}
+.panel .k{margin-bottom:30px;text-align:center}
+.board{display:flex;align-items:center;gap:22px}
+.team{display:flex;flex-direction:column;align-items:center;width:150px}
+.team svg{width:132px;height:88px;display:block;outline:1px solid rgba(236,200,140,.55);outline-offset:6px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.team .en{margin-top:22px;font:500 20px/1.2 var(--serif);letter-spacing:.3em;color:var(--cream);text-transform:uppercase;text-shadow:0 2px 10px #000}
+.team .arn{margin-top:6px;font:700 24px/1.2 var(--ar);color:var(--gold2);text-shadow:0 2px 10px #000}
+.sbox{position:relative;width:96px;height:170px}
+.sbox .d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:300 150px/1 var(--serif);color:var(--cream);text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.sbox .d.win{color:var(--gold2);text-shadow:0 0 60px rgba(229,182,106,.7),0 4px 24px rgba(0,0,0,.6)}
+.dash{font:300 90px/1 var(--serif);color:rgba(241,235,224,.6);margin:0 -2px}
+.scorer{margin-top:34px;display:flex;align-items:center;gap:18px;font:500 28px/1 var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--cream);text-shadow:0 2px 12px #000}
+.tag{font:600 18px/1 var(--serif);letter-spacing:.2em;color:#1a1008;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:9px 14px;box-shadow:0 0 30px rgba(229,182,106,.5)}
+.panel .ar.c{width:100%;text-align:center;direction:rtl;font-size:40px;margin-top:14px}
+.stats{display:flex;gap:70px;align-items:flex-end}
+.stat{text-align:center}
+.num{font:300 190px/.9 var(--serif);color:var(--gold2);text-shadow:0 0 70px rgba(229,182,106,.55),0 4px 24px rgba(0,0,0,.6);font-variant-numeric:lining-nums}
+.lbl{margin-top:12px;font:500 20px/1 var(--serif);letter-spacing:.4em;color:var(--cream);text-transform:uppercase;text-shadow:0 2px 10px #000}
+.chips{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.chip{font:600 17px/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:#1a1008;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:11px 16px;box-shadow:0 0 32px rgba(229,182,106,.5)}
+#flash{position:absolute;inset:0;z-index:71;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(255,236,190,.9),rgba(229,182,106,.35) 60%,transparent 100%)}
+#sweep{position:absolute;top:-10%;bottom:-10%;width:20%;left:-30%;z-index:71;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,232,170,.4),transparent)}
+#fx{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
 #startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.8),rgba(5,3,2,.96));cursor:pointer}
 #startOverlay.hide{display:none}
 .st{text-align:center;direction:ltr}
@@ -74,6 +100,7 @@ body{font-family:var(--serif);color:var(--cream);user-select:none}
 <main id="stage" aria-label="Lionel Messi — Scene 14">
 <div id="bgs"></div>
 <div id="world">
+ <canvas id="fx" width="1600" height="900"></canvas>
 
  <!-- 1 · years of waiting and losses (dark, text only) -->
  <section class="sc" id="sWait" data-key="wait">
@@ -103,7 +130,7 @@ body{font-family:var(--serif);color:var(--cream);user-select:none}
  <section class="sc" id="sYear" data-key="copa2">
   <div class="col abs">
    <div class="k a" data-at="9.7" data-off="13.8">Copa América</div>
-   <div class="yr a" data-at="9.85" data-off="13.8">2021</div>
+   <div class="yr a" data-at="9.85" data-off="13.8" data-from="2014" data-to="2021">2021</div>
    <div class="nm a" data-at="11.3" data-off="13.8">He Finally Did It.</div>
    <div class="ar sm a" data-at="11.4" data-off="13.8">حاجة <b>مستنيها سنين</b></div>
   </div>
@@ -127,7 +154,20 @@ body{font-family:var(--serif);color:var(--cream);user-select:none}
    <div class="big a" data-at="20.7" data-off="23.2" style="font-size:64px">At The<br><em>Maracanã.</em></div>
    <div class="ar a" data-at="21.2" data-off="23.2">في ملعب <b>ماراكانا</b></div>
   </div>
-  </section>
+  
+  <div class="panel">
+   <div class="k a" data-at="18.3" data-off="23.2">Copa América Final · 10 July 2021</div>
+   <div class="board">
+    <div class="team a" data-at="18.5" data-off="23.2"><svg viewBox="0 0 90 60"><rect width="90" height="60" fill="#74acdf"/><rect y="20" width="90" height="20" fill="#fff"/><circle cx="45" cy="30" r="5.5" fill="#f6b40e"/></svg><span class="en">Argentina</span><span class="arn">الأرجنتين</span></div>
+    <div class="sbox"><span class="d a" data-at="18.7" data-off="19.4">0</span><span class="d win a pop" data-at="19.4" data-off="23.2">1</span></div>
+    <div class="dash a" data-at="18.7" data-off="23.2">–</div>
+    <div class="sbox"><span class="d a" data-at="18.7" data-off="23.2">0</span></div>
+    <div class="team a" data-at="18.5" data-off="23.2"><svg viewBox="0 0 90 60"><rect width="90" height="60" fill="#009b3a"/><polygon points="45,6 83,30 45,54 7,30" fill="#fedf00"/><circle cx="45" cy="30" r="12" fill="#002776"/><path d="M33.5 28 Q45 24 56.5 33" stroke="#fff" stroke-width="2" fill="none"/></svg><span class="en">Brazil</span><span class="arn">البرازيل</span></div>
+   </div>
+   <div class="scorer a" data-at="19.7" data-off="23.2"><span class="tag">GOAL · 22′</span><span>Ángel Di María</span></div>
+   <div class="ar c a" data-at="19.9" data-off="23.2">هدف <b>دي ماريا</b> في الدقيقة 22</div>
+  </div>
+ </section>
 
  <section class="sc" id="sMoment" data-key="copa2">
   <div class="col abs">
@@ -135,7 +175,19 @@ body{font-family:var(--serif);color:var(--cream);user-select:none}
    <div class="big a" data-at="23.6" data-off="26.1" style="font-size:58px">Bigger Than<br>Any <em>Statistic.</em></div>
    <div class="ar a" data-at="24.4" data-off="26.1">أكبر من <b>أي رقم</b></div>
   </div>
-  </section>
+  
+  <div class="panel">
+   <div class="k a" data-at="23.6" data-off="26.1">Lionel Messi · Copa América 2021</div>
+   <div class="stats">
+    <div class="stat"><div class="num a" data-at="23.8" data-off="26.1" data-from="0" data-to="4">4</div><div class="lbl a" data-at="24.0" data-off="26.1">Goals</div></div>
+    <div class="stat"><div class="num a" data-at="23.95" data-off="26.1" data-from="0" data-to="5">5</div><div class="lbl a" data-at="24.15" data-off="26.1">Assists</div></div>
+   </div>
+   <div class="chips">
+    <span class="chip a pop" data-at="24.6" data-off="26.1">Chile</span><span class="chip a pop" data-at="24.85" data-off="26.1">Bolivia</span><span class="chip a pop" data-at="25.1" data-off="26.1">Bolivia</span><span class="chip a pop" data-at="25.35" data-off="26.1">Ecuador</span>
+   </div>
+   <div class="sub a" data-at="25.6" data-off="26.1">Top Scorer · Top Assists · Best Player</div>
+  </div>
+ </section>
 
  <!-- flashback: the lost finals (2014 final photo) -->
  <section class="sc" id="sRoad" data-key="road14">
@@ -143,6 +195,7 @@ body{font-family:var(--serif);color:var(--cream);user-select:none}
    <div class="k a" data-at="26.4" data-off="28.2">The Road Here</div>
    <div class="big a" data-at="26.5" data-off="28.2" style="font-size:64px">After Hard<br><em>Finals.</em></div>
    <div class="ar a" data-at="27.0" data-off="28.2">بعد نهائيات <b>صعبة</b></div>
+   <div class="yrs"><span data-at="27.25" data-off="28.2">2014</span><span data-at="27.6" data-off="28.2">2015</span><span data-at="27.95" data-off="28.2">2016</span></div>
   </div>
   <div class="col abs">
    <div class="k a" data-at="28.5">Never Gave Up</div>
@@ -160,7 +213,7 @@ body{font-family:var(--serif);color:var(--cream);user-select:none}
   </div>
   <div class="col abs">
    <div class="k a" data-at="32.0" data-off="35.5">Paris · 29 November 2021</div>
-   <div class="yr a" data-at="32.15" data-off="35.5">07</div>
+   <div class="yr a" data-at="32.15" data-off="35.5" data-from="0" data-to="7" data-pad="2">07</div>
    <div class="nm a" data-at="32.7" data-off="35.5">The Seventh Ballon d’Or</div>
    <div class="ar a" data-at="33.0" data-off="35.5" style="margin-top:14px">الكرة الذهبية <b>السابعة</b></div>
   </div>
@@ -184,9 +237,18 @@ body{font-family:var(--serif);color:var(--cream);user-select:none}
    <div class="ar a" data-at="41.9">الحلم <b>اتحقق</b></div>
    <div class="line a" data-at="43.1"></div>
   </div>
+ 
+  <div class="panel" style="justify-content:flex-start;padding-top:165px">
+   <div class="flagslot"></div>
+   <div class="k a" data-at="41.2" style="margin:36px 0 12px">Argentina · Copa América 2021</div>
+   <div class="big a" data-at="41.3" style="font-size:78px"><em>Champions.</em></div>
+   <div class="ar c a" data-at="41.9">أبطال <b>كوبا أمريكا</b> 2021</div>
+   <div class="sub a" data-at="42.6">15th Title · First Since 1993</div>
+  </div>
  </section>
 
 </div>
+<div id="flash"></div><div id="sweep"></div>
 <div class="vignette"></div><div class="frame"></div>
 <div id="startOverlay"><div class="st"><b>THE SEVENTH · 2021</b><span>PRESS ENTER TO PLAY</span></div></div>
 </main>
@@ -214,15 +276,18 @@ let END=45.4; /* narration is 44.77s + a short hold; updated from the real file 
 /* where each picture lives on the voice timeline (seconds).
    za/zb = the slow zoom runs across the whole span of one photo, so two sections that share the same
    photo crossfade without any visible "jump". */
+/* cam:[x0,y0,zoom0, x1,y1,zoom1] = where the camera looks (x,y in % of the photo) and how close it is, at the start
+   and the end of the shot. Each shot has its own move, so the same photo never looks like the same shot twice.
+   Want a shot to feel different? change these numbers only. */
 const SEC=[
- {id:'sWait',  key:'lost18', a:0,    b:3.9 },
- {id:'sDay',   key:'copa1',  a:3.35, b:9.9 },
- {id:'sYear',  key:'copa2',  a:9.6,  b:18.0},
- {id:'sFinal', key:'copa1',  a:17.6, b:23.5},
- {id:'sMoment',key:'copa2',  a:23.1, b:26.5},
- {id:'sRoad',  key:'road14', a:26.1, b:30.4},
+ {id:'sWait',  key:'lost18', a:0,    b:3.9, cam:[35,50,1.08, 65,50,1.22]},
+ {id:'sDay',   key:'copa1',  a:3.35, b:9.9, cam:[70,45,1.06, 55,40,1.30]},
+ {id:'sYear',  key:'copa2',  a:9.6,  b:18.0,cam:[30,55,1.45, 70,45,1.12]},
+ {id:'sFinal', noimg:true,   a:17.6, b:23.5},   /* no photo: animated gold light show (no picture is ever shown twice) */
+ {id:'sMoment',noimg:true,   a:23.1, b:26.5},
+ {id:'sRoad',  key:'road14', a:26.1, b:30.4,cam:[60,50,1.30, 30,50,1.08]},
  {id:'sBallon',key:'ballon', a:29.9, b:39.8},
- {id:'sDream', key:'copa1',  a:39.2, b:Infinity, zoom:1.08}
+ {id:'sDream', noimg:true,   a:39.2, b:Infinity, celeb:true}
 ];
 
 /* the real photos (the two used in the project page). To use your own copy drop it in full_scene/assets/ as
@@ -237,7 +302,7 @@ const REMOTE={
  ballon:["https://media.revistagq.com/photos/61a5f8a6fe590a137a761235/4%3A3/w_2966%2Ch_2224%2Cc_limit/GettyImages-1356249180.jpg"]
 };
 /* if a picture fails to load, the scene uses the closest one instead of going black */
-const FALLBACK={copa1:'copa2',copa2:'copa1',lost18:'road14',road14:'lost18',ballon:'copa2'};
+const FALLBACK={copa1b:'copa1',copa1c:'copa1',copa2b:'copa2',copa1:'copa2',copa2:'copa1',lost18:'road14',road14:'lost18',ballon:'copa2'};
 const SLOT=[720,100,820,700]; /* x,y,w,h area (in the 1600x900 canvas) where a framed photo is centred */
 
 /* build backdrop + frame for every section */
@@ -285,27 +350,121 @@ for(const s of SEC){
 }
 
 /* ---------- drawing ---------- */
+const flashEl=$('#flash'),sweepEl=$('#sweep'),fxc=$('#fx').getContext('2d');
+const flagOff=document.createElement('canvas');flagOff.width=480;flagOff.height=320;
+(function(){const c=flagOff.getContext('2d');
+ c.fillStyle='#74acdf';c.fillRect(0,0,480,320);c.fillStyle='#fff';c.fillRect(0,107,480,106);
+ c.fillStyle='#f6b40e';c.translate(240,160);
+ for(let i=0;i<32;i++){c.rotate(Math.PI/16);c.beginPath();c.moveTo(-5,28);c.lineTo(0,i%2?58:48);c.lineTo(5,28);c.fill();}
+ c.setTransform(1,0,0,1,0,0);c.beginPath();c.arc(240,160,30,0,6.2832);c.fill();c.strokeStyle='#85340a';c.lineWidth=2;c.stroke();
+})();
+/* waving Argentina flag (closing shot) */
+function fxFlag(t,cel){
+ const e=out(ramp(t,39.6,40.7)),al=Math.min(cel,e);if(al<.01)return;
+ fxc.globalCompositeOperation='source-over';fxc.globalAlpha=al;
+ const X=930,Y=165-(1-e)*40;
+ fxc.fillStyle='#e5b66a';fxc.fillRect(X-12,Y-14,7,372);fxc.beginPath();fxc.arc(X-8.5,Y-18,7,0,6.2832);fxc.fill();
+ for(let x=0;x<480;x+=4){
+  const g=x/480+.1,ph=x*.022-t*3.2,dy=Math.sin(ph)*14*g;
+  fxc.drawImage(flagOff,x,0,4,320,X+x,Y+dy,4,320);
+  const sh=Math.cos(ph)*.22*g;
+  fxc.fillStyle=sh>0?'rgba(255,255,255,'+sh.toFixed(3)+')':'rgba(0,0,0,'+(-sh).toFixed(3)+')';
+  fxc.fillRect(X+x,Y+dy,4,320);
+ }
+ fxc.globalAlpha=1;
+}
+/* confetti when "the dream came true" */
+function fxConf(t,cel){
+ if(t<41.1||cel<.01)return;fxc.globalCompositeOperation='source-over';
+ const cols=['#74acdf','#ffffff','#f3d9a4'];
+ for(let i=0;i<70;i++){
+  const t0=41.1+(i%14)*.06,u=t-t0;if(u<0)continue;
+  const sp=140+(i%7)*35,y=-20+(u*sp)%1000,x=(i*263.1)%1600+Math.sin(u*2+i)*30;
+  fxc.save();fxc.globalAlpha=Math.min(cel,.85);fxc.translate(x,y);fxc.rotate(u*3+i);
+  fxc.fillStyle=cols[i%3];fxc.fillRect(-6,-3,12,6);fxc.restore();
+ }
+}
+function fxRays(t,k){
+ if(k<.01)return;fxc.globalCompositeOperation='lighter';
+ for(let i=0;i<7;i++){
+  const ang=Math.PI/2+Math.sin(t*.5+i*1.3)*.55+(i-3)*.16,len=1300,w=.07+.03*Math.sin(t+i),x0=1000+(i-3)*60,y0=-60;
+  const g=fxc.createLinearGradient(x0,y0,x0+Math.cos(ang)*len,y0+Math.sin(ang)*len);
+  g.addColorStop(0,'rgba(243,217,164,'+(.2*k).toFixed(3)+')');g.addColorStop(1,'rgba(243,217,164,0)');
+  fxc.fillStyle=g;fxc.beginPath();fxc.moveTo(x0,y0);
+  fxc.lineTo(x0+Math.cos(ang-w)*len,y0+Math.sin(ang-w)*len);
+  fxc.lineTo(x0+Math.cos(ang+w)*len,y0+Math.sin(ang+w)*len);fxc.closePath();fxc.fill();
+ }
+ for(let j=0;j<4;j++){const u=(t*.35+j/4)%1;
+  fxc.strokeStyle='rgba(229,182,106,'+((1-u)*.35*k).toFixed(3)+')';fxc.lineWidth=2;
+  fxc.beginPath();fxc.arc(1100,520,80+u*520,0,6.2832);fxc.stroke();}
+}
+function fxDraw(t,k,cel){
+ fxc.clearRect(0,0,1600,900);fxRays(t,k);fxc.globalCompositeOperation='lighter';
+ for(let i=0;i<70;i++){
+  const sp=14+(i%9)*7,y=920-((t*sp+i*97)%940),x=(i*173.7)%1600+Math.sin(t*.6+i)*22;
+  const r=1+(i%4)*.7,a=(.22+.35*Math.abs(Math.sin(t*1.3+i*1.7)))*clamp(y/120)*clamp((920-y)/80);
+  fxc.fillStyle='rgba(243,217,164,'+a.toFixed(3)+')';fxc.beginPath();fxc.arc(x,y,r,0,6.2832);fxc.fill();
+  fxc.fillStyle='rgba(229,182,106,'+(a*.14).toFixed(3)+')';fxc.beginPath();fxc.arc(x,y,r*4,0,6.2832);fxc.fill();
+ }
+ fxFlag(t,cel);fxConf(t,cel);
+}
 function render(t){
+ let fl=0,sw=null,rays=0,cel=0;
  for(const s of SEC){
+  const idx=SEC.indexOf(s);
   const b=s.b===Infinity?END+5:s.b;
   const v=Math.min(ramp(t,s.a,s.a+F),s.b===Infinity?1:1-ramp(t,b-F,b));
   const on=v>.003;
+  if(s.noimg)rays=Math.max(rays,v);
+  if(s.celeb)cel=Math.max(cel,v);
+  /* a golden flash + light sweep on every cut */
+  if(s.a>0){const u=t-s.a;
+   if(u>=0&&u<.45)fl=Math.max(fl,.4*(1-u/.45));
+   if(u>=0&&u<1.1)sw={x:lerp(-30,130,ease(u/1.1)),o:Math.sin(Math.PI*u/1.1)};}
   for(const el of [s.sc,s.bg]){el.style.opacity=v.toFixed(3);el.style.visibility=on?'visible':'hidden'}
   if(!on)continue;
   const p=ease(ramp(t,s.za,s.s_zb||(s.zb>=END?END:s.zb)));
-  if(s.mode==='full'){s.bg.querySelector('img').style.transform=`scale(${lerp(1.0,s.zoom?1.14:1.06,p).toFixed(4)})`}
+  const punch=s.a>0?1+.07*(1-out(ramp(t,s.a,s.a+1))):1;   /* quick push-in when the shot starts */
+  if(s.mode==='full'){
+   const c=s.cam||[50,50,1.0,50,50,1.1],im=s.bg.querySelector('img');
+   im.style.transformOrigin=lerp(c[0],c[3],p).toFixed(2)+'% '+lerp(c[1],c[4],p).toFixed(2)+'%';
+   const dx=Math.sin(t*.9+idx)*7,dy=Math.cos(t*.7+idx)*5;        /* tiny hand-held drift */
+   im.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${(lerp(c[2],c[5],p)*punch).toFixed(4)})`;
+  }
   else if(s.mode==='fit'){
+   const ein=out(ramp(t,s.a,s.a+.9));
    s.ph.style.opacity='1';
-   s.ph.style.transform=`scale(${lerp(.975,s.zoom||1,p).toFixed(4)})`;
-   s.bg.querySelector('i').style.transform=`scale(${lerp(1,1.06,p).toFixed(4)})`;
+   s.ph.style.transform=`translate(${((1-ein)*80+lerp(0,-22,p)).toFixed(1)}px,${(Math.sin(t*.8)*4).toFixed(1)}px) rotate(${(lerp(-2,0,ein)+lerp(0,.6,p)).toFixed(2)}deg) scale(${lerp(.95,1.03,p).toFixed(4)})`;
+   s.bg.querySelector('i').style.transform=`scale(${lerp(1,1.12,p).toFixed(4)})`;
   }
   for(const e of s.txt){
-   let q=out(ramp(t,+e.dataset.t,+e.dataset.t+.55));
+   let q=out(ramp(t,+e.dataset.t,+e.dataset.t+.7));
    if(e.dataset.off)q*=1-ramp(t,+e.dataset.off,+e.dataset.off+.4);
-   e.style.opacity=q.toFixed(3);
-   e.style.transform=`translateY(${((1-q)*16).toFixed(1)}px)`;
+   e.style.opacity=Math.min(1,q*1.4).toFixed(3);
+   const c=e.classList;
+   if(e.dataset.to){const cp=ease(ramp(t,+e.dataset.t+.05,+e.dataset.t+1.3));
+    let str=String(Math.round(lerp(+e.dataset.from,+e.dataset.to,cp)));
+    if(e.dataset.pad)str=str.padStart(+e.dataset.pad,'0');
+    if(e.textContent!==str)e.textContent=str;}
+   if(c.contains('pop')){e.style.transform=`scale(${(1+(1-q)*.9).toFixed(3)})`}
+   else if(c.contains('big')){
+    e.style.letterSpacing=lerp(.16,.035,q).toFixed(3)+'em';
+    e.style.filter=q<.995?`blur(${((1-q)*10).toFixed(1)}px)`:'none';
+    e.style.transform=`translateY(${((1-q)*26).toFixed(1)}px)`;
+   }else if(c.contains('yr')){
+    if(e.dataset.to){const cp=ease(ramp(t,+e.dataset.t+.05,+e.dataset.t+1.6));
+     let str=String(Math.round(lerp(+e.dataset.from,+e.dataset.to,cp)));
+     if(e.dataset.pad)str=str.padStart(+e.dataset.pad,'0');
+     if(e.textContent!==str)e.textContent=str;}
+    e.style.transform=`scale(${(1+(1-q)*.3).toFixed(3)})`;e.style.transformOrigin='left center';
+   }else if(c.contains('line')){
+    e.style.transform=`scaleX(${q.toFixed(3)})`;e.style.transformOrigin='left center';
+   }else e.style.transform=`translateY(${((1-q)*18).toFixed(1)}px)`;
   }
  }
+ flashEl.style.opacity=fl.toFixed(3);
+ if(sw){sweepEl.style.left=sw.x.toFixed(1)+'%';sweepEl.style.opacity=(sw.o*.9).toFixed(3)}else sweepEl.style.opacity='0';
+ fxDraw(t,rays,cel);
 }
 
 /* ---------- playback: the narration WAV is the master clock ---------- */

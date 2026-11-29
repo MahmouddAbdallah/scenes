@@ -226,73 +226,6 @@ svg.full{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visib
 </main>
 <audio id="voice" preload="auto" playsinline src="scene05.wav"></audio>
 <script>
-/* Scene 05 sound design — sound effects only, NO music. Synthesized (no audio files). Every event is scheduled on the audio clock
-   at the exact narration second, so it cannot drift. scene05.wav itself is untouched. */
-window.Scene05Audio=function(c,dest,from,muted){
-'use strict';
-const T=window.__scene05.T, base=c.currentTime+.02-from, nodes=[];
-const master=c.createGain(),lim=c.createDynamicsCompressor();
-lim.threshold.value=-12;lim.ratio.value=8;lim.attack.value=.004;lim.release.value=.2;
-master.gain.value=muted?0:1;master.connect(lim);lim.connect(dest);
-let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
-const NB=c.createBuffer(1,c.sampleRate*3,c.sampleRate),nd=NB.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=rnd()*2-1;
-/* envelope given as [[time,gain],…] in narration seconds; events already past are skipped */
-function env(g,pts){const end=pts[pts.length-1][0];if(end<=from)return false;
- const at=x=>{if(x<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++)if(x<=pts[i][0]){const[a,va]=pts[i-1],[b,vb]=pts[i];return va+(vb-va)*(x-a)/(b-a)}return 0};
- const a=Math.max(from,pts[0][0]);g.gain.setValueAtTime(at(a),base+a);for(const[x,v]of pts)if(x>a)g.gain.linearRampToValueAtTime(v,base+x);return true}
-function play(src,pts,chain=[]){const g=c.createGain();g.gain.value=0;if(!env(g,pts))return;let n=src;for(const f of chain){n.connect(f);n=f}n.connect(g);g.connect(master);
- const a=Math.max(from,pts[0][0]);src.start(base+a,src.buffer?(a%2):undefined);src.stop(base+pts[pts.length-1][0]+.05);nodes.push(src)}
-function flt(type,f,q=.7,to,t0,t1){const b=c.createBiquadFilter();b.type=type;b.Q.value=q;b.frequency.value=f;if(to&&t1>from){b.frequency.setValueAtTime(f,base+Math.max(t0,from));b.frequency.exponentialRampToValueAtTime(to,base+t1)}return b}
-function noise(pts,filters){const n=c.createBufferSource();n.buffer=NB;n.loop=true;play(n,pts,filters)}
-function osc(type,f,pts,to){const o=c.createOscillator();o.type=type;o.frequency.value=f;const a=pts[0][0],b=pts[pts.length-1][0];if(to&&b>from){o.frequency.setValueAtTime(f,base+Math.max(a,from));o.frequency.exponentialRampToValueAtTime(to,base+b)}play(o,pts)}
-const hit=(t,f,v,d,type='sine',to)=>osc(type,f,[[t,0],[t+.006,v],[t+d*.35,v*.35],[t+d,0]],to);
-const chime=(t,f,v=.03,d=1)=>{hit(t,f,v,d);hit(t,f*2.01,v*.4,d*.6);hit(t,f*3.02,v*.18,d*.35)};
-const boom=(t,v=.16)=>{hit(t,95,v,.8,'sine',38);noise([[t,0],[t+.01,v*.5],[t+.35,0]],[flt('lowpass',300)])};
-const whoosh=(a,b,v,f0=300,f1=3200)=>noise([[a,0],[a+(b-a)*.65,v],[b,0]],[flt('bandpass',f0,1.1,f1,a,b)]);
-const kick=(t,v=.12)=>{hit(t,150,v,.16,'sine',55);noise([[t,0],[t+.004,v*.45],[t+.06,0]],[flt('bandpass',1700,1)])};
-const clap=(t,v)=>noise([[t,0],[t+.003,v],[t+.04+rnd()*.03,0]],[flt('bandpass',1100+rnd()*1900,1.4)]);
-const applause=(a,b,v,n)=>{for(let i=0;i<n;i++){const x=rnd(),t=a+(b-a)*x;clap(t,v*(.4+rnd()*.6)*Math.sin(Math.PI*Math.min(.97,x*.85+.08)))}};
-const shutter=(t,v=.05)=>{clap(t,v);clap(t+.07,v*.7)};
-
-/* 01 · years roll */
-whoosh(T.roll0,T.land+.05,.075,240,3600);
-for(let k=1;k<=5;k++){const x=(k-.5)/5,p=x<.5?Math.cbrt(x/4):1-Math.cbrt(2*(1-x))/2,t=T.roll0+(T.land-T.roll0)*p;hit(t,1900,.035,.05,'square');chime(t,620+k*55,.012,.18)}
-boom(T.land,.17);chime(T.land+.02,659,.03,1.1);
-chime(T.engrave+.1,880,.018,1);chime(T.forever,987.8,.026,1.4);whoosh(T.forever,T.forever+1.1,.025,1200,5200);
-whoosh(T.title-.4,T.title+.1,.045);boom(T.title,.09);
-/* 02 · six trophies */
-whoosh(9.7,10.2,.05);
-T.cups.forEach((t,i)=>{chime(t,[523,587,659,698,784,880][i],.038,.75);hit(t,120,.05,.2,'sine',60)});
-boom(T.six,.15);chime(T.six,1046.5,.035,1.1);applause(T.six,17.1,.03,55);
-/* 03 · heart of the story */
-whoosh(16.75,17.2,.05);hit(T.heart,70,.12,.35);hit(T.heart+.36,64,.09,.35);
-kick(T.goals+.18);noise([[T.goals+.5,0],[T.goals+.53,.07],[T.goals+.85,0]],[flt('highpass',2400)]);
-[0,.18,.37,.55,.72].forEach(d=>kick(T.drib+d,.055));
-kick(T.play+.15,.09);kick(T.play+.68,.11);noise([[T.play+.93,0],[T.play+.96,.065],[T.play+1.2,0]],[flt('highpass',2400)]);
-/* Rome: crowd swells, header, ROAR, short final whistle */
-noise([[22.2,0],[22.9,.045],[T.net-.02,.085],[T.net+.12,.34],[24.0,.27],[24.5,.075],[25.2,0]],[flt('bandpass',620,.55)]);
-noise([[T.net,0],[T.net+.14,.16],[24.05,.10],[24.7,0]],[flt('bandpass',1500,.8)]);
-whoosh(22.45,T.head,.045);kick(T.head,.15);whoosh(T.head,T.net,.07,900,4200);boom(T.net,.2);
-[[T.whistle,.14],[T.whistle+.2,.24]].forEach(([t,d])=>{[2350,2420].forEach(f=>osc('sine',f,[[t,0],[t+.015,.028],[t+d-.03,.025],[t+d,0]]))});
-/* 04 · end of the year, the build-up */
-for(let i=0;i<8;i++){const t=24.4+i*.9/8;noise([[t,0],[t+.008,.04],[t+.06,0]],[flt('highpass',3000)])}
-boom(T.moment,.08);[25.5,26.45,27.3,28.05,28.65,29.0].forEach((t,i)=>{hit(t,58,.06+i*.012,.28);hit(t+.17,52,.04+i*.008,.25)});
-noise([[26.4,0],[29.25,.07],[29.42,0]],[flt('bandpass',400,1.4,6000,26.4,29.4)]);
-[26.9,27.7,28.6].forEach(t=>shutter(t,.035));
-/* 05 · the golden ball: flash, cameras, ceremony applause (comes up in the pause) */
-boom(T.reveal,.18);[523.3,659.3,784,1046.5].forEach((f,i)=>chime(T.reveal+i*.07,f,.032,1.9));
-[29.55,29.8,30.1,31.9,34.3].forEach(t=>shutter(t,.05));
-applause(29.5,31.6,.04,110);applause(32.2,34.3,.014,40);applause(34.4,35.35,.06,70);
-chime(T.age+.85,1318.5,.026,.8);for(let i=0;i<5;i++)hit(T.age+.08+i*.13,1500,.012,.035,'square');
-/* 06 · one of eight */
-whoosh(34.9,T.one+.2,.06);boom(T.one+.18,.2);chime(T.arrived,784,.045,1.3);
-for(let i=1;i<8;i++)hit(T.nobody+.12*i,300+i*40,.02,.14,'triangle');
-for(let i=1;i<8;i++)chime(T.series+i*.18,523*Math.pow(2,i/12*1.2),.022,.45);
-whoosh(T.question-.15,T.question+.75,.05,3000,300);hit(T.question+.45,220,.06,1.2,'sine',330);chime(T.next,1174.7,.025,.9);
-
-return{stop(){const n=c.currentTime;master.gain.setTargetAtTime(0,n,.02);nodes.forEach(x=>{try{x.stop(n+.1)}catch(e){}})},mute(m){master.gain.setTargetAtTime(m?0:1,c.currentTime,.02)}};
-};
-
 (()=>{
 'use strict';
 /* Everything on screen is a pure function of the narration clock t (seconds of scene05.wav). */
@@ -529,31 +462,25 @@ for(const k of ['trophies','action','header','award']){const f=$('#ph-'+k);let n
 
 /* ---------- playback: the narration WAV is the master clock ---------- */
 const voice=$('#voice'),overlay=$('#startOverlay'),params=new URLSearchParams(location.search);
-let started=false,finished=false,starting=false,raf=0,muted=params.get('muted')==='1',ac=null,mix=null,sent=false;
+let started=false,finished=false,starting=false,raf=0,muted=params.get('muted')==='1',sent=false;
 voice.muted=muted;
-function stopMix(){if(mix){mix.stop();mix=null}}
-function startMix(){stopMix();if(!ac||voice.paused)return;mix=window.Scene05Audio(ac,ac.destination,voice.currentTime,muted)}
 function tick(){const t=voice.ended?T.DUR:voice.currentTime;window.__t=t;render(t);if(voice.ended){finish();return}raf=requestAnimationFrame(tick)}
 async function start(){
  if(started||starting)return;starting=true;
- try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&!ac)ac=new AC();if(ac&&ac.state==='suspended')ac.resume().then(()=>{if(started&&!finished)startMix()}).catch(()=>{});
-  voice.currentTime=0;await voice.play();started=true;finished=false;sent=false;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+ try{voice.currentTime=0;await voice.play();started=true;finished=false;sent=false;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
  catch(e){overlay.classList.remove('hide')} /* autoplay blocked → wait for Enter / click */
  starting=false}
 function finish(){finished=true;render(T.DUR);if(!sent){sent=true;setTimeout(()=>{if(finished)try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'05'},'*')}catch(e){}},700)}
  /* keep the dust alive on the final frame */}
-function reset(){cancelAnimationFrame(raf);stopMix();voice.pause();voice.currentTime=0;started=finished=false;overlay.classList.remove('hide');render(0)}
-voice.addEventListener('playing',startMix);
-voice.addEventListener('waiting',stopMix);
-voice.addEventListener('pause',()=>{if(!voice.ended)stopMix()});
+function reset(){cancelAnimationFrame(raf);voice.pause();voice.currentTime=0;started=finished=false;overlay.classList.remove('hide');render(0)}
 addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();
  if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
  else if(e.code==='Space'){e.preventDefault();if(started&&!finished){if(voice.paused)voice.play();else voice.pause()}}
  else if(e.code==='KeyR'){reset()}
- else if(e.code==='KeyM'){muted=!muted;voice.muted=muted;mix&&mix.mute(muted)}
+ else if(e.code==='KeyM'){muted=!muted;voice.muted=muted}
  else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}});
 stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
-addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE'){muted=!!d.muted;voice.muted=muted;mix&&mix.mute(muted)}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE'){muted=!!d.muted;voice.muted=muted}});
 fit();render(0);
 if(params.get('autoplay')==='1')setTimeout(start,350);
 window.__scene05={render,start,reset,T};
