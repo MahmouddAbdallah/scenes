@@ -1,155 +1,1540 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#120b06"><title>Lionel Messi — Scene 06 | The Second Ballon d'Or</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;--dark:#120b06;--brown:#2c1b0d;--serif:'Cormorant Garamond','Didot',Georgia,serif;--ar:'El Messiri','Alexandria',Tahoma,sans-serif;--sans:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}body{color:var(--cream);font-family:var(--ar);user-select:none;-webkit-user-select:none}
-#stage{position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 70% 85% at 50% 52%,#2c1b0d 0%,#170e08 54%,#050302 100%);color:var(--cream)}
-#stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 42% 55% at 86% 10%,rgba(255,171,85,.16),transparent 72%),radial-gradient(ellipse 45% 60% at 4% 100%,rgba(67,116,142,.12),transparent 72%)}
-#stage:after{content:"";position:absolute;inset:0;z-index:88;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-#leak,#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#leak{z-index:2;mix-blend-mode:screen;opacity:.7;background:radial-gradient(ellipse 38% 42% at 92% 12%,rgba(255,180,100,.2),transparent 72%),radial-gradient(ellipse 34% 55% at 0% 100%,rgba(73,132,151,.12),transparent 75%);animation:leakDrift 16s ease-in-out infinite alternate}@keyframes leakDrift{to{transform:translate(-2%,2%) scale(1.06)}}
-#dust{z-index:78;opacity:.78;mix-blend-mode:screen}.vignette{position:absolute;inset:0;z-index:80;pointer-events:none;background:radial-gradient(ellipse 78% 78% at 50% 48%,transparent 44%,rgba(0,0,0,.78) 100%)}.frame{position:absolute;inset:2.4%;z-index:84;pointer-events:none;border:1px solid rgba(236,200,140,.16)}.frame:before,.frame:after{content:"";position:absolute;width:54px;height:54px;border:0 solid rgba(236,200,140,.76)}.frame:before{left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}.frame:after{right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px}
-#topline{position:absolute;z-index:40;left:5.6%;right:5.6%;top:5.4%;display:flex;align-items:center;justify-content:space-between;direction:ltr;opacity:.75}#topline .brand{font:500 clamp(9px,.9vw,14px) var(--serif);letter-spacing:.3em;color:var(--gold2)}#topline .chapter{font:500 clamp(8px,.72vw,12px) var(--sans);letter-spacing:.22em;color:rgba(241,235,224,.58)}
-.kicker{font:500 clamp(10px,1vw,18px)/1 var(--serif);letter-spacing:.34em;color:var(--gold);direction:ltr;text-transform:uppercase;text-shadow:0 2px 15px #000}.arabic{font-family:var(--ar);font-weight:400;letter-spacing:0;line-height:1.5;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.scene{position:absolute;inset:0;z-index:10;opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.018);filter:blur(5px);transition:opacity .72s ease,visibility .72s ease,transform 1s cubic-bezier(.18,.72,.16,1),filter .72s ease}.scene.active{opacity:1;visibility:visible;transform:none;filter:none}
-/* 01 — a fast album-page turn from the first award into the next year */
-#page{display:grid;place-items:center;text-align:center}.page-glow{position:absolute;left:50%;top:47%;width:min(78vh,72vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.18),transparent 68%)}
-.award-snapshot{position:absolute;left:50%;top:45%;width:min(34vw,390px);height:min(49vh,490px);transform:translate(-50%,-50%) rotate(-3deg) scale(1.02);padding:12px 12px 42px;background:#e9dfca;box-shadow:0 25px 90px #000b;opacity:0;transition:opacity .5s,transform .8s cubic-bezier(.18,.72,.16,1);z-index:3}.award-snapshot.show{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}.award-snapshot img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.12) saturate(.82)}.snapshot-caption{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#4a3927;font:600 10px var(--sans);letter-spacing:.18em;direction:ltr}
-.page-flip{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 35%,rgba(243,217,164,.12) 47%,rgba(255,246,220,.78) 50%,rgba(243,217,164,.15) 54%,transparent 66%);transform:translateX(-115%) skewX(-8deg)}.page-flip.go{animation:pageTurn .8s cubic-bezier(.65,0,.3,1) both}@keyframes pageTurn{0%{opacity:0;transform:translateX(-115%) skewX(-8deg)}15%{opacity:1}100%{opacity:0;transform:translateX(115%) skewX(-8deg)}}
-.page-year{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font:300 clamp(130px,25vw,370px)/.8 var(--serif);letter-spacing:-.03em;color:var(--gold2);direction:ltr;text-shadow:0 0 60px rgba(229,182,106,.36);opacity:0;filter:blur(12px);transition:opacity .65s,filter .65s}.page-year.show{opacity:1;filter:none}.page-label{position:absolute;top:13%;left:0;right:0;text-align:center;direction:ltr}.page-sub{position:absolute;top:72%;left:0;right:0;text-align:center;font:500 clamp(11px,1vw,16px) var(--sans);letter-spacing:.28em;color:var(--gold);opacity:0;transition:opacity .5s}.page-sub.show{opacity:.9}.page-question{position:absolute;top:72%;left:8%;right:8%;text-align:center;font-size:clamp(16px,1.65vw,25px);opacity:0;transform:translateY(10px);transition:opacity .55s,transform .55s}.page-question.show{opacity:1;transform:none}
-/* 02 — 2010 Barça form: three real archive stills, staggered like a restrained contact sheet */
-#season{padding:0 7.5%;display:flex;align-items:center;gap:5%;direction:ltr}.season-copy{width:31%;z-index:5;direction:rtl;text-align:right}.season-copy .eyebrow{direction:ltr;text-align:left}.season-copy h2{font:300 clamp(42px,5.8vw,88px)/.9 var(--serif);direction:ltr;text-align:left;color:var(--gold2);margin:18px 0 14px}.season-copy p{font-size:clamp(16px,1.55vw,24px);margin:0;color:var(--cream)}.season-en{margin-top:18px;font:500 clamp(9px,.8vw,13px) var(--sans);letter-spacing:.2em;color:var(--muted);direction:ltr;text-align:left}
-.action-stack{width:64%;height:min(68vh,700px);position:relative}.action-photo{position:absolute;overflow:hidden;border:1px solid rgba(236,200,140,.48);background:linear-gradient(145deg,#5a3a20,#1a1009);box-shadow:0 24px 75px rgba(0,0,0,.62),0 0 0 7px rgba(229,182,106,.035);isolation:isolate;opacity:0;transform:translateY(18px) scale(1.02);transition:opacity .65s ease,transform 1s cubic-bezier(.18,.72,.16,1)}.action-photo.show{opacity:1;transform:none}.action-photo img,.winner-photo img,.wembley-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.9) sepia(.09) contrast(1.07);transition:transform 5s cubic-bezier(.2,.7,.1,1)}.action-photo img{transform:scale(1.08)}.action-photo.show img{transform:scale(1.015)}.action-photo:after,.winner-photo:after,.wembley-photo:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,185,110,.04),transparent 38%,rgba(12,7,4,.46)),linear-gradient(90deg,rgba(6,4,3,.15),transparent 45%);mix-blend-mode:soft-light}.action-main{left:0;top:2%;width:75%;height:91%;z-index:3}.action-inset{right:0;top:13%;width:39%;height:43%;z-index:5;border-color:rgba(236,200,140,.32)}.action-third{right:4%;bottom:1%;width:35%;height:35%;z-index:7;border-color:rgba(236,200,140,.32)}.photo-fallback{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;gap:8px;padding:22px;background:radial-gradient(circle at 50% 38%,#5b3b21,#1a1009 66%,#090604);color:var(--gold2)}.photo-fallback b{font:500 clamp(20px,2.4vw,38px) var(--serif);letter-spacing:.18em;direction:ltr}.photo-fallback small{font:500 9px var(--sans);letter-spacing:.23em;color:var(--muted);direction:ltr}.has-image .photo-fallback{display:none}.photo-label{position:absolute;z-index:4;left:14px;bottom:12px;direction:ltr;text-align:left;font:500 9px var(--serif);letter-spacing:.2em;color:rgba(255,238,207,.88);text-shadow:0 2px 12px #000}.photo-label:before{content:"";display:inline-block;width:20px;height:1px;background:var(--gold);vertical-align:middle;margin-right:8px}
-.skill-word{position:absolute;z-index:8;left:7%;bottom:5.5%;padding:9px 18px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(13,8,4,.84),rgba(13,8,4,.08));font:500 clamp(17px,2vw,31px) var(--ar);color:var(--cream);text-shadow:0 2px 12px #000;direction:rtl;opacity:0;transform:translateY(9px);transition:opacity .5s,transform .5s}.skill-word.show{opacity:1;transform:none}
-/* 03 — explain the merger with one clean line, no logo clutter */
-#merger{display:grid;place-items:center;text-align:center}.merge-copy{position:absolute;top:18%;left:0;right:0}.merge-copy .arabic{font-size:clamp(19px,2.1vw,32px);margin-top:18px}.merge-line{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:min(82vw,1100px);display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,48px);direction:ltr;opacity:0;filter:blur(8px);transition:opacity .7s,filter .7s}.merge-line.show{opacity:1;filter:none}.merge-brand{font:500 clamp(20px,3.2vw,48px) var(--serif);letter-spacing:.12em;color:var(--cream);white-space:nowrap}.merge-plus{font:300 clamp(28px,3vw,44px) var(--serif);color:var(--gold)}.merge-result{position:absolute;left:50%;top:68%;transform:translate(-50%,-50%);font:500 clamp(22px,4vw,62px) var(--serif);letter-spacing:.15em;color:var(--gold2);direction:ltr;white-space:nowrap;opacity:0;filter:blur(8px);transition:opacity .7s,filter .7s;text-shadow:0 0 40px rgba(229,182,106,.25)}.merge-result.show{opacity:1;filter:none}.merge-rule{position:absolute;left:50%;top:62%;transform:translateX(-50%);width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transition:width .8s}.merge-rule.show{width:min(55vw,650px)}.merge-note{position:absolute;bottom:10%;left:0;right:0;font:500 10px var(--sans);letter-spacing:.18em;color:var(--muted);direction:ltr;opacity:.72}
-/* 04 — ceremony reveal: one large archival image and a restrained winner slate */
-#winner{padding:0 8%;display:flex;align-items:center;gap:6%;direction:ltr}.winner-copy{width:42%;direction:rtl;text-align:right;z-index:6}.winner-copy .eyebrow{direction:ltr;text-align:left}.winner-copy h2{font:300 clamp(38px,5.6vw,84px)/.86 var(--serif);letter-spacing:.01em;direction:ltr;text-align:left;color:var(--gold2);margin:18px 0}.winner-copy p{font-size:clamp(15px,1.5vw,23px);margin:0 0 20px}.winner-meta{display:grid;gap:10px;border-top:1px solid rgba(236,200,140,.4);padding-top:14px;direction:ltr;text-align:left}.winner-meta b{font:500 clamp(12px,1.15vw,17px) var(--sans);letter-spacing:.14em;color:var(--cream)}.winner-meta span{font:500 9px var(--sans);letter-spacing:.19em;color:var(--muted)}.winner-photo{width:48%;height:min(70vh,720px);position:relative;z-index:4;overflow:hidden;border:1px solid rgba(236,200,140,.52);box-shadow:0 30px 92px rgba(0,0,0,.68),0 0 0 7px rgba(229,182,106,.035);background:linear-gradient(145deg,#5a3a20,#1a1009);opacity:0;transform:translateY(20px) scale(1.02);transition:opacity .8s,transform 1.2s cubic-bezier(.18,.72,.16,1)}.winner-photo.show{opacity:1;transform:none}.winner-photo img{transform:scale(1.12);object-position:center 30%}.winner-photo.show img{transform:scale(1.025)}.winner-shimmer{position:absolute;z-index:12;inset:-20% -60%;width:35%;transform:skewX(-18deg) translateX(-220%);background:linear-gradient(90deg,transparent,rgba(255,238,200,.22),transparent);pointer-events:none}.winner-photo.show .winner-shimmer{animation:shimmer 2.4s 1s ease-in-out both}@keyframes shimmer{to{transform:skewX(-18deg) translateX(650%)}}
-/* 05 — the two-ball trophy image, the number two, then Wembley takes over */
-#legacy{display:grid;place-items:center;text-align:center}.legacy-heading{position:absolute;top:10%;left:0;right:0;direction:ltr}.pair-stage{position:absolute;top:22%;left:50%;transform:translateX(-50%);width:min(66vw,850px);height:43vh;display:flex;align-items:center;justify-content:center;gap:clamp(24px,8vw,120px);perspective:1000px}.mini-award{width:clamp(90px,15vw,210px);height:clamp(150px,29vh,320px);position:relative;display:grid;place-items:center;opacity:0;transform:translateY(25px) rotateY(-10deg) scale(.92);transition:opacity .75s,transform 1s cubic-bezier(.18,.72,.16,1)}.mini-award.show{opacity:1;transform:none}.mini-award img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px #000b) sepia(.08) saturate(.9);opacity:0;transition:opacity .5s}.mini-award.has-image img{opacity:1}.mini-award.has-image .trophy-silhouette{opacity:0}.mini-award .trophy-silhouette{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 24px #000b);transition:opacity .5s}.mini-award .trophy-silhouette .cup{fill:url(#cupGold);stroke:#f5dca9;stroke-width:1.5}.mini-award .trophy-silhouette .shine{fill:none;stroke:#fff1cf;stroke-width:2;opacity:.5}.pair-caption{position:absolute;top:67%;left:0;right:0;font:500 10px var(--sans);letter-spacing:.22em;color:var(--muted);direction:ltr;opacity:0;transition:opacity .5s}.pair-caption.show{opacity:.85}.legacy-number{position:absolute;top:68%;left:50%;transform:translate(-50%,-50%);font:300 clamp(115px,22vw,310px)/.8 var(--serif);color:var(--gold2);text-shadow:0 0 65px rgba(229,182,106,.38);opacity:0;filter:blur(14px);transition:opacity .7s,filter .7s}.legacy-number.show{opacity:1;filter:none}.legacy-label{position:absolute;top:86%;left:0;right:0;font:500 clamp(9px,.9vw,13px) var(--sans);letter-spacing:.3em;color:var(--cream);direction:ltr;opacity:0;transition:opacity .5s}.legacy-label.show{opacity:.8}
-.wembley-photo{position:absolute;inset:0;z-index:1;opacity:0;transform:scale(1.05);transition:opacity 1s,transform 1.8s cubic-bezier(.18,.72,.16,1);overflow:hidden}.wembley-photo.show{opacity:.78;transform:scale(1)}.wembley-photo img{filter:saturate(.65) sepia(.22) brightness(.42) contrast(1.12);object-position:center 55%}.wembley-wash{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(9,5,2,.78),rgba(9,5,2,.25),rgba(9,5,2,.8)),linear-gradient(0deg,rgba(9,5,2,.9),transparent 55%)}.wembley-title{position:absolute;z-index:4;left:0;right:0;bottom:12%;direction:ltr;text-align:center;opacity:0;transform:translateY(15px);transition:opacity .8s,transform .8s}.wembley-title.show{opacity:1;transform:none}.wembley-title strong{display:block;font:300 clamp(38px,6vw,90px) var(--serif);letter-spacing:.16em;color:var(--gold2)}.wembley-title span{display:block;margin-top:10px;font:500 10px var(--sans);letter-spacing:.3em;color:var(--cream)}
-#shutter{position:absolute;inset:0;z-index:100;background:#fff1d7;opacity:0;pointer-events:none}#shutter.go{animation:shutterOut .8s ease-out both}@keyframes shutterOut{0%{opacity:.24}100%{opacity:0}}
-#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.78),rgba(5,3,2,.96));transition:opacity .6s,visibility .6s}#startOverlay.hide{opacity:0;visibility:hidden;pointer-events:none}.start-card{text-align:center}.start-title{font:500 clamp(18px,2vw,30px) var(--serif);letter-spacing:.46em;color:var(--gold2);direction:ltr}.start-hint{font:500 10px var(--sans);letter-spacing:.24em;color:rgba(241,235,224,.65);margin-top:15px;direction:ltr;animation:hint 1.8s ease-in-out infinite alternate}@keyframes hint{to{opacity:.35;transform:translateY(3px)}}
-@media(max-width:800px){#season{padding:0 6%;flex-direction:column;justify-content:center;gap:12px}.season-copy{width:100%}.season-copy h2{font-size:clamp(38px,8vw,58px);margin:8px 0}.season-copy p{font-size:14px}.season-en{margin-top:6px}.action-stack{width:100%;height:53vh}.action-main{width:80%;height:88%}.action-inset{width:40%;height:41%}.action-third{width:36%;height:33%}#winner{padding:0 6%;gap:4%}.winner-copy{width:49%}.winner-copy h2{font-size:clamp(34px,6vw,52px)}.winner-copy p{font-size:13px}.winner-photo{width:45%;height:55vh}.pair-stage{width:84vw;height:36vh;top:25%}.mini-award{width:clamp(85px,22vw,150px);height:clamp(140px,26vh,240px)}.legacy-number{top:70%}.legacy-label{top:86%}.merge-line{width:92vw;gap:12px}.merge-brand{font-size:clamp(16px,3.5vw,28px)}.merge-result{font-size:clamp(20px,4.8vw,36px)}}
-@media(max-width:560px){#topline{top:3.7%;left:7%;right:7%}#topline .chapter{font-size:7px}.page-label{top:18%;font-size:8px}.award-snapshot{width:45vw;height:42vh}.page-year{font-size:28vw}.page-sub{top:70%;font-size:9px}#season{justify-content:center}.season-copy .eyebrow{font-size:8px}.season-copy h2{font-size:38px}.season-copy p{font-size:12px}.action-stack{height:49vh}.action-main{width:85%;height:86%}.action-inset{width:43%;height:39%;top:11%}.action-third{width:38%;height:31%}.skill-word{left:2%;bottom:0;font-size:14px;padding:7px 10px}.merge-copy{top:21%}.merge-copy .arabic{font-size:17px}.merge-line{top:49%;gap:8px}.merge-brand{font-size:15px;letter-spacing:.06em}.merge-plus{font-size:22px}.merge-result{top:66%;font-size:20px;letter-spacing:.08em}.merge-note{font-size:7px;bottom:12%}#winner{padding:0 5%;gap:4%}.winner-copy{width:52%}.winner-copy .eyebrow{font-size:7px}.winner-copy h2{font-size:31px;margin:12px 0}.winner-copy p{font-size:11px;margin-bottom:12px}.winner-meta{gap:7px;padding-top:9px}.winner-meta b{font-size:9px}.winner-meta span{font-size:7px}.winner-photo{width:43%;height:44vh}.legacy-heading{top:13%;font-size:8px}.pair-stage{top:28%;height:30vh;gap:7vw}.mini-award{width:25vw;height:24vh}.pair-caption{top:64%;font-size:7px}.legacy-number{top:70%;font-size:31vw}.legacy-label{top:85%;font-size:7px}.wembley-title{bottom:14%}.wembley-title strong{font-size:38px}.wembley-title span{font-size:7px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <meta name="theme-color" content="#120b06">
+    <title>Lionel Messi — Scene 06 | The Second Ballon d'Or</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #e5b66a;
+            --gold2: #f3d9a4;
+            --cream: #f1ebe0;
+            --muted: #b9ab92;
+            --dark: #120b06;
+            --brown: #2c1b0d;
+            --serif: 'Cormorant Garamond', 'Didot', Georgia, serif;
+            --ar: 'El Messiri', 'Alexandria', Tahoma, sans-serif;
+            --sans: 'DM Sans', Arial, sans-serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: #000
+        }
+
+        body {
+            color: var(--cream);
+            font-family: var(--ar);
+            user-select: none;
+            -webkit-user-select: none
+        }
+
+        #stage {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            isolation: isolate;
+            background: radial-gradient(ellipse 70% 85% at 50% 52%, #2c1b0d 0%, #170e08 54%, #050302 100%);
+            color: var(--cream)
+        }
+
+        #stage:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(ellipse 42% 55% at 86% 10%, rgba(255, 171, 85, .16), transparent 72%), radial-gradient(ellipse 45% 60% at 4% 100%, rgba(67, 116, 142, .12), transparent 72%)
+        }
+
+        #stage:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 88;
+            pointer-events: none;
+            opacity: .13;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")
+        }
+
+        #leak,
+        #dust {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none
+        }
+
+        #leak {
+            z-index: 2;
+            mix-blend-mode: screen;
+            opacity: .7;
+            background: radial-gradient(ellipse 38% 42% at 92% 12%, rgba(255, 180, 100, .2), transparent 72%), radial-gradient(ellipse 34% 55% at 0% 100%, rgba(73, 132, 151, .12), transparent 75%);
+            animation: leakDrift 16s ease-in-out infinite alternate
+        }
+
+        @keyframes leakDrift {
+            to {
+                transform: translate(-2%, 2%) scale(1.06)
+            }
+        }
+
+        #dust {
+            z-index: 78;
+            opacity: .78;
+            mix-blend-mode: screen
+        }
+
+        .vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 80;
+            pointer-events: none;
+            background: radial-gradient(ellipse 78% 78% at 50% 48%, transparent 44%, rgba(0, 0, 0, .78) 100%)
+        }
+
+        .frame {
+            position: absolute;
+            inset: 2.4%;
+            z-index: 84;
+            pointer-events: none;
+            border: 1px solid rgba(236, 200, 140, .16)
+        }
+
+        .frame:before,
+        .frame:after {
+            content: "";
+            position: absolute;
+            width: 54px;
+            height: 54px;
+            border: 0 solid rgba(236, 200, 140, .76)
+        }
+
+        .frame:before {
+            left: -1px;
+            top: -1px;
+            border-left-width: 2px;
+            border-top-width: 2px
+        }
+
+        .frame:after {
+            right: -1px;
+            bottom: -1px;
+            border-right-width: 2px;
+            border-bottom-width: 2px
+        }
+
+        #topline {
+            position: absolute;
+            z-index: 40;
+            left: 5.6%;
+            right: 5.6%;
+            top: 5.4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            direction: ltr;
+            opacity: .75
+        }
+
+        #topline .brand {
+            font: 500 clamp(9px, .9vw, 14px) var(--serif);
+            letter-spacing: .3em;
+            color: var(--gold2)
+        }
+
+        #topline .chapter {
+            font: 500 clamp(8px, .72vw, 12px) var(--sans);
+            letter-spacing: .22em;
+            color: rgba(241, 235, 224, .58)
+        }
+
+        .kicker {
+            font: 500 clamp(10px, 1vw, 18px)/1 var(--serif);
+            letter-spacing: .34em;
+            color: var(--gold);
+            direction: ltr;
+            text-transform: uppercase;
+            text-shadow: 0 2px 15px #000
+        }
+
+        .arabic {
+            font-family: var(--ar);
+            font-weight: 400;
+            letter-spacing: 0;
+            line-height: 1.5;
+            color: var(--cream);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, .5)
+        }
+
+        .scene {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.018);
+            filter: blur(5px);
+            transition: opacity .72s ease, visibility .72s ease, transform 1s cubic-bezier(.18, .72, .16, 1), filter .72s ease
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            filter: none
+        }
+
+        /* 01 — a fast album-page turn from the first award into the next year */
+        #page {
+            display: grid;
+            place-items: center;
+            text-align: center
+        }
+
+        .page-glow {
+            position: absolute;
+            left: 50%;
+            top: 47%;
+            width: min(78vh, 72vw);
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 214, 150, .18), transparent 68%)
+        }
+
+        .award-snapshot {
+            position: absolute;
+            left: 50%;
+            top: 45%;
+            width: min(34vw, 390px);
+            height: min(49vh, 490px);
+            transform: translate(-50%, -50%) rotate(-3deg) scale(1.02);
+            padding: 12px 12px 42px;
+            background: #e9dfca;
+            box-shadow: 0 25px 90px #000b;
+            opacity: 0;
+            transition: opacity .5s, transform .8s cubic-bezier(.18, .72, .16, 1);
+            z-index: 3
+        }
+
+        .award-snapshot.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) rotate(-3deg) scale(1)
+        }
+
+        .award-snapshot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: sepia(.12) saturate(.82)
+        }
+
+        .snapshot-caption {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #4a3927;
+            font: 600 10px var(--sans);
+            letter-spacing: .18em;
+            direction: ltr
+        }
+
+        .page-flip {
+            position: absolute;
+            inset: 0;
+            z-index: 8;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(105deg, transparent 35%, rgba(243, 217, 164, .12) 47%, rgba(255, 246, 220, .78) 50%, rgba(243, 217, 164, .15) 54%, transparent 66%);
+            transform: translateX(-115%) skewX(-8deg)
+        }
+
+        .page-flip.go {
+            animation: pageTurn .8s cubic-bezier(.65, 0, .3, 1) both
+        }
+
+        @keyframes pageTurn {
+            0% {
+                opacity: 0;
+                transform: translateX(-115%) skewX(-8deg)
+            }
+
+            15% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(115%) skewX(-8deg)
+            }
+        }
+
+        .page-year {
+            position: absolute;
+            left: 50%;
+            top: 45%;
+            transform: translate(-50%, -50%);
+            font: 300 clamp(130px, 25vw, 370px)/.8 var(--serif);
+            letter-spacing: -.03em;
+            color: var(--gold2);
+            direction: ltr;
+            text-shadow: 0 0 60px rgba(229, 182, 106, .36);
+            opacity: 0;
+            filter: blur(12px);
+            transition: opacity .65s, filter .65s
+        }
+
+        .page-year.show {
+            opacity: 1;
+            filter: none
+        }
+
+        .page-label {
+            position: absolute;
+            top: 13%;
+            left: 0;
+            right: 0;
+            text-align: center;
+            direction: ltr
+        }
+
+        .page-sub {
+            position: absolute;
+            top: 72%;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font: 500 clamp(11px, 1vw, 16px) var(--sans);
+            letter-spacing: .28em;
+            color: var(--gold);
+            opacity: 0;
+            transition: opacity .5s
+        }
+
+        .page-sub.show {
+            opacity: .9
+        }
+
+        .page-question {
+            position: absolute;
+            top: 72%;
+            left: 8%;
+            right: 8%;
+            text-align: center;
+            font-size: clamp(16px, 1.65vw, 25px);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .55s, transform .55s
+        }
+
+        .page-question.show {
+            opacity: 1;
+            transform: none
+        }
+
+        /* 02 — 2010 Barça form: three real archive stills, staggered like a restrained contact sheet */
+        #season {
+            padding: 0 7.5%;
+            display: flex;
+            align-items: center;
+            gap: 5%;
+            direction: ltr
+        }
+
+        .season-copy {
+            width: 31%;
+            z-index: 5;
+            direction: rtl;
+            text-align: right
+        }
+
+        .season-copy .eyebrow {
+            direction: ltr;
+            text-align: left
+        }
+
+        .season-copy h2 {
+            font: 300 clamp(42px, 5.8vw, 88px)/.9 var(--serif);
+            direction: ltr;
+            text-align: left;
+            color: var(--gold2);
+            margin: 18px 0 14px
+        }
+
+        .season-copy p {
+            font-size: clamp(16px, 1.55vw, 24px);
+            margin: 0;
+            color: var(--cream)
+        }
+
+        .season-en {
+            margin-top: 18px;
+            font: 500 clamp(9px, .8vw, 13px) var(--sans);
+            letter-spacing: .2em;
+            color: var(--muted);
+            direction: ltr;
+            text-align: left
+        }
+
+        .action-stack {
+            width: 64%;
+            height: min(68vh, 700px);
+            position: relative
+        }
+
+        .action-photo {
+            position: absolute;
+            overflow: hidden;
+            border: 1px solid rgba(236, 200, 140, .48);
+            background: linear-gradient(145deg, #5a3a20, #1a1009);
+            box-shadow: 0 24px 75px rgba(0, 0, 0, .62), 0 0 0 7px rgba(229, 182, 106, .035);
+            isolation: isolate;
+            opacity: 0;
+            transform: translateY(18px) scale(1.02);
+            transition: opacity .65s ease, transform 1s cubic-bezier(.18, .72, .16, 1)
+        }
+
+        .action-photo.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .action-photo img,
+        .winner-photo img,
+        .wembley-photo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            filter: saturate(.9) sepia(.09) contrast(1.07);
+            transition: transform 5s cubic-bezier(.2, .7, .1, 1)
+        }
+
+        .action-photo img {
+            transform: scale(1.08)
+        }
+
+        .action-photo.show img {
+            transform: scale(1.015)
+        }
+
+        .action-photo:after,
+        .winner-photo:after,
+        .wembley-photo:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(255, 185, 110, .04), transparent 38%, rgba(12, 7, 4, .46)), linear-gradient(90deg, rgba(6, 4, 3, .15), transparent 45%);
+            mix-blend-mode: soft-light
+        }
+
+        .action-main {
+            left: 0;
+            top: 2%;
+            width: 75%;
+            height: 91%;
+            z-index: 3
+        }
+
+        .action-inset {
+            right: 0;
+            top: 13%;
+            width: 39%;
+            height: 43%;
+            z-index: 5;
+            border-color: rgba(236, 200, 140, .32)
+        }
+
+        .action-third {
+            right: 4%;
+            bottom: 1%;
+            width: 35%;
+            height: 35%;
+            z-index: 7;
+            border-color: rgba(236, 200, 140, .32)
+        }
+
+        .photo-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            gap: 8px;
+            padding: 22px;
+            background: radial-gradient(circle at 50% 38%, #5b3b21, #1a1009 66%, #090604);
+            color: var(--gold2)
+        }
+
+        .photo-fallback b {
+            font: 500 clamp(20px, 2.4vw, 38px) var(--serif);
+            letter-spacing: .18em;
+            direction: ltr
+        }
+
+        .photo-fallback small {
+            font: 500 9px var(--sans);
+            letter-spacing: .23em;
+            color: var(--muted);
+            direction: ltr
+        }
+
+        .has-image .photo-fallback {
+            display: none
+        }
+
+        .photo-label {
+            position: absolute;
+            z-index: 4;
+            left: 14px;
+            bottom: 12px;
+            direction: ltr;
+            text-align: left;
+            font: 500 9px var(--serif);
+            letter-spacing: .2em;
+            color: rgba(255, 238, 207, .88);
+            text-shadow: 0 2px 12px #000
+        }
+
+        .photo-label:before {
+            content: "";
+            display: inline-block;
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
+            vertical-align: middle;
+            margin-right: 8px
+        }
+
+        .skill-word {
+            position: absolute;
+            z-index: 8;
+            left: 7%;
+            bottom: 5.5%;
+            padding: 9px 18px;
+            border-left: 2px solid var(--gold);
+            background: linear-gradient(90deg, rgba(13, 8, 4, .84), rgba(13, 8, 4, .08));
+            font: 500 clamp(17px, 2vw, 31px) var(--ar);
+            color: var(--cream);
+            text-shadow: 0 2px 12px #000;
+            direction: rtl;
+            opacity: 0;
+            transform: translateY(9px);
+            transition: opacity .5s, transform .5s
+        }
+
+        .skill-word.show {
+            opacity: 1;
+            transform: none
+        }
+
+        /* 03 — explain the merger with one clean line, no logo clutter */
+        #merger {
+            display: grid;
+            place-items: center;
+            text-align: center
+        }
+
+        .merge-copy {
+            position: absolute;
+            top: 18%;
+            left: 0;
+            right: 0
+        }
+
+        .merge-copy .arabic {
+            font-size: clamp(19px, 2.1vw, 32px);
+            margin-top: 18px
+        }
+
+        .merge-line {
+            position: absolute;
+            left: 50%;
+            top: 51%;
+            transform: translate(-50%, -50%);
+            width: min(82vw, 1100px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(12px, 3vw, 48px);
+            direction: ltr;
+            opacity: 0;
+            filter: blur(8px);
+            transition: opacity .7s, filter .7s
+        }
+
+        .merge-line.show {
+            opacity: 1;
+            filter: none
+        }
+
+        .merge-brand {
+            font: 500 clamp(20px, 3.2vw, 48px) var(--serif);
+            letter-spacing: .12em;
+            color: var(--cream);
+            white-space: nowrap
+        }
+
+        .merge-plus {
+            font: 300 clamp(28px, 3vw, 44px) var(--serif);
+            color: var(--gold)
+        }
+
+        .merge-result {
+            position: absolute;
+            left: 50%;
+            top: 68%;
+            transform: translate(-50%, -50%);
+            font: 500 clamp(22px, 4vw, 62px) var(--serif);
+            letter-spacing: .15em;
+            color: var(--gold2);
+            direction: ltr;
+            white-space: nowrap;
+            opacity: 0;
+            filter: blur(8px);
+            transition: opacity .7s, filter .7s;
+            text-shadow: 0 0 40px rgba(229, 182, 106, .25)
+        }
+
+        .merge-result.show {
+            opacity: 1;
+            filter: none
+        }
+
+        .merge-rule {
+            position: absolute;
+            left: 50%;
+            top: 62%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transition: width .8s
+        }
+
+        .merge-rule.show {
+            width: min(55vw, 650px)
+        }
+
+        .merge-note {
+            position: absolute;
+            bottom: 10%;
+            left: 0;
+            right: 0;
+            font: 500 10px var(--sans);
+            letter-spacing: .18em;
+            color: var(--muted);
+            direction: ltr;
+            opacity: .72
+        }
+
+        /* 04 — ceremony reveal: one large archival image and a restrained winner slate */
+        #winner {
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            gap: 6%;
+            direction: ltr
+        }
+
+        .winner-copy {
+            width: 42%;
+            direction: rtl;
+            text-align: right;
+            z-index: 6
+        }
+
+        .winner-copy .eyebrow {
+            direction: ltr;
+            text-align: left
+        }
+
+        .winner-copy h2 {
+            font: 300 clamp(38px, 5.6vw, 84px)/.86 var(--serif);
+            letter-spacing: .01em;
+            direction: ltr;
+            text-align: left;
+            color: var(--gold2);
+            margin: 18px 0
+        }
+
+        .winner-copy p {
+            font-size: clamp(15px, 1.5vw, 23px);
+            margin: 0 0 20px
+        }
+
+        .winner-meta {
+            display: grid;
+            gap: 10px;
+            border-top: 1px solid rgba(236, 200, 140, .4);
+            padding-top: 14px;
+            direction: ltr;
+            text-align: left
+        }
+
+        .winner-meta b {
+            font: 500 clamp(12px, 1.15vw, 17px) var(--sans);
+            letter-spacing: .14em;
+            color: var(--cream)
+        }
+
+        .winner-meta span {
+            font: 500 9px var(--sans);
+            letter-spacing: .19em;
+            color: var(--muted)
+        }
+
+        .winner-photo {
+            width: 48%;
+            height: min(70vh, 720px);
+            position: relative;
+            z-index: 4;
+            overflow: hidden;
+            border: 1px solid rgba(236, 200, 140, .52);
+            box-shadow: 0 30px 92px rgba(0, 0, 0, .68), 0 0 0 7px rgba(229, 182, 106, .035);
+            background: linear-gradient(145deg, #5a3a20, #1a1009);
+            opacity: 0;
+            transform: translateY(20px) scale(1.02);
+            transition: opacity .8s, transform 1.2s cubic-bezier(.18, .72, .16, 1)
+        }
+
+        .winner-photo.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .winner-photo img {
+            transform: scale(1.12);
+            object-position: center 30%
+        }
+
+        .winner-photo.show img {
+            transform: scale(1.025)
+        }
+
+        .winner-shimmer {
+            position: absolute;
+            z-index: 12;
+            inset: -20% -60%;
+            width: 35%;
+            transform: skewX(-18deg) translateX(-220%);
+            background: linear-gradient(90deg, transparent, rgba(255, 238, 200, .22), transparent);
+            pointer-events: none
+        }
+
+        .winner-photo.show .winner-shimmer {
+            animation: shimmer 2.4s 1s ease-in-out both
+        }
+
+        @keyframes shimmer {
+            to {
+                transform: skewX(-18deg) translateX(650%)
+            }
+        }
+
+        /* 05 — the two-ball trophy image, the number two, then Wembley takes over */
+        #legacy {
+            display: grid;
+            place-items: center;
+            text-align: center
+        }
+
+        .legacy-heading {
+            position: absolute;
+            top: 10%;
+            left: 0;
+            right: 0;
+            direction: ltr
+        }
+
+        .pair-stage {
+            position: absolute;
+            top: 22%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(66vw, 850px);
+            height: 43vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(24px, 8vw, 120px);
+            perspective: 1000px
+        }
+
+        .mini-award {
+            width: clamp(90px, 15vw, 210px);
+            height: clamp(150px, 29vh, 320px);
+            position: relative;
+            display: grid;
+            place-items: center;
+            opacity: 0;
+            transform: translateY(25px) rotateY(-10deg) scale(.92);
+            transition: opacity .75s, transform 1s cubic-bezier(.18, .72, .16, 1)
+        }
+
+        .mini-award.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .mini-award img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 18px 24px #000b) sepia(.08) saturate(.9);
+            opacity: 0;
+            transition: opacity .5s
+        }
+
+        .mini-award.has-image img {
+            opacity: 1
+        }
+
+        .mini-award.has-image .trophy-silhouette {
+            opacity: 0
+        }
+
+        .mini-award .trophy-silhouette {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 18px 24px #000b);
+            transition: opacity .5s
+        }
+
+        .mini-award .trophy-silhouette .cup {
+            fill: url(#cupGold);
+            stroke: #f5dca9;
+            stroke-width: 1.5
+        }
+
+        .mini-award .trophy-silhouette .shine {
+            fill: none;
+            stroke: #fff1cf;
+            stroke-width: 2;
+            opacity: .5
+        }
+
+        .pair-caption {
+            position: absolute;
+            top: 67%;
+            left: 0;
+            right: 0;
+            font: 500 10px var(--sans);
+            letter-spacing: .22em;
+            color: var(--muted);
+            direction: ltr;
+            opacity: 0;
+            transition: opacity .5s
+        }
+
+        .pair-caption.show {
+            opacity: .85
+        }
+
+        .legacy-number {
+            position: absolute;
+            top: 68%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font: 300 clamp(115px, 22vw, 310px)/.8 var(--serif);
+            color: var(--gold2);
+            text-shadow: 0 0 65px rgba(229, 182, 106, .38);
+            opacity: 0;
+            filter: blur(14px);
+            transition: opacity .7s, filter .7s
+        }
+
+        .legacy-number.show {
+            opacity: 1;
+            filter: none
+        }
+
+        .legacy-label {
+            position: absolute;
+            top: 86%;
+            left: 0;
+            right: 0;
+            font: 500 clamp(9px, .9vw, 13px) var(--sans);
+            letter-spacing: .3em;
+            color: var(--cream);
+            direction: ltr;
+            opacity: 0;
+            transition: opacity .5s
+        }
+
+        .legacy-label.show {
+            opacity: .8
+        }
+
+        .wembley-photo {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            opacity: 0;
+            transform: scale(1.05);
+            transition: opacity 1s, transform 1.8s cubic-bezier(.18, .72, .16, 1);
+            overflow: hidden
+        }
+
+        .wembley-photo.show {
+            opacity: .78;
+            transform: scale(1)
+        }
+
+        .wembley-photo img {
+            filter: saturate(.65) sepia(.22) brightness(.42) contrast(1.12);
+            object-position: center 55%
+        }
+
+        .wembley-wash {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(90deg, rgba(9, 5, 2, .78), rgba(9, 5, 2, .25), rgba(9, 5, 2, .8)), linear-gradient(0deg, rgba(9, 5, 2, .9), transparent 55%)
+        }
+
+        .wembley-title {
+            position: absolute;
+            z-index: 4;
+            left: 0;
+            right: 0;
+            bottom: 12%;
+            direction: ltr;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity .8s, transform .8s
+        }
+
+        .wembley-title.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .wembley-title strong {
+            display: block;
+            font: 300 clamp(38px, 6vw, 90px) var(--serif);
+            letter-spacing: .16em;
+            color: var(--gold2)
+        }
+
+        .wembley-title span {
+            display: block;
+            margin-top: 10px;
+            font: 500 10px var(--sans);
+            letter-spacing: .3em;
+            color: var(--cream)
+        }
+
+        #shutter {
+            position: absolute;
+            inset: 0;
+            z-index: 100;
+            background: #fff1d7;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        #shutter.go {
+            animation: shutterOut .8s ease-out both
+        }
+
+        @keyframes shutterOut {
+            0% {
+                opacity: .24
+            }
+
+            100% {
+                opacity: 0
+            }
+        }
+
+        #startOverlay {
+            position: absolute;
+            inset: 0;
+            z-index: 120;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(ellipse 46% 55% at 50% 50%, rgba(44, 27, 13, .78), rgba(5, 3, 2, .96));
+            transition: opacity .6s, visibility .6s
+        }
+
+        #startOverlay.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .start-card {
+            text-align: center
+        }
+
+        .start-title {
+            font: 500 clamp(18px, 2vw, 30px) var(--serif);
+            letter-spacing: .46em;
+            color: var(--gold2);
+            direction: ltr
+        }
+
+        .start-hint {
+            font: 500 10px var(--sans);
+            letter-spacing: .24em;
+            color: rgba(241, 235, 224, .65);
+            margin-top: 15px;
+            direction: ltr;
+            animation: hint 1.8s ease-in-out infinite alternate
+        }
+
+        @keyframes hint {
+            to {
+                opacity: .35;
+                transform: translateY(3px)
+            }
+        }
+
+        @media(max-width:800px) {
+            #season {
+                padding: 0 6%;
+                flex-direction: column;
+                justify-content: center;
+                gap: 12px
+            }
+
+            .season-copy {
+                width: 100%
+            }
+
+            .season-copy h2 {
+                font-size: clamp(38px, 8vw, 58px);
+                margin: 8px 0
+            }
+
+            .season-copy p {
+                font-size: 14px
+            }
+
+            .season-en {
+                margin-top: 6px
+            }
+
+            .action-stack {
+                width: 100%;
+                height: 53vh
+            }
+
+            .action-main {
+                width: 80%;
+                height: 88%
+            }
+
+            .action-inset {
+                width: 40%;
+                height: 41%
+            }
+
+            .action-third {
+                width: 36%;
+                height: 33%
+            }
+
+            #winner {
+                padding: 0 6%;
+                gap: 4%
+            }
+
+            .winner-copy {
+                width: 49%
+            }
+
+            .winner-copy h2 {
+                font-size: clamp(34px, 6vw, 52px)
+            }
+
+            .winner-copy p {
+                font-size: 13px
+            }
+
+            .winner-photo {
+                width: 45%;
+                height: 55vh
+            }
+
+            .pair-stage {
+                width: 84vw;
+                height: 36vh;
+                top: 25%
+            }
+
+            .mini-award {
+                width: clamp(85px, 22vw, 150px);
+                height: clamp(140px, 26vh, 240px)
+            }
+
+            .legacy-number {
+                top: 70%
+            }
+
+            .legacy-label {
+                top: 86%
+            }
+
+            .merge-line {
+                width: 92vw;
+                gap: 12px
+            }
+
+            .merge-brand {
+                font-size: clamp(16px, 3.5vw, 28px)
+            }
+
+            .merge-result {
+                font-size: clamp(20px, 4.8vw, 36px)
+            }
+        }
+
+        @media(max-width:560px) {
+            #topline {
+                top: 3.7%;
+                left: 7%;
+                right: 7%
+            }
+
+            #topline .chapter {
+                font-size: 7px
+            }
+
+            .page-label {
+                top: 18%;
+                font-size: 8px
+            }
+
+            .award-snapshot {
+                width: 45vw;
+                height: 42vh
+            }
+
+            .page-year {
+                font-size: 28vw
+            }
+
+            .page-sub {
+                top: 70%;
+                font-size: 9px
+            }
+
+            #season {
+                justify-content: center
+            }
+
+            .season-copy .eyebrow {
+                font-size: 8px
+            }
+
+            .season-copy h2 {
+                font-size: 38px
+            }
+
+            .season-copy p {
+                font-size: 12px
+            }
+
+            .action-stack {
+                height: 49vh
+            }
+
+            .action-main {
+                width: 85%;
+                height: 86%
+            }
+
+            .action-inset {
+                width: 43%;
+                height: 39%;
+                top: 11%
+            }
+
+            .action-third {
+                width: 38%;
+                height: 31%
+            }
+
+            .skill-word {
+                left: 2%;
+                bottom: 0;
+                font-size: 14px;
+                padding: 7px 10px
+            }
+
+            .merge-copy {
+                top: 21%
+            }
+
+            .merge-copy .arabic {
+                font-size: 17px
+            }
+
+            .merge-line {
+                top: 49%;
+                gap: 8px
+            }
+
+            .merge-brand {
+                font-size: 15px;
+                letter-spacing: .06em
+            }
+
+            .merge-plus {
+                font-size: 22px
+            }
+
+            .merge-result {
+                top: 66%;
+                font-size: 20px;
+                letter-spacing: .08em
+            }
+
+            .merge-note {
+                font-size: 7px;
+                bottom: 12%
+            }
+
+            #winner {
+                padding: 0 5%;
+                gap: 4%
+            }
+
+            .winner-copy {
+                width: 52%
+            }
+
+            .winner-copy .eyebrow {
+                font-size: 7px
+            }
+
+            .winner-copy h2 {
+                font-size: 31px;
+                margin: 12px 0
+            }
+
+            .winner-copy p {
+                font-size: 11px;
+                margin-bottom: 12px
+            }
+
+            .winner-meta {
+                gap: 7px;
+                padding-top: 9px
+            }
+
+            .winner-meta b {
+                font-size: 9px
+            }
+
+            .winner-meta span {
+                font-size: 7px
+            }
+
+            .winner-photo {
+                width: 43%;
+                height: 44vh
+            }
+
+            .legacy-heading {
+                top: 13%;
+                font-size: 8px
+            }
+
+            .pair-stage {
+                top: 28%;
+                height: 30vh;
+                gap: 7vw
+            }
+
+            .mini-award {
+                width: 25vw;
+                height: 24vh
+            }
+
+            .pair-caption {
+                top: 64%;
+                font-size: 7px
+            }
+
+            .legacy-number {
+                top: 70%;
+                font-size: 31vw
+            }
+
+            .legacy-label {
+                top: 85%;
+                font-size: 7px
+            }
+
+            .wembley-title {
+                bottom: 14%
+            }
+
+            .wembley-title strong {
+                font-size: 38px
+            }
+
+            .wembley-title span {
+                font-size: 7px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *:before,
+            *:after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important
+            }
+        }
+    </style>
 </head>
+
 <body>
-<main id="stage" aria-label="Lionel Messi Scene 06 — The Second Ballon d'Or">
- <div id="leak"></div><canvas id="dust"></canvas>
- <div id="topline"><div class="brand">LIONEL MESSI · THE GOLDEN YEARS</div><div class="chapter">CHAPTER 06 &nbsp; / &nbsp; 2010</div></div>
- <section class="scene active" id="page">
-  <div class="page-glow"></div><div class="page-label kicker">ONE YEAR LATER · THE STORY CONTINUES</div>
-  <figure class="award-snapshot" id="firstAward"><img src="https://www.fcbarcelona.com/photo-resources/2019/11/30/d4f709aa-46f4-4751-a60c-f4c21ee49348/mini_555528_mounic_046.jpg?height=750&amp;width=1200" alt="Lionel Messi with his first Ballon d'Or in 2009"><figcaption class="snapshot-caption">BALLON D'OR · 2009</figcaption></figure>
-  <div class="page-question arabic" id="pageQuestion">هل كانت الأولى مجرد لحظة استثنائية… ولا بداية سيطرة؟</div><div class="page-year" id="pageYear">2010</div><div class="page-sub" id="pageSub">ONE YEAR LATER</div><div class="page-flip" id="pageFlip"></div>
- </section>
- <section class="scene" id="season">
-  <div class="season-copy"><div class="eyebrow kicker">FC BARCELONA · SEASON 2009–10</div><h2>STILL<br>AT THE TOP.</h2><p class="arabic">بعد سنة واحدة… ميسي لسه في قمة مستواه.</p><div class="season-en" id="seasonEn">GOALS · DRIBBLES · PLAYMAKING</div></div>
-  <div class="action-stack">
-   <figure class="action-photo action-main" id="actionMain"><img id="actionImg1" alt="Lionel Messi in action against Arsenal in March 2010" referrerpolicy="no-referrer"><div class="photo-fallback"><b>MESSI · 2010</b><small>THE GAME STILL REVOLVES AROUND HIM</small></div><figcaption class="photo-label">BARCELONA · 2010 ARCHIVE</figcaption></figure>
-   <figure class="action-photo action-inset" id="actionInset"><img id="actionImg2" alt="Lionel Messi in Barcelona's 2010 season" referrerpolicy="no-referrer"><div class="photo-fallback"><b>CONTROL</b><small>THE NEXT TOUCH</small></div><figcaption class="photo-label">CLOSE CONTROL</figcaption></figure>
-   <figure class="action-photo action-third" id="actionThird"><img id="actionImg3" alt="Lionel Messi during Barcelona's 2010 season" referrerpolicy="no-referrer"><div class="photo-fallback"><b>VISION</b><small>THE FINAL PASS</small></div><figcaption class="photo-label">THE CREATOR</figcaption></figure>
-   <div class="skill-word" id="skillWord">أهداف · مراوغات · صناعة لعب</div>
-  </div>
- </section>
- <section class="scene" id="merger">
-  <div class="merge-copy"><div class="eyebrow kicker">A NEW CHAPTER IN FOOTBALL HISTORY</div><div class="arabic">الجائزتين اتدمجوا… والاسم اتغيّر.</div></div>
-  <div class="merge-line" id="mergeLine"><span class="merge-brand">FRANCE FOOTBALL</span><span class="merge-plus">+</span><span class="merge-brand">FIFA</span></div>
-  <div class="merge-rule" id="mergeRule"></div><div class="merge-result" id="mergeResult">FIFA BALLON D'OR</div>
-  <div class="merge-note">THE TWO AWARDS MERGED FOR THE 2010 EDITION</div>
- </section>
- <section class="scene" id="winner">
-  <div class="winner-copy"><div class="eyebrow kicker">ZURICH · 10 JANUARY 2011</div><h2>BALLON<br>D'OR 2010</h2><p class="arabic">الكرة الذهبية فضلت معاه… للمرة التانية على التوالي.</p><div class="winner-meta"><b>WINNER — LIONEL MESSI</b><span>2ND CONSECUTIVE WIN</span></div></div>
-  <figure class="winner-photo" id="winnerPhoto"><img id="winnerImg" alt="Messi, Xavi and Iniesta with the 2010 Ballon d'Or at Barcelona" referrerpolicy="no-referrer"><div class="photo-fallback"><b>THE WINNER</b><small>FIFA BALLON D'OR · 2010</small></div><figcaption class="photo-label">MESSI · XAVI · INIESTA · THE BLAUGRANA PODIUM</figcaption><div class="winner-shimmer"></div></figure>
- </section>
- <section class="scene" id="legacy">
-  <div class="wembley-photo" id="wembleyPhoto"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wembley_Stadium_interior.jpg?width=1800" alt="Wembley Stadium interior" referrerpolicy="no-referrer"><div class="wembley-wash"></div></div>
-  <div class="legacy-heading kicker" id="legacyHeading">TWO YEARS · TWO GOLDEN BALLS</div>
-  <div class="pair-stage" id="pairStage">
-   <div class="mini-award" id="awardOne"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Camp_Nou_Experience_%28Ank_Kumar%2C_INFOSYS%29_02.jpg?width=800" alt="Real Ballon d'Or trophy displayed at Camp Nou"><svg class="trophy-silhouette" viewBox="0 0 180 260" aria-label="Gold Ballon d'Or trophy illustration"><defs><linearGradient id="cupGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#d69a42"/><stop offset=".52" stop-color="#f6d98d"/><stop offset=".78" stop-color="#9e6728"/><stop offset="1" stop-color="#f1c878"/></linearGradient></defs><path class="cup" d="M90 20 C48 20 31 42 37 82 C43 118 63 139 82 146 L82 177 L58 188 L58 204 L122 204 L122 188 L98 177 L98 146 C117 139 137 118 143 82 C149 42 132 20 90 20Z"/><path class="cup" d="M40 43 C17 38 11 54 20 82 C27 104 40 113 54 115 L48 99 C37 94 32 79 31 64 C31 55 35 49 43 51Z"/><path class="cup" d="M140 43 C163 38 169 54 160 82 C153 104 140 113 126 115 L132 99 C143 94 148 79 149 64 C149 55 145 49 137 51Z"/><path class="cup" d="M55 211 H125 V224 H55Z M45 230 H135 V241 H45Z"/><path class="shine" d="M59 36 C48 61 55 104 76 127"/></svg></div>
-   <div class="mini-award" id="awardTwo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Camp_Nou_Experience_%28Ank_Kumar%2C_INFOSYS%29_02.jpg?width=800" alt="Real Ballon d'Or trophy displayed at Camp Nou"><svg class="trophy-silhouette" viewBox="0 0 180 260" aria-label="Second gold Ballon d'Or trophy illustration"><defs><linearGradient id="cupGold2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#d69a42"/><stop offset=".52" stop-color="#f6d98d"/><stop offset=".78" stop-color="#9e6728"/><stop offset="1" stop-color="#f1c878"/></linearGradient></defs><path fill="url(#cupGold2)" stroke="#f5dca9" stroke-width="1.5" d="M90 20 C48 20 31 42 37 82 C43 118 63 139 82 146 L82 177 L58 188 L58 204 L122 204 L122 188 L98 177 L98 146 C117 139 137 118 143 82 C149 42 132 20 90 20Z M40 43 C17 38 11 54 20 82 C27 104 40 113 54 115 L48 99 C37 94 32 79 31 64 C31 55 35 49 43 51Z M140 43 C163 38 169 54 160 82 C153 104 140 113 126 115 L132 99 C143 94 148 79 149 64 C149 55 145 49 137 51Z M55 211 H125 V224 H55Z M45 230 H135 V241 H45Z"/><path fill="none" stroke="#fff1cf" stroke-width="2" opacity=".5" d="M59 36 C48 61 55 104 76 127"/></svg></div>
-  </div>
-  <div class="pair-caption" id="pairCaption">2009 &nbsp; · &nbsp; 2010</div>
-  <div class="legacy-number" id="legacyNumber">2</div><div class="legacy-label" id="legacyLabel">2ND CONSECUTIVE WIN</div>
-  <div class="wembley-title" id="wembleyTitle"><strong>WEMBLEY · 2011</strong><span>THE NEXT ANSWER IS WAITING</span></div>
- </section>
- <div class="vignette"></div><div class="frame"></div><div id="shutter"></div>
- <div id="startOverlay"><div class="start-card"><div class="start-title">LIONEL MESSI</div><div class="start-hint">PRESS ENTER TO PLAY</div></div></div>
-</main>
-<audio id="voice" preload="auto" playsinline src="scene06.wav"></audio>
-<script>
-(()=>{'use strict';
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const stage=$('#stage'),voice=$('#voice'),overlay=$('#startOverlay'),DURATION=29;
-const sections=['page','season','merger','winner','legacy'].map(id=>$('#'+id));
-const phases=[{start:0,end:5.3,id:0},{start:5.3,end:11.4,id:1},{start:11.4,end:17.2,id:2},{start:17.2,end:24.1,id:3},{start:24.1,end:29,id:4}];
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ramp=(t,a,b)=>clamp((t-a)/(b-a)),ease=t=>t*t*(3-2*t);
-let started=false,finished=false,raf=0,wallStart=0,lastPhase=-1,muted=false,fired={},ctx=null,padGain=null,padOsc=[];
-voice.volume=.92;
-const imageSources={
- action1:{local:'assets/messi-arsenal-2010.jpg',remote:'https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi.jpg?width=1500'},
- action2:{local:'assets/messi-barcelona-2010.jpg',remote:'https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_2010.jpg?width=1500'},
- action3:{local:'assets/messi-zaragoza-2010.jpg',remote:'https://commons.wikimedia.org/wiki/Special:FilePath/Messi_en_Zaragoza_2..JPG?width=1400'},
- winner:{local:'assets/messi-xavi-iniesta-2010-podium.jpg',remote:'https://www.fcbarcelona.com/photo-resources/2020/12/04/1454a317-5b96-487b-98ea-ae77cd8e6d2f/mini_www.fcbarcelona.cat-23.JPG?height=1000&width=1400'}
-};
-function loadImage(id,source){const img=$('#'+id),frame=img.closest('figure'),candidates=[source.local,source.remote];let index=0;img.addEventListener('load',()=>frame.classList.add('has-image'));img.addEventListener('error',()=>{frame.classList.remove('has-image');if(index<candidates.length)img.src=candidates[index++];});img.src=candidates[index++];}
-loadImage('actionImg1',imageSources.action1);loadImage('actionImg2',imageSources.action2);loadImage('actionImg3',imageSources.action3);loadImage('winnerImg',imageSources.winner);
-$$('.mini-award img').forEach(img=>{img.addEventListener('load',()=>img.parentElement.classList.add('has-image'));img.addEventListener('error',()=>img.parentElement.classList.remove('has-image'))});
-const firstAwardImage=$('#firstAward img');firstAwardImage.addEventListener('error',()=>{if(!firstAwardImage.dataset.localTried){firstAwardImage.dataset.localTried='1';firstAwardImage.src='assets/messi-first-ballon-dor-2009.jpg';}});
-// Award images only reveal once the scene reaches the two-award comparison.
-const dustCanvas=$('#dust'),dctx=dustCanvas.getContext('2d');let dust=[];
-function sizeDust(){const dpr=Math.min(2,devicePixelRatio||1);dustCanvas.width=Math.floor(innerWidth*dpr);dustCanvas.height=Math.floor(innerHeight*dpr);dustCanvas.style.width=innerWidth+'px';dustCanvas.style.height=innerHeight+'px';dctx.setTransform(dpr,0,0,dpr,0,0);dust=Array.from({length:110},(_,i)=>({x:(i*97.31)%innerWidth,y:(i*61.73)%innerHeight,r:.35+(i%4)*.25,a:.12+(i%5)*.035,s:.08+(i%7)*.025,p:i*1.7}));}
-function drawDust(t){dctx.clearRect(0,0,innerWidth,innerHeight);for(const d of dust){const y=(d.y-t*d.s*10+innerHeight)%innerHeight;dctx.beginPath();dctx.fillStyle=`rgba(243,217,164,${d.a})`;dctx.arc(d.x+Math.sin(t*.22+d.p)*2,y,d.r,0,Math.PI*2);dctx.fill();}}
-sizeDust();addEventListener('resize',sizeDust);
-function showScene(i){if(i===lastPhase)return;lastPhase=i;sections.forEach((s,n)=>s.classList.toggle('active',n===i));}
-function setPage(t){$('#firstAward').classList.toggle('show',t<1.55);$('#pageQuestion').classList.toggle('show',t<1.5);$('#pageYear').classList.toggle('show',t>=1.6);$('#pageSub').classList.toggle('show',t>=3.45);if(t>=1.55&&!$('#pageFlip').classList.contains('go'))$('#pageFlip').classList.add('go');}
-function setSeason(t){$('#actionMain').classList.toggle('show',t>=5.75);$('#actionInset').classList.toggle('show',t>=7.25);$('#actionThird').classList.toggle('show',t>=8.75);$('#skillWord').classList.toggle('show',t>=6.2);const lines=[{at:6.2,txt:'أهداف'},{at:7.8,txt:'مراوغات'},{at:9.5,txt:'صناعة لعب'}];let active=lines[0];for(const item of lines)if(t>=item.at)active=item;$('#skillWord').textContent=t<6.2?'أهداف · مراوغات · صناعة لعب':active.txt;$('#seasonEn').textContent=t<7.7?'GOALS · CLINICAL FINISHING':t<9.4?'DRIBBLES · CLOSE CONTROL':'VISION · PLAYMAKING';}
-function setMerger(t){$('#mergeLine').classList.toggle('show',t>=12.1);$('#mergeRule').classList.toggle('show',t>=14.1);$('#mergeResult').classList.toggle('show',t>=14.45);}
-function setWinner(t){$('#winnerPhoto').classList.toggle('show',t>=17.55);}
-function setLegacy(t){$('#awardOne').classList.toggle('show',t>=24.35);$('#awardTwo').classList.toggle('show',t>=24.8);$('#pairCaption').classList.toggle('show',t>=25.35);$('#legacyNumber').classList.toggle('show',t>=26.15);$('#legacyLabel').classList.toggle('show',t>=26.6);const handoff=t>=27.55;$('#wembleyPhoto').classList.toggle('show',handoff);$('#wembleyTitle').classList.toggle('show',handoff);$('#legacyHeading').style.opacity=handoff?'0':'1';$('#pairStage').style.opacity=handoff?'0':'1';$('#pairCaption').style.opacity=handoff?'0':(t>=25.35?'.85':'0');$('#legacyNumber').style.opacity=handoff?'0':(t>=26.15?'1':'0');$('#legacyLabel').style.opacity=handoff?'0':(t>=26.6?'.8':'0');}
-function render(t){t=clamp(t,0,DURATION);const phase=phases.find(p=>t>=p.start&&t<p.end)||phases[phases.length-1];showScene(phase.id);if(phase.id===0)setPage(t);if(phase.id===1)setSeason(t);if(phase.id===2)setMerger(t);if(phase.id===3)setWinner(t);if(phase.id===4)setLegacy(t);drawDust(t);}
-function audioInit(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();}
-function tone(freq,dur,gain=.02,type='sine',when=0,slide=null){if(!ctx||muted)return;const now=ctx.currentTime+when,o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(freq,now);if(slide)o.frequency.exponentialRampToValueAtTime(slide,now+dur);f.type='lowpass';f.frequency.setValueAtTime(type==='sawtooth'?850:2200,now);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),now+.05);g.gain.exponentialRampToValueAtTime(.0001,now+dur);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+dur+.04);}
-function noiseBurst(dur,gain,filterHz=1400,when=0){if(!ctx||muted)return;const now=ctx.currentTime+when,n=Math.max(1,Math.floor(ctx.sampleRate*dur)),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.8);const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;f.type='bandpass';f.frequency.value=filterHz;f.Q.value=.65;g.gain.value=gain;src.connect(f);f.connect(g);g.connect(ctx.destination);src.start(now);}
-function startScore(){if(!ctx||padGain)return;const now=ctx.currentTime,master=ctx.createGain();master.gain.value=.0001;master.connect(ctx.destination);padGain=master;[110,164.81,220,329.63].forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=i===0?'triangle':'sine';o.frequency.value=hz;f.type='lowpass';f.frequency.value=650;g.gain.value=i===0?.32:.12;o.connect(f);f.connect(g);g.connect(master);o.start(now);padOsc.push(o);});master.gain.setTargetAtTime(.105,now,1.8);}
-function stopScore(){if(!ctx||!padGain)return;padGain.gain.setTargetAtTime(.0001,ctx.currentTime,.25);padOsc.forEach(o=>{try{o.stop(ctx.currentTime+1)}catch(e){}});padOsc=[];padGain=null;}
-function scoreLevel(v,tc=.18){if(padGain&&ctx)padGain.gain.setTargetAtTime(v,ctx.currentTime,tc)}
-function whoosh(g=.035,d=.55){noiseBurst(d,g,800);tone(120,d*.8,g*.45,'triangle',0,460)}
-function crowdRise(){if(!ctx||muted)return;scoreLevel(.075,.5);noiseBurst(2.2,.18,430);noiseBurst(1.8,.12,900,.08);tone(72,1.1,.04,'sine');}
-function cameraShutters(){for(let i=0;i<5;i++){const delay=i*.18;noiseBurst(.07,.075,3200,delay);tone(1250,.045,.014,'triangle',delay);}}
-function applause(){noiseBurst(1.8,.16,2100);for(let i=0;i<18;i++)tone(800+Math.random()*1000,.055,.01,'triangle',i*.065+Math.random()*.04)}
-const cues=[
- [0.28,()=>whoosh(.024,.45)],
- [1.55,()=>whoosh(.06,.55)],
- [5.35,()=>{tone(640,.28,.025,'sine');tone(820,.34,.018,'sine',.1)}],
- [6.1,crowdRise],
- [11.55,()=>scoreLevel(.07,.4)],
- [14.3,()=>{tone(520,.25,.024,'sine');tone(780,.38,.018,'sine',.1)}],
- [17.25,()=>whoosh(.045,.5)],
- [19.0,cameraShutters],
- [20.2,applause],
- [24.1,()=>{scoreLevel(.09,.4);tone(660,.4,.03,'sine')}],
- [26.1,()=>{tone(880,.55,.04,'sine');tone(1320,.8,.025,'sine',.08)}],
- [27.45,()=>whoosh(.05,.7)]
-];
-function fireCues(t){cues.forEach(([at,fn],i)=>{if(t>=at&&!fired[i]){fired[i]=true;fn()}})}
-function clock(){if(voice.dataset.usable==='1'&&!voice.paused&&!voice.ended&&Number.isFinite(voice.duration)&&voice.duration>0)return clamp(voice.currentTime/voice.duration*DURATION,0,DURATION);return (performance.now()-wallStart)/1000;}
-function tick(){const t=clock();render(t);fireCues(t);if(t>=DURATION||(voice.dataset.usable==='1'&&voice.ended)){finish();return}raf=requestAnimationFrame(tick)}
-async function start(){if(started)return;started=true;finished=false;fired={};wallStart=performance.now();overlay.classList.add('hide');stage.classList.add('playing');audioInit();if(ctx&&ctx.state==='suspended')await ctx.resume();startScore();try{voice.currentTime=0;await voice.play();voice.dataset.usable='1'}catch(e){voice.dataset.usable='0';if(!voice.dataset.remoteTried){voice.dataset.remoteTried='1';voice.src='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene06/scene06.wav';voice.load();try{await voice.play();voice.dataset.usable='1'}catch(err){voice.dataset.usable='0'}}}const shutter=$('#shutter');shutter.classList.remove('go');void shutter.offsetWidth;shutter.classList.add('go');render(0);raf=requestAnimationFrame(tick)}
-function finish(){finished=true;cancelAnimationFrame(raf);try{voice.pause()}catch(e){}stopScore()}
-function reset(){cancelAnimationFrame(raf);try{voice.pause();voice.currentTime=0}catch(e){}stopScore();voice.dataset.usable='0';started=false;finished=false;fired={};lastPhase=-1;overlay.classList.remove('hide');$('#pageFlip').classList.remove('go');$$('.show').forEach(el=>el.classList.remove('show'));$$('.scene').forEach((el,i)=>el.classList.toggle('active',i===0));$('#legacyHeading').style.opacity='1';$('#pairStage').style.opacity='1';render(0)}
-function restart(){reset();start()}
-window.addEventListener('keydown',e=>{if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)restart();else if(!started)start()}else if(e.key.toLowerCase()==='r'){e.preventDefault();reset()}else if(e.key.toLowerCase()==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{})}else if(e.key.toLowerCase()==='m'){muted=!muted;voice.muted=muted;if(ctx&&padGain)padGain.gain.setTargetAtTime(muted?.0001:.105,ctx.currentTime,.08)}});
-stage.addEventListener('pointerdown',()=>{if(!started&&!finished)start()});
-voice.addEventListener('loadedmetadata',()=>{if(Number.isFinite(voice.duration)&&voice.duration>0)voice.dataset.usable='1'});
-voice.addEventListener('error',()=>{if(voice.dataset.remoteTried==='1')return;voice.dataset.remoteTried='1';voice.dataset.usable='0';voice.src='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene06/scene06.wav';voice.load()});
-voice.addEventListener('canplay',()=>{if(started&&voice.paused)voice.play().then(()=>voice.dataset.usable='1').catch(()=>voice.dataset.usable='0')});voice.addEventListener('ended',()=>{if(started)finish()});
-window.__scene06={render,reset,start,duration:DURATION};render(0);
-})();
-</script>
-</body></html>
+    <main id="stage" aria-label="Lionel Messi Scene 06 — The Second Ballon d'Or">
+        <div id="leak"></div><canvas id="dust"></canvas>
+        <div id="topline">
+            <div class="brand">LIONEL MESSI · THE GOLDEN YEARS</div>
+            <div class="chapter">CHAPTER 06 &nbsp; / &nbsp; 2010</div>
+        </div>
+        <section class="scene active" id="page">
+            <div class="page-glow"></div>
+            <div class="page-label kicker">ONE YEAR LATER · THE STORY CONTINUES</div>
+            <figure class="award-snapshot" id="firstAward"><img
+                    src="https://www.fcbarcelona.com/photo-resources/2019/11/30/d4f709aa-46f4-4751-a60c-f4c21ee49348/mini_555528_mounic_046.jpg?height=750&amp;width=1200"
+                    alt="Lionel Messi with his first Ballon d'Or in 2009">
+                <figcaption class="snapshot-caption">BALLON D'OR · 2009</figcaption>
+            </figure>
+            <div class="page-question arabic" id="pageQuestion">هل كانت الأولى مجرد لحظة استثنائية… ولا بداية سيطرة؟
+            </div>
+            <div class="page-year" id="pageYear">2010</div>
+            <div class="page-sub" id="pageSub">ONE YEAR LATER</div>
+            <div class="page-flip" id="pageFlip"></div>
+        </section>
+        <section class="scene" id="season">
+            <div class="season-copy">
+                <div class="eyebrow kicker">FC BARCELONA · SEASON 2009–10</div>
+                <h2>STILL<br>AT THE TOP.</h2>
+                <p class="arabic">بعد سنة واحدة… ميسي لسه في قمة مستواه.</p>
+                <div class="season-en" id="seasonEn">GOALS · DRIBBLES · PLAYMAKING</div>
+            </div>
+            <div class="action-stack">
+                <figure class="action-photo action-main" id="actionMain"><img id="actionImg1"
+                        alt="Lionel Messi in action against Arsenal in March 2010" referrerpolicy="no-referrer">
+                    <div class="photo-fallback"><b>MESSI · 2010</b><small>THE GAME STILL REVOLVES AROUND HIM</small>
+                    </div>
+                    <figcaption class="photo-label">BARCELONA · 2010 ARCHIVE</figcaption>
+                </figure>
+                <figure class="action-photo action-inset" id="actionInset"><img id="actionImg2"
+                        alt="Lionel Messi in Barcelona's 2010 season" referrerpolicy="no-referrer">
+                    <div class="photo-fallback"><b>CONTROL</b><small>THE NEXT TOUCH</small></div>
+                    <figcaption class="photo-label">CLOSE CONTROL</figcaption>
+                </figure>
+                <figure class="action-photo action-third" id="actionThird"><img id="actionImg3"
+                        alt="Lionel Messi during Barcelona's 2010 season" referrerpolicy="no-referrer">
+                    <div class="photo-fallback"><b>VISION</b><small>THE FINAL PASS</small></div>
+                    <figcaption class="photo-label">THE CREATOR</figcaption>
+                </figure>
+                <div class="skill-word" id="skillWord">أهداف · مراوغات · صناعة لعب</div>
+            </div>
+        </section>
+        <section class="scene" id="merger">
+            <div class="merge-copy">
+                <div class="eyebrow kicker">A NEW CHAPTER IN FOOTBALL HISTORY</div>
+                <div class="arabic">الجائزتين اتدمجوا… والاسم اتغيّر.</div>
+            </div>
+            <div class="merge-line" id="mergeLine"><span class="merge-brand">FRANCE FOOTBALL</span><span
+                    class="merge-plus">+</span><span class="merge-brand">FIFA</span></div>
+            <div class="merge-rule" id="mergeRule"></div>
+            <div class="merge-result" id="mergeResult">FIFA BALLON D'OR</div>
+            <div class="merge-note">THE TWO AWARDS MERGED FOR THE 2010 EDITION</div>
+        </section>
+        <section class="scene" id="winner">
+            <div class="winner-copy">
+                <div class="eyebrow kicker">ZURICH · 10 JANUARY 2011</div>
+                <h2>BALLON<br>D'OR 2010</h2>
+                <p class="arabic">الكرة الذهبية فضلت معاه… للمرة التانية على التوالي.</p>
+                <div class="winner-meta"><b>WINNER — LIONEL MESSI</b><span>2ND CONSECUTIVE WIN</span></div>
+            </div>
+            <figure class="winner-photo" id="winnerPhoto"><img id="winnerImg"
+                    alt="Messi, Xavi and Iniesta with the 2010 Ballon d'Or at Barcelona" referrerpolicy="no-referrer">
+                <div class="photo-fallback"><b>THE WINNER</b><small>FIFA BALLON D'OR · 2010</small></div>
+                <figcaption class="photo-label">MESSI · XAVI · INIESTA · THE BLAUGRANA PODIUM</figcaption>
+                <div class="winner-shimmer"></div>
+            </figure>
+        </section>
+        <section class="scene" id="legacy">
+            <div class="wembley-photo" id="wembleyPhoto"><img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Wembley_Stadium_interior.jpg?width=1800"
+                    alt="Wembley Stadium interior" referrerpolicy="no-referrer">
+                <div class="wembley-wash"></div>
+            </div>
+            <div class="legacy-heading kicker" id="legacyHeading">TWO YEARS · TWO GOLDEN BALLS</div>
+            <div class="pair-stage" id="pairStage">
+                <div class="mini-award" id="awardOne"><img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Camp_Nou_Experience_%28Ank_Kumar%2C_INFOSYS%29_02.jpg?width=800"
+                        alt="Real Ballon d'Or trophy displayed at Camp Nou"><svg class="trophy-silhouette"
+                        viewBox="0 0 180 260" aria-label="Gold Ballon d'Or trophy illustration">
+                        <defs>
+                            <linearGradient id="cupGold" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#fff0bd" />
+                                <stop offset=".28" stop-color="#d69a42" />
+                                <stop offset=".52" stop-color="#f6d98d" />
+                                <stop offset=".78" stop-color="#9e6728" />
+                                <stop offset="1" stop-color="#f1c878" />
+                            </linearGradient>
+                        </defs>
+                        <path class="cup"
+                            d="M90 20 C48 20 31 42 37 82 C43 118 63 139 82 146 L82 177 L58 188 L58 204 L122 204 L122 188 L98 177 L98 146 C117 139 137 118 143 82 C149 42 132 20 90 20Z" />
+                        <path class="cup"
+                            d="M40 43 C17 38 11 54 20 82 C27 104 40 113 54 115 L48 99 C37 94 32 79 31 64 C31 55 35 49 43 51Z" />
+                        <path class="cup"
+                            d="M140 43 C163 38 169 54 160 82 C153 104 140 113 126 115 L132 99 C143 94 148 79 149 64 C149 55 145 49 137 51Z" />
+                        <path class="cup" d="M55 211 H125 V224 H55Z M45 230 H135 V241 H45Z" />
+                        <path class="shine" d="M59 36 C48 61 55 104 76 127" />
+                    </svg></div>
+                <div class="mini-award" id="awardTwo"><img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Camp_Nou_Experience_%28Ank_Kumar%2C_INFOSYS%29_02.jpg?width=800"
+                        alt="Real Ballon d'Or trophy displayed at Camp Nou"><svg class="trophy-silhouette"
+                        viewBox="0 0 180 260" aria-label="Second gold Ballon d'Or trophy illustration">
+                        <defs>
+                            <linearGradient id="cupGold2" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#fff0bd" />
+                                <stop offset=".28" stop-color="#d69a42" />
+                                <stop offset=".52" stop-color="#f6d98d" />
+                                <stop offset=".78" stop-color="#9e6728" />
+                                <stop offset="1" stop-color="#f1c878" />
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#cupGold2)" stroke="#f5dca9" stroke-width="1.5"
+                            d="M90 20 C48 20 31 42 37 82 C43 118 63 139 82 146 L82 177 L58 188 L58 204 L122 204 L122 188 L98 177 L98 146 C117 139 137 118 143 82 C149 42 132 20 90 20Z M40 43 C17 38 11 54 20 82 C27 104 40 113 54 115 L48 99 C37 94 32 79 31 64 C31 55 35 49 43 51Z M140 43 C163 38 169 54 160 82 C153 104 140 113 126 115 L132 99 C143 94 148 79 149 64 C149 55 145 49 137 51Z M55 211 H125 V224 H55Z M45 230 H135 V241 H45Z" />
+                        <path fill="none" stroke="#fff1cf" stroke-width="2" opacity=".5"
+                            d="M59 36 C48 61 55 104 76 127" />
+                    </svg></div>
+            </div>
+            <div class="pair-caption" id="pairCaption">2009 &nbsp; · &nbsp; 2010</div>
+            <div class="legacy-number" id="legacyNumber">2</div>
+            <div class="legacy-label" id="legacyLabel">2ND CONSECUTIVE WIN</div>
+            <div class="wembley-title" id="wembleyTitle"><strong>WEMBLEY · 2011</strong><span>THE NEXT ANSWER IS
+                    WAITING</span></div>
+        </section>
+        <div class="vignette"></div>
+        <div class="frame"></div>
+        <div id="shutter"></div>
+        <div id="startOverlay">
+            <div class="start-card">
+                <div class="start-title">LIONEL MESSI</div>
+                <div class="start-hint">PRESS ENTER TO PLAY</div>
+            </div>
+        </div>
+    </main>
+    <audio id="voice" preload="auto" playsinline src="scene06.wav"></audio>
+    <script>
+        (() => {
+            'use strict';
+            const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+            const stage = $('#stage'), voice = $('#voice'), overlay = $('#startOverlay'), DURATION = 29;
+            const sections = ['page', 'season', 'merger', 'winner', 'legacy'].map(id => $('#' + id));
+            const phases = [{ start: 0, end: 5.3, id: 0 }, { start: 5.3, end: 11.4, id: 1 }, { start: 11.4, end: 17.2, id: 2 }, { start: 17.2, end: 24.1, id: 3 }, { start: 24.1, end: 29, id: 4 }];
+            const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ramp = (t, a, b) => clamp((t - a) / (b - a)), ease = t => t * t * (3 - 2 * t);
+            let started = false, finished = false, raf = 0, wallStart = 0, lastPhase = -1, muted = false, fired = {}, ctx = null, padGain = null, padOsc = [];
+            voice.volume = .92;
+            const imageSources = {
+                action1: { local: 'assets/messi-arsenal-2010.jpg', remote: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi.jpg?width=1500' },
+                action2: { local: 'assets/messi-barcelona-2010.jpg', remote: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_2010.jpg?width=1500' },
+                action3: { local: 'assets/messi-zaragoza-2010.jpg', remote: 'https://commons.wikimedia.org/wiki/Special:FilePath/Messi_en_Zaragoza_2..JPG?width=1400' },
+                winner: { local: 'assets/messi-xavi-iniesta-2010-podium.jpg', remote: 'https://www.fcbarcelona.com/photo-resources/2020/12/04/1454a317-5b96-487b-98ea-ae77cd8e6d2f/mini_www.fcbarcelona.cat-23.JPG?height=1000&width=1400' }
+            };
+            function loadImage(id, source) { const img = $('#' + id), frame = img.closest('figure'), candidates = [source.local, source.remote]; let index = 0; img.addEventListener('load', () => frame.classList.add('has-image')); img.addEventListener('error', () => { frame.classList.remove('has-image'); if (index < candidates.length) img.src = candidates[index++]; }); img.src = candidates[index++]; }
+            loadImage('actionImg1', imageSources.action1); loadImage('actionImg2', imageSources.action2); loadImage('actionImg3', imageSources.action3); loadImage('winnerImg', imageSources.winner);
+            $$('.mini-award img').forEach(img => { img.addEventListener('load', () => img.parentElement.classList.add('has-image')); img.addEventListener('error', () => img.parentElement.classList.remove('has-image')) });
+            const firstAwardImage = $('#firstAward img'); firstAwardImage.addEventListener('error', () => { if (!firstAwardImage.dataset.localTried) { firstAwardImage.dataset.localTried = '1'; firstAwardImage.src = 'assets/messi-first-ballon-dor-2009.jpg'; } });
+            // Award images only reveal once the scene reaches the two-award comparison.
+            const dustCanvas = $('#dust'), dctx = dustCanvas.getContext('2d'); let dust = [];
+            function sizeDust() { const dpr = Math.min(2, devicePixelRatio || 1); dustCanvas.width = Math.floor(innerWidth * dpr); dustCanvas.height = Math.floor(innerHeight * dpr); dustCanvas.style.width = innerWidth + 'px'; dustCanvas.style.height = innerHeight + 'px'; dctx.setTransform(dpr, 0, 0, dpr, 0, 0); dust = Array.from({ length: 110 }, (_, i) => ({ x: (i * 97.31) % innerWidth, y: (i * 61.73) % innerHeight, r: .35 + (i % 4) * .25, a: .12 + (i % 5) * .035, s: .08 + (i % 7) * .025, p: i * 1.7 })); }
+            function drawDust(t) { dctx.clearRect(0, 0, innerWidth, innerHeight); for (const d of dust) { const y = (d.y - t * d.s * 10 + innerHeight) % innerHeight; dctx.beginPath(); dctx.fillStyle = `rgba(243,217,164,${d.a})`; dctx.arc(d.x + Math.sin(t * .22 + d.p) * 2, y, d.r, 0, Math.PI * 2); dctx.fill(); } }
+            sizeDust(); addEventListener('resize', sizeDust);
+            function showScene(i) { if (i === lastPhase) return; lastPhase = i; sections.forEach((s, n) => s.classList.toggle('active', n === i)); }
+            function setPage(t) { $('#firstAward').classList.toggle('show', t < 1.55); $('#pageQuestion').classList.toggle('show', t < 1.5); $('#pageYear').classList.toggle('show', t >= 1.6); $('#pageSub').classList.toggle('show', t >= 3.45); if (t >= 1.55 && !$('#pageFlip').classList.contains('go')) $('#pageFlip').classList.add('go'); }
+            function setSeason(t) { $('#actionMain').classList.toggle('show', t >= 5.75); $('#actionInset').classList.toggle('show', t >= 7.25); $('#actionThird').classList.toggle('show', t >= 8.75); $('#skillWord').classList.toggle('show', t >= 6.2); const lines = [{ at: 6.2, txt: 'أهداف' }, { at: 7.8, txt: 'مراوغات' }, { at: 9.5, txt: 'صناعة لعب' }]; let active = lines[0]; for (const item of lines) if (t >= item.at) active = item; $('#skillWord').textContent = t < 6.2 ? 'أهداف · مراوغات · صناعة لعب' : active.txt; $('#seasonEn').textContent = t < 7.7 ? 'GOALS · CLINICAL FINISHING' : t < 9.4 ? 'DRIBBLES · CLOSE CONTROL' : 'VISION · PLAYMAKING'; }
+            function setMerger(t) { $('#mergeLine').classList.toggle('show', t >= 12.1); $('#mergeRule').classList.toggle('show', t >= 14.1); $('#mergeResult').classList.toggle('show', t >= 14.45); }
+            function setWinner(t) { $('#winnerPhoto').classList.toggle('show', t >= 17.55); }
+            function setLegacy(t) { $('#awardOne').classList.toggle('show', t >= 24.35); $('#awardTwo').classList.toggle('show', t >= 24.8); $('#pairCaption').classList.toggle('show', t >= 25.35); $('#legacyNumber').classList.toggle('show', t >= 26.15); $('#legacyLabel').classList.toggle('show', t >= 26.6); const handoff = t >= 27.55; $('#wembleyPhoto').classList.toggle('show', handoff); $('#wembleyTitle').classList.toggle('show', handoff); $('#legacyHeading').style.opacity = handoff ? '0' : '1'; $('#pairStage').style.opacity = handoff ? '0' : '1'; $('#pairCaption').style.opacity = handoff ? '0' : (t >= 25.35 ? '.85' : '0'); $('#legacyNumber').style.opacity = handoff ? '0' : (t >= 26.15 ? '1' : '0'); $('#legacyLabel').style.opacity = handoff ? '0' : (t >= 26.6 ? '.8' : '0'); }
+            function render(t) { t = clamp(t, 0, DURATION); const phase = phases.find(p => t >= p.start && t < p.end) || phases[phases.length - 1]; showScene(phase.id); if (phase.id === 0) setPage(t); if (phase.id === 1) setSeason(t); if (phase.id === 2) setMerger(t); if (phase.id === 3) setWinner(t); if (phase.id === 4) setLegacy(t); drawDust(t); }
+            function audioInit() { if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); }
+            function tone(freq, dur, gain = .02, type = 'sine', when = 0, slide = null) { if (!ctx || muted) return; const now = ctx.currentTime + when, o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = type; o.frequency.setValueAtTime(freq, now); if (slide) o.frequency.exponentialRampToValueAtTime(slide, now + dur); f.type = 'lowpass'; f.frequency.setValueAtTime(type === 'sawtooth' ? 850 : 2200, now); g.gain.setValueAtTime(.0001, now); g.gain.exponentialRampToValueAtTime(Math.max(.0002, gain), now + .05); g.gain.exponentialRampToValueAtTime(.0001, now + dur); o.connect(f); f.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + dur + .04); }
+            function noiseBurst(dur, gain, filterHz = 1400, when = 0) { if (!ctx || muted) return; const now = ctx.currentTime + when, n = Math.max(1, Math.floor(ctx.sampleRate * dur)), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++)d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 1.8); const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = b; f.type = 'bandpass'; f.frequency.value = filterHz; f.Q.value = .65; g.gain.value = gain; src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(now); }
+            function startScore() { if (!ctx || padGain) return; const now = ctx.currentTime, master = ctx.createGain(); master.gain.value = .0001; master.connect(ctx.destination); padGain = master;[110, 164.81, 220, 329.63].forEach((hz, i) => { const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = i === 0 ? 'triangle' : 'sine'; o.frequency.value = hz; f.type = 'lowpass'; f.frequency.value = 650; g.gain.value = i === 0 ? .32 : .12; o.connect(f); f.connect(g); g.connect(master); o.start(now); padOsc.push(o); }); master.gain.setTargetAtTime(.105, now, 1.8); }
+            function stopScore() { if (!ctx || !padGain) return; padGain.gain.setTargetAtTime(.0001, ctx.currentTime, .25); padOsc.forEach(o => { try { o.stop(ctx.currentTime + 1) } catch (e) { } }); padOsc = []; padGain = null; }
+            function scoreLevel(v, tc = .18) { if (padGain && ctx) padGain.gain.setTargetAtTime(v, ctx.currentTime, tc) }
+            function whoosh(g = .035, d = .55) { noiseBurst(d, g, 800); tone(120, d * .8, g * .45, 'triangle', 0, 460) }
+            function crowdRise() { if (!ctx || muted) return; scoreLevel(.075, .5); noiseBurst(2.2, .18, 430); noiseBurst(1.8, .12, 900, .08); tone(72, 1.1, .04, 'sine'); }
+            function cameraShutters() { for (let i = 0; i < 5; i++) { const delay = i * .18; noiseBurst(.07, .075, 3200, delay); tone(1250, .045, .014, 'triangle', delay); } }
+            function applause() { noiseBurst(1.8, .16, 2100); for (let i = 0; i < 18; i++)tone(800 + Math.random() * 1000, .055, .01, 'triangle', i * .065 + Math.random() * .04) }
+            const cues = [
+                [0.28, () => whoosh(.024, .45)],
+                [1.55, () => whoosh(.06, .55)],
+                [5.35, () => { tone(640, .28, .025, 'sine'); tone(820, .34, .018, 'sine', .1) }],
+                [6.1, crowdRise],
+                [11.55, () => scoreLevel(.07, .4)],
+                [14.3, () => { tone(520, .25, .024, 'sine'); tone(780, .38, .018, 'sine', .1) }],
+                [17.25, () => whoosh(.045, .5)],
+                [19.0, cameraShutters],
+                [20.2, applause],
+                [24.1, () => { scoreLevel(.09, .4); tone(660, .4, .03, 'sine') }],
+                [26.1, () => { tone(880, .55, .04, 'sine'); tone(1320, .8, .025, 'sine', .08) }],
+                [27.45, () => whoosh(.05, .7)]
+            ];
+            function fireCues(t) { cues.forEach(([at, fn], i) => { if (t >= at && !fired[i]) { fired[i] = true; fn() } }) }
+            function clock() { if (voice.dataset.usable === '1' && !voice.paused && !voice.ended && Number.isFinite(voice.duration) && voice.duration > 0) return clamp(voice.currentTime / voice.duration * DURATION, 0, DURATION); return (performance.now() - wallStart) / 1000; }
+            function tick() { const t = clock(); render(t); fireCues(t); if (t >= DURATION || (voice.dataset.usable === '1' && voice.ended)) { finish(); return } raf = requestAnimationFrame(tick) }
+            async function start() { if (started) return; started = true; finished = false; fired = {}; wallStart = performance.now(); overlay.classList.add('hide'); stage.classList.add('playing'); audioInit(); if (ctx && ctx.state === 'suspended') await ctx.resume(); startScore(); try { voice.currentTime = 0; await voice.play(); voice.dataset.usable = '1' } catch (e) { voice.dataset.usable = '0'; if (!voice.dataset.remoteTried) { voice.dataset.remoteTried = '1'; voice.src = 'https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene06/scene06.wav'; voice.load(); try { await voice.play(); voice.dataset.usable = '1' } catch (err) { voice.dataset.usable = '0' } } } const shutter = $('#shutter'); shutter.classList.remove('go'); void shutter.offsetWidth; shutter.classList.add('go'); render(0); raf = requestAnimationFrame(tick) }
+            function finish() { finished = true; cancelAnimationFrame(raf); try { voice.pause() } catch (e) { } stopScore() }
+            function reset() { cancelAnimationFrame(raf); try { voice.pause(); voice.currentTime = 0 } catch (e) { } stopScore(); voice.dataset.usable = '0'; started = false; finished = false; fired = {}; lastPhase = -1; overlay.classList.remove('hide'); $('#pageFlip').classList.remove('go'); $$('.show').forEach(el => el.classList.remove('show')); $$('.scene').forEach((el, i) => el.classList.toggle('active', i === 0)); $('#legacyHeading').style.opacity = '1'; $('#pairStage').style.opacity = '1'; render(0) }
+            function restart() { reset(); start() }
+            window.addEventListener('keydown', e => { if (e.key === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (e.repeat) return; if (finished) restart(); else if (!started) start() } else if (e.key.toLowerCase() === 'r') { e.preventDefault(); reset() } else if (e.key.toLowerCase() === 'f') { e.preventDefault(); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch?.(() => { }); else document.exitFullscreen?.().catch?.(() => { }) } else if (e.key.toLowerCase() === 'm') { muted = !muted; voice.muted = muted; if (ctx && padGain) padGain.gain.setTargetAtTime(muted ? .0001 : .105, ctx.currentTime, .08) } });
+            stage.addEventListener('pointerdown', () => { if (!started && !finished) start() });
+            voice.addEventListener('loadedmetadata', () => { if (Number.isFinite(voice.duration) && voice.duration > 0) voice.dataset.usable = '1' });
+            voice.addEventListener('error', () => { if (voice.dataset.remoteTried === '1') return; voice.dataset.remoteTried = '1'; voice.dataset.usable = '0'; voice.src = 'https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene06/scene06.wav'; voice.load() });
+            voice.addEventListener('canplay', () => { if (started && voice.paused) voice.play().then(() => voice.dataset.usable = '1').catch(() => voice.dataset.usable = '0') }); voice.addEventListener('ended', () => { if (started) finish() });
+            window.__scene06 = { render, reset, start, duration: DURATION }; render(0);
+        })();
+    </script>
+</body>
+
+</html>
