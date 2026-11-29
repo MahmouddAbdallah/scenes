@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0b">
+<title>Lionel Messi · Scene 11 — Three Years Without the Ballon d'Or</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#090a0b;--ink2:#111315;--ivory:#f3eee4;--cream:#e8dfd0;--muted:#a49b8e;
+ --gold:#d8b477;--gold2:#9e7847;--blue:#88aebf;--line:rgba(232,217,192,.19);
+ --arabic:'El Messiri','Alexandria',sans-serif;--display:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050607;color:var(--ivory)}
+body{font-family:var(--sans);}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#24201a 0%,#0d0e0f 49%,#050607 100%);isolation:isolate}
+#ambient{position:absolute;inset:-12%;z-index:0;background:radial-gradient(ellipse at 22% 44%,rgba(161,122,67,.12),transparent 37%),radial-gradient(ellipse at 84% 70%,rgba(84,115,130,.08),transparent 36%);pointer-events:none;transition:filter 1s ease}
+#stage:after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 15%,transparent 85%,rgba(0,0,0,.25));}
+#topline{position:absolute;z-index:40;top:4.2%;left:5.2%;right:5.2%;display:flex;justify-content:space-between;align-items:center;direction:ltr;font:600 clamp(8px,.72vw,11px) var(--sans);letter-spacing:.19em;color:rgba(236,226,207,.56);text-transform:uppercase;}
+#topline .chapter{color:rgba(216,180,119,.78);letter-spacing:.15em}
+.panel{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;transform:scale(1.012);will-change:opacity,transform;}
+.panel.active{visibility:visible}
+.panel-bg{position:absolute;inset:0;overflow:hidden;background:#101112}
+.panel-bg img,.panel-bg video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center;display:block;filter:saturate(.58) contrast(1.04) brightness(.57);transform:scale(1.035);will-change:transform,filter,opacity;}
+.panel-bg video{opacity:0;z-index:2}
+.panel-bg video.ready{opacity:1}
+.panel-bg:after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(4,5,6,.94) 0%,rgba(4,5,6,.76) 37%,rgba(4,5,6,.26) 72%,rgba(4,5,6,.34) 100%),linear-gradient(0deg,rgba(4,5,6,.7),transparent 50%,rgba(4,5,6,.28));}
+.copy{position:absolute;z-index:5;left:9%;top:50%;width:min(43%,680px);transform:translateY(-50%);text-align:left;direction:ltr}
+.kicker{font:600 clamp(8px,.78vw,12px) var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.copy h1,.copy h2{font:500 clamp(40px,7vw,104px)/.88 var(--display);letter-spacing:.035em;text-transform:uppercase;margin:0;color:#f3eee5;text-shadow:0 10px 35px #0008}
+.copy h1 em,.copy h2 em{font-style:normal;color:var(--gold);font-weight:400}
+.copy p{font:500 clamp(15px,1.45vw,22px)/1.9 var(--arabic);color:rgba(246,240,229,.92);direction:rtl;text-align:left;margin:24px 0 0;max-width:530px}
+.small-meta{margin-top:22px;font:500 9px var(--sans);letter-spacing:.19em;color:rgba(229,215,193,.62);text-transform:uppercase}
+.hairline{width:58px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:21px 0 0}
+/* Opening: five existing trophies, then a quiet fall in the light. */
+#opening .panel-bg img{object-position:50% 49%;filter:saturate(.52) contrast(1.08) brightness(.7)}
+#opening .panel-bg:after{background:linear-gradient(90deg,rgba(5,6,7,.96) 0%,rgba(5,6,7,.82) 35%,rgba(5,6,7,.16) 76%,rgba(5,6,7,.46) 100%),linear-gradient(0deg,rgba(5,6,7,.68),transparent 48%,rgba(5,6,7,.3))}
+#opening .copy{width:44%;}
+#opening h1{font-size:clamp(40px,5.7vw,88px)}
+#opening .date-rail{position:absolute;z-index:6;left:9%;bottom:11%;direction:ltr;display:flex;gap:23px;align-items:center;font:600 clamp(11px,1.1vw,15px) var(--sans);letter-spacing:.2em;color:rgba(235,224,204,.78)}
+#opening .date-rail b{color:var(--gold);font-weight:600}
+#opening .date-rail i{width:42px;height:1px;background:var(--gold2);display:block}
+/* Award winners: three individual archive moments, not a fast montage. */
+#awards{background:radial-gradient(ellipse at 67% 46%,#282117,#0b0c0d 59%)}
+.award-head{position:absolute;z-index:8;left:7.5%;top:13%;direction:ltr;text-align:left}
+.award-head .kicker{margin-bottom:10px}
+.award-head h2{font:500 clamp(23px,3.15vw,46px)/.95 var(--display);letter-spacing:.08em;color:var(--ivory);margin:0}
+.award-head .sub{font:500 9px var(--sans);letter-spacing:.23em;color:#9d9588;margin-top:10px}
+.award-card{position:absolute;z-index:4;left:50%;top:53%;width:min(54vw,820px);height:min(66vh,650px);transform:translate(-50%,-50%);display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:0;opacity:0;visibility:hidden;will-change:opacity,transform}
+.award-card .photo{margin:0;height:100%;width:100%;overflow:hidden;position:relative;background:#171514;border:1px solid rgba(219,186,129,.22);box-shadow:0 25px 70px #0008}
+.award-card .photo img{height:100%;width:100%;object-fit:cover;object-position:center;filter:saturate(.7) contrast(1.04) brightness(.85);transform:scale(1.04);}
+.award-card .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.34),transparent 40%)}
+.award-card .award-copy{direction:ltr;text-align:left;padding:0 0 0 35px}
+.award-card .award-copy .year{font:500 clamp(59px,8.1vw,112px)/.85 var(--display);color:var(--gold);letter-spacing:.02em}
+.award-card .award-copy .label{margin-top:19px;font:600 clamp(10px,1.1vw,14px) var(--sans);letter-spacing:.13em;color:#f0e9dc;text-transform:uppercase;line-height:1.6}
+.award-card .award-copy .winner{margin-top:8px;font:400 clamp(9px,.78vw,11px) var(--sans);letter-spacing:.2em;color:#a9a196;text-transform:uppercase}
+.award-card .award-copy .line{height:1px;width:55px;margin:22px 0;background:var(--gold2)}
+.award-card .award-copy .note{font:400 14px/1.7 var(--arabic);color:#c5bdae;direction:rtl;text-align:left;max-width:250px}
+.award-footer{position:absolute;z-index:8;left:7.5%;right:7.5%;bottom:8%;display:flex;align-items:center;gap:11px;direction:ltr}
+.award-footer .dot{width:6px;height:6px;border-radius:50%;background:#69573a;transition:all .3s ease}
+.award-footer .dot.active{width:28px;border-radius:8px;background:var(--gold);box-shadow:0 0 18px #d8b47755}
+.award-footer .caption{margin-left:auto;font:500 8px var(--sans);letter-spacing:.2em;color:rgba(221,211,195,.52);text-transform:uppercase}
+/* Argentina / Copa America: longer holds, with a cool blue memory tone. */
+#copa15 .panel-bg:after,#copa16 .panel-bg:after{background:linear-gradient(90deg,rgba(5,7,9,.93) 0%,rgba(5,7,9,.78) 37%,rgba(5,7,9,.12) 78%,rgba(5,7,9,.38) 100%),linear-gradient(0deg,rgba(4,5,6,.74),transparent 45%,rgba(4,5,6,.27))}
+#copa15 .panel-bg img{object-position:62% 44%;filter:saturate(.36) contrast(1.04) brightness(.64)}
+#copa16 .panel-bg img{object-position:53% 42%;filter:saturate(.34) contrast(1.05) brightness(.63)}
+#copa15 .copy,#copa16 .copy{left:8.5%;width:min(44%,600px)}
+.copa-tag{font:600 9px var(--sans);letter-spacing:.22em;color:#b7cbd2;text-transform:uppercase;margin-bottom:17px;direction:ltr}
+.copa-title{font:500 clamp(32px,4.35vw,66px)/.92 var(--display);letter-spacing:.04em;color:#f1eee8;direction:ltr;text-align:left;margin:0;text-transform:uppercase}
+#copa15 .copa-title,#copa16 .copa-title{font-size:clamp(32px,4.35vw,66px)}
+.copa-title span{display:block;color:var(--gold);font-size:.72em;margin-top:8px}
+.copa-result{font:600 clamp(9px,.94vw,13px) var(--sans);letter-spacing:.16em;color:rgba(239,232,220,.75);margin-top:22px;direction:ltr}
+.copa-result small{display:block;font:400 8px var(--sans);letter-spacing:.18em;color:rgba(218,208,190,.48);margin-top:8px}
+.flag-line{height:3px;width:75px;margin-top:18px;background:linear-gradient(90deg,#8eb5c3 0 33%,#f1eee8 33% 66%,#8eb5c3 66%);opacity:.8}
+/* International retirement + return: editorially framed, never melodramatic. */
+#retirement{background:radial-gradient(ellipse at 72% 52%,#252321,#090b0d 62%)}
+#retirement .press-photo{margin:0;position:absolute;left:10%;top:16%;width:min(42vw,600px);height:60vh;overflow:hidden;border:1px solid rgba(216,180,119,.24);box-shadow:0 25px 70px #0008;background:#191919;transform:rotate(-1.2deg)}
+#retirement .press-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) sepia(.08) brightness(.7);transform:scale(1.04)}
+#retirement .press-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.52),transparent 60%)}
+#retirement .copy{left:auto;right:8.7%;width:min(37%,530px);text-align:right}
+#retirement .copy p{text-align:right}
+#retirement .press-note{position:absolute;z-index:8;left:10%;bottom:15%;direction:ltr;text-align:left;font:500 8px var(--sans);letter-spacing:.19em;color:rgba(230,218,197,.64);text-transform:uppercase}
+#retirement .return-mark{display:inline-flex;gap:12px;align-items:center;margin-top:23px;direction:ltr;font:600 9px var(--sans);letter-spacing:.13em;color:#d8c8a8}
+#retirement .return-mark b{display:inline-block;width:25px;height:1px;background:var(--gold)}
+/* Pressure / reflection: let the frame breathe. */
+#quiet{background:#090b0d}
+#quiet .quiet-image{position:absolute;inset:0;overflow:hidden}
+#quiet .quiet-image img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:grayscale(.85) brightness(.28) blur(1.5px);transform:scale(1.07)}
+#quiet .quiet-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,6,.91),rgba(4,5,6,.66) 48%,rgba(4,5,6,.84)),linear-gradient(0deg,#050607,transparent 40%,#050607)}
+#quiet .quiet-copy{position:absolute;z-index:5;left:50%;top:49%;transform:translate(-50%,-50%);width:75%;text-align:center;direction:ltr}
+#quiet .quiet-copy .eyebrow{font:500 9px var(--sans);letter-spacing:.26em;color:#a79b88}
+#quiet .quiet-copy h2{font:400 clamp(30px,4.5vw,64px)/1.06 var(--display);letter-spacing:.045em;color:rgba(244,238,228,.94);margin:22px 0 15px}
+#quiet .quiet-copy .arabic{font:500 clamp(14px,1.5vw,20px) var(--arabic);color:#c8c0b2;direction:rtl}
+#quiet .quiet-rule{width:55px;height:1px;background:var(--gold2);margin:23px auto}
+/* The light comes back with Barcelona; then a precise shirt-number handoff. */
+#barca{background:#090b0d}
+#barca .panel-bg img{object-position:52% 46%;filter:saturate(.82) contrast(1.04) brightness(.7)}
+#barca .panel-bg:after{background:linear-gradient(90deg,rgba(5,6,7,.84),rgba(5,6,7,.42) 46%,rgba(5,6,7,.08) 76%,rgba(5,6,7,.25)),linear-gradient(0deg,rgba(4,5,6,.56),transparent 60%)}
+#barca .copy{left:8.5%;top:auto;bottom:14%;transform:none;width:44%}
+#barca .copy h2{font-size:clamp(38px,6vw,84px)}
+#barca .return-kicker{font:600 9px var(--sans);letter-spacing:.24em;color:var(--gold);margin-bottom:12px}
+#barca .copy p{max-width:500px}
+#finale{background:#050607}
+#finale .final-img{position:absolute;inset:0;overflow:hidden;background:#101214}
+#finale .final-img img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:51% 50%;filter:saturate(.88) contrast(1.07) brightness(.6);transform:scale(1.04);will-change:transform,filter}
+#finale .final-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,6,.85),rgba(4,5,6,.37) 45%,rgba(4,5,6,.16) 73%,rgba(4,5,6,.55)),linear-gradient(0deg,rgba(4,5,6,.75),transparent 60%)}
+#finale .final-copy{position:absolute;z-index:8;left:8.5%;bottom:13%;text-align:left;direction:ltr;opacity:0;transform:translateY(13px)}
+#finale .final-copy .kicker{margin-bottom:12px}
+#finale .final-copy h2{font:500 clamp(28px,4.4vw,62px)/.96 var(--display);letter-spacing:.065em;margin:0;color:#f5eee2}
+#finale .final-copy p{font:500 8px var(--sans);letter-spacing:.22em;color:rgba(233,222,204,.63);margin:14px 0 0;text-transform:uppercase}
+#finale .final-copy .goldline{height:1px;width:64px;background:var(--gold);margin-top:19px}
+#finale .number-focus{position:absolute;z-index:7;left:50%;top:50%;width:min(32vw,440px);height:1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,rgba(236,211,169,.78),transparent);opacity:0;box-shadow:0 0 24px rgba(216,180,119,.23)}
+#finale .end-caption{position:absolute;z-index:9;right:8.5%;bottom:13.5%;direction:ltr;text-align:right;font:500 9px var(--sans);letter-spacing:.19em;color:rgba(228,216,194,.62);opacity:0}
+#caption{position:absolute;z-index:45;left:8%;right:8%;bottom:4.3%;text-align:center;direction:rtl;font:500 clamp(13px,1.42vw,19px)/1.75 var(--arabic);color:#f1eadd;text-shadow:0 3px 18px #000;opacity:0;transition:opacity .2s ease;pointer-events:none}
+#caption.show{opacity:1}
+#loading{position:absolute;z-index:55;bottom:2.2%;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 7px var(--sans);letter-spacing:.19em;color:rgba(222,211,192,.38);text-transform:uppercase;pointer-events:none;transition:opacity .5s ease}
+#keyhint{position:absolute;z-index:48;right:5.2%;top:auto;bottom:2.1%;font:500 7px var(--sans);letter-spacing:.12em;color:rgba(225,214,195,.3);direction:ltr;pointer-events:none}
+#keyhint b{color:rgba(216,180,119,.58);font-weight:600}
+#startOverlay{position:absolute;z-index:70;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 43%,rgba(44,35,24,.86),rgba(5,6,7,.98) 65%);transition:opacity .65s ease,visibility .65s ease;cursor:pointer}
+#startOverlay.hidden{opacity:0;visibility:hidden;display:none;pointer-events:none}
+.start-card{text-align:center;direction:ltr;padding:30px}
+.start-brand{font:600 8px var(--sans);letter-spacing:.28em;color:rgba(216,180,119,.75);margin-bottom:25px}
+.start-title{font:500 clamp(34px,5vw,64px) var(--display);letter-spacing:.12em;color:var(--ivory)}
+.start-hint{font:500 8px var(--sans);letter-spacing:.23em;color:rgba(232,221,202,.48);margin-top:22px}
+#grain{position:absolute;inset:0;width:100%;height:100%;z-index:35;pointer-events:none;opacity:.1;mix-blend-mode:soft-light}
+.vignette{position:absolute;z-index:32;inset:0;pointer-events:none;box-shadow:inset 0 0 18vw 4vw rgba(0,0,0,.66)}
+.frame{position:absolute;z-index:33;inset:2.2%;border:1px solid rgba(225,203,164,.12);pointer-events:none}
+#scene-light{position:absolute;z-index:31;inset:-5%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 45%,rgba(225,187,122,.14),transparent 54%);mix-blend-mode:screen}
+/* Timeline marker is shared and deliberately understated. */
+#yearbar{position:absolute;z-index:42;left:8.5%;right:8.5%;top:10.7%;display:flex;align-items:center;gap:10px;direction:ltr;opacity:0;pointer-events:none}
+#yearbar .year{font:500 9px var(--sans);letter-spacing:.16em;color:rgba(227,215,193,.7)}
+#yearbar .track{height:1px;flex:1;background:rgba(222,206,179,.23);position:relative}
+#yearbar .progress{position:absolute;left:0;top:0;height:1px;width:0;background:var(--gold);box-shadow:0 0 8px #d8b47766}
+#yearbar .marker{width:5px;height:5px;border-radius:50%;background:var(--gold);position:absolute;top:50%;left:0;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(216,180,119,.12)}
+@media(max-aspect-ratio:4/5){
+ #topline{top:3.3%;left:6%;right:6%;font-size:7px;letter-spacing:.13em}
+ .copy{left:7%;width:78%;top:67%}
+ .copy h1,.copy h2{font-size:clamp(44px,13vw,76px)}
+ .copy p{font-size:15px;line-height:1.8;max-width:86%}
+ #opening .copy{width:78%}#opening .date-rail{left:7%;bottom:8%;font-size:9px;gap:12px}
+ #opening .panel-bg img{object-position:60% 40%}
+ .award-head{top:12%;left:7%}.award-head h2{font-size:31px}
+ .award-card{top:54%;width:84vw;height:53vh;grid-template-columns:1fr;grid-template-rows:1fr auto;gap:12px}
+ .award-card .photo{height:37vh;width:100%}.award-card .award-copy{padding:0;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+ .award-card .award-copy .year{font-size:54px;grid-row:span 3}.award-card .award-copy .label{margin:0;font-size:10px}.award-card .award-copy .winner{margin:2px 0}.award-card .award-copy .line,.award-card .award-copy .note{display:none}
+ .award-footer{bottom:7%;left:8%;right:8%}
+ #copa15 .copy,#copa16 .copy{left:7%;top:auto;bottom:12%;width:85%}
+ #copa15 .copa-title,#copa16 .copa-title{font-size:53px}.copa-result{font-size:10px}
+ #retirement .press-photo{left:8%;top:12%;width:62vw;height:40vh}
+ #retirement .copy{right:7%;top:auto;bottom:11%;width:85%}
+ #retirement .copy h2{font-size:45px}#retirement .copy p{font-size:14px}
+ #retirement .press-note{left:8%;bottom:6%;font-size:7px}
+ #quiet .quiet-copy{width:86%;top:50%}#quiet .quiet-copy h2{font-size:38px}
+ #barca .copy{left:7%;bottom:11%;width:85%}#barca .copy h2{font-size:52px}
+ #finale .final-copy{left:7%;bottom:10%;max-width:57%}#finale .final-copy h2{font-size:37px}
+ #finale .end-caption{right:7%;bottom:6%;font-size:7px}
+ #finale .final-img img{object-position:54% 48%}
+ #caption{bottom:3.5%;left:6%;right:6%;font-size:13px}
+ #keyhint{display:none}#yearbar{left:7%;right:7%;top:8.5%}
+}
+@media(max-height:560px) and (min-aspect-ratio:5/4){.copy{top:55%}.copy h1,.copy h2{font-size:clamp(38px,6vh,70px)}.award-card{height:74vh}.award-head{top:11%}.award-footer{bottom:5%}#retirement .press-photo{height:67vh;top:15%}#finale .final-copy{bottom:8%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lionel Messi documentary Scene 11: Three Years Without the Ballon d'Or">
+ <div id="ambient"></div>
+ <div id="topline"><span>THE MAKING OF A LEGACY&nbsp; / &nbsp;LIONEL MESSI</span><span class="chapter">CHAPTER 11&nbsp; / &nbsp;2016 — 2018</span></div>
+
+ <section class="panel" id="opening" aria-label="Messi and five Ballon d'Or trophies">
+  <div class="panel-bg"><img id="openingImg" src="https://www.fcbarcelona.com/photo-resources/fcbarcelona/photo/2019/02/26/f47c8be0-4c97-4d2f-8273-8e1b49b622bd/iANcgZyW.jpg?height=750&width=1200" alt="Lionel Messi with his five Ballon d'Or trophies and Barcelona number 10 shirt" referrerpolicy="no-referrer"></div>
+  <div class="copy"><div class="kicker">THE YEARS AFTER THE FIFTH</div><h1>THREE YEARS<br><em>WITHOUT</em><br>THE BALLON D'OR</h1><p>مش كل لاعب بيعيش فوق طول الوقت…</p><div class="hairline"></div><div class="small-meta">A DIFFERENT CHAPTER · 2016—2018</div></div>
+  <div class="date-rail"><b>2016</b><i></i><span>2017</span><i></i><b>2018</b></div>
+ </section>
+
+ <section class="panel" id="awards" aria-label="Ballon d'Or winners in 2016, 2017 and 2018">
+  <div class="award-head"><div class="kicker">THE AWARD MOVED ON</div><h2>THREE YEARS.<br>THREE WINNERS.</h2><div class="sub">FRANCE FOOTBALL · BALLON D'OR</div></div>
+  <article class="award-card" id="award2016"><figure class="photo"><img src="https://hadfnews.ps/img/a9e361fc71a61f165cc21f234c829455.jpg" alt="Cristiano Ronaldo at the 2016 Ballon d'Or ceremony" referrerpolicy="no-referrer"></figure><div class="award-copy"><div class="year">2016</div><div class="label">BALLON D'OR 2016</div><div class="winner">CRISTIANO RONALDO</div><div class="line"></div><div class="note">سنة جديدة… واسم مختلف على المنصة</div></div></article>
+  <article class="award-card" id="award2017"><figure class="photo"><img src="https://prod-media.beinsports.com/image/1681458967007_e2644615-54cc-4aa4-a792-589fd4111cfa.jpg" alt="Cristiano Ronaldo with the Ballon d'Or in 2017" referrerpolicy="no-referrer"></figure><div class="award-copy"><div class="year">2017</div><div class="label">BALLON D'OR 2017</div><div class="winner">CRISTIANO RONALDO</div><div class="line"></div><div class="note">رونالدو يحتفظ بالجائزة للعام التاني</div></div></article>
+  <article class="award-card" id="award2018"><figure class="photo"><img src="https://reshape.sport1.de/c/t/956a2ef0-f6e9-11e8-b08e-b8ca3a67761c/1200x1200" alt="Luka Modrić at the 2018 Ballon d'Or ceremony" referrerpolicy="no-referrer"></figure><div class="award-copy"><div class="year">2018</div><div class="label">BALLON D'OR 2018</div><div class="winner">LUKA MODRIĆ</div><div class="line"></div><div class="note">محطة جديدة في سجل الجائزة</div></div></article>
+  <div class="award-footer"><i class="dot" id="awardDot1"></i><i class="dot" id="awardDot2"></i><i class="dot" id="awardDot3"></i><span class="caption">AWARD HISTORY · NOT A PERSONAL MOMENT</span></div>
+ </section>
+
+ <section class="panel" id="copa15" aria-label="Argentina lose the 2015 Copa America final">
+  <div class="panel-bg"><img id="copa15Img" src="https://i.pinimg.com/originals/7a/5d/a0/7a5da0d278793790f4ee3144b6855ae7.jpg" alt="Lionel Messi and Argentina after the 2015 Copa America final against Chile" referrerpolicy="no-referrer"><video id="copa15Video" muted playsinline preload="none"><source src="./assets/copa-america-2015-final.mp4" type="video/mp4"></video></div>
+  <div class="copy"><div class="copa-tag">SANTIAGO · 04 JULY 2015</div><h2 class="copa-title">COPA AMÉRICA<br><span>2015</span></h2><div class="copa-result">RUNNER-UP <small>ARGENTINA 0 — 0 CHILE · CHILE WON ON PENALTIES</small></div><div class="flag-line"></div><p>نهائي أول… واللقب راح من إيدهم بركلات الترجيح.</p></div>
+ </section>
+
+ <section class="panel" id="copa16" aria-label="Argentina lose the 2016 Copa America Centenario final">
+  <div class="panel-bg"><img id="copa16Img" src="https://images.indianexpress.com/2016/06/messi-penalty-m.jpg" alt="Lionel Messi after the 2016 Copa America Centenario final against Chile" referrerpolicy="no-referrer"><video id="copa16Video" muted playsinline preload="none"><source src="./assets/copa-america-centenario-2016-final.mp4" type="video/mp4"></video></div>
+  <div class="copy"><div class="copa-tag">EAST RUTHERFORD · 26 JUNE 2016</div><h2 class="copa-title">COPA AMÉRICA<br><span>CENTENARIO 2016</span></h2><div class="copa-result">RUNNER-UP <small>ARGENTINA 0 — 0 CHILE · CHILE WON 4—2 ON PENALTIES</small></div><div class="flag-line"></div><p>وبعدها بسنة… نفس النهائي، ونفس الوجع.</p></div>
+ </section>
+
+ <section class="panel" id="retirement" aria-label="Messi announces retirement from international football and later returns">
+  <figure class="press-photo"><img src="https://media.lmneuquen.com/p/9478301b7d6da2c8f28a884d5401eab9/adjuntos/195/imagenes/002/072/0002072615/el-mundo-del-futbol-conmovido-la-renuncia-messi.jpg" alt="Newspaper headlines and press coverage following Messi's June 2016 international retirement announcement" referrerpolicy="no-referrer"></figure>
+  <div class="copy"><div class="kicker">JUNE 2016 · THE DECISION</div><h2>ONE MOMENT<br>OF <em>DOUBT.</em></h2><p>بعد النهائي، أعلن اعتزاله الدولي… لكن القصة ما انتهتش هنا.</p><div class="return-mark"><b></b><span>12 AUGUST 2016 · RETURN CONFIRMED</span></div></div>
+  <div class="press-note">A STATEMENT TO THE MEDIA · AFTER THE FINAL</div>
+ </section>
+
+ <section class="panel" id="quiet" aria-label="Reflection during the difficult years">
+  <div class="quiet-image"><img src="https://static.independent.co.uk/s3fs-public/thumbnails/image/2017/10/06/11/messi-l.jpg" alt="Lionel Messi in Argentina colours during the 2018 World Cup qualifying campaign" referrerpolicy="no-referrer"></div>
+  <div class="quiet-copy"><div class="eyebrow">2016—2018 · PRESSURE / RESPONSIBILITY / DOUBT</div><h2>EVEN THE GREATEST<br>HAVE TO FIND A WAY BACK.</h2><div class="quiet-rule"></div><div class="arabic">دي سنين ضغط… ومسؤولية تقيلة على كتفه.</div></div>
+ </section>
+
+ <section class="panel" id="barca" aria-label="Messi returns to Barcelona form">
+  <div class="panel-bg"><img id="barcaImg" src="https://f.i.uol.com.br/fotografia/2019/05/06/15571764885cd0a0a8bdfa1_1557176488_3x2_rt.jpg" alt="Lionel Messi in Barcelona colours in 2019" referrerpolicy="no-referrer"><video id="barcaVideo" muted playsinline preload="none"><source src="./assets/barcelona-messi-2019.mp4" type="video/mp4"></video></div>
+  <div class="copy"><div class="return-kicker">THE LIGHT COMES BACK · 2019</div><h2>HE NEVER<br><em>DISAPPEARED.</em></h2><p>بس ميسي ما اختفاش…</p><div class="hairline"></div></div>
+ </section>
+
+ <section class="panel" id="finale" aria-label="Barcelona number 10 and the story is not over">
+  <div class="final-img"><img id="finalJersey" src="https://www.lequipe.fr/_medias/img-photo-jpg/lionel-messi-face-a-majorque-le-7-decembre-2019-e-garnier-l-equipe/1500000001543921/0%3A0%2C1998%3A1332-828-552-75/db3af.jpg" alt="Rear view of Lionel Messi in Barcelona's number 10 shirt in December 2019" referrerpolicy="no-referrer"></div>
+  <div class="final-copy" id="finalCopy"><div class="kicker">FC BARCELONA · 2019</div><h2>THE STORY<br>ISN'T OVER.</h2><div class="goldline"></div><p>THE NEXT CHAPTER IS WAITING</p></div>
+  <div class="number-focus" id="numberFocus"></div>
+  <div class="end-caption" id="endCaption">MESSI · 10</div>
+ </section>
+
+ <div id="yearbar"><span class="year">2016</span><div class="track"><div class="progress" id="yearProgress"></div><i class="marker" id="yearMarker"></i></div><span class="year">2018</span></div>
+ <div id="scene-light"></div><canvas id="grain" width="480" height="270"></canvas>
+ <div class="vignette"></div><div class="frame"></div>
+ <div id="caption" aria-live="off"></div>
+ <div id="keyhint"><b>ENTER</b> PLAY · <b>R</b> RESTART · <b>F</b> FULLSCREEN · <b>C</b> CAPTIONS · <b>M</b> MUTE</div>
+ <div id="loading">31-SECOND PREVIEW · ADD scene11.wav FOR VOICE-LOCKED SYNC</div>
+ <div id="startOverlay"><div class="start-card"><div class="start-brand">THE MAKING OF A LEGACY · LIONEL MESSI</div><div class="start-title">SCENE 11</div><div class="start-hint">PRESS ENTER TO BEGIN</div></div></div>
+ <audio id="voice" src="./scene11.wav" preload="auto" playsinline></audio>
+</main>
+<script>
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id), stage=$('stage'),voice=$('voice'),overlay=$('startOverlay'),caption=$('caption');
+ const DURATION=31,params=new URLSearchParams(location.search),RAW_VOICE='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/leo/full_scene/scene11/scene11.wav';
+ let started=false,finished=false,muted=params.get('muted')==='1',captionsOn=false,wallStart=0,raf=0,playAttempt=0,currentT=0,ctx=null,master=null,music=null,sfx=null,filter=null,oscillators=[],fired={},lastPanel='',remoteTried=false;
+ voice.muted=muted;voice.volume=.96;
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)},smooth=(t,a,b)=>ease((t-a)/(b-a)),lerp=(a,b,p)=>a+(b-a)*p;
+ const panels=['opening','awards','copa15','copa16','retirement','quiet','barca','finale'].map($);
+ function setOpacity(el,value){if(el)el.style.opacity=String(clamp(value))}
+ function panel(id,t,a,b,fade=.55){const el=$(id),enter=smooth(t,a,a+fade),leave=1-smooth(t,b-fade,b);const v=enter*leave;setOpacity(el,v);el.classList.toggle('active',v>.003);el.style.transform=`scale(${lerp(1.012,1.0,ease((t-a)/(b-a)))})`;return v}
+ function imageMotion(id,scale,filterValue,position){const img=$(id);if(!img)return;if(scale!==null)img.style.transform=`scale(${scale})`;if(filterValue)img.style.filter=filterValue;if(position)img.style.objectPosition=position}
+ function showAward(t,start,end,id,dot){const p=clamp((t-start)/(end-start));const enter=smooth(t,start,start+.24),leave=1-smooth(t,end-.24,end),v=enter*leave;const card=$(id);setOpacity(card,v);card.style.visibility=v>.003?'visible':'hidden';card.style.transform=`translate(-50%,-50%) scale(${lerp(.985,1.0,ease(p))})`;$(dot).classList.toggle('active',v>.03)}
+ function renderOpening(t){const p=clamp(t/3.5);imageMotion('openingImg',lerp(1.035,1.095,p),`saturate(${lerp(.56,.12,p)}) contrast(1.05) brightness(${lerp(.72,.48,p)})`,'50% 48%');}
+ function renderAwards(t){showAward(t,3.0,4.85,'award2016','awardDot1');showAward(t,4.78,6.58,'award2017','awardDot2');showAward(t,6.5,8.65,'award2018','awardDot3');}
+ function renderCopa15(t){const p=clamp((t-8.55)/3.4);imageMotion('copa15Img',lerp(1.035,1.085,p),`saturate(${lerp(.39,.26,p)}) contrast(1.05) brightness(${lerp(.65,.55,p)})`,'62% 44%');syncClip('copa15Video',t,8.55,11.95)}
+ function renderCopa16(t){const p=clamp((t-11.9)/4.0);imageMotion('copa16Img',lerp(1.035,1.10,p),`saturate(${lerp(.36,.2,p)}) contrast(1.05) brightness(${lerp(.65,.55,p)})`,'53% 42%');syncClip('copa16Video',t,11.9,15.95)}
+ function renderRetirement(t){const p=clamp((t-15.7)/5.8),photo=$('retirement').querySelector('.press-photo img');if(photo){photo.style.transform=`scale(${lerp(1.03,1.10,p)}) rotate(-1.2deg)`;photo.style.filter=`grayscale(${lerp(.48,.72,p)}) sepia(.08) brightness(${lerp(.74,.60,p)})`}}
+ function renderQuiet(t){const p=clamp((t-21.2)/4.0),img=$('quiet').querySelector('img');if(img)img.style.transform=`scale(${lerp(1.06,1.12,p)})`}
+ function renderBarca(t){const p=clamp((t-25.05)/2.9);imageMotion('barcaImg',lerp(1.07,1.015,p),`saturate(${lerp(.58,1.04,p)}) contrast(1.05) brightness(${lerp(.56,.82,p)})`,'52% 46%');syncClip('barcaVideo',t,25.05,27.95);$('scene-light').style.opacity=String(smooth(t,25.0,27.9)*.8)}
+ function renderFinal(t){const p=clamp((t-27.65)/3.35);const img=$('finalJersey');if(img){img.style.transform=`scale(${lerp(1.02,1.43,ease(p))})`;img.style.objectPosition='50% 49%';img.style.filter=`saturate(${lerp(.88,.98,p)}) contrast(1.08) brightness(${lerp(.62,.79,p)})`;}const copy=smooth(t,28.45,29.15);setOpacity($('finalCopy'),copy);$('finalCopy').style.transform=`translateY(${lerp(13,0,copy)}px)`;setOpacity($('numberFocus'),smooth(t,29.2,29.85)*(1-smooth(t,30.72,31)));$('numberFocus').style.opacity=String(smooth(t,29.2,29.85)*(1-smooth(t,30.72,31))*.8);setOpacity($('endCaption'),smooth(t,29.2,29.8));}
+ let videoStates={};
+ function syncClip(id,t,a,b){const v=$(id);if(!v)return;if(!videoStates[id]){videoStates[id]={ok:false,failed:false};v.addEventListener('canplay',()=>{videoStates[id].ok=true;v.classList.add('ready')},{once:true});v.addEventListener('error',()=>{videoStates[id].failed=true;v.classList.remove('ready')},{once:true});try{v.load()}catch(e){}}
+  const state=videoStates[id],active=t>=a&&t<b;if(state.ok&&active){if(v.paused){try{v.currentTime=Math.max(0,t-a);v.play().catch(()=>{})}catch(e){}}else{const drift=Math.abs(v.currentTime-(t-a));if(drift>.45)try{v.currentTime=Math.max(0,t-a)}catch(e){}}}else if(!active&&!v.paused){try{v.pause()}catch(e){}}
+ }
+ function renderYearbar(t){const show=t>=3&&t<8.7?1:0;setOpacity($('yearbar'),show);const p=clamp((t-3)/5.6);$('yearProgress').style.width=`${p*100}%`;$('yearMarker').style.left=`${p*100}%`}
+ function render(t){t=clamp(t,0,DURATION);currentT=t;
+  const specs=[['opening',0,3.25],['awards',3.0,8.75],['copa15',8.5,12.05],['copa16',11.85,16.1],['retirement',15.75,21.35],['quiet',21.15,25.45],['barca',25.05,28.05],['finale',27.72,31]];
+  for(const [id,a,b] of specs)panel(id,t,a,b,.48);
+  renderOpening(t);renderAwards(t);renderCopa15(t);renderCopa16(t);renderRetirement(t);renderQuiet(t);renderBarca(t);renderFinal(t);renderYearbar(t);
+  if(captionsOn)captionAt(t);
+ }
+ const CAPTIONS=[
+  [0,3.0,'بس مفيش لاعب بيعيش فوق طول الوقت.'],
+  [3.0,8.55,'من 2016 لحد 2018… الكرة الذهبية ما راحتش لميسي؛ رونالدو في 2016 و2017، ومودريتش في 2018.'],
+  [8.55,12.0,'ومع منتخب الأرجنتين… حلم بلد كاملة كان على كتف ميسي.'],
+  [12.0,15.9,'خسارة نهائي كوبا أمريكا مرتين متتاليتين.'],
+  [15.9,21.2,'وبعد نهائي 2016، أعلن اعتزاله الدولي… وبعدها رجع في قراره.'],
+  [21.2,25.2,'دي سنين بتفكّرنا إن حتى أعظم النجوم عندهم لحظات شك وضغط.'],
+  [25.2,28.0,'بس ميسي ما اختفاش…'],
+  [28.0,31,'كان بيحضّر للرجوع.']
+ ];
+ function captionAt(t){const cue=CAPTIONS.find(([a,b])=>t>=a&&t<b);caption.textContent=cue?cue[2]:'';caption.classList.toggle('show',!!cue)}
+ function audioInit(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();music=ctx.createGain();sfx=ctx.createGain();filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=980;music.gain.value=muted?.0001:.035;sfx.gain.value=muted?.0001:.35;music.connect(filter);filter.connect(master);sfx.connect(master);master.connect(ctx.destination)}
+ function ramp(g,v,d=.3){if(!ctx||!g)return;const now=ctx.currentTime;g.gain.cancelScheduledValues(now);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),now);g.gain.linearRampToValueAtTime(Math.max(.0001,v),now+d)}
+ function setMusic(v,d=.45){if(!muted)ramp(music,v,d)}function setSfx(v,d=.2){if(!muted)ramp(sfx,v,d)}
+ function tone(freq,dur,gain=.018,type='sine',endFreq=null,delay=0){if(!ctx||muted)return;const now=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,now);if(endFreq)o.frequency.exponentialRampToValueAtTime(Math.max(24,endFreq),now+dur);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),now+.035);g.gain.exponentialRampToValueAtTime(.0001,now+dur);o.connect(g);g.connect(sfx||ctx.destination);o.start(now);o.stop(now+dur+.04)}
+ function noise(dur,gain,filterHz=600,delay=0){if(!ctx||muted)return;const now=ctx.currentTime+delay,n=Math.max(1,Math.floor(ctx.sampleRate*dur)),buffer=ctx.createBuffer(1,n,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*i/n),.65);const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buffer;f.type='lowpass';f.frequency.value=filterHz;f.Q.value=.55;g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(gain,now+.18);g.gain.linearRampToValueAtTime(.0001,now+dur);src.connect(f);f.connect(g);g.connect(sfx||ctx.destination);src.start(now)}
+ function lowDrum(){tone(72,.23,.035,'sine',43);tone(49,.36,.022,'triangle',32,.025)}
+ function softWhoosh(){noise(.7,.028,780);tone(105,.58,.012,'sine',49)}
+ function distantWhistle(){tone(900,1.15,.009,'sine',610);tone(670,.9,.006,'sine',480,.12)}
+ function hopefulChord(){[220,277.18,329.63,440].forEach((f,i)=>tone(f,1.6,.012,'sine',f*1.005,i*.11));setMusic(.06,1.5);noise(.85,.012,1500,.16)}
+ function pulse(){tone(58,.12,.036,'sine',39);tone(44,.17,.02,'triangle',31,.16)}
+ function startBed(){if(!ctx||muted||oscillators.length)return;const now=ctx.currentTime;[55,82.41,110].forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=i===0?'triangle':'sine';o.frequency.value=hz;g.gain.value=i===0?.075:.025;o.connect(g);g.connect(music);o.start(now);oscillators.push(o)});setMusic(.027,1.2)}
+ function stopBed(){if(!ctx)return;setMusic(.0001,.5);oscillators.forEach(o=>{try{o.stop(ctx.currentTime+.65)}catch(e){}});oscillators=[]}
+ // Optional cleared real ambience / effects can replace the restrained generated preview cues.
+ const optionalAudio={};
+ function optionalPlay(key,path,volume=.25,loop=false){let a=optionalAudio[key];if(!a){a=new Audio(path);a.preload='auto';a.loop=loop;a.volume=volume;a.addEventListener('error',()=>{optionalAudio[key]=null},{once:true});optionalAudio[key]=a}if(!a)return;try{a.currentTime=0;a.volume=muted?0:volume;a.play().catch(()=>{})}catch(e){}}
+ function optionalStop(key){const a=optionalAudio[key];if(a){try{a.pause();a.currentTime=0}catch(e){}}}
+ const SOUND_CUES=[
+  [0.28,()=>{softWhoosh();tone(58,.7,.018,'sine',42)}],
+  [2.8,()=>{setMusic(.023,.5);tone(110,.16,.01,'sine')}],
+  [3.12,()=>{tone(172,.13,.012,'triangle',110);setMusic(.03,.55)}],
+  [4.82,()=>tone(154,.13,.01,'triangle',105)],
+  [6.58,()=>{tone(140,.18,.01,'sine',88);softWhoosh()}],
+  [8.5,()=>{setMusic(.022,.8);optionalPlay('crowd','./assets/argentina-crowd-ambience.wav',.18,true);noise(3.5,.018,530)}],
+  [10.1,()=>{lowDrum();optionalPlay('drum','./assets/low-drum-pulse.wav',.25,false)}],
+  [12.05,()=>{lowDrum();noise(1.4,.014,430)}],
+  [14.55,()=>{lowDrum();setMusic(.014,.7)}],
+  [15.88,()=>{distantWhistle();optionalPlay('whistle','./assets/distant-final-whistle.wav',.22,false);setMusic(.009,.8)}],
+  [17.05,()=>{optionalStop('crowd');noise(1.2,.014,340);tone(52,.5,.018,'sine',34)}],
+  [20.9,()=>{setMusic(.017,1.1);softWhoosh()}],
+  [24.95,()=>{hopefulChord();setMusic(.04,1.3)}],
+  [27.55,()=>{tone(329.63,.8,.015,'sine');tone(440,.95,.012,'sine',null,.16)}],
+  [28.95,()=>{pulse();setMusic(.058,.35)}],
+  [29.45,()=>pulse()],[29.95,()=>pulse()],[30.42,()=>{tone(523.25,.45,.012,'sine');setMusic(.02,.4)}]
+ ];
+ function fireCues(t){SOUND_CUES.forEach(([at,fn],i)=>{if(t>=at&&!fired[i]){fired[i]=true;fn()}})}
+ function clock(){if(voice.dataset.usable==='1'&&!voice.paused&&!voice.ended&&Number.isFinite(voice.duration)&&voice.duration>0)return clamp(voice.currentTime/voice.duration*DURATION,0,DURATION);return clamp((performance.now()-wallStart)/1000,0,DURATION)}
+ function tick(){if(!started||finished)return;const t=clock();render(t);fireCues(t);if(t>=DURATION||(voice.dataset.usable==='1'&&voice.ended)){finish();return}raf=requestAnimationFrame(tick)}
+ async function playSource(src,timeoutMs=2400){return new Promise(resolve=>{let done=false;const finish=async ok=>{if(done)return;done=true;clearTimeout(timer);voice.removeEventListener('canplay',ready);voice.removeEventListener('error',failed);if(!ok){resolve(false);return}try{await voice.play();voice.dataset.usable='1';resolve(true)}catch(e){resolve(false)}};const ready=()=>finish(true),failed=()=>finish(false),timer=setTimeout(()=>finish(false),timeoutMs);voice.pause();voice.dataset.usable='0';voice.addEventListener('canplay',ready,{once:true});voice.addEventListener('error',failed,{once:true});voice.src=src;voice.load();if(voice.readyState>=3)ready()})}
+ async function tryVoice(){let ok=await playSource('./scene11.wav',2200);if(ok)return true;if(!remoteTried){remoteTried=true;ok=await playSource(RAW_VOICE,3000);if(ok)return true}return false}
+ async function start(){if(started&&!finished)return;const attempt=++playAttempt;started=true;finished=false;fired={};wallStart=performance.now();overlay.classList.add('hidden');$('loading').style.opacity='.85';audioInit();if(ctx&&ctx.state==='suspended')try{await ctx.resume()}catch(e){}startBed();const ok=await tryVoice();if(attempt!==playAttempt)return;if(!ok){voice.pause();voice.dataset.usable='0';wallStart=performance.now();$('loading').textContent='PREVIEW CLOCK · ADD scene11.wav FOR VOICE-LOCKED SYNC';$('loading').style.opacity='.82'}else $('loading').style.opacity='0';render(0);raf=requestAnimationFrame(tick)}
+ function finish(){if(finished)return;finished=true;cancelAnimationFrame(raf);render(DURATION);try{voice.pause()}catch(e){}stopBed();optionalStop('crowd');optionalStop('drum');optionalStop('whistle');setSfx(.0001,.3);try{window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'11'},'*')}catch(e){}}
+ function reset(){playAttempt++;cancelAnimationFrame(raf);try{voice.pause();voice.currentTime=0}catch(e){}stopBed();Object.keys(optionalAudio).forEach(optionalStop);voice.dataset.usable='0';started=false;finished=false;fired={};remoteTried=false;currentT=0;captionsOn=false;caption.classList.remove('show');$('loading').style.opacity='0';overlay.classList.remove('hidden');voice.src='./scene11.wav';$('scene-light').style.opacity='0';render(0)}
+ function toggleMute(){muted=!muted;voice.muted=muted;ramp(music,muted?.0001:.027,.12);ramp(sfx,muted?.0001:.35,.12);Object.values(optionalAudio).forEach(a=>{if(a)a.volume=muted?0:.2});try{window.parent.postMessage({type:'CR7_MUTE',muted},'*')}catch(e){}}
+ // Fine, subtle film grain with no external assets.
+ const grain=$('grain'),gctx=grain.getContext('2d');let grainFrame=0;function drawGrain(){const w=grain.width,h=grain.height,id=gctx.createImageData(w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=Math.random()*255;d[i]=n;d[i+1]=n;d[i+2]=n;d[i+3]=Math.random()*26}gctx.putImageData(id,0,0);grainFrame=requestAnimationFrame(drawGrain)}drawGrain();
+ window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();if(!started||finished)start()}else if(e.key.toLowerCase()==='r'){e.preventDefault();reset()}else if(e.key.toLowerCase()==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{})}else if(e.key.toLowerCase()==='m')toggleMute();else if(e.key.toLowerCase()==='c'){captionsOn=!captionsOn;if(captionsOn)captionAt(currentT);else caption.classList.remove('show')}});
+ overlay.addEventListener('click',()=>{if(finished)reset();if(!started)start()});
+ window.addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_MUTE'){muted=!!d.muted;voice.muted=muted;ramp(music,muted?.0001:.027,.1);ramp(sfx,muted?.0001:.35,.1);Object.values(optionalAudio).forEach(a=>{if(a)a.volume=muted?0:.2})}});
+ if(params.get('autoplay')==='1')setTimeout(()=>{if(!started)start()},350);
+ window.__scene11={start,reset,render,duration:DURATION};render(0);
+})();
+</script>
+</main>
+</body>
+</html>
