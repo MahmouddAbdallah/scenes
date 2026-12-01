@@ -1,290 +1,532 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050608">
-<title>CR7 — Champions League | Scene 01</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--gold:#e6bd79;--pale:#f7dfa9;--ivory:#f4efe6}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--ivory);font-family:Cairo,Tahoma,sans-serif;user-select:none}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#040609;direction:ltr}
-#world,.fill{position:absolute;inset:0}
-.bg{position:absolute;inset:-90px;background:center/cover no-repeat;filter:blur(46px) brightness(.34) saturate(1.15);opacity:0}
-#shade{background:radial-gradient(ellipse at 38% 50%,transparent 35%,rgba(0,0,0,.62)),linear-gradient(90deg,transparent 55%,rgba(0,0,0,.55) 76%)}
-/* photos: the frame takes the exact aspect ratio of each photo, so nothing is cropped or stretched */
-.card{position:absolute;opacity:0;box-shadow:0 40px 100px rgba(0,0,0,.75),0 0 0 1px rgba(247,223,169,.55);will-change:transform,opacity}
-.card img{display:block;width:100%;height:100%}
-.tag{position:absolute;left:-18px;top:-22px;padding:9px 18px;background:#0a0b0e;border:1px solid var(--gold);font:700 21px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;color:var(--pale);white-space:nowrap}
-.t{position:absolute;opacity:0;white-space:nowrap;text-align:center;will-change:transform,opacity}
-.ar{direction:rtl;font-weight:900;text-shadow:0 4px 24px #000,0 0 60px #000}
-.num{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;color:var(--pale);font-variant-numeric:lining-nums tabular-nums;line-height:1;text-shadow:0 10px 50px #000,0 0 70px rgba(230,189,121,.4)}
-.ghost{font:700 330px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:2px rgba(247,223,169,.3);left:0;top:0}
-.chip{padding:8px 30px 14px;background:linear-gradient(120deg,#f7dfa9,#c99a50);color:#120d05;font-weight:900;direction:rtl;box-shadow:0 18px 50px rgba(0,0,0,.65)}
-.lbl{font-size:30px;color:var(--ivory)}
-#cards{position:absolute;inset:0;z-index:1}
-#fx{position:absolute;inset:0;pointer-events:none;z-index:2}
-#texts{position:absolute;inset:0;z-index:3}
-#flash{background:#fff;opacity:0;pointer-events:none}
-#timeline{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--gold);box-shadow:0 0 14px var(--gold)}
-#credit{position:absolute;left:24px;bottom:14px;font:600 10px/1.4 Cairo,Tahoma,sans-serif;color:rgba(240,230,211,.4)}
-#gate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:20;transition:opacity .5s,visibility .5s}
-#gate.hide{opacity:0;visibility:hidden}
-#panel{text-align:center;direction:rtl;border:1px solid rgba(230,189,121,.4);padding:46px 70px;background:#0a0b0e}
-#panel h1{font-size:34px;margin-bottom:12px}
-#status{color:#b7ad9c;font-size:16px;margin-bottom:24px}
-#start{border:1px solid var(--gold);background:#2d2113;color:var(--pale);padding:12px 46px;font:800 18px/1.6 Cairo,Tahoma,sans-serif;cursor:pointer}
-#hint{margin-top:18px;font-size:12px;color:#7d766a;direction:ltr}
-</style>
-</head>
-<body>
-<div id="stage">
-  <div id="world">
-    <div id="bgs"></div>
-    <div id="shade" class="fill"></div>
-    <div id="ghosts"></div>
-    <div id="cards"></div>
-    <svg id="fx" viewBox="0 0 1920 1080"></svg>
-    <div id="texts"></div>
-  </div>
-  <div id="flash" class="fill"></div>
-  <div id="timeline"></div>
-  <div id="credit">Photos: Jan S0L0 · Alejandro Ramos · Tsutomu Takasu · Oleg Dubyna · Rubén Ortega · Anton Zaitsev · AtilaTheHun</div>
-  <div id="gate"><div id="panel">
-    <h1>المشهد الأول — ١٤٠ هدف</h1>
-    <div id="status">بنحمّل الصور…</div>
-    <button id="start">ابدأ المشهد الأول</button>
-    <div id="hint">ENTER restart · R reset · M mute · F fullscreen</div>
-  </div></div>
-</div>
-<audio id="voice" preload="auto"></audio>
-<script>
-'use strict';
-const $=id=>document.getElementById(id), stage=$('stage'), voice=$('voice');
-const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const lerp=(a,b,p)=>a+(b-a)*p;
-const smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
-const out=(a,b,t)=>1-Math.pow(1-clamp((t-a)/(b-a)),3);
-const back=(a,b,t)=>{const x=clamp((t-a)/(b-a))-1;return 1+x*x*(2.7*x+1.7)};
-/* visible between a and b */
-const span=(a,b,t,i=.3,o=.3)=>smooth(a,a+i,t)*(1-smooth(b-o,b,t));
-
-/* ───────── narration timing (measured from scene01.wav) ───────── */
-const T={look:0,goals:1.70,with:4.01,matches:5.17,reached:8.61,top:10.89,rare:14.0,cups:17.30,name:21.0,but:25.30,notFirst:27.40,peak:29.49,backTo:31.73,preGoals:33.64,preCups:35.12,rewind:37.12,zero:38.82,story:39.26,end:41.42};
-
-/* ───────── photos (local file in assets/ wins, then the online source) ───────── */
-const W='https://commons.wikimedia.org/wiki/Special:FilePath/', U='https://upload.wikimedia.org/wikipedia/commons/';
-const PHOTOS={
- hero:{tag:'30 SEPT 2009 · v MARSEILLE',srcs:['assets/1.jpg',U+'3/33/Gol_de_Cristiano_Ronaldo_%283970342814%29.jpg']},
- angle:{tag:'REAL MADRID · 2009',srcs:['assets/2.jpg','https://live.staticflickr.com/3453/3969571223_59dfe8926a_o.jpg',W+'Christiano_Ronaldo_y_gol.jpg?width=1600']},
- mu06:{tag:'MANCHESTER UNITED · 2006',srcs:['assets/3.jpg',W+'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600',U+'0/00/Ronaldo_-_Manchester_United_vs_Chelsea.jpg']},
- mu08:{tag:'MANCHESTER UNITED · 2008',srcs:['assets/4.jpg',W+'Cristiano_Ronaldo_of_Manchester_United,_November_5,_2008.jpg?width=1400',U+'7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg']},
- rm15:{tag:'REAL MADRID · 2015',srcs:['assets/5.jpg',W+'Cristiano_Ronaldo_(35480124482).jpg?width=1600',U+'5/52/Cristiano_Ronaldo_%2835480124482%29.jpg']},
- rm16:{tag:'REAL MADRID · 2016',srcs:['assets/6.jpg',W+'Cristiano_RonaldoEn_el_Real_Madrid.JPG?width=1400',U+'1/14/Cristiano_RonaldoEn_el_Real_Madrid.JPG']},
- y18:{tag:'2018',srcs:['assets/7.jpg',W+'Ronaldo_in_2018.jpg?width=1400',U+'2/2e/Ronaldo_in_2018.jpg']},
- young:{tag:'THE BEGINNING',srcs:['assets/young-ronaldo.jpg',U+'3/3c/Cristiano_Ronaldo.jpg']}
-};
-/* [time, photo, entry direction] */
-const CUES=[[0,'hero',1],[T.with,'angle',1],[T.reached,'rm15',1],[T.top,'rm16',1],[T.cups,'mu08',1],[T.name,'y18',1],[T.but,'mu06',-1],[T.peak,'y18',1],[T.backTo,'rm16',-1],[T.preGoals,'rm15',-1],[T.preCups,'mu08',-1],[T.rewind,'mu06',-1],[T.story,'young',1]];
-/* photo area: left of the stats column */
-const BOX={cx:660,cy:548,w:1120,h:880};
-let shots=[],ready=false;
-function loadPhoto(key){const p=PHOTOS[key];return new Promise(res=>{let i=0;const img=new Image();const next=()=>{if(i>=p.srcs.length){res();return}img.src=p.srcs[i++]};img.onload=()=>{p.img=img;res()};img.onerror=next;next()})}
-function buildPhotos(){
-  $('cards').innerHTML='';$('bgs').innerHTML='';shots=[];
-  CUES.forEach(([at,key,dir])=>{const p=PHOTOS[key];if(!p.img)return;
-    const nw=p.img.naturalWidth,nh=p.img.naturalHeight,k=Math.min(BOX.w/nw,BOX.h/nh,2.2),w=Math.round(nw*k),h=Math.round(nh*k);
-    const card=document.createElement('div');card.className='card';card.style.cssText=`width:${w}px;height:${h}px;left:${BOX.cx-w/2}px;top:${BOX.cy-h/2}px`;
-    const im=p.img.cloneNode();im.alt=p.tag;card.appendChild(im);
-    const tag=document.createElement('div');tag.className='tag';tag.textContent=p.tag;card.appendChild(tag);
-    const bg=document.createElement('div');bg.className='bg';bg.style.backgroundImage=`url("${p.img.src}")`;
-    $('cards').appendChild(card);$('bgs').appendChild(bg);
-    shots.push({at,dir,card,bg,w,h});});
-}
-function drawPhotos(t){
-  let cur=-1;shots.forEach((s,i)=>{if(t>=s.at)cur=i});
-  shots.forEach((s,i)=>{
-    const isCur=i===cur,isPrev=i===cur-1;
-    if(!isCur&&!isPrev){s.card.style.opacity=0;s.bg.style.opacity=0;return}
-    const now=shots[cur],fast=now.at>=T.backTo&&now.at<T.story,e=out(now.at,now.at+(fast?.38:.65),t),age=t-s.at,zoom=1+Math.min(age,9)*.006;
-    if(isCur){
-      const q=cur?e:out(0,1.1,t);
-      s.card.style.opacity=clamp(q*1.6);s.bg.style.opacity=q;s.card.style.zIndex=2;
-      s.card.style.transform=`translate(${(1-q)*420*s.dir}px,${(1-q)*40}px) rotate(${(1-q)*7*s.dir+(cur%2?.6:-.6)}deg) scale(${(.88+.12*q)*zoom})`;
-    }else{
-      s.card.style.opacity=1-e;s.bg.style.opacity=1;s.card.style.zIndex=1;
-      s.card.style.transform=`translate(${-e*300*now.dir}px,0) rotate(${-e*6*now.dir}deg) scale(${zoom*(1-.12*e)})`;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <title>CR7 — Champions League | Scene 01</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #e6bd79;
+      --pale: #f7dfa9;
+      --ivory: #f4efe6
     }
-  });
-  return cur<0?{w:BOX.w,h:BOX.h}:shots[cur];
-}
 
-/* ───────── animated text & shapes ───────── */
-const el={};
-function make(id,cls,html,parent='texts',style=''){const d=document.createElement('div');d.id=id;d.className='t '+cls;d.innerHTML=html;d.style.cssText=style;$(parent).appendChild(d);el[id]=d;return d}
-/* centre an element on (x,y) */
-function put(id,x,y,o,s=1,r=0){const d=el[id];d.style.opacity=clamp(o);d.style.left=x+'px';d.style.top=y+'px';d.style.transform=`translate(-50%,-50%) rotate(${r}deg) scale(${s})`}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
 
-make('gh1','ghost','CRISTIANO','ghosts');make('gh2','ghost','RONALDO','ghosts');
-make('look','ar','بُصّ للرقم ده','texts','font-size:104px');
-make('goals','num','0','texts','font-size:250px');make('goalsL','ar lbl','هدف');
-make('games','num','0','texts','font-size:170px');make('gamesL','ar lbl','ماتش');
-make('ucl','chip','دوري أبطال أوروبا','texts','font-size:38px');
-make('name','ar','كريستيانو','texts','font-size:96px;color:#f7dfa9');
-make('top','chip','الهدّاف التاريخي #1','texts','font-size:56px');
-make('rare','ar','صعب تتكرر!','texts','font-size:66px;border:6px solid #f7dfa9;padding:0 28px 12px;color:#f7dfa9;background:rgba(5,6,8,.72)');
-make('cups','ar','مرات بطل','texts','font-size:40px;color:#f7dfa9');
-make('goalword','chip','اسمه = جووول','texts','font-size:58px');
-make('day1','ar','من أول يوم؟','texts','font-size:112px');
-make('no','chip','لأ.','texts','font-size:96px');
-make('peak','ar','إزاي وصل للقمة؟','texts','font-size:76px;color:#f7dfa9');
-make('backw','ar','نرجع للبداية','texts','font-size:88px');
-make('pre','chip','','texts','font-size:46px');
-make('rw','num','◀◀','texts','font-size:90px');
-make('zeroW','ar','العدّاد: صفر','texts','font-size:52px;color:#f7dfa9');
-make('begin','ar','الحكاية من أولها','texts','font-size:82px');
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      color: var(--ivory);
+      font-family: Cairo, Tahoma, sans-serif;
+      user-select: none
+    }
 
-const NS='http://www.w3.org/2000/svg';
-function svg(tag,attrs){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);$('fx').appendChild(n);return n}
-const brackets=svg('path',{fill:'none',stroke:'#f7dfa9','stroke-width':6});
-const rings=[0,1,2].map(()=>svg('circle',{fill:'none',stroke:'#f7dfa9'}));
-/* one dot for every goal, one tick for every match */
-const dots=Array.from({length:140},()=>svg('circle',{r:6,fill:'#e6bd79'}));
-const ticks=Array.from({length:183},()=>svg('rect',{width:4,height:15,rx:1,fill:'#f4efe6'}));
-const STAR='M0-34 8-11 32-11 13 4 20 28 0 14-20 28-13 4-32-11-8-11Z';
-const stars=['2008','2014','2016','2017','2018'].map(y=>{const g=svg('g',{});const p=document.createElementNS(NS,'path');p.setAttribute('d',STAR);p.setAttribute('fill','#f7dfa9');g.appendChild(p);const x=document.createElementNS(NS,'text');x.textContent=y;x.setAttribute('y',60);x.setAttribute('text-anchor','middle');x.setAttribute('fill','#f4efe6');x.setAttribute('style',"font:700 24px 'Cormorant Garamond',Georgia,serif");g.appendChild(x);return g});
-const strike=svg('line',{stroke:'#e0564a','stroke-width':14,'stroke-linecap':'round'});
-const climb=svg('path',{d:'M90 1000 L300 930 L420 955 L640 760 L760 800 L930 520 L1040 575 L1190 150',fill:'none',stroke:'#f7dfa9','stroke-width':9,'stroke-linejoin':'round','stroke-linecap':'round',pathLength:1,'stroke-dasharray':1});
-const summit=svg('circle',{cx:1190,cy:150,r:17,fill:'#fff'});
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background: #040609;
+      direction: ltr
+    }
 
-const COL=1575; /* centre of the stats column */
-function render(t){
-  const frame=drawPhotos(t);
-  const rew=clamp((t-T.rewind)/(T.zero-T.rewind)), after=smooth(T.story,T.story+.5,t);
-  /* giant name drifting behind the photo */
-  const g=span(T.reached,T.but,t,.8,.6);
-  put('gh1',lerp(1500,500,clamp((t-T.reached)/17)),190,g);put('gh2',lerp(420,1420,clamp((t-T.reached)/17)),900,g);
+    #world,
+    .fill {
+      position: absolute;
+      inset: 0
+    }
 
-  /* viewfinder locks on the photo */
-  const bo=span(.15,T.goals+.25,t,.3,.3),grow=1+(1-back(.15,1.15,t))*.45,bw=frame.w/2*grow+34,bh=frame.h/2*grow+34,{cx,cy}=BOX;
-  brackets.setAttribute('d',[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>`M${cx+a*bw} ${cy+b*(bh-90)}V${cy+b*bh}H${cx+a*(bw-90)}`).join(''));brackets.style.opacity=bo;
-  put('look',cx,930,span(.1,T.goals,t,.25,.2),back(.1,.7,t));
+    .bg {
+      position: absolute;
+      inset: -90px;
+      background: center/cover no-repeat;
+      filter: blur(46px) brightness(.34) saturate(1.15);
+      opacity: 0
+    }
 
-  /* 140 slams onto the photo, then flies into its counter */
-  const gIn=out(T.goals,T.goals+.28,t),gFly=smooth(3.35,4.05,t);
-  const gVal=t<T.rewind?Math.round(140*out(T.goals,T.goals+1.1,t)):Math.ceil(140*(1-rew));
-  el.goals.textContent=gVal;
-  const toCentre=smooth(T.rewind-.15,T.rewind+.25,t)*(1-after);
-  put('goals',lerp(lerp(cx,COL,gFly),cx,toCentre),lerp(lerp(cy,225,gFly),500,toCentre),smooth(T.goals,T.goals+.12,t),lerp(lerp(2.5-(gIn*.9),1,gFly),2,toCentre)*(1-.25*after));
-  put('goalsL',lerp(cx,COL,gFly),lerp(790,370,gFly),span(T.goals+.35,T.rewind,t),lerp(2.4,1,gFly));
+    #shade {
+      background: radial-gradient(ellipse at 38% 50%, transparent 35%, rgba(0, 0, 0, .62)), linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, .55) 76%)
+    }
 
-  /* 183: same move */
-  const mIn=out(T.matches,T.matches+.28,t),mFly=smooth(7.15,7.85,t);
-  el.games.textContent=t<T.rewind?Math.round(183*out(T.matches,T.matches+1.2,t)):Math.ceil(183*(1-rew));
-  put('games',lerp(cx,COL,mFly),lerp(cy,655,mFly),smooth(T.matches,T.matches+.12,t),lerp(2.9-mIn*.9,1,mFly)*(1-.2*after));
-  put('gamesL',lerp(cx,COL,mFly),lerp(780,760,mFly),span(T.matches+.4,T.rewind,t),lerp(1.9,1,mFly));
-  put('ucl',lerp(cx,COL,mFly),lerp(925,65,mFly),span(6.15,T.backTo,t),lerp(1.5,.9,mFly)*back(6.15,6.7,t));
+    /* photos: the frame takes the exact aspect ratio of each photo, so nothing is cropped or stretched */
+    .card {
+      position: absolute;
+      opacity: 0;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, .75), 0 0 0 1px rgba(247, 223, 169, .55);
+      will-change: transform, opacity
+    }
 
-  /* shock waves on the two big numbers and on zero */
-  const hit=[T.goals,T.matches,T.zero].filter(x=>t>=x).pop();
-  rings.forEach((r,i)=>{const a=hit===undefined?9:t-hit-i*.14,p=clamp(a/.9);r.setAttribute('cx',cx);r.setAttribute('cy',cy);r.setAttribute('r',60+p*900);r.setAttribute('stroke-width',14*(1-p));r.style.opacity=a>0&&p<1?1-p:0});
+    .card img {
+      display: block;
+      width: 100%;
+      height: 100%
+    }
 
-  /* 140 dots shoot out of the photo; they disappear again before the goals ever happened */
-  dots.forEach((d,i)=>{const a=T.goals+.15+i*.0105,p=out(a,a+.75,t),gone=smooth(T.preGoals+i*.0085,T.preGoals+i*.0085+.25,t);
-    const x=COL-190+(i%20)*20,y=412+Math.floor(i/20)*21,ang=i*2.4;
-    d.setAttribute('cx',lerp(cx+Math.cos(ang)*260,x,p));d.setAttribute('cy',lerp(cy+Math.sin(ang)*190,y,p)+gone*(120+(i%5)*40));
-    d.style.opacity=smooth(a,a+.1,t)*(1-gone)});
-  /* 183 ticks fill up, then empty during the rewind */
-  ticks.forEach((r,i)=>{const a=T.matches+.2+i*.0085,keep=i<Math.ceil(183*(1-rew));const p=back(a,a+.35,t);
-    r.setAttribute('x',COL-207+(i%46)*9.1);r.setAttribute('y',798+Math.floor(i/46)*21-(1-p)*60);r.style.opacity=keep?smooth(a,a+.12,t)*.85:0});
+    .tag {
+      position: absolute;
+      left: -18px;
+      top: -22px;
+      padding: 9px 18px;
+      background: #0a0b0e;
+      border: 1px solid var(--gold);
+      font: 700 21px/1.2 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .16em;
+      color: var(--pale);
+      white-space: nowrap
+    }
 
-  put('name',BOX.cx,935,span(T.reached+.25,T.top,t),back(T.reached+.25,T.reached+.85,t));
-  const sl=back(T.top+.15,T.top+.6,t);
-  put('top',lerp(-500,520,sl),940,span(T.top+.15,T.cups,t),1,-3);
-  const st=out(T.rare,T.rare+.22,t);
-  put('rare',930,190,span(T.rare,T.cups,t,.08,.25),3-2*st,-11);
+    .t {
+      position: absolute;
+      opacity: 0;
+      white-space: nowrap;
+      text-align: center;
+      will-change: transform, opacity
+    }
 
-  /* five stars land one by one on the photo, then move to the column; they fall before the trophies */
-  stars.forEach((s,i)=>{const a=T.cups+.15+i*.42,p=back(a,a+.55,t),move=smooth(T.name,T.name+.7,t),fall=smooth(T.preCups+i*.17,T.preCups+i*.17+.7,t);
-    const x=lerp(lerp(cx,cx-300+i*150,p),COL-160+i*80,move),y=lerp(lerp(-80,945,p),985,move)+fall*fall*420;
-    s.setAttribute('transform',`translate(${x} ${y}) rotate(${fall*(i%2?150:-150)+(1-p)*200}) scale(${lerp(1.5,.85,move)})`);s.style.opacity=smooth(a,a+.15,t)*(1-fall)});
-  put('cups',COL,925,span(T.name+.4,T.preCups,t));
-  const beat=Math.max(0,Math.sin((t-T.name)*7))*.05;
-  put('goalword',cx,945,span(T.name+.9,T.but,t),back(T.name+.9,T.name+1.4,t)+beat,2);
+    .ar {
+      direction: rtl;
+      font-weight: 900;
+      line-height: 1.25;
+      text-shadow: 0 4px 24px #000, 0 0 60px #000
+    }
 
-  /* "from day one?" gets crossed out */
-  put('day1',cx,880,span(T.but+.35,T.peak,t),back(T.but+.35,T.but+.9,t));
-  const sk=out(T.notFirst,T.notFirst+.3,t);strike.setAttribute('x1',cx+330);strike.setAttribute('y1',895);strike.setAttribute('x2',cx+330-660*sk);strike.setAttribute('y2',865);strike.style.opacity=sk>0?span(T.notFirst,T.peak,t,.05,.3):0;
-  put('no',1060,230,span(T.notFirst+.2,T.peak,t,.1,.3),2-out(T.notFirst+.2,T.notFirst+.45,t),9);
+    /* English line: sits under the Arabic and arrives a beat later */
+    .en {
+      display: block;
+      direction: ltr;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-size: max(.36em, 26px);
+      line-height: 1.2;
+      margin-top: .14em;
+      color: var(--pale);
+      text-shadow: 0 3px 18px #000;
+      opacity: 0;
+      will-change: transform, opacity
+    }
 
-  /* climb to the summit */
-  const cl=smooth(T.peak,T.peak+1.7,t),co=span(T.peak,T.backTo+.2,t,.1,.3);
-  climb.setAttribute('stroke-dashoffset',1-cl);climb.style.opacity=cl>0?co:0;summit.style.opacity=cl>.98?co:0;summit.setAttribute('r',17+8*Math.sin(t*12));
-  put('peak',cx,945,span(T.peak+.5,T.backTo,t),back(T.peak+.5,T.peak+1.1,t));
+    .chip .en {
+      color: #2a1c07;
+      text-shadow: none;
+      letter-spacing: .16em;
+      margin-top: .04em
+    }
 
-  put('backw',lerp(1500,cx,back(T.backTo,T.backTo+.6,t)),945,span(T.backTo,T.preGoals,t));
-  el.pre.textContent=t<T.preCups?'قبل كل الأهداف':'وقبل كل البطولات';
-  put('pre',cx,945,span(T.preGoals,T.rewind,t),back(t<T.preCups?T.preGoals:T.preCups,(t<T.preCups?T.preGoals:T.preCups)+.45,t));
-  put('rw',cx,150,span(T.backTo,T.zero,t,.2,.2)*(.65+.35*Math.sin(t*16)));
-  put('zeroW',cx,760,span(T.zero-.1,T.story,t,.15,.2),back(T.zero-.1,T.zero+.3,t));
-  put('begin',cx,985,smooth(T.story+.1,T.story+.5,t),back(T.story+.1,T.story+.8,t));
-  /* at the end the counters rest at zero in the column */
-  if(after>0){el.goalsL.textContent='هدف';el.goalsL.style.opacity=after;el.gamesL.style.opacity=after;put('goalsL',COL,370,after);put('gamesL',COL,760,after)}
+    .rare .en {
+      font-size: max(.4em, 30px)
+    }
 
-  /* camera shake on impacts, flash on every cut */
-  let shake=0;[T.goals+.28,T.matches+.28,T.rare+.22,T.notFirst+.3,T.zero].forEach(h=>{const a=t-h;if(a>0&&a<.4)shake=Math.max(shake,(1-a/.4)*14)});
-  $('world').style.transform=shake?`translate(${Math.sin(t*95)*shake}px,${Math.cos(t*77)*shake}px) scale(1.015)`:'none';
-  let fl=0;CUES.slice(1).forEach(([at])=>{const a=t-at;if(a>=0&&a<.35)fl=.2*(1-a/.35)});$('flash').style.opacity=fl;
-  $('timeline').style.width=clamp(t/T.end)*100+'%';
-}
+    .lbl .en {
+      font-size: 26px;
+      letter-spacing: .3em;
+      margin-top: .05em
+    }
 
-/* ───────── playback (narration file is the master clock) ───────── */
-let AC=null,playing=false,starting=false,mute=false,raf=0,rewindPlayed=false,startTimer=null,remoteAudio=false;
-const REMOTE_AUDIO='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene01/scene01.wav';
-/* sound effects: unchanged from the previous version */
+    .num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      color: var(--pale);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1;
+      text-shadow: 0 10px 50px #000, 0 0 70px rgba(230, 189, 121, .4)
+    }
+
+    .ghost {
+      font: 700 330px/1 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .04em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(247, 223, 169, .3);
+      left: 0;
+      top: 0
+    }
+
+    .chip {
+      padding: 8px 30px 14px;
+      background: linear-gradient(120deg, #f7dfa9, #c99a50);
+      color: #120d05;
+      font-weight: 900;
+      direction: rtl;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .65)
+    }
+
+    .lbl {
+      font-size: 30px;
+      color: var(--ivory)
+    }
+
+    #cards {
+      position: absolute;
+      inset: 0;
+      z-index: 1
+    }
+
+    #fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2
+    }
+
+    #texts {
+      position: absolute;
+      inset: 0;
+      z-index: 3
+    }
+
+    #flash {
+      background: #fff;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    #timeline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 0;
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold)
+    }
+
+    #credit {
+      position: absolute;
+      left: 24px;
+      bottom: 14px;
+      font: 600 10px/1.4 Cairo, Tahoma, sans-serif;
+      color: rgba(240, 230, 211, .4)
+    }
+
+    #gate {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .78);
+      z-index: 20;
+      transition: opacity .5s, visibility .5s
+    }
+
+    #gate.hide {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    #panel {
+      text-align: center;
+      direction: rtl;
+      border: 1px solid rgba(230, 189, 121, .4);
+      padding: 46px 70px;
+      background: #0a0b0e
+    }
+
+    #panel h1 {
+      font-size: 34px;
+      margin-bottom: 12px
+    }
+
+    #status {
+      color: #b7ad9c;
+      font-size: 16px;
+      margin-bottom: 24px
+    }
+
+    #start {
+      border: 1px solid var(--gold);
+      background: #2d2113;
+      color: var(--pale);
+      padding: 12px 46px;
+      font: 800 18px/1.6 Cairo, Tahoma, sans-serif;
+      cursor: pointer
+    }
+
+    #hint {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #7d766a;
+      direction: ltr
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stage">
+    <div id="world">
+      <div id="bgs"></div>
+      <div id="shade" class="fill"></div>
+      <div id="ghosts"></div>
+      <div id="cards"></div>
+      <svg id="fx" viewBox="0 0 1920 1080"></svg>
+      <div id="texts"></div>
+    </div>
+    <div id="flash" class="fill"></div>
+    <div id="timeline"></div>
+    <div id="credit">Photos: Jan S0L0 · Alejandro Ramos · Tsutomu Takasu · Oleg Dubyna · Rubén Ortega · Anton Zaitsev ·
+      AtilaTheHun</div>
+    <div id="gate">
+      <div id="panel">
+        <h1>المشهد الأول — ١٤٠ هدف</h1>
+        <div id="status">بنحمّل الصور…</div>
+        <button id="start">ابدأ المشهد الأول</button>
+        <div id="hint">ENTER restart · R reset · M mute · F fullscreen</div>
+      </div>
+    </div>
+  </div>
+  <audio id="voice" preload="auto"></audio>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id), stage = $('stage'), voice = $('voice');
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const smooth = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x) };
+    const out = (a, b, t) => 1 - Math.pow(1 - clamp((t - a) / (b - a)), 3);
+    const back = (a, b, t) => { const x = clamp((t - a) / (b - a)) - 1; return 1 + x * x * (2.7 * x + 1.7) };
+    /* visible between a and b */
+    const span = (a, b, t, i = .3, o = .3) => smooth(a, a + i, t) * (1 - smooth(b - o, b, t));
+
+    /* ───────── narration timing (measured from scene01.wav) ───────── */
+    const T = { look: 0, goals: 1.70, with: 4.01, matches: 5.17, reached: 8.61, top: 10.89, rare: 14.0, cups: 17.30, name: 21.0, but: 25.30, notFirst: 27.40, peak: 29.49, backTo: 31.73, preGoals: 33.64, preCups: 35.12, rewind: 37.12, zero: 38.82, story: 39.26, end: 41.42 };
+
+    /* ───────── photos (local file in assets/ wins, then the online source) ───────── */
+    const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
+    const PHOTOS = {
+      hero: { tag: '30 SEPT 2009 · v MARSEILLE', srcs: ['assets/1.jpg', U + '3/33/Gol_de_Cristiano_Ronaldo_%283970342814%29.jpg'] },
+      angle: { tag: 'REAL MADRID · 2009', srcs: ['assets/2.jpg', 'https://live.staticflickr.com/3453/3969571223_59dfe8926a_o.jpg', W + 'Christiano_Ronaldo_y_gol.jpg?width=1600'] },
+      mu06: { tag: 'MANCHESTER UNITED · 2006', srcs: ['assets/3.jpg', W + 'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600', U + '0/00/Ronaldo_-_Manchester_United_vs_Chelsea.jpg'] },
+      mu08: { tag: 'MANCHESTER UNITED · 2008', srcs: ['assets/4.jpg', W + 'Cristiano_Ronaldo_of_Manchester_United,_November_5,_2008.jpg?width=1400', U + '7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg'] },
+      rm15: { tag: 'REAL MADRID · 2015', srcs: ['assets/5.jpg', W + 'Cristiano_Ronaldo_(35480124482).jpg?width=1600', U + '5/52/Cristiano_Ronaldo_%2835480124482%29.jpg'] },
+      rm16: { tag: 'REAL MADRID · 2016', srcs: ['assets/6.jpg', W + 'Cristiano_RonaldoEn_el_Real_Madrid.JPG?width=1400', U + '1/14/Cristiano_RonaldoEn_el_Real_Madrid.JPG'] },
+      y18: { tag: '2018', srcs: ['assets/7.jpg', W + 'Ronaldo_in_2018.jpg?width=1400', U + '2/2e/Ronaldo_in_2018.jpg'] },
+      young: { tag: 'THE BEGINNING', srcs: ['assets/young-ronaldo.jpg', U + '3/3c/Cristiano_Ronaldo.jpg'] }
+    };
+    /* [time, photo, entry direction] */
+    const CUES = [[0, 'hero', 1], [T.with, 'angle', 1], [T.reached, 'rm15', 1], [T.top, 'rm16', 1], [T.cups, 'mu08', 1], [T.name, 'y18', 1], [T.but, 'mu06', -1], [T.peak, 'y18', 1], [T.backTo, 'rm16', -1], [T.preGoals, 'rm15', -1], [T.preCups, 'mu08', -1], [T.rewind, 'mu06', -1], [T.story, 'young', 1]];
+    /* photo area: left of the stats column */
+    const BOX = { cx: 660, cy: 548, w: 1120, h: 880 };
+    let shots = [], ready = false;
+    function loadPhoto(key) { const p = PHOTOS[key]; return new Promise(res => { let i = 0; const img = new Image(); const next = () => { if (i >= p.srcs.length) { res(); return } img.src = p.srcs[i++] }; img.onload = () => { p.img = img; res() }; img.onerror = next; next() }) }
+    function buildPhotos() {
+      $('cards').innerHTML = ''; $('bgs').innerHTML = ''; shots = [];
+      CUES.forEach(([at, key, dir]) => {
+        const p = PHOTOS[key]; if (!p.img) return;
+        const nw = p.img.naturalWidth, nh = p.img.naturalHeight, k = Math.min(BOX.w / nw, BOX.h / nh, 2.2), w = Math.round(nw * k), h = Math.round(nh * k);
+        const card = document.createElement('div'); card.className = 'card'; card.style.cssText = `width:${w}px;height:${h}px;left:${BOX.cx - w / 2}px;top:${BOX.cy - h / 2}px`;
+        const im = p.img.cloneNode(); im.alt = p.tag; card.appendChild(im);
+        const tag = document.createElement('div'); tag.className = 'tag'; tag.textContent = p.tag; card.appendChild(tag);
+        const bg = document.createElement('div'); bg.className = 'bg'; bg.style.backgroundImage = `url("${p.img.src}")`;
+        $('cards').appendChild(card); $('bgs').appendChild(bg);
+        shots.push({ at, dir, card, bg, w, h });
+      });
+    }
+    function drawPhotos(t) {
+      let cur = -1; shots.forEach((s, i) => { if (t >= s.at) cur = i });
+      shots.forEach((s, i) => {
+        const isCur = i === cur, isPrev = i === cur - 1;
+        if (!isCur && !isPrev) { s.card.style.opacity = 0; s.bg.style.opacity = 0; return }
+        const now = shots[cur], fast = now.at >= T.backTo && now.at < T.story, e = out(now.at, now.at + (fast ? .38 : .65), t), age = t - s.at, zoom = 1 + Math.min(age, 9) * .006;
+        if (isCur) {
+          const q = cur ? e : out(0, 1.1, t);
+          s.card.style.opacity = clamp(q * 1.6); s.bg.style.opacity = q; s.card.style.zIndex = 2;
+          s.card.style.transform = `translate(${(1 - q) * 420 * s.dir}px,${(1 - q) * 40}px) rotate(${(1 - q) * 7 * s.dir + (cur % 2 ? .6 : -.6)}deg) scale(${(.88 + .12 * q) * zoom})`;
+        } else {
+          s.card.style.opacity = 1 - e; s.bg.style.opacity = 1; s.card.style.zIndex = 1;
+          s.card.style.transform = `translate(${-e * 300 * now.dir}px,0) rotate(${-e * 6 * now.dir}deg) scale(${zoom * (1 - .12 * e)})`;
+        }
+      });
+      return cur < 0 ? { w: BOX.w, h: BOX.h } : shots[cur];
+    }
+
+    /* ───────── animated text & shapes ───────── */
+    const el = {};
+    function make(id, cls, html, parent = 'texts', style = '', en = '') { const d = document.createElement('div'); d.id = id; d.className = 't ' + cls; d.innerHTML = html + (en ? `<span class="en">${en}</span>` : ''); d.style.cssText = style; $(parent).appendChild(d); el[id] = d; return d }
+    /* centre an element on (x,y) */
+    function put(id, x, y, o, s = 1, r = 0) { const d = el[id]; const e = d.querySelector('.en'); if (e) { const q = clamp(o * 1.7 - .55); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 16}px)` } d.style.opacity = clamp(o); d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.transform = `translate(-50%,-50%) rotate(${r}deg) scale(${s})` }
+
+    make('gh1', 'ghost', 'CRISTIANO', 'ghosts'); make('gh2', 'ghost', 'RONALDO', 'ghosts');
+    make('look', 'ar', 'بُصّ للرقم ده', 'texts', 'font-size:104px', 'Look at this number');
+    make('goals', 'num', '0', 'texts', 'font-size:250px'); make('goalsL', 'ar lbl', 'هدف', 'texts', '', 'Goals');
+    make('games', 'num', '0', 'texts', 'font-size:170px'); make('gamesL', 'ar lbl', 'ماتش', 'texts', '', 'Matches');
+    make('ucl', 'chip', 'دوري أبطال أوروبا', 'texts', 'font-size:38px', 'UEFA Champions League');
+    make('name', 'ar', 'كريستيانو', 'texts', 'font-size:96px;color:#f7dfa9', 'Cristiano Ronaldo');
+    make('top', 'chip', 'الهدّاف التاريخي #1', 'texts', 'font-size:56px', 'All-time top scorer');
+    make('rare', 'ar rare', 'صعب تتكرر!', 'texts', 'font-size:66px;border:6px solid #f7dfa9;padding:6px 34px 14px;color:#f7dfa9;background:rgba(5,6,8,.72)', 'Hard to repeat');
+    make('cups', 'ar', 'مرات بطل', 'texts', 'font-size:40px;color:#f7dfa9', 'Times champion');
+    make('goalword', 'chip', 'اسمه = جووول', 'texts', 'font-size:58px', 'His name = GOAL');
+    make('day1', 'ar', 'من أول يوم؟', 'texts', 'font-size:112px', 'From day one?');
+    make('no', 'chip', 'لأ.', 'texts', 'font-size:96px', 'No.');
+    make('peak', 'ar', 'إزاي وصل للقمة؟', 'texts', 'font-size:76px;color:#f7dfa9', 'How did he reach the top?');
+    make('backw', 'ar', 'نرجع للبداية', 'texts', 'font-size:88px', 'Back to the start');
+    make('pre', 'chip', '', 'texts', 'font-size:46px');
+    make('rw', 'num', '◀◀', 'texts', 'font-size:90px');
+    make('zeroW', 'ar', 'العدّاد: صفر', 'texts', 'font-size:52px;color:#f7dfa9', 'Counter: zero');
+    make('begin', 'ar', 'الحكاية من أولها', 'texts', 'font-size:82px', 'The story from the beginning');
+
+    const NS = 'http://www.w3.org/2000/svg';
+    function svg(tag, attrs) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); $('fx').appendChild(n); return n }
+    const brackets = svg('path', { fill: 'none', stroke: '#f7dfa9', 'stroke-width': 6 });
+    const rings = [0, 1, 2].map(() => svg('circle', { fill: 'none', stroke: '#f7dfa9' }));
+    /* one dot for every goal, one tick for every match */
+    const dots = Array.from({ length: 140 }, () => svg('circle', { r: 6, fill: '#e6bd79' }));
+    const ticks = Array.from({ length: 183 }, () => svg('rect', { width: 4, height: 15, rx: 1, fill: '#f4efe6' }));
+    const STAR = 'M0-34 8-11 32-11 13 4 20 28 0 14-20 28-13 4-32-11-8-11Z';
+    const stars = ['2008', '2014', '2016', '2017', '2018'].map(y => { const g = svg('g', {}); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', STAR); p.setAttribute('fill', '#f7dfa9'); g.appendChild(p); const x = document.createElementNS(NS, 'text'); x.textContent = y; x.setAttribute('y', 60); x.setAttribute('text-anchor', 'middle'); x.setAttribute('fill', '#f4efe6'); x.setAttribute('style', "font:700 24px 'Cormorant Garamond',Georgia,serif"); g.appendChild(x); return g });
+    const strike = svg('line', { stroke: '#e0564a', 'stroke-width': 14, 'stroke-linecap': 'round' });
+    const climb = svg('path', { d: 'M90 1000 L300 930 L420 955 L640 760 L760 800 L930 520 L1040 575 L1190 150', fill: 'none', stroke: '#f7dfa9', 'stroke-width': 9, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1 });
+    const summit = svg('circle', { cx: 1190, cy: 150, r: 17, fill: '#fff' });
+
+    const COL = 1575; /* centre of the stats column */
+    function render(t) {
+      const frame = drawPhotos(t);
+      const rew = clamp((t - T.rewind) / (T.zero - T.rewind)), after = smooth(T.story, T.story + .5, t);
+      /* giant name drifting behind the photo */
+      const g = span(T.reached, T.but, t, .8, .6);
+      put('gh1', lerp(1500, 500, clamp((t - T.reached) / 17)), 190, g); put('gh2', lerp(420, 1420, clamp((t - T.reached) / 17)), 900, g);
+
+      /* viewfinder locks on the photo */
+      const bo = span(.15, T.goals + .25, t, .3, .3), grow = 1 + (1 - back(.15, 1.15, t)) * .45, bw = frame.w / 2 * grow + 34, bh = frame.h / 2 * grow + 34, { cx, cy } = BOX;
+      brackets.setAttribute('d', [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => `M${cx + a * bw} ${cy + b * (bh - 90)}V${cy + b * bh}H${cx + a * (bw - 90)}`).join('')); brackets.style.opacity = bo;
+      put('look', cx, 915, span(.1, T.goals, t, .25, .2), back(.1, .7, t));
+
+      /* 140 slams onto the photo, then flies into its counter */
+      const gIn = out(T.goals, T.goals + .28, t), gFly = smooth(3.35, 4.05, t);
+      const gVal = t < T.rewind ? Math.round(140 * out(T.goals, T.goals + 1.1, t)) : Math.ceil(140 * (1 - rew));
+      el.goals.textContent = gVal;
+      const toCentre = smooth(T.rewind - .15, T.rewind + .25, t) * (1 - after);
+      put('goals', lerp(lerp(cx, COL, gFly), cx, toCentre), lerp(lerp(cy, 225, gFly), 500, toCentre), smooth(T.goals, T.goals + .12, t), lerp(lerp(2.5 - (gIn * .9), 1, gFly), 2, toCentre) * (1 - .25 * after));
+      put('goalsL', lerp(cx, COL, gFly), lerp(790, 370, gFly), span(T.goals + .35, T.rewind, t), lerp(2.4, 1, gFly));
+
+      /* 183: same move */
+      const mIn = out(T.matches, T.matches + .28, t), mFly = smooth(7.15, 7.85, t);
+      el.games.textContent = t < T.rewind ? Math.round(183 * out(T.matches, T.matches + 1.2, t)) : Math.ceil(183 * (1 - rew));
+      put('games', lerp(cx, COL, mFly), lerp(cy, 655, mFly), smooth(T.matches, T.matches + .12, t), lerp(2.9 - mIn * .9, 1, mFly) * (1 - .2 * after));
+      put('gamesL', lerp(cx, COL, mFly), lerp(780, 760, mFly), span(T.matches + .4, T.rewind, t), lerp(1.9, 1, mFly));
+      put('ucl', lerp(cx, COL, mFly), lerp(925, 75, mFly), span(6.15, T.backTo, t), lerp(1.5, .9, mFly) * back(6.15, 6.7, t));
+
+      /* shock waves on the two big numbers and on zero */
+      const hit = [T.goals, T.matches, T.zero].filter(x => t >= x).pop();
+      rings.forEach((r, i) => { const a = hit === undefined ? 9 : t - hit - i * .14, p = clamp(a / .9); r.setAttribute('cx', cx); r.setAttribute('cy', cy); r.setAttribute('r', 60 + p * 900); r.setAttribute('stroke-width', 14 * (1 - p)); r.style.opacity = a > 0 && p < 1 ? 1 - p : 0 });
+
+      /* 140 dots shoot out of the photo; they disappear again before the goals ever happened */
+      dots.forEach((d, i) => {
+        const a = T.goals + .15 + i * .0105, p = out(a, a + .75, t), gone = smooth(T.preGoals + i * .0085, T.preGoals + i * .0085 + .25, t);
+        const x = COL - 190 + (i % 20) * 20, y = 412 + Math.floor(i / 20) * 21, ang = i * 2.4;
+        d.setAttribute('cx', lerp(cx + Math.cos(ang) * 260, x, p)); d.setAttribute('cy', lerp(cy + Math.sin(ang) * 190, y, p) + gone * (120 + (i % 5) * 40));
+        d.style.opacity = smooth(a, a + .1, t) * (1 - gone)
+      });
+      /* 183 ticks fill up, then empty during the rewind */
+      ticks.forEach((r, i) => {
+        const a = T.matches + .2 + i * .0085, keep = i < Math.ceil(183 * (1 - rew)); const p = back(a, a + .35, t);
+        r.setAttribute('x', COL - 207 + (i % 46) * 9.1); r.setAttribute('y', 798 + Math.floor(i / 46) * 21 - (1 - p) * 60); r.style.opacity = keep ? smooth(a, a + .12, t) * .85 : 0
+      });
+
+      put('name', BOX.cx, 915, span(T.reached + .25, T.top, t), back(T.reached + .25, T.reached + .85, t));
+      const sl = back(T.top + .15, T.top + .6, t);
+      put('top', lerp(-500, 520, sl), 915, span(T.top + .15, T.cups, t), 1, -3);
+      const st = out(T.rare, T.rare + .22, t);
+      put('rare', 930, 190, span(T.rare, T.cups, t, .08, .25), 3 - 2 * st, -11);
+
+      /* five stars land one by one on the photo, then move to the column; they fall before the trophies */
+      stars.forEach((s, i) => {
+        const a = T.cups + .15 + i * .42, p = back(a, a + .55, t), move = smooth(T.name, T.name + .7, t), fall = smooth(T.preCups + i * .17, T.preCups + i * .17 + .7, t);
+        const x = lerp(lerp(cx, cx - 300 + i * 150, p), COL - 160 + i * 80, move), y = lerp(lerp(-80, 945, p), 985, move) + fall * fall * 420;
+        s.setAttribute('transform', `translate(${x} ${y}) rotate(${fall * (i % 2 ? 150 : -150) + (1 - p) * 200}) scale(${lerp(1.5, .85, move)})`); s.style.opacity = smooth(a, a + .15, t) * (1 - fall)
+      });
+      put('cups', COL, 915, span(T.name + .4, T.preCups, t));
+      const beat = Math.max(0, Math.sin((t - T.name) * 7)) * .05;
+      put('goalword', cx, 915, span(T.name + .9, T.but, t), back(T.name + .9, T.name + 1.4, t) + beat, 2);
+
+      /* "from day one?" gets crossed out */
+      put('day1', cx, 860, span(T.but + .35, T.peak, t), back(T.but + .35, T.but + .9, t));
+      const sk = out(T.notFirst, T.notFirst + .3, t); strike.setAttribute('x1', cx + 330); strike.setAttribute('y1', 895); strike.setAttribute('x2', cx + 330 - 660 * sk); strike.setAttribute('y2', 865); strike.style.opacity = sk > 0 ? span(T.notFirst, T.peak, t, .05, .3) : 0;
+      put('no', 1060, 230, span(T.notFirst + .2, T.peak, t, .1, .3), 2 - out(T.notFirst + .2, T.notFirst + .45, t), 9);
+
+      /* climb to the summit */
+      const cl = smooth(T.peak, T.peak + 1.7, t), co = span(T.peak, T.backTo + .2, t, .1, .3);
+      climb.setAttribute('stroke-dashoffset', 1 - cl); climb.style.opacity = cl > 0 ? co : 0; summit.style.opacity = cl > .98 ? co : 0; summit.setAttribute('r', 17 + 8 * Math.sin(t * 12));
+      put('peak', cx, 915, span(T.peak + .5, T.backTo, t), back(T.peak + .5, T.peak + 1.1, t));
+
+      put('backw', lerp(1500, cx, back(T.backTo, T.backTo + .6, t)), 915, span(T.backTo, T.preGoals, t));
+      { const k = t < T.preCups ? 0 : 1; if (el.pre._k !== k) { el.pre._k = k; el.pre.innerHTML = k ? 'وقبل كل البطولات<span class="en">And before all the trophies</span>' : 'قبل كل الأهداف<span class="en">Before all the goals</span>' } }
+      put('pre', cx, 915, span(T.preGoals, T.rewind, t), back(t < T.preCups ? T.preGoals : T.preCups, (t < T.preCups ? T.preGoals : T.preCups) + .45, t));
+      put('rw', cx, 150, span(T.backTo, T.zero, t, .2, .2) * (.65 + .35 * Math.sin(t * 16)));
+      put('zeroW', cx, 760, span(T.zero - .1, T.story, t, .15, .2), back(T.zero - .1, T.zero + .3, t));
+      put('begin', cx, 925, smooth(T.story + .1, T.story + .5, t), back(T.story + .1, T.story + .8, t));
+      /* at the end the counters rest at zero in the column */
+      if (after > 0) { el.goalsL.style.opacity = after; el.gamesL.style.opacity = after; put('goalsL', COL, 370, after); put('gamesL', COL, 760, after) }
+
+      /* camera shake on impacts, flash on every cut */
+      let shake = 0;[T.goals + .28, T.matches + .28, T.rare + .22, T.notFirst + .3, T.zero].forEach(h => { const a = t - h; if (a > 0 && a < .4) shake = Math.max(shake, (1 - a / .4) * 14) });
+      $('world').style.transform = shake ? `translate(${Math.sin(t * 95) * shake}px,${Math.cos(t * 77) * shake}px) scale(1.015)` : 'none';
+      let fl = 0; CUES.slice(1).forEach(([at]) => { const a = t - at; if (a >= 0 && a < .35) fl = .2 * (1 - a / .35) }); $('flash').style.opacity = fl;
+      $('timeline').style.width = clamp(t / T.end) * 100 + '%';
+    }
+
+    /* ───────── playback (narration file is the master clock) ───────── */
+    let AC = null, playing = false, starting = false, mute = false, raf = 0, rewindPlayed = false, startTimer = null, remoteAudio = false;
+    const REMOTE_AUDIO = 'https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene01/scene01.wav';
+    /* sound effects: unchanged from the previous version */
     function graph() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C() } return AC }
     function tone(a, b, d, g, at = 0, type = 'sine') { if (mute || !AC) return; const t = AC.currentTime + at, o = AC.createOscillator(), v = AC.createGain(); o.type = type; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(Math.max(1, b), t + d); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .025); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(AC.destination); o.start(t); o.stop(t + d + .05) }
     function impact() { if (mute || !AC) return; tone(74, 31, .28, .24, 0, 'sine'); tone(148, 63, .18, .07, 0, 'triangle') }
     function rewind() { if (mute || !AC) return; const c = AC, d = 3.1, n = Math.floor(c.sampleRate * d), buf = c.createBuffer(1, n, c.sampleRate), data = buf.getChannelData(0); for (let i = 0; i < n; i++) { let p = i / n; data[i] = (Math.random() * 2 - 1) * (1 - p) * (.35 + .65 * Math.sin(Math.PI * p)) } const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = buf; f.type = 'bandpass'; f.Q.value = .72; f.frequency.setValueAtTime(6800, c.currentTime); f.frequency.exponentialRampToValueAtTime(240, c.currentTime + d); g.gain.setValueAtTime(.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(.19, c.currentTime + .1); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + d); s.connect(f).connect(g).connect(c.destination); s.start(); s.stop(c.currentTime + d + .05); tone(92, 28, 1.5, .18, 0, 'sawtooth') }
-function frame(t){render(t);if(playing&&t>=T.rewind&&!rewindPlayed){rewindPlayed=true;rewind()}}
-function loop(){if(!playing)return;frame(voice.currentTime);if(!voice.paused&&!voice.ended)raf=requestAnimationFrame(loop)}
-function schedule(){
-  if(!starting||startTimer||!ready||voice.readyState<2)return;
-  startTimer=setTimeout(async()=>{startTimer=null;if(!starting)return;
-    try{voice.currentTime=0;voice.volume=mute?0:1;playing=true;await voice.play();starting=false;cancelAnimationFrame(raf);loop()}
-    catch(e){reset();$('status').textContent='المتصفح منع الصوت — اضغط ابدأ تاني'}},500);
-}
-function start(){
-  if(playing||starting){reset();return}
-  $('gate').classList.add('hide');rewindPlayed=false;starting=true;
-  try{const c=graph();if(c&&c.state==='suspended')c.resume().then(impact).catch(()=>{});else impact()}catch(e){}
-  schedule();
-}
-function reset(){starting=false;playing=false;clearTimeout(startTimer);startTimer=null;cancelAnimationFrame(raf);voice.pause();try{voice.currentTime=0}catch(e){}rewindPlayed=false;render(0);$('gate').classList.remove('hide')}
-$('start').addEventListener('click',start);
-voice.addEventListener('canplay',schedule);
-voice.addEventListener('ended',()=>{playing=false;starting=false;cancelAnimationFrame(raf);render(T.end);setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'01'},'*')},550)});
-voice.addEventListener('error',()=>{if(!remoteAudio){remoteAudio=true;voice.src=REMOTE_AUDIO;voice.load()}else{reset();$('status').textContent='ملف الصوت ما اتحمّلش'}});
-addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_START')start();if(d.type==='CR7_MUTE'){mute=!!d.muted;voice.volume=mute?0:1}});
-addEventListener('keydown',e=>{
-  if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat){$('gate').classList.contains('hide')?reset():start()}}
-  else if(e.code==='KeyR'){e.preventDefault();reset()}
-  else if(e.code==='KeyM'){mute=!mute;voice.volume=mute?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*')}
-  else if(e.code==='KeyF')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})
-});
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
-addEventListener('resize',fit);fit();render(0);
-const whenLoaded=Promise.all(Object.keys(PHOTOS).map(loadPhoto));
-/* never block the start button forever on a slow photo */
-Promise.race([whenLoaded,new Promise(r=>setTimeout(r,12000))]).then(()=>{
-  ready=true;buildPhotos();render(playing?voice.currentTime:0);
-  const n=Object.values(PHOTOS).filter(p=>p.img).length,all=Object.keys(PHOTOS).length;
-  $('status').textContent=n===all?'كل الصور جاهزة':`اتحمّل ${n} من ${all} صور — راجع الإنترنت`;schedule();
-});
-whenLoaded.then(()=>{if(!playing&&!starting){buildPhotos();render(0);$('status').textContent=`الصور الجاهزة: ${Object.values(PHOTOS).filter(p=>p.img).length} من ${Object.keys(PHOTOS).length}`}});
-voice.src='scene01.wav';voice.load();
-</script>
+    function frame(t) { render(t); if (playing && t >= T.rewind && !rewindPlayed) { rewindPlayed = true; rewind() } }
+    function loop() { if (!playing) return; frame(voice.currentTime); if (!voice.paused && !voice.ended) raf = requestAnimationFrame(loop) }
+    function schedule() {
+      if (!starting || startTimer || !ready || voice.readyState < 2) return;
+      startTimer = setTimeout(async () => {
+        startTimer = null; if (!starting) return;
+        try { voice.currentTime = 0; voice.volume = mute ? 0 : 1; playing = true; await voice.play(); starting = false; cancelAnimationFrame(raf); loop() }
+        catch (e) { reset(); $('status').textContent = 'المتصفح منع الصوت — اضغط ابدأ تاني' }
+      }, 500);
+    }
+    function start() {
+      if (playing || starting) { reset(); return }
+      $('gate').classList.add('hide'); rewindPlayed = false; starting = true;
+      try { const c = graph(); if (c && c.state === 'suspended') c.resume().then(impact).catch(() => { }); else impact() } catch (e) { }
+      schedule();
+    }
+    function reset() { starting = false; playing = false; clearTimeout(startTimer); startTimer = null; cancelAnimationFrame(raf); voice.pause(); try { voice.currentTime = 0 } catch (e) { } rewindPlayed = false; render(0); $('gate').classList.remove('hide') }
+    $('start').addEventListener('click', start);
+    voice.addEventListener('canplay', schedule);
+    voice.addEventListener('ended', () => { playing = false; starting = false; cancelAnimationFrame(raf); render(T.end); setTimeout(() => { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '01' }, '*') }, 550) });
+    voice.addEventListener('error', () => { if (!remoteAudio) { remoteAudio = true; voice.src = REMOTE_AUDIO; voice.load() } else { reset(); $('status').textContent = 'ملف الصوت ما اتحمّلش' } });
+    addEventListener('message', e => { const d = e.data || {}; if (d.type === 'CR7_START') start(); if (d.type === 'CR7_MUTE') { mute = !!d.muted; voice.volume = mute ? 0 : 1 } });
+    addEventListener('keydown', e => {
+      if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) { $('gate').classList.contains('hide') ? reset() : start() } }
+      else if (e.code === 'KeyR') { e.preventDefault(); reset() }
+      else if (e.code === 'KeyM') { mute = !mute; voice.volume = mute ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted: mute }, '*') }
+      else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { })
+    });
+    function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})` }
+    addEventListener('resize', fit); fit(); render(0);
+    const whenLoaded = Promise.all(Object.keys(PHOTOS).map(loadPhoto));
+    /* never block the start button forever on a slow photo */
+    Promise.race([whenLoaded, new Promise(r => setTimeout(r, 12000))]).then(() => {
+      ready = true; buildPhotos(); render(playing ? voice.currentTime : 0);
+      const n = Object.values(PHOTOS).filter(p => p.img).length, all = Object.keys(PHOTOS).length;
+      $('status').textContent = n === all ? 'كل الصور جاهزة' : `اتحمّل ${n} من ${all} صور — راجع الإنترنت`; schedule();
+    });
+    whenLoaded.then(() => { if (!playing && !starting) { buildPhotos(); render(0); $('status').textContent = `الصور الجاهزة: ${Object.values(PHOTOS).filter(p => p.img).length} من ${Object.keys(PHOTOS).length}` } });
+    voice.src = 'scene01.wav'; voice.load();
+  </script>
 </body>
+
 </html>
