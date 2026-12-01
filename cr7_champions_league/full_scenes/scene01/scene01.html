@@ -1,789 +1,290 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050608">
-  <title>CR7 — Champions League | Scene 01</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --gold: #e6bd79;
-      --pale: #f7dfa9;
-      --ivory: #f4efe6;
-      --muted: #b7ad9c;
-      --black: #050608
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    html,
-    body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-      color: var(--ivory);
-      font-family: Cairo, Tahoma, sans-serif;
-      user-select: none
-    }
-
-    #stage {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
-      transform-origin: 0 0;
-      background: #030507
-    }
-
-    #photo {
-      position: absolute;
-      inset: -3%;
-      overflow: hidden;
-      background: #080b0e
-    }
-
-    #hero,
-    #slide,
-    #young {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      will-change: transform, filter, opacity;
-      transition: opacity .9s ease, transform 5.8s cubic-bezier(.2, .65, .2, 1), filter 1.1s ease
-    }
-
-    /* Photos keep their real colors: no grayscale, only a light dim so the text stays readable */
-    #hero {
-      z-index: 1;
-      opacity: 1;
-      object-position: 42% 43%;
-      filter: brightness(.92);
-      transform: scale(1.045)
-    }
-
-    #slide {
-      z-index: 2;
-      opacity: 0;
-      object-position: center 40%;
-      filter: brightness(.92);
-      transform: scale(1.04)
-    }
-
-    #young {
-      z-index: 3;
-      opacity: 0;
-      object-position: center 36%;
-      filter: brightness(.92);
-      transform: scale(1.06)
-    }
-
-    #blur {
-      position: absolute;
-      inset: -80px;
-      background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Gol_de_Cristiano_Ronaldo_(3970342814).jpg');
-      background-size: cover;
-      background-position: 42% 43%;
-      filter: blur(48px) brightness(.25) saturate(1.1);
-      opacity: .45;
-      transform: scale(1.18)
-    }
-
-    .layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none
-    }
-
-    /* lighter shade: only the right side (where the text is) gets dark */
-    #shade {
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .08) 38%, rgba(0, 0, 0, .6) 74%, rgba(0, 0, 0, .86)), linear-gradient(0deg, rgba(0, 0, 0, .45), transparent 28%)
-    }
-
-    #vignette {
-      background: radial-gradient(ellipse 80% 78% at 43% 46%, transparent 40%, rgba(0, 0, 0, .18) 78%, rgba(0, 0, 0, .6) 100%)
-    }
-
-    #glow {
-      background: radial-gradient(ellipse 700px 560px at 13% 18%, rgba(218, 164, 90, .12), transparent 72%);
-      mix-blend-mode: screen
-    }
-
-    #grain {
-      opacity: .07;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-      background-size: 180px;
-      mix-blend-mode: soft-light
-    }
-
-    #flash {
-      background: #fff;
-      opacity: 0;
-      transition: opacity .5s ease-out
-    }
-
-    #scan {
-      opacity: 0;
-      background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 5px);
-      mix-blend-mode: screen
-    }
-
-    #eyebrow {
-      position: absolute;
-      right: 150px;
-      top: 145px;
-      width: 700px;
-      direction: ltr;
-      text-align: right;
-      font: 500 18px/1.2 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .38em;
-      color: rgba(239, 211, 164, .9);
-      text-shadow: 0 2px 14px #000;
-      opacity: 0
-    }
-
-    #hero-copy {
-      position: absolute;
-      right: 145px;
-      top: 225px;
-      width: 710px;
-      text-align: right;
-      opacity: 0;
-      transform: translateY(18px)
-    }
-
-    #number {
-      font: 300 286px/.78 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: -.055em;
-      direction: ltr;
-      text-align: right;
-      color: var(--pale);
-      text-shadow: 0 6px 48px rgba(234, 187, 112, .22), 0 0 100px rgba(219, 167, 89, .14)
-    }
-
-    #num-label {
-      margin-top: 28px;
-      font: 700 27px/1.2 Cairo, Tahoma, sans-serif;
-      letter-spacing: .1em;
-      text-shadow: 0 2px 14px #000
-    }
-
-    #rule {
-      height: 1px;
-      width: 0;
-      margin: 26px 0 0 auto;
-      background: linear-gradient(90deg, transparent, var(--gold), rgba(230, 189, 121, .15))
-    }
-
-    #matches {
-      position: absolute;
-      right: 155px;
-      top: 585px;
-      display: flex;
-      align-items: baseline;
-      gap: 18px;
-      opacity: 0;
-      transform: translateY(12px)
-    }
-
-    #matches .n {
-      font: 300 100px/.9 'Cormorant Garamond', Georgia, serif;
-      direction: ltr;
-      text-shadow: 0 2px 20px #000
-    }
-
-    #matches .txt {
-      font: 600 18px/1.4 Cairo, Tahoma, sans-serif;
-      letter-spacing: .18em;
-      color: #cfc6b4;
-      direction: ltr
-    }
-
-    #titles {
-      position: absolute;
-      right: 150px;
-      top: 735px;
-      width: 690px;
-      opacity: 0;
-      transform: translateY(12px)
-    }
-
-    #titles .line {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      direction: ltr
-    }
-
-    #titles .stars {
-      font: 34px/1 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .15em;
-      color: var(--pale);
-      text-shadow: 0 0 24px rgba(230, 189, 121, .36);
-      animation: starPulse 2.8s ease-in-out infinite
-    }
-
-    #titles .label {
-      font: 600 15px/1.4 Cairo, Tahoma, sans-serif;
-      color: #e6ddcc;
-      letter-spacing: .14em
-    }
-
-    #titles .years {
-      margin-top: 14px;
-      direction: ltr;
-      text-align: right;
-      font: 400 17px/1.4 'Cormorant Garamond', Georgia, serif;
-      color: rgba(230, 220, 202, .8);
-      letter-spacing: .22em
-    }
-
-    @keyframes starPulse {
-
-      0%,
-      100% {
-        filter: brightness(.86);
-        text-shadow: 0 0 14px rgba(230, 189, 121, .22)
-      }
-
-      50% {
-        filter: brightness(1.3);
-        text-shadow: 0 0 30px rgba(230, 189, 121, .56)
-      }
-    }
-
-    #records {
-      position: absolute;
-      right: 145px;
-      top: 835px;
-      width: 735px;
-      display: flex;
-      align-items: stretch;
-      gap: 0;
-      opacity: 0;
-      transform: translateY(20px);
-      padding-top: 30px;
-      border-top: 1px solid rgba(230, 189, 121, .25)
-    }
-
-    #records:before {
-      content: 'THE RECORDS';
-      position: absolute;
-      right: 0;
-      top: 0;
-      transform: translateY(-22px);
-      font: 500 12px/1 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .32em;
-      color: rgba(230, 189, 121, .82);
-      direction: ltr
-    }
-
-    .rec {
-      flex: 1;
-      padding: 0 22px;
-      border-right: 1px solid rgba(230, 189, 121, .32);
-      text-align: center;
-      min-width: 0
-    }
-
-    .rec:first-child {
-      padding-right: 0;
-      border: 0
-    }
-
-    .rec:last-child {
-      padding-left: 0
-    }
-
-    .rec b {
-      display: block;
-      font: 500 54px/.95 'Cormorant Garamond', Georgia, serif;
-      color: var(--pale);
-      direction: ltr;
-      text-shadow: 0 0 24px rgba(230, 189, 121, .18)
-    }
-
-    .rec small {
-      display: block;
-      margin-top: 10px;
-      font: 600 12px/1.55 Cairo, Tahoma, sans-serif;
-      letter-spacing: .04em;
-      color: rgba(240, 232, 216, .9)
-    }
-
-    .rec em {
-      display: block;
-      margin-top: 5px;
-      font: 400 12px/1.3 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .12em;
-      color: rgba(230, 189, 121, .75);
-      font-style: normal;
-      direction: ltr
-    }
-
-    #match-stamp {
-      position: absolute;
-      left: 130px;
-      bottom: 96px;
-      direction: ltr;
-      text-align: left;
-      font: 500 14px/1.6 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .17em;
-      color: rgba(243, 232, 211, .9);
-      text-shadow: 0 2px 14px #000;
-      opacity: 0;
-      transition: opacity .4s
-    }
-
-    #match-stamp b {
-      display: block;
-      font: 600 14px/1.6 Cairo, Tahoma, sans-serif;
-      letter-spacing: .1em;
-      color: var(--pale)
-    }
-
-    #archive-line {
-      position: absolute;
-      left: 130px;
-      top: 170px;
-      width: 650px;
-      text-align: left;
-      direction: ltr;
-      font: 500 15px/1.5 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .26em;
-      color: rgba(243, 232, 211, .85);
-      text-shadow: 0 2px 14px #000;
-      opacity: 0
-    }
-
-    #count {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 275px;
-      text-align: center;
-      opacity: 0;
-      transform: scale(.94)
-    }
-
-    #count-kicker {
-      font: 500 16px/1 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .42em;
-      color: rgba(234, 197, 133, .9);
-      direction: ltr;
-      text-shadow: 0 2px 14px #000
-    }
-
-    #count-number {
-      margin-top: 18px;
-      font: 300 300px/.9 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: -.055em;
-      color: var(--pale);
-      direction: ltr;
-      text-shadow: 0 0 36px rgba(226, 179, 100, .38), 0 12px 80px #000
-    }
-
-    #rail {
-      width: 520px;
-      height: 2px;
-      margin: 36px auto 0;
-      background: rgba(233, 210, 175, .18);
-      overflow: hidden
-    }
-
-    #progress {
-      height: 100%;
-      width: 0;
-      background: linear-gradient(90deg, #8d6636, var(--pale));
-      box-shadow: 0 0 18px rgba(230, 189, 121, .8)
-    }
-
-    #end {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 120px;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(16px)
-    }
-
-    #end .en {
-      direction: ltr;
-      font: 300 50px/1.1 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .28em;
-      text-shadow: 0 4px 30px #000
-    }
-
-    #end .ar {
-      margin-top: 16px;
-      font: 600 24px/1.7 Cairo, Tahoma, sans-serif;
-      color: var(--pale);
-      text-shadow: 0 3px 18px #000
-    }
-
-    #end .year {
-      margin-top: 11px;
-      direction: ltr;
-      font: 500 13px/1.4 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .38em;
-      color: rgba(239, 228, 206, .75)
-    }
-
-    /* thin gold line at the very bottom showing scene progress */
-    #timeline {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3px;
-      width: 0;
-      background: linear-gradient(90deg, rgba(141, 102, 54, .2), var(--gold));
-      box-shadow: 0 0 14px rgba(230, 189, 121, .6);
-      opacity: 0
-    }
-
-    body.playing #timeline {
-      opacity: 1
-    }
-
-    #gate {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, .72);
-      backdrop-filter: blur(9px);
-      z-index: 20;
-      transition: opacity .65s, visibility .65s
-    }
-
-    #gate.hide {
-      opacity: 0;
-      visibility: hidden
-    }
-
-    #panel {
-      width: 620px;
-      text-align: center;
-      border: 1px solid rgba(230, 189, 121, .38);
-      padding: 48px 54px 42px;
-      background: linear-gradient(145deg, rgba(18, 20, 22, .94), rgba(5, 6, 8, .98));
-      box-shadow: 0 24px 90px #000
-    }
-
-    #panel .small {
-      direction: ltr;
-      font: 500 13px/1.4 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: .42em;
-      color: var(--gold)
-    }
-
-    #panel h1 {
-      margin: 18px 0 8px;
-      font: 700 30px/1.5 Cairo, Tahoma, sans-serif
-    }
-
-    #panel p {
-      margin: 0 0 28px;
-      color: var(--muted);
-      font: 400 15px/1.9 Cairo, Tahoma, sans-serif
-    }
-
-    #start {
-      border: 1px solid var(--gold);
-      background: linear-gradient(120deg, #2d2113, #0f0d0a);
-      color: var(--pale);
-      padding: 13px 42px;
-      font: 700 16px/1.6 Cairo, Tahoma, sans-serif;
-      cursor: pointer
-    }
-
-    #controls {
-      position: absolute;
-      left: 40px;
-      top: 30px;
-      z-index: 15;
-      display: flex;
-      gap: 10px;
-      direction: ltr;
-      opacity: 0
-    }
-
-    body.playing #controls {
-      opacity: 1
-    }
-
-    .ctrl {
-      border: 1px solid rgba(235, 220, 196, .24);
-      background: rgba(0, 0, 0, .42);
-      color: rgba(245, 237, 223, .82);
-      padding: 7px 12px;
-      font: 500 11px/1.4 Cairo, Tahoma, sans-serif
-    }
-
-    #status {
-      position: absolute;
-      right: 40px;
-      top: 32px;
-      font: 500 11px/1.5 Cairo, Tahoma, sans-serif;
-      color: rgba(239, 226, 202, .55);
-      letter-spacing: .1em;
-      direction: ltr;
-      z-index: 15
-    }
-
-    #credit {
-      position: absolute;
-      left: 36px;
-      bottom: 24px;
-      font: 400 10px/1.4 Cairo, Tahoma, sans-serif;
-      color: rgba(240, 230, 211, .48);
-      direction: ltr;
-      opacity: 0
-    }
-
-    body.playing #credit {
-      opacity: 1
-    }
-
-    #glitch {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-      background: linear-gradient(90deg, transparent 38%, rgba(255, 255, 255, .12) 49%, transparent 60%);
-      mix-blend-mode: screen
-    }
-
-    #glitch.on {
-      animation: glitch .75s steps(2, end) both
-    }
-
-    @keyframes glitch {
-      0% {
-        opacity: 0;
-        transform: translateX(-80px)
-      }
-
-      22% {
-        opacity: .65
-      }
-
-      48% {
-        opacity: .16;
-        transform: translateX(70px)
-      }
-
-      72% {
-        opacity: .5;
-        transform: translateX(-35px)
-      }
-
-      100% {
-        opacity: 0;
-        transform: translateX(0)
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050608">
+<title>CR7 — Champions League | Scene 01</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e6bd79;--pale:#f7dfa9;--ivory:#f4efe6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--ivory);font-family:Cairo,Tahoma,sans-serif;user-select:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#040609;direction:ltr}
+#world,.fill{position:absolute;inset:0}
+.bg{position:absolute;inset:-90px;background:center/cover no-repeat;filter:blur(46px) brightness(.34) saturate(1.15);opacity:0}
+#shade{background:radial-gradient(ellipse at 38% 50%,transparent 35%,rgba(0,0,0,.62)),linear-gradient(90deg,transparent 55%,rgba(0,0,0,.55) 76%)}
+/* photos: the frame takes the exact aspect ratio of each photo, so nothing is cropped or stretched */
+.card{position:absolute;opacity:0;box-shadow:0 40px 100px rgba(0,0,0,.75),0 0 0 1px rgba(247,223,169,.55);will-change:transform,opacity}
+.card img{display:block;width:100%;height:100%}
+.tag{position:absolute;left:-18px;top:-22px;padding:9px 18px;background:#0a0b0e;border:1px solid var(--gold);font:700 21px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;color:var(--pale);white-space:nowrap}
+.t{position:absolute;opacity:0;white-space:nowrap;text-align:center;will-change:transform,opacity}
+.ar{direction:rtl;font-weight:900;text-shadow:0 4px 24px #000,0 0 60px #000}
+.num{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;color:var(--pale);font-variant-numeric:lining-nums tabular-nums;line-height:1;text-shadow:0 10px 50px #000,0 0 70px rgba(230,189,121,.4)}
+.ghost{font:700 330px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:2px rgba(247,223,169,.3);left:0;top:0}
+.chip{padding:8px 30px 14px;background:linear-gradient(120deg,#f7dfa9,#c99a50);color:#120d05;font-weight:900;direction:rtl;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.lbl{font-size:30px;color:var(--ivory)}
+#cards{position:absolute;inset:0;z-index:1}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+#texts{position:absolute;inset:0;z-index:3}
+#flash{background:#fff;opacity:0;pointer-events:none}
+#timeline{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+#credit{position:absolute;left:24px;bottom:14px;font:600 10px/1.4 Cairo,Tahoma,sans-serif;color:rgba(240,230,211,.4)}
+#gate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:20;transition:opacity .5s,visibility .5s}
+#gate.hide{opacity:0;visibility:hidden}
+#panel{text-align:center;direction:rtl;border:1px solid rgba(230,189,121,.4);padding:46px 70px;background:#0a0b0e}
+#panel h1{font-size:34px;margin-bottom:12px}
+#status{color:#b7ad9c;font-size:16px;margin-bottom:24px}
+#start{border:1px solid var(--gold);background:#2d2113;color:var(--pale);padding:12px 46px;font:800 18px/1.6 Cairo,Tahoma,sans-serif;cursor:pointer}
+#hint{margin-top:18px;font-size:12px;color:#7d766a;direction:ltr}
+</style>
 </head>
-
 <body>
-  <div id="stage">
-    <div id="photo">
-      <div id="blur"></div><img id="hero"
-        alt="Cristiano Ronaldo celebrates against Marseille in the Champions League, 30 September 2009"><img id="slide"
-        alt="Cristiano Ronaldo in a sequence of Champions League archive photographs"><img id="young"
-        alt="Young Cristiano Ronaldo in a Manchester United shirt">
-    </div>
-    <div id="shade" class="layer"></div>
-    <div id="vignette" class="layer"></div>
-    <div id="glow" class="layer"></div>
-    <div id="scan" class="layer"></div>
-    <div id="grain" class="layer"></div>
-    <div id="flash" class="layer"></div>
-    <div id="eyebrow">UEFA CHAMPIONS LEAGUE · THE ALL-TIME RECORD</div>
-    <section id="hero-copy">
-      <div id="number">140</div>
-      <div id="num-label">هدف في دوري أبطال أوروبا</div>
-      <div id="rule"></div>
-    </section>
-    <div id="matches"><span class="n" id="appearances-count">183</span><span class="txt">MATCHES</span></div>
-    <section id="titles">
-      <div class="line"><span class="stars">★ ★ ★ ★ ★</span><span class="label">5-TIME CHAMPION</span></div>
-      <div class="years">2008 · 2014 · 2016 · 2017 · 2018</div>
-    </section>
-    <section id="records">
-      <div class="rec"><b id="stat-goals">140</b><small>أهداف في دوري الأبطال</small><em>ALL-TIME GOALS</em></div>
-      <div class="rec"><b id="stat-games">183</b><small>مباراة في البطولة</small><em>ALL-TIME APPEARANCES</em></div>
-      <div class="rec"><b id="stat-finals">3</b><small>نهائيات سجّل فيها</small><em>2008 · 2014 · 2017</em></div>
-    </section>
-    <div id="match-stamp"><b>REAL MADRID 3 — 0 MARSEILLE</b>30 SEPTEMBER 2009 · GROUP STAGE</div>
-    <div id="archive-line">THE STORY STARTED LONG BEFORE THE RECORD</div>
-    <section id="count">
-      <div id="count-kicker">REWIND · BACK TO ZERO</div>
-      <div id="count-number">140</div>
-      <div id="rail">
-        <div id="progress"></div>
-      </div>
-    </section>
-    <section id="end">
-      <div class="en">MANCHESTER UNITED</div>
-      <div class="ar">من هنا بدأت الحكاية</div>
-      <div class="year">THE BEGINNING · ARCHIVE YEARS</div>
-    </section>
-    <div id="timeline"></div>
-    <div id="controls"><span class="ctrl">ENTER · RESTART</span><span class="ctrl">M · MUTE</span><span class="ctrl">F ·
-        FULLSCREEN</span></div>
-    <div id="status">SCENE 01 / THE RECORD</div>
-    <div id="credit">Match photo: Jan S0L0 · Alejandro Ramos · Tsutomu Takasu · Oleg Dubyna · Rubén Ortega · Anton
-      Zaitsev · AtilaTheHun</div>
-    <div id="glitch"></div>
-    <div id="gate">
-      <div id="panel">
-        <div class="small">CRISTIANO RONALDO · UEFA CHAMPIONS LEAGUE</div>
-        <h1>١٤٠ هدف… و١٨٣ ماتش.</h1>
-        <p>اضغط تشغيل. التعليق الصوتي والإحصائيات والصور والعدّاد هيتحركوا على نفس التوقيت.</p><button id="start">ابدأ
-          المشهد الأول</button>
-      </div>
-    </div>
-  </div><audio id="voice" preload="auto"></audio>
-  <script>
-    'use strict'; const $ = id => document.getElementById(id), stage = $('stage'), voice = $('voice');
-    const MAIN = 'https://upload.wikimedia.org/wikipedia/commons/3/33/Gol_de_Cristiano_Ronaldo_%283970342814%29.jpg';
-    const YOUNG = 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Cristiano_Ronaldo.jpg';
-    const PHOTO_CUES = [
-      { at: 3.45, srcs: ['https://live.staticflickr.com/3453/3969571223_59dfe8926a_o.jpg', 'https://commons.wikimedia.org/wiki/Special:FilePath/Christiano_Ronaldo_y_gol.jpg?width=1600'], position: 'center 42%', stamp: 'REAL MADRID 3 — 0 MARSEILLE', detail: '30 SEPTEMBER 2009 · SECOND ANGLE' },
-      { at: 7.20, srcs: ['https://commons.wikimedia.org/wiki/Special:FilePath/Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600', 'https://upload.wikimedia.org/wikipedia/commons/0/00/Ronaldo_-_Manchester_United_vs_Chelsea.jpg'], position: 'center 38%', stamp: 'MANCHESTER UNITED', detail: 'THE EARLY YEARS · 29 APRIL 2006' },
-      { at: 10.95, srcs: ['https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_of_Manchester_United,_November_5,_2008.jpg?width=1400', 'https://upload.wikimedia.org/wikipedia/commons/7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg'], position: 'center 30%', stamp: 'MANCHESTER UNITED', detail: 'UEFA CHAMPIONS LEAGUE · 5 NOVEMBER 2008' },
-      { at: 14.75, srcs: ['https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_(35480124482).jpg?width=1600', 'https://upload.wikimedia.org/wikipedia/commons/5/52/Cristiano_Ronaldo_%2835480124482%29.jpg'], position: 'center 42%', stamp: 'REAL MADRID VS SHAKHTAR', detail: 'UEFA CHAMPIONS LEAGUE · 25 NOVEMBER 2015' },
-      { at: 18.65, srcs: ['https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_RonaldoEn_el_Real_Madrid.JPG?width=1400', 'https://upload.wikimedia.org/wikipedia/commons/1/14/Cristiano_RonaldoEn_el_Real_Madrid.JPG'], position: 'center 35%', stamp: 'REAL MADRID', detail: 'MADRID · 5 MARCH 2016 · ARCHIVE PHOTO' },
-      { at: 22.55, srcs: ['https://commons.wikimedia.org/wiki/Special:FilePath/Ronaldo_in_2018.jpg?width=1400', 'https://upload.wikimedia.org/wikipedia/commons/2/2e/Ronaldo_in_2018.jpg'], position: 'center 30%', stamp: 'THE KYIV FINAL', detail: 'UEFA CHAMPIONS LEAGUE · 26 MAY 2018' }
-    ];
-    // Alternate slow push-in directions so every cut feels different (photos themselves are never altered)
-    const MOVES = ['scale(1.13) translate3d(-.8%,.5%,0)', 'scale(1.12) translate3d(.8%,-.4%,0)', 'scale(1.14) translate3d(-.5%,-.6%,0)'];
-    let nextPhoto = 0, activePhoto = 'hero', photoToken = 0;
-    const PHOTO_PRELOADS = PHOTO_CUES.map(shot => { const image = new Image(); let retried = false; image.onerror = () => { if (!retried && shot.srcs[1]) { retried = true; image.src = shot.srcs[1] } }; image.src = shot.srcs[0]; return image; });
-    function loadOpening(img, local, remote) {
-      let tried = false; img.onload = () => { }; img.onerror = () => { if (!tried) { tried = true; img.src = remote } else { img.style.display = 'none' } }; img.style.display = 'block'; img.src = local;
+<div id="stage">
+  <div id="world">
+    <div id="bgs"></div>
+    <div id="shade" class="fill"></div>
+    <div id="ghosts"></div>
+    <div id="cards"></div>
+    <svg id="fx" viewBox="0 0 1920 1080"></svg>
+    <div id="texts"></div>
+  </div>
+  <div id="flash" class="fill"></div>
+  <div id="timeline"></div>
+  <div id="credit">Photos: Jan S0L0 · Alejandro Ramos · Tsutomu Takasu · Oleg Dubyna · Rubén Ortega · Anton Zaitsev · AtilaTheHun</div>
+  <div id="gate"><div id="panel">
+    <h1>المشهد الأول — ١٤٠ هدف</h1>
+    <div id="status">بنحمّل الصور…</div>
+    <button id="start">ابدأ المشهد الأول</button>
+    <div id="hint">ENTER restart · R reset · M mute · F fullscreen</div>
+  </div></div>
+</div>
+<audio id="voice" preload="auto"></audio>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), stage=$('stage'), voice=$('voice');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
+const out=(a,b,t)=>1-Math.pow(1-clamp((t-a)/(b-a)),3);
+const back=(a,b,t)=>{const x=clamp((t-a)/(b-a))-1;return 1+x*x*(2.7*x+1.7)};
+/* visible between a and b */
+const span=(a,b,t,i=.3,o=.3)=>smooth(a,a+i,t)*(1-smooth(b-o,b,t));
+
+/* ───────── narration timing (measured from scene01.wav) ───────── */
+const T={look:0,goals:1.70,with:4.01,matches:5.17,reached:8.61,top:10.89,rare:14.0,cups:17.30,name:21.0,but:25.30,notFirst:27.40,peak:29.49,backTo:31.73,preGoals:33.64,preCups:35.12,rewind:37.12,zero:38.82,story:39.26,end:41.42};
+
+/* ───────── photos (local file in assets/ wins, then the online source) ───────── */
+const W='https://commons.wikimedia.org/wiki/Special:FilePath/', U='https://upload.wikimedia.org/wikipedia/commons/';
+const PHOTOS={
+ hero:{tag:'30 SEPT 2009 · v MARSEILLE',srcs:['assets/1.jpg',U+'3/33/Gol_de_Cristiano_Ronaldo_%283970342814%29.jpg']},
+ angle:{tag:'REAL MADRID · 2009',srcs:['assets/2.jpg','https://live.staticflickr.com/3453/3969571223_59dfe8926a_o.jpg',W+'Christiano_Ronaldo_y_gol.jpg?width=1600']},
+ mu06:{tag:'MANCHESTER UNITED · 2006',srcs:['assets/3.jpg',W+'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600',U+'0/00/Ronaldo_-_Manchester_United_vs_Chelsea.jpg']},
+ mu08:{tag:'MANCHESTER UNITED · 2008',srcs:['assets/4.jpg',W+'Cristiano_Ronaldo_of_Manchester_United,_November_5,_2008.jpg?width=1400',U+'7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg']},
+ rm15:{tag:'REAL MADRID · 2015',srcs:['assets/5.jpg',W+'Cristiano_Ronaldo_(35480124482).jpg?width=1600',U+'5/52/Cristiano_Ronaldo_%2835480124482%29.jpg']},
+ rm16:{tag:'REAL MADRID · 2016',srcs:['assets/6.jpg',W+'Cristiano_RonaldoEn_el_Real_Madrid.JPG?width=1400',U+'1/14/Cristiano_RonaldoEn_el_Real_Madrid.JPG']},
+ y18:{tag:'2018',srcs:['assets/7.jpg',W+'Ronaldo_in_2018.jpg?width=1400',U+'2/2e/Ronaldo_in_2018.jpg']},
+ young:{tag:'THE BEGINNING',srcs:['assets/young-ronaldo.jpg',U+'3/3c/Cristiano_Ronaldo.jpg']}
+};
+/* [time, photo, entry direction] */
+const CUES=[[0,'hero',1],[T.with,'angle',1],[T.reached,'rm15',1],[T.top,'rm16',1],[T.cups,'mu08',1],[T.name,'y18',1],[T.but,'mu06',-1],[T.peak,'y18',1],[T.backTo,'rm16',-1],[T.preGoals,'rm15',-1],[T.preCups,'mu08',-1],[T.rewind,'mu06',-1],[T.story,'young',1]];
+/* photo area: left of the stats column */
+const BOX={cx:660,cy:548,w:1120,h:880};
+let shots=[],ready=false;
+function loadPhoto(key){const p=PHOTOS[key];return new Promise(res=>{let i=0;const img=new Image();const next=()=>{if(i>=p.srcs.length){res();return}img.src=p.srcs[i++]};img.onload=()=>{p.img=img;res()};img.onerror=next;next()})}
+function buildPhotos(){
+  $('cards').innerHTML='';$('bgs').innerHTML='';shots=[];
+  CUES.forEach(([at,key,dir])=>{const p=PHOTOS[key];if(!p.img)return;
+    const nw=p.img.naturalWidth,nh=p.img.naturalHeight,k=Math.min(BOX.w/nw,BOX.h/nh,2.2),w=Math.round(nw*k),h=Math.round(nh*k);
+    const card=document.createElement('div');card.className='card';card.style.cssText=`width:${w}px;height:${h}px;left:${BOX.cx-w/2}px;top:${BOX.cy-h/2}px`;
+    const im=p.img.cloneNode();im.alt=p.tag;card.appendChild(im);
+    const tag=document.createElement('div');tag.className='tag';tag.textContent=p.tag;card.appendChild(tag);
+    const bg=document.createElement('div');bg.className='bg';bg.style.backgroundImage=`url("${p.img.src}")`;
+    $('cards').appendChild(card);$('bgs').appendChild(bg);
+    shots.push({at,dir,card,bg,w,h});});
+}
+function drawPhotos(t){
+  let cur=-1;shots.forEach((s,i)=>{if(t>=s.at)cur=i});
+  shots.forEach((s,i)=>{
+    const isCur=i===cur,isPrev=i===cur-1;
+    if(!isCur&&!isPrev){s.card.style.opacity=0;s.bg.style.opacity=0;return}
+    const now=shots[cur],fast=now.at>=T.backTo&&now.at<T.story,e=out(now.at,now.at+(fast?.38:.65),t),age=t-s.at,zoom=1+Math.min(age,9)*.006;
+    if(isCur){
+      const q=cur?e:out(0,1.1,t);
+      s.card.style.opacity=clamp(q*1.6);s.bg.style.opacity=q;s.card.style.zIndex=2;
+      s.card.style.transform=`translate(${(1-q)*420*s.dir}px,${(1-q)*40}px) rotate(${(1-q)*7*s.dir+(cur%2?.6:-.6)}deg) scale(${(.88+.12*q)*zoom})`;
+    }else{
+      s.card.style.opacity=1-e;s.bg.style.opacity=1;s.card.style.zIndex=1;
+      s.card.style.transform=`translate(${-e*300*now.dir}px,0) rotate(${-e*6*now.dir}deg) scale(${zoom*(1-.12*e)})`;
     }
-    function resetPhotos() {
-      photoToken++; nextPhoto = 0; activePhoto = 'hero';
-      $('hero').style.display = 'block'; $('slide').style.display = 'block';
-      $('hero').style.opacity = 1; $('slide').style.opacity = 0; $('young').style.opacity = 0;
-      $('hero').style.transform = 'scale(1.045)'; $('slide').style.transform = 'scale(1.04)';
-      $('hero').style.filter = 'brightness(.92)'; $('slide').style.filter = 'brightness(.92)';
-      loadOpening($('hero'), 'assets/1.jpg', MAIN);
-      $('slide').removeAttribute('src');
-      $('match-stamp').innerHTML = '<b>REAL MADRID 3 — 0 MARSEILLE</b>30 SEPTEMBER 2009 · GROUP STAGE';
-    }
-    function showPhoto(cue, idx) {
-      const token = ++photoToken;
-      const incoming = activePhoto === 'hero' ? 'slide' : 'hero';
-      const outgoing = activePhoto === 'hero' ? 'hero' : 'slide';
-      const node = $(incoming), old = $(outgoing); let attempt = 0;
-      const onReady = () => {
-        if (token !== photoToken) return;
-        node.style.display = 'block'; node.style.objectPosition = cue.position || 'center';
-        node.style.filter = 'brightness(.92)';
-        node.style.transition = 'none'; node.style.transform = 'scale(1.045) translate3d(0,0,0)';
-        node.style.opacity = 0; void node.offsetWidth;
-        node.style.transition = 'opacity .82s ease,transform 5.8s cubic-bezier(.2,.65,.2,1),filter 1.1s ease';
-        node.style.opacity = 1; node.style.transform = MOVES[idx % MOVES.length];
-        old.style.opacity = 0; activePhoto = incoming;
-        $('match-stamp').innerHTML = '<b>' + cue.stamp + '</b>' + cue.detail;
-        // soft light pulse on every cut
-        const f = $('flash'); f.style.transition = 'none'; f.style.opacity = .16; void f.offsetWidth; f.style.transition = 'opacity .5s ease-out'; f.style.opacity = 0;
-      };
-      node.onload = onReady;
-      node.onerror = () => { if (token !== photoToken) return; attempt++; if (attempt < cue.srcs.length) { node.src = cue.srcs[attempt] } else { node.style.opacity = 0; } };
-      node.style.opacity = 0; node.src = cue.srcs[0];
-    }
-    function advancePhotos(t) { while (nextPhoto < PHOTO_CUES.length && t >= PHOTO_CUES[nextPhoto].at) { showPhoto(PHOTO_CUES[nextPhoto], nextPhoto); nextPhoto++; } }
-    loadOpening($('hero'), 'assets/1.jpg', MAIN);
-    loadOpening($('young'), 'assets/young-ronaldo.jpg', YOUNG);
-    let AC = null, playing = false, starting = false, mute = false, raf = 0, rewindPlayed = false, last = -1, startTimer = null, remoteAudio = false;
-    const DURATION = 41.42;
-    const LOCAL_AUDIO = 'scene01.wav';
-    const REMOTE_AUDIO = 'https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene01/scene01.wav';
-    // Audio logic is unchanged from the original scene.
+  });
+  return cur<0?{w:BOX.w,h:BOX.h}:shots[cur];
+}
+
+/* ───────── animated text & shapes ───────── */
+const el={};
+function make(id,cls,html,parent='texts',style=''){const d=document.createElement('div');d.id=id;d.className='t '+cls;d.innerHTML=html;d.style.cssText=style;$(parent).appendChild(d);el[id]=d;return d}
+/* centre an element on (x,y) */
+function put(id,x,y,o,s=1,r=0){const d=el[id];d.style.opacity=clamp(o);d.style.left=x+'px';d.style.top=y+'px';d.style.transform=`translate(-50%,-50%) rotate(${r}deg) scale(${s})`}
+
+make('gh1','ghost','CRISTIANO','ghosts');make('gh2','ghost','RONALDO','ghosts');
+make('look','ar','بُصّ للرقم ده','texts','font-size:104px');
+make('goals','num','0','texts','font-size:250px');make('goalsL','ar lbl','هدف');
+make('games','num','0','texts','font-size:170px');make('gamesL','ar lbl','ماتش');
+make('ucl','chip','دوري أبطال أوروبا','texts','font-size:38px');
+make('name','ar','كريستيانو','texts','font-size:96px;color:#f7dfa9');
+make('top','chip','الهدّاف التاريخي #1','texts','font-size:56px');
+make('rare','ar','صعب تتكرر!','texts','font-size:66px;border:6px solid #f7dfa9;padding:0 28px 12px;color:#f7dfa9;background:rgba(5,6,8,.72)');
+make('cups','ar','مرات بطل','texts','font-size:40px;color:#f7dfa9');
+make('goalword','chip','اسمه = جووول','texts','font-size:58px');
+make('day1','ar','من أول يوم؟','texts','font-size:112px');
+make('no','chip','لأ.','texts','font-size:96px');
+make('peak','ar','إزاي وصل للقمة؟','texts','font-size:76px;color:#f7dfa9');
+make('backw','ar','نرجع للبداية','texts','font-size:88px');
+make('pre','chip','','texts','font-size:46px');
+make('rw','num','◀◀','texts','font-size:90px');
+make('zeroW','ar','العدّاد: صفر','texts','font-size:52px;color:#f7dfa9');
+make('begin','ar','الحكاية من أولها','texts','font-size:82px');
+
+const NS='http://www.w3.org/2000/svg';
+function svg(tag,attrs){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);$('fx').appendChild(n);return n}
+const brackets=svg('path',{fill:'none',stroke:'#f7dfa9','stroke-width':6});
+const rings=[0,1,2].map(()=>svg('circle',{fill:'none',stroke:'#f7dfa9'}));
+/* one dot for every goal, one tick for every match */
+const dots=Array.from({length:140},()=>svg('circle',{r:6,fill:'#e6bd79'}));
+const ticks=Array.from({length:183},()=>svg('rect',{width:4,height:15,rx:1,fill:'#f4efe6'}));
+const STAR='M0-34 8-11 32-11 13 4 20 28 0 14-20 28-13 4-32-11-8-11Z';
+const stars=['2008','2014','2016','2017','2018'].map(y=>{const g=svg('g',{});const p=document.createElementNS(NS,'path');p.setAttribute('d',STAR);p.setAttribute('fill','#f7dfa9');g.appendChild(p);const x=document.createElementNS(NS,'text');x.textContent=y;x.setAttribute('y',60);x.setAttribute('text-anchor','middle');x.setAttribute('fill','#f4efe6');x.setAttribute('style',"font:700 24px 'Cormorant Garamond',Georgia,serif");g.appendChild(x);return g});
+const strike=svg('line',{stroke:'#e0564a','stroke-width':14,'stroke-linecap':'round'});
+const climb=svg('path',{d:'M90 1000 L300 930 L420 955 L640 760 L760 800 L930 520 L1040 575 L1190 150',fill:'none',stroke:'#f7dfa9','stroke-width':9,'stroke-linejoin':'round','stroke-linecap':'round',pathLength:1,'stroke-dasharray':1});
+const summit=svg('circle',{cx:1190,cy:150,r:17,fill:'#fff'});
+
+const COL=1575; /* centre of the stats column */
+function render(t){
+  const frame=drawPhotos(t);
+  const rew=clamp((t-T.rewind)/(T.zero-T.rewind)), after=smooth(T.story,T.story+.5,t);
+  /* giant name drifting behind the photo */
+  const g=span(T.reached,T.but,t,.8,.6);
+  put('gh1',lerp(1500,500,clamp((t-T.reached)/17)),190,g);put('gh2',lerp(420,1420,clamp((t-T.reached)/17)),900,g);
+
+  /* viewfinder locks on the photo */
+  const bo=span(.15,T.goals+.25,t,.3,.3),grow=1+(1-back(.15,1.15,t))*.45,bw=frame.w/2*grow+34,bh=frame.h/2*grow+34,{cx,cy}=BOX;
+  brackets.setAttribute('d',[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>`M${cx+a*bw} ${cy+b*(bh-90)}V${cy+b*bh}H${cx+a*(bw-90)}`).join(''));brackets.style.opacity=bo;
+  put('look',cx,930,span(.1,T.goals,t,.25,.2),back(.1,.7,t));
+
+  /* 140 slams onto the photo, then flies into its counter */
+  const gIn=out(T.goals,T.goals+.28,t),gFly=smooth(3.35,4.05,t);
+  const gVal=t<T.rewind?Math.round(140*out(T.goals,T.goals+1.1,t)):Math.ceil(140*(1-rew));
+  el.goals.textContent=gVal;
+  const toCentre=smooth(T.rewind-.15,T.rewind+.25,t)*(1-after);
+  put('goals',lerp(lerp(cx,COL,gFly),cx,toCentre),lerp(lerp(cy,225,gFly),500,toCentre),smooth(T.goals,T.goals+.12,t),lerp(lerp(2.5-(gIn*.9),1,gFly),2,toCentre)*(1-.25*after));
+  put('goalsL',lerp(cx,COL,gFly),lerp(790,370,gFly),span(T.goals+.35,T.rewind,t),lerp(2.4,1,gFly));
+
+  /* 183: same move */
+  const mIn=out(T.matches,T.matches+.28,t),mFly=smooth(7.15,7.85,t);
+  el.games.textContent=t<T.rewind?Math.round(183*out(T.matches,T.matches+1.2,t)):Math.ceil(183*(1-rew));
+  put('games',lerp(cx,COL,mFly),lerp(cy,655,mFly),smooth(T.matches,T.matches+.12,t),lerp(2.9-mIn*.9,1,mFly)*(1-.2*after));
+  put('gamesL',lerp(cx,COL,mFly),lerp(780,760,mFly),span(T.matches+.4,T.rewind,t),lerp(1.9,1,mFly));
+  put('ucl',lerp(cx,COL,mFly),lerp(925,65,mFly),span(6.15,T.backTo,t),lerp(1.5,.9,mFly)*back(6.15,6.7,t));
+
+  /* shock waves on the two big numbers and on zero */
+  const hit=[T.goals,T.matches,T.zero].filter(x=>t>=x).pop();
+  rings.forEach((r,i)=>{const a=hit===undefined?9:t-hit-i*.14,p=clamp(a/.9);r.setAttribute('cx',cx);r.setAttribute('cy',cy);r.setAttribute('r',60+p*900);r.setAttribute('stroke-width',14*(1-p));r.style.opacity=a>0&&p<1?1-p:0});
+
+  /* 140 dots shoot out of the photo; they disappear again before the goals ever happened */
+  dots.forEach((d,i)=>{const a=T.goals+.15+i*.0105,p=out(a,a+.75,t),gone=smooth(T.preGoals+i*.0085,T.preGoals+i*.0085+.25,t);
+    const x=COL-190+(i%20)*20,y=412+Math.floor(i/20)*21,ang=i*2.4;
+    d.setAttribute('cx',lerp(cx+Math.cos(ang)*260,x,p));d.setAttribute('cy',lerp(cy+Math.sin(ang)*190,y,p)+gone*(120+(i%5)*40));
+    d.style.opacity=smooth(a,a+.1,t)*(1-gone)});
+  /* 183 ticks fill up, then empty during the rewind */
+  ticks.forEach((r,i)=>{const a=T.matches+.2+i*.0085,keep=i<Math.ceil(183*(1-rew));const p=back(a,a+.35,t);
+    r.setAttribute('x',COL-207+(i%46)*9.1);r.setAttribute('y',798+Math.floor(i/46)*21-(1-p)*60);r.style.opacity=keep?smooth(a,a+.12,t)*.85:0});
+
+  put('name',BOX.cx,935,span(T.reached+.25,T.top,t),back(T.reached+.25,T.reached+.85,t));
+  const sl=back(T.top+.15,T.top+.6,t);
+  put('top',lerp(-500,520,sl),940,span(T.top+.15,T.cups,t),1,-3);
+  const st=out(T.rare,T.rare+.22,t);
+  put('rare',930,190,span(T.rare,T.cups,t,.08,.25),3-2*st,-11);
+
+  /* five stars land one by one on the photo, then move to the column; they fall before the trophies */
+  stars.forEach((s,i)=>{const a=T.cups+.15+i*.42,p=back(a,a+.55,t),move=smooth(T.name,T.name+.7,t),fall=smooth(T.preCups+i*.17,T.preCups+i*.17+.7,t);
+    const x=lerp(lerp(cx,cx-300+i*150,p),COL-160+i*80,move),y=lerp(lerp(-80,945,p),985,move)+fall*fall*420;
+    s.setAttribute('transform',`translate(${x} ${y}) rotate(${fall*(i%2?150:-150)+(1-p)*200}) scale(${lerp(1.5,.85,move)})`);s.style.opacity=smooth(a,a+.15,t)*(1-fall)});
+  put('cups',COL,925,span(T.name+.4,T.preCups,t));
+  const beat=Math.max(0,Math.sin((t-T.name)*7))*.05;
+  put('goalword',cx,945,span(T.name+.9,T.but,t),back(T.name+.9,T.name+1.4,t)+beat,2);
+
+  /* "from day one?" gets crossed out */
+  put('day1',cx,880,span(T.but+.35,T.peak,t),back(T.but+.35,T.but+.9,t));
+  const sk=out(T.notFirst,T.notFirst+.3,t);strike.setAttribute('x1',cx+330);strike.setAttribute('y1',895);strike.setAttribute('x2',cx+330-660*sk);strike.setAttribute('y2',865);strike.style.opacity=sk>0?span(T.notFirst,T.peak,t,.05,.3):0;
+  put('no',1060,230,span(T.notFirst+.2,T.peak,t,.1,.3),2-out(T.notFirst+.2,T.notFirst+.45,t),9);
+
+  /* climb to the summit */
+  const cl=smooth(T.peak,T.peak+1.7,t),co=span(T.peak,T.backTo+.2,t,.1,.3);
+  climb.setAttribute('stroke-dashoffset',1-cl);climb.style.opacity=cl>0?co:0;summit.style.opacity=cl>.98?co:0;summit.setAttribute('r',17+8*Math.sin(t*12));
+  put('peak',cx,945,span(T.peak+.5,T.backTo,t),back(T.peak+.5,T.peak+1.1,t));
+
+  put('backw',lerp(1500,cx,back(T.backTo,T.backTo+.6,t)),945,span(T.backTo,T.preGoals,t));
+  el.pre.textContent=t<T.preCups?'قبل كل الأهداف':'وقبل كل البطولات';
+  put('pre',cx,945,span(T.preGoals,T.rewind,t),back(t<T.preCups?T.preGoals:T.preCups,(t<T.preCups?T.preGoals:T.preCups)+.45,t));
+  put('rw',cx,150,span(T.backTo,T.zero,t,.2,.2)*(.65+.35*Math.sin(t*16)));
+  put('zeroW',cx,760,span(T.zero-.1,T.story,t,.15,.2),back(T.zero-.1,T.zero+.3,t));
+  put('begin',cx,985,smooth(T.story+.1,T.story+.5,t),back(T.story+.1,T.story+.8,t));
+  /* at the end the counters rest at zero in the column */
+  if(after>0){el.goalsL.textContent='هدف';el.goalsL.style.opacity=after;el.gamesL.style.opacity=after;put('goalsL',COL,370,after);put('gamesL',COL,760,after)}
+
+  /* camera shake on impacts, flash on every cut */
+  let shake=0;[T.goals+.28,T.matches+.28,T.rare+.22,T.notFirst+.3,T.zero].forEach(h=>{const a=t-h;if(a>0&&a<.4)shake=Math.max(shake,(1-a/.4)*14)});
+  $('world').style.transform=shake?`translate(${Math.sin(t*95)*shake}px,${Math.cos(t*77)*shake}px) scale(1.015)`:'none';
+  let fl=0;CUES.slice(1).forEach(([at])=>{const a=t-at;if(a>=0&&a<.35)fl=.2*(1-a/.35)});$('flash').style.opacity=fl;
+  $('timeline').style.width=clamp(t/T.end)*100+'%';
+}
+
+/* ───────── playback (narration file is the master clock) ───────── */
+let AC=null,playing=false,starting=false,mute=false,raf=0,rewindPlayed=false,startTimer=null,remoteAudio=false;
+const REMOTE_AUDIO='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene01/scene01.wav';
+/* sound effects: unchanged from the previous version */
     function graph() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C() } return AC }
     function tone(a, b, d, g, at = 0, type = 'sine') { if (mute || !AC) return; const t = AC.currentTime + at, o = AC.createOscillator(), v = AC.createGain(); o.type = type; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(Math.max(1, b), t + d); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .025); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(AC.destination); o.start(t); o.stop(t + d + .05) }
     function impact() { if (mute || !AC) return; tone(74, 31, .28, .24, 0, 'sine'); tone(148, 63, .18, .07, 0, 'triangle') }
     function rewind() { if (mute || !AC) return; const c = AC, d = 3.1, n = Math.floor(c.sampleRate * d), buf = c.createBuffer(1, n, c.sampleRate), data = buf.getChannelData(0); for (let i = 0; i < n; i++) { let p = i / n; data[i] = (Math.random() * 2 - 1) * (1 - p) * (.35 + .65 * Math.sin(Math.PI * p)) } const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = buf; f.type = 'bandpass'; f.Q.value = .72; f.frequency.setValueAtTime(6800, c.currentTime); f.frequency.exponentialRampToValueAtTime(240, c.currentTime + d); g.gain.setValueAtTime(.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(.19, c.currentTime + .1); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + d); s.connect(f).connect(g).connect(c.destination); s.start(); s.stop(c.currentTime + d + .05); tone(92, 28, 1.5, .18, 0, 'sawtooth') }
-    const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (a, b, t) => { let x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) };
-    function timings() { const d = Number.isFinite(voice.duration) && voice.duration > 10 ? voice.duration : DURATION; const start = Math.max(30, d - 8.1), end = Math.min(d - 2.25, start + 5.2), reveal = Math.min(d - .1, end + .22); return { d, start, end, reveal, archive: Math.max(24, start - 6.3) } }
-    function resetVisual() { cancelAnimationFrame(raf); playing = false; rewindPlayed = false; last = -1; document.body.classList.remove('playing'); resetPhotos(); $('young').style.opacity = 0; $('young').style.filter = 'brightness(.92)'; $('young').style.transform = 'scale(1.06)'; $('eyebrow').style.opacity = 0; $('hero-copy').style.opacity = 0; $('hero-copy').style.transform = 'translateY(18px)'; $('rule').style.width = 0; $('matches').style.opacity = 0; $('matches').style.transform = 'translateY(12px)'; $('titles').style.opacity = 0; $('titles').style.transform = 'translateY(12px)'; $('records').style.opacity = 0; $('records').style.transform = 'translateY(16px)'; $('match-stamp').style.opacity = 0; $('archive-line').style.opacity = 0; $('count').style.opacity = 0; $('count-number').textContent = '140'; $('progress').style.width = '0'; $('end').style.opacity = 0; $('end').style.transform = 'translateY(16px)'; $('scan').style.opacity = 0; $('flash').style.opacity = 0; $('glitch').classList.remove('on'); $('timeline').style.width = '0'; $('number').textContent = '140'; $('appearances-count').textContent = '183'; $('stat-goals').textContent = '140'; $('stat-games').textContent = '183'; $('stat-finals').textContent = '3'; }
-    function clock() { return Math.max(0, voice.currentTime) }
-    function render(t) {
-      advancePhotos(t); const c = timings(), intro = smooth(.0, .55, t), titles = smooth(6.2, 7.2, t), records = smooth(13.8, 14.8, t), archive = smooth(c.archive, c.start, t), rew = smooth(c.start, c.start + .16, t), p = clamp((t - c.start) / (c.end - c.start), 0, 1), val = Math.max(0, Math.ceil(140 * (1 - p))), young = smooth(c.reveal, c.reveal + .55, t);
-      $('hero').style.opacity = (activePhoto === 'hero' ? 1 : 0) * (1 - young); $('slide').style.opacity = (activePhoto === 'slide' ? 1 : 0) * (1 - young); $('young').style.opacity = young;
-      // photos stay in color; they only dim slightly while the rewind counter is on screen
-      const dim = (0.92 - .14 * archive).toFixed(3); $('hero').style.filter = 'brightness(' + dim + ')'; $('slide').style.filter = 'brightness(' + dim + ')';
-      if (nextPhoto === 0) $('hero').style.transform = 'scale(' + (1.045 + .035 * clamp(t / c.d, 0, 1)) + ')';
-      $('eyebrow').style.opacity = intro * (1 - archive); $('hero-copy').style.opacity = intro * (1 - archive); $('hero-copy').style.transform = 'translateY(' + (18 * (1 - intro)) + 'px)'; $('rule').style.width = 410 * intro + 'px'; let m = smooth(2, 2.8, t); $('matches').style.opacity = m * (1 - archive); $('matches').style.transform = 'translateY(' + (12 * (1 - m)) + 'px)'; $('titles').style.opacity = titles * (1 - archive); $('titles').style.transform = 'translateY(' + (12 * (1 - titles)) + 'px)'; $('records').style.opacity = records * (1 - archive); $('records').style.transform = 'translateY(' + (16 * (1 - records)) + 'px)'; $('match-stamp').style.opacity = 1 - archive; $('archive-line').style.opacity = archive * (1 - young); $('scan').style.opacity = rew * .18; $('count').style.opacity = rew * (1 - young); $('count').style.transform = 'scale(' + (0.94 + .06 * rew) + ')'; if (val !== last) { $('count-number').textContent = val; last = val } $('progress').style.width = p * 100 + '%'; $('end').style.opacity = young; $('end').style.transform = 'translateY(' + (16 * (1 - young)) + 'px)'; $('timeline').style.width = (clamp(t / c.d, 0, 1) * 100) + '%'; if (t >= c.start && !rewindPlayed) { rewindPlayed = true; rewind(); $('glitch').classList.remove('on'); void $('glitch').offsetWidth; $('glitch').classList.add('on') }
-      $('number').textContent = Math.round(140 * smooth(0, 1.35, t));
-      $('appearances-count').textContent = Math.round(183 * smooth(2.15, 3.45, t));
-      $('stat-goals').textContent = Math.round(140 * smooth(13.7, 15.0, t));
-      $('stat-games').textContent = Math.round(183 * smooth(13.7, 15.0, t));
-      $('stat-finals').textContent = Math.round(3 * smooth(13.7, 14.8, t));
-    }
-    function loop() { if (!playing) return; render(clock()); if (!voice.paused && !voice.ended) raf = requestAnimationFrame(loop) }
-    function scheduleNarration() {
-      if (!starting || startTimer || voice.readyState < 2) return;
-      $('status').textContent = 'AUDIO READY · STARTING';
-      startTimer = setTimeout(async () => {
-        startTimer = null; if (!starting) return;
-        try {
-          voice.currentTime = 0; voice.volume = mute ? 0 : 1;
-          playing = true; document.body.classList.add('playing');
-          await voice.play(); starting = false; $('status').textContent = 'SCENE 01 / THE RECORD';
-        } catch (err) { playing = false; starting = false; document.body.classList.remove('playing'); $('status').textContent = 'AUDIO PLAY BLOCKED · CLICK START AGAIN'; console.error('Narration playback failed:', err) }
-      }, 500);
-    }
-    function start() {
-      if (playing || starting) { resetScene(); return }
-      resetVisual(); starting = true;
-      try { const c = graph(); if (c && c.state === 'suspended') c.resume().then(() => impact()).catch(() => { }); else impact() } catch (e) { }
-      $('status').textContent = 'LOADING NARRATION…';
-      scheduleNarration();
-    }
-    function resetScene() { starting = false; clearTimeout(startTimer); startTimer = null; voice.pause(); try { voice.currentTime = 0 } catch (e) { } resetVisual(); $('gate').classList.remove('hide'); $('status').textContent = 'SCENE 01 / THE RECORD' }
-    function voiceError() {
-      if (!remoteAudio) { remoteAudio = true; starting = starting; clearTimeout(startTimer); startTimer = null; $('status').textContent = 'LOCAL WAV NOT FOUND · LOADING PROJECT AUDIO'; voice.src = REMOTE_AUDIO; voice.load(); return; }
-      starting = false; clearTimeout(startTimer); startTimer = null; playing = false; document.body.classList.remove('playing'); $('status').textContent = 'AUDIO FILE COULD NOT LOAD · CHECK INTERNET';
-    }
-    $('start').addEventListener('click', () => { $('gate').classList.add('hide'); start() });
-    voice.addEventListener('canplay', scheduleNarration); voice.addEventListener('playing', () => { if (playing) loop() }); voice.addEventListener('ended', () => { playing = false; starting = false; cancelAnimationFrame(raf); render(timings().d); setTimeout(() => { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '01' }, '*') }, 550) }); voice.addEventListener('error', voiceError);
-    voice.src = LOCAL_AUDIO; voice.load();
-    addEventListener('message', e => { let d = e.data || {}; if (d.type === 'CR7_START') { $('gate').classList.add('hide'); start() } if (d.type === 'CR7_MUTE') { mute = !!d.muted; voice.volume = mute ? 0 : 1 } });
-    addEventListener('keydown', e => { if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) { if ($('gate').classList.contains('hide')) resetScene(); else { $('gate').classList.add('hide'); start() } } } else if (e.code === 'KeyR') { e.preventDefault(); resetScene() } else if (e.code === 'KeyM') { mute = !mute; voice.volume = mute ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted: mute }, '*') } else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }) });
-    function fit() { let k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = 'translate(' + (innerWidth - 1920 * k) / 2 + 'px,' + (innerHeight - 1080 * k) / 2 + 'px) scale(' + k + ')' } addEventListener('resize', fit); fit(); resetVisual(); voice.load();
-  </script>
+function frame(t){render(t);if(playing&&t>=T.rewind&&!rewindPlayed){rewindPlayed=true;rewind()}}
+function loop(){if(!playing)return;frame(voice.currentTime);if(!voice.paused&&!voice.ended)raf=requestAnimationFrame(loop)}
+function schedule(){
+  if(!starting||startTimer||!ready||voice.readyState<2)return;
+  startTimer=setTimeout(async()=>{startTimer=null;if(!starting)return;
+    try{voice.currentTime=0;voice.volume=mute?0:1;playing=true;await voice.play();starting=false;cancelAnimationFrame(raf);loop()}
+    catch(e){reset();$('status').textContent='المتصفح منع الصوت — اضغط ابدأ تاني'}},500);
+}
+function start(){
+  if(playing||starting){reset();return}
+  $('gate').classList.add('hide');rewindPlayed=false;starting=true;
+  try{const c=graph();if(c&&c.state==='suspended')c.resume().then(impact).catch(()=>{});else impact()}catch(e){}
+  schedule();
+}
+function reset(){starting=false;playing=false;clearTimeout(startTimer);startTimer=null;cancelAnimationFrame(raf);voice.pause();try{voice.currentTime=0}catch(e){}rewindPlayed=false;render(0);$('gate').classList.remove('hide')}
+$('start').addEventListener('click',start);
+voice.addEventListener('canplay',schedule);
+voice.addEventListener('ended',()=>{playing=false;starting=false;cancelAnimationFrame(raf);render(T.end);setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'01'},'*')},550)});
+voice.addEventListener('error',()=>{if(!remoteAudio){remoteAudio=true;voice.src=REMOTE_AUDIO;voice.load()}else{reset();$('status').textContent='ملف الصوت ما اتحمّلش'}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_START')start();if(d.type==='CR7_MUTE'){mute=!!d.muted;voice.volume=mute?0:1}});
+addEventListener('keydown',e=>{
+  if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat){$('gate').classList.contains('hide')?reset():start()}}
+  else if(e.code==='KeyR'){e.preventDefault();reset()}
+  else if(e.code==='KeyM'){mute=!mute;voice.volume=mute?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*')}
+  else if(e.code==='KeyF')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})
+});
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();render(0);
+const whenLoaded=Promise.all(Object.keys(PHOTOS).map(loadPhoto));
+/* never block the start button forever on a slow photo */
+Promise.race([whenLoaded,new Promise(r=>setTimeout(r,12000))]).then(()=>{
+  ready=true;buildPhotos();render(playing?voice.currentTime:0);
+  const n=Object.values(PHOTOS).filter(p=>p.img).length,all=Object.keys(PHOTOS).length;
+  $('status').textContent=n===all?'كل الصور جاهزة':`اتحمّل ${n} من ${all} صور — راجع الإنترنت`;schedule();
+});
+whenLoaded.then(()=>{if(!playing&&!starting){buildPhotos();render(0);$('status').textContent=`الصور الجاهزة: ${Object.values(PHOTOS).filter(p=>p.img).length} من ${Object.keys(PHOTOS).length}`}});
+voice.src='scene01.wav';voice.load();
+</script>
 </body>
-
 </html>
