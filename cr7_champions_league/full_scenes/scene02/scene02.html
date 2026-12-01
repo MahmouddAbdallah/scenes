@@ -1,301 +1,657 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#050608">
-  <title>CR7 — Champions League | Scene 02 — 27 مباراة</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>CR7 — Champions League | Scene 02 — 27 ماتش من غير هدف</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+    rel="stylesheet">
   <style>
-    :root{--gold:#e6bd79;--pale:#f7dfa9;--ivory:#f4efe6;--muted:#a59b89;--red:#a51f2d;--ink:#050608}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--ivory);font-family:Cairo,Tahoma,sans-serif;user-select:none}
-    #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse at 27% 46%,#1d1b19 0,#0a0a0b 44%,#030405 100%);direction:ltr}
-    .fill{position:absolute;inset:0}
-    #ambience{background:radial-gradient(ellipse at 22% 48%,rgba(230,189,121,.12),transparent 42%),linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.64) 67%,rgba(0,0,0,.9));pointer-events:none}
-    #grain{position:absolute;inset:-50px;opacity:.12;pointer-events:none;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.44'/%3E%3C/svg%3E")}
-    #bgs{position:absolute;inset:0;overflow:hidden}
-    .bg{position:absolute;inset:-80px;background-position:center;background-size:cover;filter:blur(48px) brightness(.24) saturate(.7);opacity:0;transform:scale(1.12);transition:opacity .7s}
-    #photoArea{position:absolute;left:70px;top:90px;width:1190px;height:850px;display:flex;align-items:center;justify-content:center;overflow:visible}
-    #cards{position:absolute;inset:0}
-    .photo-card{position:absolute;display:flex;align-items:center;justify-content:center;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 35px 55px rgba(0,0,0,.62));transform-origin:center center}
-    .photo-card img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;box-shadow:0 0 0 1px rgba(247,223,169,.32),0 22px 65px rgba(0,0,0,.55)}
-    .photo-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(247,223,169,.05),transparent 32%,rgba(0,0,0,.14))}
-    .photo-label{position:absolute;left:-12px;top:-18px;padding:9px 18px;background:rgba(5,6,8,.94);border:1px solid rgba(230,189,121,.8);color:var(--pale);font:700 20px/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;white-space:nowrap;z-index:2}
-    #photoCredit{position:absolute;left:70px;bottom:104px;max-width:1060px;color:rgba(244,239,230,.42);font:600 12px/1.4 Cairo,Tahoma,sans-serif;direction:ltr;text-align:left}
-    #photoFrame{position:absolute;inset:36px;border:1px solid rgba(230,189,121,.14);pointer-events:none}
-    #photoFrame:before,#photoFrame:after{content:"";position:absolute;width:78px;height:78px;border-color:var(--gold);border-style:solid;opacity:.72}
-    #photoFrame:before{left:-1px;top:-1px;border-width:2px 0 0 2px}
-    #photoFrame:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
-    #ghostYear{position:absolute;left:70px;top:34px;color:transparent;-webkit-text-stroke:1px rgba(247,223,169,.16);font:700 255px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;direction:ltr;pointer-events:none;white-space:nowrap}
-    #rightPanel{position:absolute;right:78px;top:90px;width:520px;height:850px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;direction:rtl}
-    .eyebrow{font:700 20px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;color:var(--gold);direction:ltr;text-align:right;border-bottom:1px solid rgba(230,189,121,.34);padding-bottom:14px;width:100%}
-    #counterWrap{position:relative;margin-top:20px;width:100%;display:flex;align-items:baseline;justify-content:flex-start;gap:16px;min-height:260px}
-    #counter{font:700 292px/.85 'Cormorant Garamond',Georgia,serif;color:var(--pale);direction:ltr;letter-spacing:-.04em;text-shadow:0 10px 55px rgba(230,189,121,.22);transition:color .3s,text-shadow .3s;min-width:2.1ch}
-    #counter.bump{color:#fff1c7;text-shadow:0 0 25px rgba(255,211,107,.8),0 0 90px rgba(230,189,121,.6)}
-    #counterMeta{display:flex;flex-direction:column;gap:8px;padding-top:25px}
-    #counterMeta strong{font:700 24px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--pale);letter-spacing:.16em;direction:ltr}
-    #counterMeta span{font-size:20px;color:#c8bdab}
-    .hairline{height:1px;width:100%;background:linear-gradient(90deg,transparent,rgba(230,189,121,.6));margin:14px 0 20px}
-    #matchPanel{width:100%;opacity:0;transform:translateY(18px);transition:opacity .4s,transform .4s}
-    #matchPanel.show{opacity:1;transform:translateY(0)}
-    #matchOverline{font:700 17px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;color:var(--muted);direction:ltr}
-    #matchNumber{font:700 174px/.92 'Cormorant Garamond',Georgia,serif;color:var(--ivory);direction:ltr;margin-top:2px}
-    #matchNumber span{font-size:35px;color:var(--gold);letter-spacing:.13em;margin-left:8px}
-    #matchCaption{font-size:22px;color:#d7cbb7;margin-top:4px}
-    #matchGrid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:24px;direction:ltr}
-    .match-dot{height:10px;border:1px solid rgba(230,189,121,.24);background:rgba(230,189,121,.06);transform:skewX(-14deg);transition:background .2s,border-color .2s,box-shadow .2s}
-    .match-dot.done{background:rgba(230,189,121,.42);border-color:rgba(230,189,121,.7)}
-    .match-dot.last{background:var(--gold);border-color:#fff0bd;box-shadow:0 0 22px rgba(230,189,121,.8)}
-    #storyText{position:absolute;right:78px;bottom:125px;width:520px;min-height:160px;text-align:right;direction:rtl;pointer-events:none}
-    #chapterYear{font:700 23px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--gold);letter-spacing:.2em;direction:ltr;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
-    #headline{font-size:54px;font-weight:900;line-height:1.22;color:var(--ivory);text-shadow:0 4px 28px #000;opacity:0;transform:translateY(18px);transition:opacity .42s,transform .42s}
-    #headline.big{font-size:72px}
-    #subline{font:700 23px/1.25 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;color:var(--pale);direction:ltr;text-align:right;margin-top:9px;opacity:0;transform:translateY(12px);transition:opacity .45s .08s,transform .45s .08s}
-    #detail{font-size:20px;color:#c9bfad;line-height:1.7;margin-top:11px;opacity:0;transition:opacity .4s .13s}
-    #storyText.active #chapterYear,#storyText.active #headline,#storyText.active #subline,#storyText.active #detail{opacity:1;transform:translateY(0)}
-    #storyText.compact #headline{font-size:44px}
-    #storyText.moscow #headline{font-size:86px;color:var(--pale)}
-    #routeSvg{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
-    #routeSvg.show{opacity:1}
-    #routePath{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:8 13;stroke-linecap:round;stroke-dashoffset:900}
-    #routeSvg.show #routePath{animation:routeDraw 2.8s ease forwards}
-    @keyframes routeDraw{to{stroke-dashoffset:0}}
-    #routeDot{fill:var(--pale);filter:drop-shadow(0 0 12px var(--gold))}
-    #zeroRing{position:absolute;left:890px;top:445px;width:130px;height:130px;border:2px solid rgba(230,189,121,.6);border-radius:50%;opacity:0;transform:scale(.6);pointer-events:none}
-    #zeroRing.fire{animation:ring .85s ease-out}
-    @keyframes ring{0%{opacity:.8;transform:scale(.55)}100%{opacity:0;transform:scale(2.6)}}
-    #ballFlash{position:absolute;left:1000px;top:510px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--pale) 45%,#a87831 100%);box-shadow:0 0 20px rgba(230,189,121,.8);opacity:0;pointer-events:none}
-    #ballFlash.show{animation:ballPop .9s cubic-bezier(.16,.8,.3,1) forwards}
-    @keyframes ballPop{0%{opacity:0;transform:translate(-90px,60px) scale(.2)}45%{opacity:1;transform:translate(0,0) scale(1.35)}100%{opacity:0;transform:translate(25px,-35px) scale(.25)}}
-    #miniPitch{position:absolute;left:160px;bottom:110px;width:470px;height:245px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s;pointer-events:none}
-    #miniPitch.show{opacity:.76;transform:translateY(0)}
-    #miniPitch path,#miniPitch rect,#miniPitch circle{fill:none;stroke:rgba(247,223,169,.55);stroke-width:2}
-    #dribblePath{stroke:var(--gold)!important;stroke-width:5!important;stroke-dasharray:5 13;stroke-dashoffset:200;stroke-linecap:round}
-    #miniPitch.show #dribblePath{animation:routeDraw 2.3s .2s ease forwards}
-    #filmStrip{position:absolute;left:0;right:0;bottom:0;height:68px;background:linear-gradient(90deg,#050608 0%,rgba(5,6,8,.9) 50%,#050608 100%);border-top:1px solid rgba(230,189,121,.18);display:flex;align-items:center;padding:0 70px;gap:24px;direction:ltr}
-    #filmLabel{font:700 14px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;color:var(--gold);white-space:nowrap}
-    #timeline{height:4px;flex:1;background:rgba(230,189,121,.16);position:relative;overflow:hidden}
-    #timelineFill{height:100%;width:0;background:linear-gradient(90deg,#9b6b2b,var(--pale));box-shadow:0 0 15px var(--gold)}
-    #timeReadout{font:600 15px/1 'Cormorant Garamond',Georgia,serif;color:rgba(244,239,230,.6);min-width:105px;text-align:right}
-    #flash{background:#fff;opacity:0;pointer-events:none;z-index:15}
-    #gate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.82);z-index:20;transition:opacity .5s,visibility .5s}
-    #gate.hide{opacity:0;visibility:hidden}
-    #panel{width:620px;text-align:center;direction:rtl;border:1px solid rgba(230,189,121,.42);padding:48px 54px;background:linear-gradient(145deg,#101012,#050608);box-shadow:0 35px 100px #000}
-    #panel .mini{font:700 18px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;color:var(--gold);direction:ltr;margin-bottom:16px}
-    #panel h1{font-size:43px;line-height:1.3;margin-bottom:12px;color:var(--ivory)}
-    #status{color:#b7ad9c;font-size:17px;margin-bottom:25px;min-height:30px}
-    #start{border:1px solid var(--gold);background:linear-gradient(120deg,#382817,#17110a);color:var(--pale);padding:13px 52px;font:800 20px/1.7 Cairo,Tahoma,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
-    #start:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(230,189,121,.2)}
-    #hint{margin-top:19px;font-size:13px;color:#80796d;direction:ltr;letter-spacing:.06em}
-    #endTag{position:absolute;left:95px;top:48px;color:rgba(247,223,169,.46);font:700 14px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;direction:ltr}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    :root {
+      --gold: #e6bd79;
+      --pale: #f7dfa9;
+      --ivory: #f4efe6
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      color: var(--ivory);
+      font-family: Cairo, Tahoma, sans-serif;
+      user-select: none
+    }
+
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background: #040609;
+      direction: ltr
+    }
+
+    #world,
+    .fill {
+      position: absolute;
+      inset: 0
+    }
+
+    .bg {
+      position: absolute;
+      inset: -90px;
+      background: center/cover no-repeat;
+      filter: blur(46px) brightness(.34) saturate(1.15);
+      opacity: 0
+    }
+
+    #shade {
+      background: radial-gradient(ellipse at 38% 50%, transparent 35%, rgba(0, 0, 0, .62)), linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, .55) 76%)
+    }
+
+    /* photos: the frame takes the exact aspect ratio of each photo, so nothing is cropped or stretched */
+    .card {
+      position: absolute;
+      opacity: 0;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, .75), 0 0 0 1px rgba(247, 223, 169, .55);
+      will-change: transform, opacity
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 100%
+    }
+
+    .tag {
+      position: absolute;
+      left: -18px;
+      top: -22px;
+      padding: 9px 18px;
+      background: #0a0b0e;
+      border: 1px solid var(--gold);
+      font: 700 21px/1.2 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .16em;
+      color: var(--pale);
+      white-space: nowrap
+    }
+
+    .t {
+      position: absolute;
+      opacity: 0;
+      white-space: nowrap;
+      text-align: center;
+      will-change: transform, opacity
+    }
+
+    .ar {
+      direction: rtl;
+      font-weight: 900;
+      line-height: 1.25;
+      text-shadow: 0 4px 24px #000, 0 0 60px #000
+    }
+
+    /* English line: sits under the Arabic and arrives a beat later */
+    .en {
+      display: block;
+      direction: ltr;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-size: max(.36em, 26px);
+      line-height: 1.2;
+      margin-top: .14em;
+      color: var(--pale);
+      text-shadow: 0 3px 18px #000;
+      opacity: 0;
+      will-change: transform, opacity
+    }
+
+    .chip .en {
+      color: #2a1c07;
+      text-shadow: none;
+      letter-spacing: .16em;
+      margin-top: .04em
+    }
+
+    .rare .en {
+      font-size: max(.4em, 30px)
+    }
+
+    .lbl .en {
+      font-size: 26px;
+      letter-spacing: .3em;
+      margin-top: .05em
+    }
+
+    .num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      color: var(--pale);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1;
+      text-shadow: 0 10px 50px #000, 0 0 70px rgba(230, 189, 121, .4)
+    }
+
+    .ghost {
+      font: 700 330px/1 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .04em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(247, 223, 169, .3);
+      left: 0;
+      top: 0
+    }
+
+    .chip {
+      padding: 8px 30px 14px;
+      background: linear-gradient(120deg, #f7dfa9, #c99a50);
+      color: #120d05;
+      font-weight: 900;
+      direction: rtl;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .65)
+    }
+
+    .lbl {
+      font-size: 30px;
+      color: var(--ivory)
+    }
+
+    #cards {
+      position: absolute;
+      inset: 0;
+      z-index: 1
+    }
+
+    #fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2
+    }
+
+    #texts {
+      position: absolute;
+      inset: 0;
+      z-index: 3
+    }
+
+    #flash {
+      background: #fff;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    #timeline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 0;
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold)
+    }
+
+    #credit {
+      position: absolute;
+      left: 24px;
+      bottom: 14px;
+      font: 600 10px/1.4 Cairo, Tahoma, sans-serif;
+      color: rgba(240, 230, 211, .4)
+    }
+
+    #gate {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .78);
+      z-index: 20;
+      transition: opacity .5s, visibility .5s
+    }
+
+    #gate.hide {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    #panel {
+      text-align: center;
+      direction: rtl;
+      border: 1px solid rgba(230, 189, 121, .4);
+      padding: 46px 70px;
+      background: #0a0b0e
+    }
+
+    #panel h1 {
+      font-size: 34px;
+      margin-bottom: 12px
+    }
+
+    #status {
+      color: #b7ad9c;
+      font-size: 16px;
+      margin-bottom: 24px
+    }
+
+    #start {
+      border: 1px solid var(--gold);
+      background: #2d2113;
+      color: var(--pale);
+      padding: 12px 46px;
+      font: 800 18px/1.6 Cairo, Tahoma, sans-serif;
+      cursor: pointer
+    }
+
+    #hint {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #7d766a;
+      direction: ltr
+    }
   </style>
 </head>
+
 <body>
   <div id="stage">
-    <div id="bgs"></div>
-    <div id="ambience" class="fill"></div>
-    <div id="ghostYear">2003</div>
-    <div id="photoArea"><div id="cards"></div><div id="photoFrame"></div></div>
-    <svg id="routeSvg" viewBox="0 0 1920 1080" aria-hidden="true">
-      <path id="routePath" d="M520 775 C690 650 810 720 970 570 S1250 420 1470 350"/>
-      <circle id="routeDot" cx="1470" cy="350" r="8"/>
-    </svg>
-    <svg id="miniPitch" viewBox="0 0 470 245" aria-hidden="true">
-      <rect x="4" y="4" width="462" height="237" rx="4"/><path d="M235 4V241M235 4a52 52 0 0 0 0 104a52 52 0 0 0 0-104M4 58h76v129H4M466 58h-76v129h76"/>
-      <path id="dribblePath" d="M55 170 C105 165 110 80 180 95 S240 178 310 125 S372 62 421 84"/>
-      <circle cx="421" cy="84" r="9" fill="#f7dfa9" stroke="none"/>
-    </svg>
-    <div id="zeroRing"></div><div id="ballFlash"></div>
-    <div id="rightPanel">
-      <div class="eyebrow">UEFA CHAMPIONS LEAGUE · THE FIRST GOAL</div>
-      <div id="counterWrap">
-        <div id="counter">0</div>
-        <div id="counterMeta"><strong>GOALS</strong><span>في دوري الأبطال</span><small style="color:#887d6c;font-size:15px">العداد لسه ثابت</small></div>
-      </div>
-      <div class="hairline"></div>
-      <div id="matchPanel">
-        <div id="matchOverline">THE WAIT · 2003—2007</div>
-        <div id="matchNumber">27<span>TH</span></div>
-        <div id="matchCaption">الماتش رقم 27</div>
-        <div id="matchGrid"></div>
-      </div>
+    <div id="world">
+      <div id="bgs"></div>
+      <div id="shade" class="fill"></div>
+      <div id="ghosts"></div>
+      <div id="cards"></div>
+      <svg id="fx" viewBox="0 0 1920 1080"></svg>
+      <div id="texts"></div>
     </div>
-    <div id="storyText">
-      <div id="chapterYear">2003</div>
-      <div id="headline">العدّاد وصل لصفر</div>
-      <div id="subline">ZERO… FOR LONGER THAN YOU THINK</div>
-      <div id="detail">0 GOALS · THE WAIT BEGINS</div>
-    </div>
-    <div id="photoCredit"></div>
-    <div id="endTag">CRISTIANO RONALDO · CHAPTER 02</div>
-    <div id="filmStrip"><div id="filmLabel">THE ROAD TO MOSCOW</div><div id="timeline"><div id="timelineFill"></div></div><div id="timeReadout">00:00 / 00:53</div></div>
-    <div id="grain" class="fill"></div>
     <div id="flash" class="fill"></div>
-    <div id="gate"><div id="panel"><div class="mini">CHAPTER 02 · 2003—2008</div><h1>سبع وعشرين ماتش من غير هدف</h1><div id="status">بنحمّل الصور وملف التعليق الصوتي…</div><button id="start">ابدأ المشهد الثاني</button><div id="hint">ENTER restart · R reset · M mute · F fullscreen</div></div></div>
+    <div id="timeline"></div>
+    <div id="credit">Photos: AtilaTheHun · Ray Booysen · Gordon Flood · nathan17 — CC BY 2.0 · Wikimedia Commons</div>
+    <div id="gate">
+      <div id="panel">
+        <h1>المشهد الثاني — ٢٧ ماتش من غير هدف</h1>
+        <div id="status">بنحمّل الصور…</div>
+        <button id="start">ابدأ المشهد الثاني</button>
+        <div id="hint">ENTER restart · R reset · M mute · F fullscreen</div>
+      </div>
+    </div>
   </div>
   <audio id="voice" preload="auto"></audio>
   <script>
     'use strict';
-    const $ = id => document.getElementById(id);
-    const stage = $('stage'), voice = $('voice');
-    const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
-    const smooth = (a,b,t) => { const x=clamp((t-a)/(b-a)); return x*x*(3-2*x) };
-    const easeOut = (a,b,t) => 1-Math.pow(1-clamp((t-a)/(b-a)),3);
+    const $ = id => document.getElementById(id), stage = $('stage'), voice = $('voice');
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const smooth = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x) };
+    const out = (a, b, t) => 1 - Math.pow(1 - clamp((t - a) / (b - a)), 3);
+    const back = (a, b, t) => { const x = clamp((t - a) / (b - a)) - 1; return 1 + x * x * (2.7 * x + 1.7) };
+    /* visible between a and b */
+    const span = (a, b, t, i = .3, o = .3) => smooth(a, a + i, t) * (1 - smooth(b - o, b, t));
 
-    /* These cues are read from voice.currentTime on every frame: the WAV is the master clock. */
+    /* ───────── narration timing (measured from scene02.wav — the voice is the master clock) ───────── */
     const T = {
-      opening:0, year:6.0, winger:14.0, skills:19.0,
-      match27:29.0, twentySix:35.0, firstGoal:36.0,
-      transformation:41.0, moscow:48.0, finish:52.8
+      zero: 0, bigZero: 1.25, longer: 2.78,
+      y2003: 7.94, cr: 9.46, ucl: 11.2, mu: 12.52,
+      then: 14.84, strike1: 16.6, winger: 18.24, fast: 19.45, skills: 20.35, dribble: 21.76,
+      notMain: 24.58, miss: 25.5,
+      strangest: 27.9, first: 28.82, late: 31.06, n27: 32.95,
+      imagine: 34.7, n26: 35.8, stillZero: 37.2, firstGoal: 39.3, land: 39.8,
+      future: 40.18, gifted: 43.92, strike2: 45.55, finisher: 46.02,
+      moscowIntro: 48.16, inMoscow: 50.46, y2008: 51.48, end: 53.18
     };
 
-    const FILE = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
-    const PHOTOS = [
-      {id:'young',tag:'EARLY UNITED YEARS · 2006',credit:'AtilaTheHun · CC BY 2.0 · Wikimedia Commons',sources:['./assets/young-ronaldo.jpg',FILE+'Cristiano_Ronaldo.jpg?width=1600']},
-      {id:'action',tag:'MANCHESTER UNITED · 29 APR 2006',credit:'Ray Booysen · CC BY 2.0 · Wikimedia Commons',sources:['./assets/ronaldo-united-action.jpg',FILE+'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600']},
-      {id:'portrait',tag:'THE YOUNG WINGER · ARCHIVE',credit:'Ray Booysen · CC BY 2.0 · Wikimedia Commons',sources:['./assets/ronaldo-young-portrait.jpg',FILE+'C_ronaldo_cropped.png?width=1000']},
-      {id:'celtic',tag:'MANCHESTER UNITED · 2008',credit:'Gordon Flood · CC BY 2.0 · Wikimedia Commons',sources:['./assets/ronaldo-celtic-2008.jpg',FILE+'Cristiano_Ronaldo_-_Celtic_2008.jpg?width=1200']},
-      {id:'moscow',tag:'MOSCOW · LUZHNIKI · 21 MAY 2008',credit:'nathan17 · CC BY 2.0 · Wikimedia Commons',sources:['./assets/moscow-2008-final.jpg',FILE+'2008_Champions_League_final_second_half.jpg?width=1600']}
-    ];
-    const SHOTS = [
-      {at:T.opening,key:'young',dir:1},
-      {at:T.year,key:'action',dir:1},
-      {at:T.winger,key:'portrait',dir:-1},
-      {at:T.match27,key:'action',dir:1},
-      {at:T.transformation,key:'celtic',dir:-1},
-      {at:T.moscow,key:'moscow',dir:1}
-    ];
-    const CHAPTERS = [
-      {at:T.opening,year:'2003',title:'العدّاد وصل لصفر',en:'ZERO… FOR LONGER THAN YOU THINK',detail:'0 GOALS · THE WAIT BEGINS',mode:'zero'},
-      {at:T.year,year:'2003',title:'بداية الرحلة',en:'MANCHESTER UNITED',detail:'أول ظهور في البطولة مع مانشستر يونايتد',mode:'normal'},
-      {at:T.winger,year:'THE YOUNG WINGER',title:'جناح شاب… مش هدّاف',en:'SKILL FIRST · GOALS LATER',detail:'سرعة ومراوغة ومتعة… لكن التسجيل ماكانش سلاحه الأول',mode:'compact'},
-      {at:T.match27,year:'THE NUMBER THAT CHANGED EVERYTHING',title:'27 ماتش',en:'27 APPEARANCES TO THE FIRST GOAL',detail:'استنى 26 مباراة كاملة… قبل ما يهز الشباك لأول مرة',mode:'number'},
-      {at:T.twentySix,year:'26 MATCHES · 0 GOALS',title:'تخيّل الانتظار ده',en:'THE COUNTER NEVER MOVED',detail:'26 مباراة… والعداد لسه واقف عند صفر',mode:'compact'},
-      {at:T.transformation,year:'THE TURNING POINT',title:'الموهبة بتتحوّل',en:'FROM WINGER TO FINISHER',detail:'السنين الجاية هتغيّر طريقته… وتحوّله لهدّاف مرعب',mode:'compact'},
-      {at:T.moscow,year:'21 MAY 2008 · MOSCOW',title:'موسكو 2008',en:'THE FIRST BIG NIGHT',detail:'أول محطة كبيرة في طريق القمة… كانت على باب نهائي أوروبا',mode:'moscow'}
-    ];
-
-    let photosReady=false, ready=false, playing=false, starting=false, mute=false, raf=0, startTimer=null, remoteAudio=false, audioCtx=null, lastChapter=-1, lastShot=-1, firstGoalTriggered=false, match27Triggered=false, prevTime=0;
-    const photosById={};
-
-    function loadPhoto(p){
-      return new Promise(resolve=>{
-        let n=0; const img=new Image(); img.decoding='async';
-        const attempt=()=>{if(n>=p.sources.length){resolve();return;}img.src=p.sources[n++];};
-        img.onload=()=>{p.img=img;resolve();}; img.onerror=attempt; attempt();
+    /* ───────── photos (local file in assets/ wins, then scene01's copy, then the online source) ───────── */
+    const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
+    const PHOTOS = {
+      young: { tag: 'THE BEGINNING', srcs: ['assets/young-ronaldo.jpg', '../scene01/assets/young-ronaldo.jpg', U + '3/3c/Cristiano_Ronaldo.jpg', W + 'Cristiano_Ronaldo.jpg?width=1600'] },
+      action: { tag: 'MANCHESTER UNITED · 29 APR 2006', srcs: ['assets/ronaldo-united-action.jpg', 'assets/3.jpg', '../scene01/assets/3.jpg', W + 'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600', U + '0/00/Ronaldo_-_Manchester_United_vs_Chelsea.jpg'] },
+      portrait: { tag: 'THE YOUNG WINGER · ARCHIVE', srcs: ['assets/ronaldo-young-portrait.jpg', 'assets/C_ronaldo_cropped.png', W + 'C_ronaldo_cropped.png?width=1000'] },
+      celtic: { tag: 'MANCHESTER UNITED · 2008', srcs: ['assets/ronaldo-celtic-2008.jpg', W + 'Cristiano_Ronaldo_-_Celtic_2008.jpg?width=1400'] },
+      moscow: { tag: 'MOSCOW · LUZHNIKI · 21 MAY 2008', srcs: ['assets/moscow-2008-final.jpg', W + '2008_Champions_League_final_second_half.jpg?width=1600'] }
+    };
+    /* [time, photo, entry direction] */
+    const CUES = [[0, 'young', 1], [T.y2003, 'action', 1], [T.then, 'portrait', -1], [T.notMain, 'young', -1], [T.late, 'action', 1], [T.n26, 'portrait', -1], [T.future, 'celtic', 1], [T.moscowIntro, 'moscow', 1]];
+    /* photo area: left of the stats column — every photo gets a frame with ITS OWN aspect ratio (no crop, no stretch) */
+    const BOX = { cx: 660, cy: 548, w: 1120, h: 880 }, CX = BOX.cx, CY = BOX.cy, COL = 1575;
+    let shots = [], ready = false;
+    function loadPhoto(key) { const p = PHOTOS[key]; return new Promise(res => { let i = 0; const img = new Image(); const next = () => { if (i >= p.srcs.length) { res(); return } img.src = p.srcs[i++] }; img.onload = () => { p.img = img; res() }; img.onerror = next; next() }) }
+    function buildPhotos() {
+      $('cards').innerHTML = ''; $('bgs').innerHTML = ''; shots = [];
+      CUES.forEach(([at, key, dir]) => {
+        const p = PHOTOS[key]; if (!p.img) return;
+        const nw = p.img.naturalWidth, nh = p.img.naturalHeight, k = Math.min(BOX.w / nw, BOX.h / nh, 2.2), w = Math.round(nw * k), h = Math.round(nh * k);
+        const card = document.createElement('div'); card.className = 'card'; card.style.cssText = `width:${w}px;height:${h}px;left:${BOX.cx - w / 2}px;top:${BOX.cy - h / 2}px`;
+        const im = p.img.cloneNode(); im.alt = p.tag; card.appendChild(im);
+        
+        const bg = document.createElement('div'); bg.className = 'bg'; bg.style.backgroundImage = `url("${p.img.src}")`;
+        $('cards').appendChild(card); $('bgs').appendChild(bg);
+        shots.push({ at, dir, card, bg, w, h });
       });
     }
-    function buildPhotos(){
-      $('cards').innerHTML=''; $('bgs').innerHTML='';
-      SHOTS.forEach((shot,index)=>{
-        const p=PHOTOS.find(x=>x.id===shot.key); if(!p||!p.img)return;
-        const boxW=1110,boxH=810,k=Math.min(boxW/p.img.naturalWidth,boxH/p.img.naturalHeight,2.4);
-        const w=Math.round(p.img.naturalWidth*k),h=Math.round(p.img.naturalHeight*k);
-        const card=document.createElement('div');card.className='photo-card';card.dataset.shot=String(index);
-        card.style.cssText=`width:${w}px;height:${h}px;left:${(1190-w)/2}px;top:${(850-h)/2}px`;
-        const im=document.createElement('img');im.src=p.img.src;im.alt=p.tag;im.draggable=false;card.appendChild(im);
-        const tag=document.createElement('div');tag.className='photo-label';tag.textContent=p.tag;card.appendChild(tag);
-        $('cards').appendChild(card);shot.card=card;
-        const bg=document.createElement('div');bg.className='bg';bg.style.backgroundImage=`url(\"${p.img.src}\")`;$('bgs').appendChild(bg);shot.bg=bg;
+    function drawPhotos(t) {
+      let cur = -1; shots.forEach((s, i) => { if (t >= s.at) cur = i });
+      shots.forEach((s, i) => {
+        const isCur = i === cur, isPrev = i === cur - 1;
+        if (!isCur && !isPrev) { s.card.style.opacity = 0; s.bg.style.opacity = 0; return }
+        const now = shots[cur], e = out(now.at, now.at + .65, t), age = t - s.at, zoom = 1 + Math.min(age, 9) * .006;
+        if (isCur) {
+          const q = cur ? e : out(0, 1.1, t);
+          s.card.style.opacity = clamp(q * 1.6); s.bg.style.opacity = q; s.card.style.zIndex = 2;
+          s.card.style.transform = `translate(${(1 - q) * 420 * s.dir}px,${(1 - q) * 40}px) rotate(${(1 - q) * 7 * s.dir + (cur % 2 ? .6 : -.6)}deg) scale(${(.88 + .12 * q) * zoom})`;
+        } else {
+          s.card.style.opacity = 1 - e; s.bg.style.opacity = 1; s.card.style.zIndex = 1;
+          s.card.style.transform = `translate(${-e * 300 * now.dir}px,0) rotate(${-e * 6 * now.dir}deg) scale(${zoom * (1 - .12 * e)})`;
+        }
       });
+      return cur < 0 ? { w: BOX.w, h: BOX.h } : shots[cur];
     }
 
-    function setChapter(index,t){
-      const c=CHAPTERS[index]; if(!c)return;
-      const panel=$('storyText'); panel.className='';
-      if(c.mode==='compact')panel.classList.add('compact');
-      if(c.mode==='moscow')panel.classList.add('moscow');
-      $('chapterYear').textContent=c.year;
-      $('headline').textContent=c.title;
-      $('subline').textContent=c.en;
-      $('detail').textContent=c.detail;
-      $('storyText').classList.remove('active'); void $('storyText').offsetWidth; $('storyText').classList.add('active');
-      $('ghostYear').textContent=c.mode==='moscow'?'2008':(c.mode==='zero'?'ZERO':(c.year.match(/\d{4}/)?.[0]||'2007'));
-      if(c.mode==='number'||c.mode==='compact'&&index===4){$('matchPanel').classList.add('show')}else if(c.mode==='moscow'){$('matchPanel').classList.remove('show')}
-      else if(index<3){$('matchPanel').classList.remove('show')}
-      if(index>=2&&index<=4)$('miniPitch').classList.add('show');else $('miniPitch').classList.remove('show');
-      if(c.mode==='moscow'){$('routeSvg').classList.add('show')}else $('routeSvg').classList.remove('show');
-    }
+    /* ───────── animated text & shapes (same system as scene 01) ───────── */
+    const el = {};
+    function make(id, cls, html, parent = 'texts', style = '', en = '') { const d = document.createElement('div'); d.id = id; d.className = 't ' + cls; d.innerHTML = html + (en ? `<span class="en">${en}</span>` : ''); d.style.cssText = style; $(parent).appendChild(d); el[id] = d; return d }
+    /* centre an element on (x,y) */
+    function put(id, x, y, o, s = 1, r = 0) { const d = el[id]; const e = d.querySelector('.en'); if (e) { const q = clamp(o * 1.7 - .55); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 16}px)` } d.style.opacity = clamp(o); d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.transform = `translate(-50%,-50%) rotate(${r}deg) scale(${s})` }
 
-    function drawPhotos(t){
-      let current=-1;SHOTS.forEach((shot,i)=>{if(t>=shot.at)current=i;});
-      SHOTS.forEach((shot,i)=>{
-        if(!shot.card||!shot.bg)return;
-        const isCurrent=i===current,isPrevious=i===current-1;
-        if(!isCurrent&&!isPrevious){shot.card.style.opacity=0;shot.bg.style.opacity=0;return;}
-        const now=SHOTS[current],age=Math.max(0,t-now.at),enter=easeOut(now.at,now.at+.75,t),leaving=smooth(now.at+.18,now.at+1.0,t);
-        if(isCurrent){const drift=Math.min(age,9)*.007;shot.card.style.opacity=clamp(enter*1.3);shot.card.style.zIndex=2;shot.card.style.transform=`translate(${(1-enter)*360*now.dir}px,${(1-enter)*28}px) rotate(${(1-enter)*5*now.dir}deg) scale(${.93+enter*.07+drift})`;shot.bg.style.opacity=enter*.9;}
-        else{shot.card.style.opacity=1-leaving;shot.card.style.zIndex=1;shot.card.style.transform=`translate(${-leaving*280*now.dir}px,0) rotate(${-leaving*4*now.dir}deg) scale(${1-leaving*.1})`;shot.bg.style.opacity=1-leaving;}
+    make('gh1', 'ghost', 'CRISTIANO', 'ghosts'); make('gh2', 'ghost', 'RONALDO', 'ghosts');
+    make('gh3', 'ghost', 'WINGER', 'ghosts'); make('gh4', 'ghost', 'FINISHER', 'ghosts');
+    /* photo-area texts */
+    make('zeroT', 'ar', 'العدّاد وصل لصفر', 'texts', 'font-size:104px', 'The counter hit zero');
+    make('zeroBig', 'num', '0', 'texts', 'font-size:400px');
+    make('longer', 'ar', 'فضل صفر… أطول مما تتخيل', 'texts', 'font-size:76px;color:#f7dfa9', 'Zero… for longer than you think');
+    make('y03', 'chip', 'سنة 2003', 'texts', 'font-size:60px', 'Season 2003');
+    make('name', 'ar', 'كريستيانو رونالدو', 'texts', 'font-size:96px;color:#f7dfa9', 'Cristiano Ronaldo');
+    make('mu', 'chip', 'مانشستر يونايتد', 'texts', 'font-size:50px', 'Manchester United');
+    make('feared', 'ar', 'الهدّاف المرعب؟', 'texts', 'font-size:108px', 'The feared finisher?');
+    make('notYet', 'chip', 'لسه.', 'texts', 'font-size:96px', 'Not yet.');
+    make('wing', 'chip', 'جناح شاب', 'texts', 'font-size:66px', 'Young winger');
+    make('fastT', 'chip', 'سريع', 'texts', 'font-size:46px', 'Fast');
+    make('skillT', 'chip', 'مهارات', 'texts', 'font-size:46px', 'Skills');
+    make('dribT', 'ar', 'يراوغ… ويمتّع الجمهور', 'texts', 'font-size:72px', 'Dribbles. Entertains.');
+    make('scoring', 'ar', 'التسجيل مش قوته الأساسية', 'texts', 'font-size:68px;color:#f7dfa9', 'Scoring was not his main strength');
+    make('odd', 'ar', 'والأغرب؟', 'texts', 'font-size:112px', 'And the strangest part?');
+    make('firstT', 'chip', 'أول هدف ليه في البطولة', 'texts', 'font-size:52px', 'His first Champions League goal');
+    make('lateT', 'ar', 'اتأخر…', 'texts', 'font-size:120px;color:#f7dfa9', 'Delayed…');
+    make('m27', 'num', '27', 'texts', 'font-size:420px');
+    make('m27L', 'chip', 'الماتش رقم 27', 'texts', 'font-size:64px', 'Match No. 27');
+    make('imagine', 'ar', 'تخيّلوا…', 'texts', 'font-size:108px', 'Imagine…');
+    make('m26', 'chip', '26 ماتش', 'texts', 'font-size:88px', '26 matches');
+    make('stillZero', 'ar', 'والعدّاد لسه على صفر', 'texts', 'font-size:78px;color:#f7dfa9', 'And the counter is still on zero');
+    make('firstG', 'chip', 'أول هدف!', 'texts', 'font-size:84px', 'The first goal');
+    make('future', 'ar', 'السنين الجاية هتغيّره', 'texts', 'font-size:82px', 'The coming years will change him');
+    make('gifted', 'chip', 'جناح موهوب', 'texts', 'font-size:68px', 'A gifted winger');
+    make('fin', 'chip', 'هدّاف مرعب', 'texts', 'font-size:92px', 'A deadly finisher');
+    make('road', 'ar', 'أول محطة كبيرة… في طريق القمة', 'texts', 'font-size:66px;color:#f7dfa9', 'The first big stop on the road to the top');
+    make('mosc', 'ar', 'موسكو', 'texts', 'font-size:150px;color:#f7dfa9', 'Moscow');
+    make('stamp', 'ar rare', '2008', 'texts', 'font-size:88px;border:6px solid #f7dfa9;padding:6px 34px 14px;color:#f7dfa9;background:rgba(5,6,8,.72)', 'The first big night');
+    /* stats-column texts */
+    make('ucl', 'chip', 'دوري أبطال أوروبا', 'texts', 'font-size:38px', 'UEFA Champions League');
+    make('goals', 'num', '0', 'texts', 'font-size:250px'); make('goalsL', 'ar lbl', 'هدف', 'texts', '', 'Goals');
+    make('games', 'num', '0', 'texts', 'font-size:170px'); make('gamesL', 'ar lbl', 'ماتش', 'texts', '', 'Matches');
+    make('waitL', 'ar', 'سنين بتعدّي… والعدّاد ثابت', 'texts', 'font-size:40px;color:#f7dfa9', 'Years pass. Still zero.');
+    make('colYear', 'num', '2003', 'texts', 'font-size:190px'); make('colYearL', 'ar lbl', 'بداية الرحلة', 'texts', '', 'The journey begins');
+
+    const NS = 'http://www.w3.org/2000/svg';
+    function svg(tag, attrs) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); $('fx').appendChild(n); return n }
+    const ADD = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n };
+    const polar = (r, deg) => [r * Math.cos(deg * Math.PI / 180), r * Math.sin(deg * Math.PI / 180)];
+    const pts = a => a.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+    const defs = svg('defs', {});
+    {
+      /* football + pitch: identical drawings to scene 01 */
+      const grad = ADD(defs, 'radialGradient', { id: 'ballShade', cx: .5, cy: .5, r: .5 });
+      [[0, '#ffffff'], [.62, '#f1f2f4'], [1, '#aab0b9']].forEach(([o, c]) => ADD(grad, 'stop', { offset: o, 'stop-color': c }));
+      const clip = ADD(defs, 'clipPath', { id: 'ballClip' }); ADD(clip, 'circle', { r: 10 });
+      const ball = ADD(defs, 'g', { id: 'ball' });
+      ADD(ball, 'circle', { r: 10, fill: 'url(#ballShade)' });
+      const inner = ADD(ball, 'g', { 'clip-path': 'url(#ballClip)' });
+      const ink = '#15171c';
+      ADD(inner, 'polygon', { points: pts([0, 1, 2, 3, 4].map(k => polar(3.7, -90 + 72 * k))), fill: ink, stroke: ink, 'stroke-width': .5, 'stroke-linejoin': 'round' });
+      let seams = '';
+      for (let k = 0; k < 5; k++) {
+        const a = -90 + 72 * k, v = polar(3.7, a), j = polar(6.1, a), l = polar(7.0, a - 36), r = polar(7.0, a + 36);
+        seams += `M${v[0].toFixed(2)} ${v[1].toFixed(2)}L${j[0].toFixed(2)} ${j[1].toFixed(2)}L${l[0].toFixed(2)} ${l[1].toFixed(2)}M${j[0].toFixed(2)} ${j[1].toFixed(2)}L${r[0].toFixed(2)} ${r[1].toFixed(2)}`;
+        const th = a + 36, c = polar(10.9, th);
+        ADD(inner, 'polygon', { points: pts([0, 1, 2, 3, 4].map(m => { const q = polar(4.0, th + 180 + 72 * m); return [c[0] + q[0], c[1] + q[1]] })), fill: ink, stroke: ink, 'stroke-width': .5, 'stroke-linejoin': 'round' });
+      }
+      ADD(inner, 'path', { d: seams, fill: 'none', stroke: ink, 'stroke-width': .7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      ADD(ball, 'circle', { r: 9.7, fill: 'none', stroke: '#2b2f37', 'stroke-width': .9 });
+      const pitch = ADD(defs, 'g', { id: 'pitch' });
+      ADD(pitch, 'rect', { x: -11, y: -7, width: 22, height: 14, rx: 1.2, fill: '#2f9a52' });
+      [-5.5, 5.5].forEach(x => ADD(pitch, 'rect', { x: x - 2.75, y: -7, width: 5.5, height: 14, fill: '#278a46' }));
+      const ln = { fill: 'none', stroke: '#ffffff', 'stroke-width': .75, 'stroke-linejoin': 'round' };
+      ADD(pitch, 'rect', Object.assign({ x: -10, y: -6, width: 20, height: 12 }, ln));
+      ADD(pitch, 'path', Object.assign({ d: 'M0 -6V6' }, ln));
+      ADD(pitch, 'circle', Object.assign({ r: 2.4 }, ln));
+      ADD(pitch, 'rect', Object.assign({ x: -10, y: -3.2, width: 3.6, height: 6.4 }, ln));
+      ADD(pitch, 'rect', Object.assign({ x: 6.4, y: -3.2, width: 3.6, height: 6.4 }, ln));
+      ADD(pitch, 'rect', { x: -11, y: -7, width: 22, height: 14, rx: 1.2, fill: 'none', stroke: '#0b3a1c', 'stroke-width': .6 });
+    }
+    const useOf = id => svg('use', { href: '#' + id });
+
+    /* viewfinder + shock rings (as in scene 01) */
+    const brackets = svg('path', { fill: 'none', stroke: '#f7dfa9', 'stroke-width': 6 });
+    const rings = [0, 1, 2].map(() => svg('circle', { fill: 'none', stroke: '#f7dfa9' }));
+
+    /* 1) THE WAIT — a timeline 2003 → 2007 in the stats column */
+    const WX0 = 1335, WX1 = 1815, WY = 690;
+    const wBase = svg('line', { x1: WX0, y1: WY, x2: WX1, y2: WY, stroke: 'rgba(247,223,169,.28)', 'stroke-width': 5, 'stroke-linecap': 'round' });
+    const wFill = svg('line', { x1: WX0, y1: WY, x2: WX0, y2: WY, stroke: '#f7dfa9', 'stroke-width': 7, 'stroke-linecap': 'round' });
+    const wTicks = [2003, 2004, 2005, 2006, 2007].map((y, i) => { const x = WX0 + i * (WX1 - WX0) / 4, g = svg('g', {}); ADD(g, 'line', { x1: x, y1: WY - 18, x2: x, y2: WY + 18, stroke: '#f7dfa9', 'stroke-width': 3 }); const tx = ADD(g, 'text', { x, y: WY + 62, 'text-anchor': 'middle', fill: '#f4efe6', style: "font:700 32px 'Cormorant Garamond',Georgia,serif" }); tx.textContent = y; return { g, x } });
+    const wDot = svg('circle', { r: 14, fill: '#fff', cy: WY, cx: WX0 });
+
+    /* 2) THE DRIBBLE — a pitch with a winding gold path, defenders, and a miss at the goal */
+    const DP = 'M-9 4.4 C-7 4.4 -6.5 -0.5 -4.2 -0.6 S-2.4 3.4 0.2 2.6 S2.2 -3 4.4 -2.2 S6.2 1.6 8.2 0.6';
+    const drib = svg('g', {});
+    ADD(drib, 'use', { href: '#pitch' });
+    ADD(drib, 'path', { d: DP, fill: 'none', stroke: 'rgba(247,223,169,.4)', 'stroke-width': .22, 'stroke-dasharray': '.5 .7', 'stroke-linecap': 'round' });
+    const dPath = ADD(drib, 'path', { d: DP, fill: 'none', stroke: '#f7dfa9', 'stroke-width': .42, 'stroke-linecap': 'round' });
+    const defenders = [[-5.5, 2.4], [-1.2, 0.5], [3.0, 0.3]].map(([x, y]) => { const g = ADD(drib, 'g', {}); ADD(g, 'circle', { cx: x, cy: y, r: .8, fill: '#d6453a', stroke: '#fff', 'stroke-width': .18 }); return g });
+    const dBall = ADD(drib, 'use', { href: '#ball' });
+    const dMiss = ADD(drib, 'path', { d: 'M9.2 -1.3L10.6 1.3M10.6 -1.3L9.2 1.3', fill: 'none', stroke: '#e0564a', 'stroke-width': .55, 'stroke-linecap': 'round' });
+    const DL = dPath.getTotalLength();
+
+    /* 3) THE 27 MATCHES — one tiny pitch each; 26 fill, the 27th waits for its first goal */
+    const PX = i => COL - 4 * 44 + (i % 9) * 44, PY = i => 780 + Math.floor(i / 9) * 31;
+    const ticks = Array.from({ length: 27 }, () => useOf('pitch'));
+    const sel = svg('rect', { fill: 'none', stroke: '#f7dfa9', 'stroke-width': 3, rx: 4 });
+    const firstBall = useOf('ball');
+
+    /* 4) THE CLIMB — a rising gold line, then the burst of footballs */
+    const climb = svg('path', { d: 'M1330 880 L1400 850 L1450 868 L1530 760 L1590 785 L1670 640 L1730 665 L1810 480', fill: 'none', stroke: '#f7dfa9', 'stroke-width': 9, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1 });
+    const summit = svg('circle', { cx: 1810, cy: 480, r: 17, fill: '#fff' });
+    const dots = Array.from({ length: 36 }, () => useOf('ball'));
+    const strike1 = svg('line', { stroke: '#e0564a', 'stroke-width': 14, 'stroke-linecap': 'round' });
+    const strike2 = svg('line', { stroke: '#e0564a', 'stroke-width': 12, 'stroke-linecap': 'round' });
+
+    /* sound-effect hits (same tiny thumps as scene 01) and visual hits */
+    const HITS = [{ t: T.bigZero, x: CX, y: CY }, { t: T.n27, x: CX, y: CY }, { t: T.stillZero, x: COL, y: 225 }, { t: T.land, x: COL, y: 225 }, { t: T.finisher, x: CX, y: CY }, { t: T.y2008, x: CX, y: CY }];
+    const SHAKE = [[T.bigZero, 12], [T.n27, 16], [T.stillZero, 9], [T.land, 10], [T.finisher, 16], [T.y2008, 14]];
+    const THUMPS = [T.n27, T.land, T.finisher, T.y2008];
+
+    function render(t) {
+      const frame = drawPhotos(t);
+
+      /* giant names drifting behind the photo */
+      const g1 = span(T.cr, T.then + .3, t, .8, .6), p1 = clamp((t - T.cr) / 8);
+      put('gh1', lerp(1400, 800, p1), 190, g1); put('gh2', lerp(520, 1200, p1), 900, g1);
+      const g2 = span(T.gifted, T.moscowIntro + .6, t, .6, .6), p2 = clamp((t - T.gifted) / 8);
+      put('gh3', lerp(1400, 850, p2), 190, g2); put('gh4', lerp(520, 1050, p2), 900, g2);
+
+      /* viewfinder locks on the photo, giant zero slams, then flies into the goals counter */
+      const bo = span(.15, T.bigZero + .6, t, .3, .3), grow = 1 + (1 - back(.15, 1.15, t)) * .45, bw = frame.w / 2 * grow + 34, bh = frame.h / 2 * grow + 34;
+      brackets.setAttribute('d', [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => `M${CX + a * bw} ${CY + b * (bh - 90)}V${CY + b * bh}H${CX + a * (bw - 90)}`).join('')); brackets.style.opacity = bo;
+      put('zeroT', CX, 915, span(.12, T.longer, t, .25, .25), back(.12, .7, t));
+      const zIn = out(T.bigZero, T.bigZero + .28, t), zFly = smooth(2.15, T.longer, t);
+      put('zeroBig', lerp(CX, COL, zFly), lerp(CY, 225, zFly), smooth(T.bigZero, T.bigZero + .1, t) * (1 - smooth(T.longer - .06, T.longer + .04, t)), lerp(lerp(2.6, 1.5, zIn), .62, zFly));
+      put('longer', CX, 915, span(T.longer, T.y2003 - .1, t, .3, .35), back(T.longer, T.longer + .5, t));
+
+      /* the goals counter lives in the column all scene; first goal lands in the pause before "the coming years" */
+      const lg = t - T.land, pop = t >= T.land ? 1 + .32 * Math.max(0, 1 - lg / .7) : 1;
+      el.goals.textContent = t >= T.land ? '1' : '0';
+      put('goals', COL, 225, 1, pop); put('goalsL', COL, 370, 1);
+      put('ucl', COL, 75, smooth(T.ucl, T.ucl + .4, t), back(T.ucl, T.ucl + .6, t) * .9);
+
+      /* 1) the wait: timeline 2003→2007 */
+      const wv = span(T.longer + .1, T.y2003 + .2, t, .4, .5), wp = smooth(T.longer + .2, T.y2003 - 1.1, t);
+      wBase.style.opacity = wv; wFill.style.opacity = wv; wDot.style.opacity = wv;
+      wFill.setAttribute('x2', WX0 + (WX1 - WX0) * wp); wDot.setAttribute('cx', WX0 + (WX1 - WX0) * wp); wDot.setAttribute('r', 14 + 4 * Math.sin(t * 9));
+      wTicks.forEach((k, i) => { k.g.style.opacity = wv * smooth(T.longer + .2 + i * .9, T.longer + .5 + i * .9, t) });
+      put('waitL', COL, 545, span(T.longer + .3, T.y2003, t, .4, .4));
+      /* the season stamp in the column */
+      put('colYear', COL, 600, span(T.y2003, T.then, t, .35, .35), back(T.y2003, T.y2003 + .6, t));
+      put('colYearL', COL, 735, span(T.y2003 + .2, T.then, t, .35, .35));
+
+      /* season, name, club */
+      put('y03', CX, 915, span(T.y2003, T.cr, t, .3, .2), back(T.y2003, T.y2003 + .55, t), -2);
+      put('name', CX, 915, span(T.cr, T.then, t, .3, .3), back(T.cr, T.cr + .6, t));
+      put('mu', CX + 190, 135, span(T.mu, T.then, t, .3, .3), back(T.mu, T.mu + .5, t), -2);
+
+      /* "not the feared finisher — not yet" */
+      put('feared', CX, 860, span(T.then, T.winger, t, .3, .3), back(T.then, T.then + .55, t));
+      const s1 = out(T.strike1, T.strike1 + .3, t); strike1.setAttribute('x1', CX + 350); strike1.setAttribute('y1', 895); strike1.setAttribute('x2', CX + 350 - 700 * s1); strike1.setAttribute('y2', 865);
+      strike1.style.opacity = s1 > 0 ? span(T.strike1, T.winger, t, .05, .3) : 0;
+      put('notYet', 1060, 230, span(T.strike1 + .2, T.winger, t, .1, .3), 2 - out(T.strike1 + .2, T.strike1 + .45, t), 9);
+
+      /* young winger: chip, two quick tags, then the dribble */
+      put('wing', CX, 915, span(T.winger, T.dribble, t, .3, .3), back(T.winger, T.winger + .55, t), -2);
+      put('fastT', CX - 330, 190, span(T.fast, T.notMain, t, .1, .3), back(T.fast, T.fast + .4, t), -6);
+      put('skillT', CX + 330, 190, span(T.skills, T.notMain, t, .1, .3), back(T.skills, T.skills + .4, t), 6);
+      put('dribT', CX, 915, span(T.dribble, T.notMain, t, .3, .3), back(T.dribble, T.dribble + .5, t));
+      const dv = span(T.then + .1, T.strangest, t, .5, .45), dp = smooth(T.winger + 1, T.notMain - .1, t), pt = dPath.getPointAtLength(DL * dp);
+      dPath.setAttribute('stroke-dasharray', `${DL * dp} ${DL}`);
+      drib.setAttribute('transform', `translate(${COL} 650) scale(${(24 * (.75 + .25 * back(T.then + .1, T.then + .7, t))).toFixed(3)})`); drib.style.opacity = dv;
+      dBall.setAttribute('transform', `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)}) rotate(${(dp * 1400).toFixed(0)}) scale(.12)`);
+      defenders.forEach((d, i) => { const hitT = .26 + i * .27, bye = smooth(hitT, hitT + .1, dp); d.style.opacity = 1 - .55 * bye; d.setAttribute('transform', `translate(0 ${-bye * .6})`) });
+      const ms = back(T.miss, T.miss + .4, t); dMiss.style.opacity = t >= T.miss ? 1 : 0; dMiss.setAttribute('transform', `translate(10 0) scale(${lerp(2.2, 1, clamp(ms))}) translate(-10 0)`);
+      put('scoring', CX, 915, span(T.notMain, T.strangest, t, .3, .3), back(T.notMain, T.notMain + .5, t));
+
+      /* the strangest part: first goal delayed until match 27 */
+      put('odd', CX, 915, span(T.strangest, T.first + .1, t, .25, .2), back(T.strangest, T.strangest + .5, t));
+      put('firstT', CX, 915, span(T.first, T.n27, t, .3, .2), back(T.first, T.first + .5, t), -2);
+      put('lateT', CX + 90, 215, span(T.late, T.n27 + .05, t, .25, .15), back(T.late, T.late + .5, t));
+
+      /* matches column returns: 27 tiny pitches (26 fill, the 27th waits) */
+      const nv = t < T.late ? 1 - smooth(2.5, T.longer, t) : smooth(T.late, T.late + .4, t) * (1 - smooth(T.future - .3, T.future, t));
+      const cnt = t < T.n26 ? 0 : t >= T.land ? 27 : Math.min(26, Math.floor((t - T.n26) / .05) + 1);
+      el.games.textContent = cnt;
+      put('games', COL, 600, nv, 1); put('gamesL', COL, 700, nv, 1);
+      const gv = 1 - smooth(T.future - .3, T.future, t);
+      ticks.forEach((r, i) => {
+        const a = T.late + .2 + i * .02, ap = smooth(a, a + .2, t);
+        const fa = i < 26 ? T.n26 + i * .05 : T.land, filled = t >= fa, p = filled ? back(fa, fa + .35, t) : 0;
+        const sc = 1.55 * (filled ? 1 + .22 * Math.max(0, 1 - (t - fa) / .3) : 1) * (.7 + .3 * ap);
+        r.setAttribute('transform', `translate(${PX(i)} ${PY(i)}) scale(${sc.toFixed(3)})`);
+        r.style.opacity = (t < T.late ? 0 : ap * gv * (filled ? 1 : .2))
       });
-      return current;
+      const sx = PX(26), sy = PY(26), pul = t >= T.land ? 1 : .55 + .45 * Math.sin(t * 8);
+      sel.setAttribute('x', sx - 20); sel.setAttribute('y', sy - 13); sel.setAttribute('width', 40); sel.setAttribute('height', 26);
+      sel.style.opacity = t >= T.n27 ? pul * gv : 0;
+
+      /* the giant 27 */
+      const mi = out(T.n27, T.n27 + .28, t);
+      put('m27', CX, CY, smooth(T.n27, T.n27 + .08, t) * (1 - smooth(T.imagine - .1, T.imagine + .4, t)), lerp(2.6, 1.5, mi) * (1 + .15 * smooth(T.imagine - .1, T.imagine + .4, t)));
+      put('m27L', CX, 915, span(T.n27, T.imagine, t, .15, .2), back(T.n27, T.n27 + .45, t), -2);
+      put('imagine', CX, 915, span(T.imagine, T.n26, t, .25, .15), back(T.imagine, T.imagine + .5, t));
+      put('m26', CX, 915, span(T.n26, T.stillZero, t, .2, .2), back(T.n26, T.n26 + .5, t), -2);
+      put('stillZero', CX, 915, span(T.stillZero, T.firstGoal, t, .3, .2), back(T.stillZero, T.stillZero + .5, t));
+
+      /* the first goal: a single ball flies into the counter during the silent pause */
+      const fb = out(T.firstGoal, T.land, t), fv = t >= T.firstGoal && t < T.land + .05 ? 1 : 0;
+      firstBall.setAttribute('transform', `translate(${lerp(CX, COL, fb).toFixed(1)} ${(lerp(CY, 225, fb) - Math.sin(fb * Math.PI) * 160).toFixed(1)}) rotate(${(fb * 900).toFixed(0)}) scale(${(lerp(5, 1.2, fb)).toFixed(3)})`); firstBall.style.opacity = fv;
+      put('firstG', CX, 915, span(T.firstGoal, T.future, t, .1, .15), back(T.firstGoal, T.firstGoal + .4, t), 2);
+
+      /* the coming years: a climb, "winger → finisher", burst of footballs */
+      put('future', CX, 915, span(T.future, T.gifted, t, .3, .3), back(T.future, T.future + .55, t));
+      const cl = smooth(T.future + .2, T.gifted + 2.5, t) * .78 + smooth(T.moscowIntro, T.inMoscow, t) * .22, co = span(T.future, T.end + 5, t, .4, .1);
+      climb.setAttribute('stroke-dashoffset', 1 - cl); climb.style.opacity = cl > 0 ? co : 0; summit.style.opacity = cl > .98 ? co : 0; summit.setAttribute('r', 17 + 8 * Math.sin(t * 12));
+      put('gifted', CX, 915, span(T.gifted, T.finisher + .1, t, .3, .1), back(T.gifted, T.gifted + .5, t), -2);
+      const s2 = out(T.strike2, T.strike2 + .25, t); strike2.setAttribute('x1', CX + 250); strike2.setAttribute('y1', 918); strike2.setAttribute('x2', CX + 250 - 500 * s2); strike2.setAttribute('y2', 908);
+      strike2.style.opacity = s2 > 0 ? span(T.strike2, T.finisher + .15, t, .05, .15) : 0;
+      put('fin', CX, 915, span(T.finisher, T.moscowIntro + .15, t, .08, .3), 3.2 - 2.2 * out(T.finisher, T.finisher + .25, t), -2);
+      dots.forEach((d, i) => {
+        const a = T.finisher + .05 + i * .014, p = out(a, a + .7, t), gone = smooth(T.finisher + 1.35 + i * .01, T.finisher + 1.75 + i * .01, t), ang = i * 2.4;
+        const x = 1330 + (i % 9) * 56, y = 500 + Math.floor(i / 9) * 56;
+        const px = lerp(CX + Math.cos(ang) * 240, x, p), py = lerp(CY + Math.sin(ang) * 180, y, p) + gone * gone * (260 + (i % 5) * 60);
+        d.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${((1 - p) * (540 + (i % 3) * 180) * (i % 2 ? 1 : -1) + gone * 200).toFixed(1)}) scale(${(1.7 * lerp(2.3, 1, p)).toFixed(3)})`);
+        d.style.opacity = smooth(a, a + .1, t) * (1 - gone)
+      });
+
+      /* Moscow */
+      put('road', CX, 915, span(T.moscowIntro, T.inMoscow, t, .3, .2), back(T.moscowIntro, T.moscowIntro + .55, t));
+      put('mosc', CX, 905, smooth(T.inMoscow, T.inMoscow + .25, t), back(T.inMoscow, T.inMoscow + .6, t));
+      put('stamp', CX + 300, 218, smooth(T.y2008, T.y2008 + .08, t), 3 - 2 * out(T.y2008, T.y2008 + .22, t), -9);
+
+      /* shock waves at the big hits */
+      const hit = HITS.filter(h => t >= h.t).pop();
+      rings.forEach((r, i) => { const a = hit ? t - hit.t - i * .14 : 9, p = clamp(a / .9); r.setAttribute('cx', hit ? hit.x : CX); r.setAttribute('cy', hit ? hit.y : CY); r.setAttribute('r', 60 + p * 900); r.setAttribute('stroke-width', 14 * (1 - p)); r.style.opacity = a > 0 && p < 1 ? 1 - p : 0 });
+
+      /* camera shake on impacts, flash on every photo cut */
+      let shake = 0; SHAKE.forEach(([h, amp]) => { const a = t - h; if (a > 0 && a < .4) shake = Math.max(shake, (1 - a / .4) * amp) });
+      $('world').style.transform = shake ? `translate(${Math.sin(t * 95) * shake}px,${Math.cos(t * 77) * shake}px) scale(1.015)` : 'none';
+      let fl = 0; CUES.slice(1).forEach(([at]) => { const a = t - at; if (a >= 0 && a < .35) fl = .2 * (1 - a / .35) }); { const a = t - T.finisher; if (a >= 0 && a < .35) fl = Math.max(fl, .28 * (1 - a / .35)) } $('flash').style.opacity = fl;
+      $('timeline').style.width = clamp(t / T.end) * 100 + '%';
     }
 
-    function pulseRing(){const r=$('zeroRing');r.classList.remove('fire');void r.offsetWidth;r.classList.add('fire');}
-    function pulseBall(){const b=$('ballFlash');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');}
-    function beep(freq=110,duration=.24,gain=.07,type='sine'){
-      if(mute)return;
-      try{if(!audioCtx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=new C();}if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,now);o.frequency.exponentialRampToValueAtTime(Math.max(38,freq*.62),now+duration);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(gain,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g).connect(audioCtx.destination);o.start(now);o.stop(now+duration+.03);}catch(e){}
+    /* ───────── playback (narration file is the master clock) ───────── */
+    let AC = null, playing = false, starting = false, mute = false, raf = 0, startTimer = null, remoteAudio = false, lastT = 0;
+    const REMOTE_AUDIO = 'https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene02/scene02.wav';
+    /* sound effects: same tiny thump as scene 01 (narration file itself is untouched) */
+    function graph() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C() } return AC }
+    function tone(a, b, d, g, at = 0, type = 'sine') { if (mute || !AC) return; const t = AC.currentTime + at, o = AC.createOscillator(), v = AC.createGain(); o.type = type; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(Math.max(1, b), t + d); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .025); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(AC.destination); o.start(t); o.stop(t + d + .05) }
+    function impact() { if (mute || !AC) return; tone(74, 31, .28, .24, 0, 'sine'); tone(148, 63, .18, .07, 0, 'triangle') }
+    function frame(t) { render(t); if (playing) { THUMPS.forEach(h => { if (lastT < h && t >= h && t - h < .5) impact() }); lastT = t } }
+    function loop() { if (!playing) return; frame(voice.currentTime); if (!voice.paused && !voice.ended) raf = requestAnimationFrame(loop) }
+    function schedule() {
+      if (!starting || startTimer || !ready || voice.readyState < 2) return;
+      startTimer = setTimeout(async () => {
+        startTimer = null; if (!starting) return;
+        try { voice.currentTime = 0; voice.volume = mute ? 0 : 1; lastT = 0; playing = true; await voice.play(); starting = false; cancelAnimationFrame(raf); loop() }
+        catch (e) { reset(); $('status').textContent = 'المتصفح منع الصوت — اضغط ابدأ تاني' }
+      }, 500);
     }
-    function renderMatchGrid(t){
-      const grid=$('matchGrid');
-      if(!grid.childElementCount){grid.innerHTML=Array.from({length:27},(_,i)=>`<i class="match-dot" data-n="${i+1}"></i>`).join('');}
-      const dots=grid.querySelectorAll('.match-dot');
-      const step=clamp((t-T.match27)/Math.max(.01,T.twentySix-T.match27));
-      const completed=Math.floor(step*26);
-      dots.forEach((d,i)=>{d.classList.toggle('done',i<completed);d.classList.toggle('last',i===26&&t>=T.match27);});
+    function start() {
+      if (playing || starting) { reset(); return }
+      $('gate').classList.add('hide'); starting = true;
+      try { const c = graph(); if (c && c.state === 'suspended') c.resume().then(impact).catch(() => { }); else impact() } catch (e) { }
+      schedule();
     }
-    function render(t){
-      const cIndex=CHAPTERS.reduce((n,c,i)=>t>=c.at?i:n,-1);
-      if(cIndex!==lastChapter&&cIndex>=0){setChapter(cIndex,t);lastChapter=cIndex;}
-      const shotIndex=drawPhotos(t);
-      if(shotIndex!==lastShot){lastShot=shotIndex;const p=PHOTOS.find(x=>x.id===SHOTS[shotIndex]?.key);$('photoCredit').textContent=p?p.credit:'';}
-      renderMatchGrid(t);
-      const hitGoal=t>=T.firstGoal;
-      $('counter').textContent=hitGoal?'1':'0';
-      $('counter').classList.toggle('bump',hitGoal);
-      $('counterMeta').querySelector('small').textContent=hitGoal?'أول هدف… بعد 27 ماتش':'العداد لسه ثابت';
-      $('matchNumber').innerHTML=(t>=T.twentySix&&t<T.firstGoal)?'26<span>GAMES</span>':'27<span>TH</span>';
-      $('matchCaption').textContent=t>=T.firstGoal?'أول هدف في الماتش رقم 27':((t>=T.twentySix)?'26 ماتش والنتيجة: صفر':'أول هدف… بعد 27 مباراة');
-      const duration=Number.isFinite(voice.duration)?voice.duration:53.18;
-      $('timelineFill').style.width=`${clamp(t/duration)*100}%`;
-      $('timeReadout').textContent=`${fmt(t)} / ${fmt(duration)}`;
-      $('ghostYear').style.opacity=clamp(.2+smooth(1,8,t)*.24);
-      $('photoArea').style.transform=`translateY(${Math.sin(t*.28)*4}px)`;
-      if(t>=T.moscow){$('routeSvg').classList.add('show')}else{$('routeSvg').classList.remove('show')}
-      if(t>=T.match27&&!match27Triggered){match27Triggered=true;pulseRing();beep(108,.34,.045,'sine');}
-      if(t<T.match27)match27Triggered=false;
-      if(t>=T.firstGoal&&!firstGoalTriggered){firstGoalTriggered=true;pulseBall();beep(165,.48,.075,'sine');}
-      if(t<T.firstGoal)firstGoalTriggered=false;
-      if(t>=T.moscow&&prevTime<T.moscow){beep(92,.7,.045,'triangle');}
-      prevTime=t;
-    }
-    function fmt(s){const n=Math.max(0,Math.floor(s||0));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
-
-    function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;}
-    function loop(){if(!playing)return;render(voice.currentTime||0);if(!voice.paused&&!voice.ended)raf=requestAnimationFrame(loop);}
-    function schedule(){if(!starting||startTimer||!ready||voice.readyState<2)return;startTimer=setTimeout(async()=>{startTimer=null;if(!starting)return;try{voice.currentTime=0;voice.volume=mute?0:1;playing=true;await voice.play();starting=false;cancelAnimationFrame(raf);loop();}catch(e){playing=false;starting=false;$('status').textContent='المتصفح منع تشغيل الصوت — اضغط ابدأ مرة تانية';$('gate').classList.remove('hide');}},350);}
-    function start(){if(playing||starting){reset();return;}if(!ready){$('status').textContent='لسه بنجهّز الملفات…';return;}$('gate').classList.add('hide');starting=true;firstGoalTriggered=false;match27Triggered=false;lastChapter=-1;lastShot=-1;prevTime=0;try{if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();}catch(e){}schedule();}
-    function reset(){starting=false;playing=false;clearTimeout(startTimer);startTimer=null;cancelAnimationFrame(raf);voice.pause();try{voice.currentTime=0;}catch(e){}firstGoalTriggered=false;match27Triggered=false;lastChapter=-1;lastShot=-1;prevTime=0;render(0);$('gate').classList.remove('hide');}
-    $('start').addEventListener('click',start);
-    voice.addEventListener('canplay',schedule);
-    voice.addEventListener('ended',()=>{playing=false;starting=false;cancelAnimationFrame(raf);render(Number.isFinite(voice.duration)?voice.duration:T.finish);setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'02'},'*');},550);});
-    voice.addEventListener('error',()=>{if(!remoteAudio){remoteAudio=true;voice.src='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene02/scene02.wav';voice.load();}else{$('status').textContent='ملف الصوت مش قادر يتحمّل — راجع scene02.wav';}});
-    addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_START')start();if(d.type==='CR7_MUTE'){mute=!!d.muted;voice.volume=mute?0:1;}});
-    addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat){$('gate').classList.contains('hide')?reset():start();}}else if(e.code==='KeyR'){e.preventDefault();reset();}else if(e.code==='KeyM'){mute=!mute;voice.volume=mute?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*');}else if(e.code==='KeyF'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}});
-
-    addEventListener('resize',fit);fit();render(0);
-    voice.src='./scene02.wav';voice.load();
-    const photosPromise=Promise.all(PHOTOS.map(loadPhoto));
-    Promise.race([photosPromise,new Promise(resolve=>setTimeout(resolve,11000))]).then(()=>{
-      buildPhotos();photosReady=true;ready=true;
-      const count=PHOTOS.filter(p=>p.img).length;
-      $('status').textContent=count===PHOTOS.length?'الصور جاهزة — اضغط وابدأ الحكاية':`جاهز بـ ${count} من ${PHOTOS.length} صور — تقدر تبدأ دلوقتي`;
-      render(playing?voice.currentTime:0);schedule();
+    function reset() { starting = false; playing = false; clearTimeout(startTimer); startTimer = null; cancelAnimationFrame(raf); voice.pause(); try { voice.currentTime = 0 } catch (e) { } lastT = 0; render(0); $('gate').classList.remove('hide') }
+    $('start').addEventListener('click', start);
+    voice.addEventListener('canplay', schedule);
+    voice.addEventListener('ended', () => { playing = false; starting = false; cancelAnimationFrame(raf); render(T.end); setTimeout(() => { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '02' }, '*') }, 550) });
+    voice.addEventListener('error', () => { if (!remoteAudio) { remoteAudio = true; voice.src = REMOTE_AUDIO; voice.load() } else { reset(); $('status').textContent = 'ملف الصوت ما اتحمّلش' } });
+    addEventListener('message', e => { const d = e.data || {}; if (d.type === 'CR7_START') start(); if (d.type === 'CR7_MUTE') { mute = !!d.muted; voice.volume = mute ? 0 : 1 } });
+    addEventListener('keydown', e => {
+      if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) { $('gate').classList.contains('hide') ? reset() : start() } }
+      else if (e.code === 'KeyR') { e.preventDefault(); reset() }
+      else if (e.code === 'KeyM') { mute = !mute; voice.volume = mute ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted: mute }, '*') }
+      else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { })
     });
-    photosPromise.then(()=>{if(ready){buildPhotos();render(playing?voice.currentTime:0);}});
-    voice.addEventListener('loadedmetadata',()=>{$('timeReadout').textContent=`00:00 / ${fmt(voice.duration)}`;});
+    function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})` }
+    addEventListener('resize', fit); fit(); render(0);
+    const whenLoaded = Promise.all(Object.keys(PHOTOS).map(loadPhoto));
+    /* never block the start button forever on a slow photo */
+    Promise.race([whenLoaded, new Promise(r => setTimeout(r, 12000))]).then(() => {
+      ready = true; buildPhotos(); render(playing ? voice.currentTime : 0);
+      const n = Object.values(PHOTOS).filter(p => p.img).length, all = Object.keys(PHOTOS).length;
+      $('status').textContent = n === all ? 'كل الصور جاهزة' : `اتحمّل ${n} من ${all} صور — راجع الإنترنت`; schedule();
+    });
+    whenLoaded.then(() => { if (!playing && !starting) { buildPhotos(); render(0); $('status').textContent = `الصور الجاهزة: ${Object.values(PHOTOS).filter(p => p.img).length} من ${Object.keys(PHOTOS).length}` } });
+    voice.src = 'scene02.wav'; voice.load();
   </script>
 </body>
+
 </html>

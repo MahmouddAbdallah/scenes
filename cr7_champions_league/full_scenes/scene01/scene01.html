@@ -330,7 +330,7 @@
         const nw = p.img.naturalWidth, nh = p.img.naturalHeight, k = Math.min(BOX.w / nw, BOX.h / nh, 2.2), w = Math.round(nw * k), h = Math.round(nh * k);
         const card = document.createElement('div'); card.className = 'card'; card.style.cssText = `width:${w}px;height:${h}px;left:${BOX.cx - w / 2}px;top:${BOX.cy - h / 2}px`;
         const im = p.img.cloneNode(); im.alt = p.tag; card.appendChild(im);
-        const tag = document.createElement('div'); tag.className = 'tag'; tag.textContent = p.tag; card.appendChild(tag);
+        
         const bg = document.createElement('div'); bg.className = 'bg'; bg.style.backgroundImage = `url("${p.img.src}")`;
         $('cards').appendChild(card); $('bgs').appendChild(bg);
         shots.push({ at, dir, card, bg, w, h });
