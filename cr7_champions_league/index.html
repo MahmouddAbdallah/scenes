@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>رحلة كريستيانو مع دوري الأبطال</title>
+  <meta name="theme-color" content="#071433">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071433'/%3E%3Ctext x='16' y='24' font-size='20' text-anchor='middle' fill='%23ffd36b'%3E★%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+  <style>
+    /* الأنماط: الألوان في الأول، وبعدها العدّاد، وبعدها كارت المشهد (الصورة + 3 خانات)، وبعدها سطر الربط */
+    :root {
+      --bg: #071433;
+      --p: #0e1f4a;
+      --l: #223a73;
+      --t: #eef2fb;
+      --m: #8fa0c6;
+      --a: #6ea8ff;
+      --r: #ff7a6b;
+      --g: #ffd36b
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--t);
+      font-family: Cairo, Tahoma, sans-serif;
+      line-height: 1.9
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: auto;
+      padding: 0 24px
+    }
+
+    header {
+      padding: 40px 0 18px
+    }
+
+    h1 {
+      font-size: clamp(30px, 5.5vw, 54px);
+      line-height: 1.25;
+      margin: 0 0 10px;
+      font-weight: 900
+    }
+
+    header p {
+      color: var(--m);
+      max-width: 680px;
+      margin: 0 0 16px
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      color: var(--t);
+      background: var(--p);
+      border: 1px solid var(--l);
+      border-radius: 10px;
+      padding: 8px 16px;
+      cursor: pointer;
+      margin-inline-end: 8px
+    }
+
+    .btn:hover {
+      border-color: var(--a)
+    }
+
+    .ctr {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(7, 20, 51, .94);
+      border-bottom: 1px solid var(--l)
+    }
+
+    .ctr .wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding-top: 8px;
+      padding-bottom: 8px
+    }
+
+    #num {
+      font-size: clamp(44px, 9vw, 72px);
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--a);
+      min-width: 2.3ch;
+      direction: ltr;
+      text-align: right
+    }
+
+    #lbl {
+      color: var(--m);
+      font-size: 15px
+    }
+
+    .legend {
+      background: var(--p);
+      border: 1px solid var(--l);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin: 18px 0;
+      font-size: 15px;
+      max-width: 820px
+    }
+
+    .legend ul {
+      margin: 6px 0 0;
+      padding-inline-start: 20px;
+      color: #c9d4ec
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 10px
+    }
+
+    .nav a {
+      color: var(--t);
+      text-decoration: none;
+      font-size: 14px;
+      border: 1px solid var(--l);
+      border-radius: 99px;
+      padding: 2px 14px;
+      background: var(--p)
+    }
+
+    .nav a:hover {
+      border-color: var(--a)
+    }
+
+    .scene {
+      --e: var(--a);
+      scroll-margin-top: 96px;
+      margin-top: 44px;
+      padding: 28px;
+      background: var(--p);
+      border: 1px solid var(--l);
+      border-top: 4px solid var(--e);
+      border-radius: 20px
+    }
+
+    .scene[data-e=pain] {
+      --e: var(--r)
+    }
+
+    .scene[data-e=glory] {
+      --e: var(--g)
+    }
+
+    .top {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .badge {
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--e);
+      color: #071433;
+      padding: 0 14px;
+      border-radius: 99px
+    }
+
+    .tag {
+      font-size: 13px;
+      color: var(--e);
+      border: 1px solid var(--e);
+      border-radius: 99px;
+      padding: 0 12px
+    }
+
+    .yr {
+      margin-inline-start: auto;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--e);
+      direction: ltr
+    }
+
+    .scene h2 {
+      font-size: clamp(28px, 4.4vw, 46px);
+      line-height: 1.25;
+      margin: 8px 0 20px;
+      font-weight: 900
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: start
+    }
+
+    .stage {
+      position: sticky;
+      top: 96px;
+      aspect-ratio: 4/3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a1738, var(--e) 300%)
+    }
+
+    .stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .cap {
+      position: absolute;
+      bottom: 10px;
+      inset-inline-start: 10px;
+      font-size: 11px;
+      color: #dbe4fa;
+      background: rgba(7, 20, 51, .78);
+      padding: 2px 12px;
+      border-radius: 99px;
+      max-width: 94%
+    }
+
+    .cap:empty {
+      display: none
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--l);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 14px
+    }
+
+    .box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .box h3 i {
+      font-style: normal;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--e);
+      color: #071433;
+      display: inline-grid;
+      place-items: center;
+      font-size: 15px
+    }
+
+    .cp {
+      margin-inline-start: auto;
+      font: inherit;
+      font-size: 13px;
+      color: var(--t);
+      background: var(--p);
+      border: 1px solid var(--l);
+      border-radius: 8px;
+      padding: 0 14px;
+      cursor: pointer
+    }
+
+    .cp:hover {
+      border-color: var(--a)
+    }
+
+    .lab {
+      display: block;
+      font-size: 12px;
+      color: var(--m);
+      margin-top: 10px
+    }
+
+    .box p {
+      margin: 0
+    }
+
+    .hook {
+      color: var(--m)
+    }
+
+    .body {
+      font-size: 19px
+    }
+
+    .out {
+      color: var(--e);
+      font-weight: 600;
+      font-size: 18px
+    }
+
+    .sm {
+      font-size: 13px;
+      color: var(--m);
+      margin-top: 6px !important
+    }
+
+    .cut {
+      margin: 22px 0 0;
+      padding: 12px 18px;
+      border-inline-start: 3px solid var(--a);
+      color: var(--m);
+      font-size: 15px
+    }
+
+    .cut b {
+      color: var(--a)
+    }
+
+    footer {
+      margin: 44px 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--l);
+      color: var(--m);
+      font-size: 13px
+    }
+
+    /* لمسة أخيرة: توهّج خفيف في الخلفية، ظل للكارت، نجوم الألقاب، خط التقدّم، اقتباس النهاية */
+    body {
+      background: radial-gradient(ellipse at 50% -10%, #18306b 0, transparent 55%) no-repeat fixed, var(--bg)
+    }
+
+    .scene {
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .35)
+    }
+
+    .stage {
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07)
+    }
+
+    .st {
+      margin-inline-start: auto;
+      direction: ltr;
+      font-size: 22px;
+      color: #3a4f86;
+      letter-spacing: 3px;
+      white-space: nowrap;
+      line-height: 1
+    }
+
+    .st b {
+      color: var(--g);
+      font-weight: 400
+    }
+
+    .st small {
+      font-size: 12px;
+      color: var(--m);
+      letter-spacing: 0;
+      margin-inline-end: 10px
+    }
+
+    .prog {
+      height: 3px;
+      width: 0;
+      background: var(--a);
+      transition: width .6s
+    }
+
+    .out {
+      border-inline-start: 3px solid var(--e);
+      padding-inline-start: 12px;
+      margin-top: 10px !important
+    }
+
+    .cut::before {
+      content: "↓ ";
+      color: var(--a)
+    }
+
+    @media(prefers-reduced-motion:no-preference) {
+      .stage img {
+        transition: transform 9s ease-out
+      }
+
+      .scene.on .stage img {
+        transform: scale(1.06)
+      }
+    }
+
+    @media(max-width:860px) {
+      .cols {
+        grid-template-columns: 1fr
+      }
+
+      .stage {
+        position: static;
+        aspect-ratio: 16/10
+      }
+
+      .scene {
+        padding: 18px
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111
+      }
+
+      .ctr,
+      .btn,
+      .cp {
+        display: none
+      }
+
+      .hook,
+      .cut,
+      footer {
+        color: #444
+      }
+
+      .scene,
+      .box {
+        background: #fff;
+        border-color: #bbb
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ① الهيدر: العنوان + أزرار النسخ والطباعة + شرح القراءة + فهرس المشاهد -->
+  <header class="wrap">
+    <h1>رحلة كريستيانو مع دوري الأبطال</h1>
+    <p>8 مشاهد، وكل مشهد بيقفل على سؤال والمشهد اللي بعده بيفتح بإجابته. العدّاد فوق هو العمود الفقري: بيبدأ من الرقم
+      النهائي، يرجع لصفر، وبعدين يطلع مع الحكاية، والنجوم جنبه بتنوّر مع كل لقب من الخمسة.</p>
+    <button class="btn" id="copy">نسخ السيناريو كامل</button><button class="btn" onclick="window.print()">طباعة /
+      PDF</button>
+    <div class="legend"><b>إزاي تقرا الصفحة:</b>
+      <ul>
+        <li><b>العدّاد اللي فوق:</b> عدد أهداف كريستيانو في دوري الأبطال، وبيتغير مع كل مشهد. والنجوم جنبه هي الألقاب
+          الخمسة.</li>
+        <li><b>كل مشهد كارت واحد:</b> الصورة على جنب، وجنبها 3 خانات مرقّمة هتشتغل بيها بالترتيب.</li>
+        <li><b>١ اقرا:</b> التعليق الصوتي اللي هتسجّله (فيه زرار نسخ). <b>٢ اعرض:</b> إيه اللي يظهر على الشاشة. <b>٣
+            اعمل:</b> المونتاج والصوت والمؤثرات.</li>
+        <li><b>٤ انتقل:</b> الخط الأزرق تحت الكارت، بيقولك اللقطة اللي توصلك بالمشهد اللي بعده.</li>
+      </ul>
+    </div>
+    <nav class="nav" id="nav"></nav>
+  </header>
+  <!-- ② العدّاد الثابت فوق: الرقم والوصف بيتغيروا من JS لما تنزل لمشهد جديد -->
+  <div class="ctr">
+    <div class="wrap">
+      <div id="num">140</div>
+      <div id="lbl">الرقم اللي هنوصله</div>
+      <div class="st" id="st"></div>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+  <!-- ③ المشاهد: فاضية هنا، وJS بيرسمها من المصفوفة S تحت -->
+  <main class="wrap" id="list"></main>
+  <!-- ④ الفوتر: المصادر وملاحظات الحقوق -->
+  <footer class="wrap">أرقام العدّاد (0، 15، 50، 67، 105، 120، 140) من إحصاءات UEFA الرسمية. الصور من Wikimedia Commons
+    بتراخيص Creative Commons، واسم صاحب الصورة ورخصتها مكتوبين على كل صورة. وده مش بديل لصور الأحداث نفسها: لو هتنشر على
+    يوتيوب، حط صورك المرخّصة في assets/1.jpg لحد 8.jpg وهتظهر بدل الصور دي. تفاصيل كل ماتش (التواريخ والنتايج) راجعها من
+    مصدر قبل التسجيل.</footer>
+  <script>
+    /* ===== أ) بيانات المشاهد (دي اللي تعدّل فيها النص) =====
+    كل مشهد في المصفوفة S ليه:
+     y = السنة المكتوبة على الصورة      t = عنوان المشهد
+     e = الإحساس (curious / pain / glory) بيغيّر لون المشهد
+     v = رقم العدّاد في المشهد         l = وصف العدّاد
+     hook = جملة البداية   body = الحكاية   out = سؤال النهاية اللي بيودّي للمشهد الجاي
+     cut = لقطة الربط بالمشهد الجاي   vis = الوصف البصري   edit = المونتاج والصوت   img = كلمات بحث الصورة */
+    const S = [
+      {
+        y: "الرقم", t: "140", e: "curious", v: 140, l: "الرقم اللي هنوصله",
+        hook: "140 هدف. ومعاهم 183 ماتش.",
+        body: "ده أكبر رقم اتسجّل في تاريخ دوري أبطال أوروبا. أكتر لاعب سجّل، وأكتر لاعب لعب، والوحيد اللي سجّل في 3 نهائيات. بس الرقم ده ماجاش مرة واحدة، ولا من أول ماتش.",
+        out: "فتعالوا نرجّع العدّاد لصفر… ونشوف البداية.",
+        cut: "العدّاد 140 يلف لورا بسرعة لحد ما يقف على 0، واللقطة تتحول من احتفال ملوّن لصورة أرشيفية بالأبيض والأسود.",
+        vis: "ابدأ بلقطة احتفال قوية بالرقم 140 كبير على الشاشة، وبعدين اسحب العدّاد لورا.",
+        edit: "افتتاح بنبضة موسيقى واحدة، وصمت نص ثانية قبل الرقم. عند «نرجّع العدّاد» صوت rewind وانتقال لونه بيبهت.",
+        img: "Cristiano Ronaldo Champions League trophy celebration"
+      },
+      {
+        y: "2003", t: "سبع وعشرين ماتش من غير هدف", e: "curious", v: 0, l: "هدف في دوري الأبطال… لحد دلوقتي",
+        hook: "العدّاد على صفر. وفضل صفر فترة أطول مما تتخيل.",
+        body: "كريستيانو دخل دوري الأبطال مع مانشستر يونايتد سنة 2003، وأول هدف ليه في البطولة ماجاش غير في الماتش رقم 27. ساعتها ماكانش المهاجم القاتل اللي نعرفه، كان جناح موهوب بيراوغ كتير وبيسجّل قليل.",
+        out: "السنين الجاية هتعلّمه يبقى قاتل. والاختبار الكبير الأول مستنيه في موسكو.",
+        cut: "ركضة الشاب على الجناح بزاوية جانبية، تتحول لنفس الركضة بزاوية مطابقة في موسكو، والعدّاد يتحرك.",
+        vis: "أرشيف يونايتد الأول بألوان باهتة. اعرض الرقم «27» كبير ثم العدّاد ثابت على صفر.",
+        edit: "إيقاع بطيء ومتردد. عدّاد صفر ثابت وقت الكلام عن الـ26 ماتش، ثم نبضة خفيفة عند ذكر الماتش 27.",
+        img: "Cristiano Ronaldo young Manchester United 2004 Champions League"
+      },
+      {
+        y: "2008–09", t: "موسكو… وبعدها روما", e: "glory", v: 15, l: "هدف مع يونايتد قبل ما يمشي",
+        hook: "موسكو، 2008. نهائي كله أعصاب.",
+        body: "كريستيانو كان هداف البطولة بـ8 أهداف، وسجّل في النهائي قدام تشيلسي. الماتش اتحسم بركلات الترجيح وهو نفسه ضيّع ضربته، لكن اللقب راح ليونايتد. أول دوري أبطال في حياته. وبعدها بسنة في روما، النهائي راح لبرشلونة وخسره.",
+        out: "أخد اللقب، وأخد الوجع كمان. وبعدها خد قرار محدش توقعه: سابها كلها ومشى لمدريد.",
+        cut: "القميص الأحمر في close-up على الشعار، ينقلب لأبيض مع نفس حركة الكاميرا.",
+        vis: "لقطة هدف الرأسية في موسكو، ثم لقطته وهو بيبكي أو ساكت بعد ضربة الترجيح، ثم صورة نهائي روما.",
+        edit: "ارتفاع موسيقي في موسكو، وبعدين خفوت كامل وصمت في روما. لا تستخدم صوت جمهور في لحظة الخسارة.",
+        img: "Cristiano Ronaldo Moscow 2008 Champions League final Chelsea header"
+      },
+      {
+        y: "2010–13", t: "الحيطة", e: "pain", v: 50, l: "هدف في دوري الأبطال… ولسه من غير لقب مع ريال",
+        hook: "مدريد ساعتها كانت عايزة حاجة واحدة بس: الكأس.",
+        body: "رونالدو وصل ومعاه الأهداف، بس البطولة رفضت تيجي. خرج من دور الـ16 قدام ليون سنة 2010، وبعدها خرج من نصف النهائي 3 سنين ورا بعض: قدام برشلونة، وبايرن بركلات الترجيح، ودورتموند. والعدّاد كان بيطلع برضه. سنة 2013 كان هداف البطولة بـ12 هدف، وعدّى الخمسين.",
+        out: "3 مرات قريب، و3 مرات مش كفاية. والموسم اللي جاي هو الموسم اللي كسر الحيطة.",
+        cut: "فلاش كاميرات في ظلمة المدرج بعد الخروج، يتحول لنفس الفلاش في استاد لشبونة.",
+        vis: "3 لقطات خروج متتالية بنفس الإطار، ثم لقطة بتهتز. أضف عدّاد صغير بالأهداف جنب كل خروج.",
+        edit: "صوت قلب ثابت تحت الكلام، وكل خروج بقطع حاد. ارفع الإيقاع تدريجيًا لآخر جملة.",
+        img: "Cristiano Ronaldo Real Madrid semi-final exit Dortmund Bayern 2012 2013"
+      },
+      {
+        y: "2014", t: "لشبونة… الديسيما", e: "glory", v: 67, l: "هدف… و17 منهم في موسم واحد",
+        hook: "الموسم ده ماكانش موسم. ده كان هجوم.",
+        body: "17 هدف في 11 ماتش، رقم قياسي لسه ما حدش كسره. سجّل مرتين في كل ماتش من ماتشي شالكه، وماغابش عن التسجيل غير في ماتش واحد: ذهاب نصف النهائي قدام بايرن. وفي لشبونة، النهائي قدام أتلتيكو مدريد خلص 4-1 وهو سجّل ركلة الجزاء. اللقب العاشر لريال مدريد، وأول لقب ليه مع النادي.",
+        out: "اللقب العاشر اتحقق. بس العالم كله كان بيسأل سؤال واحد: ينفع يكرره؟",
+        cut: "الكأس في إيد القائد في لشبونة تتحول لنفس الكأس بنفس الزاوية في ميلانو.",
+        vis: "عدّاد يقفز لـ67، وشريط صغير بالـ17 هدف. لقطة الركلة الأخيرة في الوقت الإضافي.",
+        edit: "أقوى لحظة موسيقية في الفيديو كله، وتفتح على الركلة. بعدها اترك ثانية صمت قبل القطع.",
+        img: "Cristiano Ronaldo Lisbon 2014 final penalty Atletico La Decima"
+      },
+      {
+        y: "2016–17", t: "ميلانو وكارديف", e: "glory", v: 105, l: "هدف… ومعاهم لقبين",
+        hook: "ينفع يكرره؟ الإجابة اتكتبت في ميلانو وكارديف.",
+        body: "مايو 2016، ميلانو. النهائي اتحسم بركلات الترجيح قدام أتلتيكو مدريد تاني، وكريستيانو هو اللي سجّل ركلة الحسم. وبعدها بسنة في كارديف، سجّل هدفين قدام يوفنتوس في فوز 4-1. وبكده بقى الوحيد في التاريخ اللي سجّل في 3 نهائيات.",
+        out: "لقب ورا لقب. بس المرة الجاية كانت هتبقى مختلفة: هدف الجمهور المنافس نفسه وقف يصفّق له.",
+        cut: "الجمهور واقف في كارديف بيهتف، يتحول لجمهور واقف في تورينو بيصفّق.",
+        vis: "لقطة ركلة الحسم من زاوية خلفه، ثم لقطتين لهدفيه في كارديف. أضف شارة «3 نهائيات».",
+        edit: "توتر طويل قبل ركلة ميلانو، ثم انفجار. كارديف أخف وأسرع، بإيقاع احتفالي.",
+        img: "Cristiano Ronaldo Cardiff 2017 final Juventus goal celebration"
+      },
+      {
+        y: "2018", t: "المقصية… وكييف", e: "glory", v: 120, l: "هدف لريال مدريد… وتلات ألقاب ورا بعض",
+        hook: "تورينو، أبريل 2018. الجمهور بيصفّق للخصم.",
+        body: "مقصية قدام يوفنتوس، وجمهور يوفنتوس نفسه وقف يصفّق له. الموسم ده خلّصه بـ15 هدف وهداف البطولة للسنة السادسة ورا بعض، وفي كييف خد اللقب الخامس قدام ليفربول 3-1. أول لاعب في التاريخ يكسب البطولة 5 مرات. وفي فبراير نفسه كان وصل لـ100 هدف مع ريال مدريد لوحده.",
+        out: "وفي القمة بالظبط، خد القرار اللي محدش فهمه: يمشي.",
+        cut: "ظهره وهو ماشي في نفق الملعب بالقميص الأبيض، يتحول لظهره في نفق تاني بقميص تاني.",
+        vis: "المقصية بالحركة البطيئة ثم ردّ فعل المدرج. بعدها لقطة الكأس الخامسة وعدّاد 120.",
+        edit: "اترك المقصية من غير تعليق تقريبًا. موسيقى انتصار ثم تنزل تدريجيًا مع الجملة الأخيرة.",
+        img: "Ronaldo overhead kick Juventus Turin 2018 fans applaud"
+      },
+      {
+        y: "2018–22", t: "العدّاد وقف على 140", e: "curious", v: 140, l: "الرقم لسه محدش لمسه",
+        hook: "العدّاد اتحرك تاني، بس بقميص جديد.",
+        body: "في يوفنتوس سجّل 14 هدف، منهم هاتريك قدام أتلتيكو مدريد في ماتش كان خلاص خاسره. لكن البطولة ماجاتش، وخرج من أياكس ومن ليون ومن بورتو. وبعدين رجع ليونايتد وسجّل بعد 13 دقيقة بس من أول ماتش ليه في العودة، وكمل لحد ما العدّاد وقف على 140.",
+        out: "140 هدف، و5 ألقاب، و183 ماتش. والسؤال اللي فاضل: حد هيقدر يمسك العدّاد من بعده؟",
+        cut: "آخر لقطة: العدّاد على 140 ثابت، ويتحول بالتدريج لصورة الملعب فاضي.",
+        vis: "لقطة الهاتريك في تورينو، ثم لقطة سريعة لكل خروج، ثم لقطة العودة لأولد ترافورد. اقفل على العدّاد.",
+        edit: "أعد موسيقى الافتتاح بنسخة هادية. ثانية صمت كاملة قبل سؤال الختام، وبعدين العنوان.",
+        img: "Cristiano Ronaldo hat-trick Atletico Juventus 2019 Champions League"
+      }
+    ];
+    const $ = id => document.getElementById(id), R = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    /* ===== ب) الصور: عنصر لكل مشهد بنفس الترتيب =====
+     f = اسم الملف على Wikimedia Commons   d = وصف الصورة الحقيقي   c = صاحب الصورة والرخصة   p = مكان قص الصورة */
+    const IM = [
+      { f: "Gol_de_Cristiano_Ronaldo_(3970342814).jpg", d: "ريال مدريد × مارسيليا، دوري الأبطال، سبتمبر 2009", c: "Jan S0L0 · CC BY-SA 2.0 · Wikimedia Commons", p: "center 30%" },
+      { f: "Cristiano_Ronaldo.jpg", d: "مع مانشستر يونايتد، ديسمبر 2006", c: "AtilaTheHun · CC BY 2.0 · Wikimedia Commons", p: "center 25%" },
+      { f: "Ronaldo_-_Manchester_United_vs_Chelsea.jpg", d: "يونايتد × تشيلسي، أبريل 2006", c: "Ray Booysen · Wikimedia Commons", p: "center 30%" },
+      { f: "Salto_de_Cristiano_Ronaldo.jpg", d: "ريال مدريد × مارسيليا، دوري الأبطال، سبتمبر 2009", c: "Jan S0L0 · CC BY-SA 2.0 · Wikimedia Commons", p: "center 30%" },
+      { f: "Cristiano_Ronaldo_(35480124482).jpg", d: "ريال مدريد × شاختار، دوري الأبطال، نوفمبر 2015", c: "Oleg Dubyna · CC BY-SA 2.0 · Wikimedia Commons", p: "center 30%" },
+      { f: "Cristiano_Ronaldo_(35609138466).jpg", d: "ريال مدريد × شاختار، دوري الأبطال، نوفمبر 2015", c: "Oleg Dubyna · CC BY-SA 2.0 · Wikimedia Commons", p: "center 30%" },
+      { f: "Real_Madrid_celebration_after_winning_the_2018_UEFA_Champions_League_Final_DSC_0164_(41501714885).jpg", d: "احتفال ريال مدريد بعد نهائي 2018", c: "Fotografías Archimadrid.es · CC BY-SA 2.0 · Wikimedia Commons", p: "center 35%" },
+      { f: "Cristiano_Ronaldo_after_2018_UEFA_Champions_League_Final.jpg", d: "بعد نهائي 2018", c: "Archimadrid.es (قص) · CC BY-SA 2.0 · Wikimedia Commons", p: "center 12%" }
+    ];
+    // ج) تحميل الصورة: بيجرّب assets/رقم المشهد.jpg الأول، ولو مش موجودة بيجيب صورة Commons
+    function ld(im) { const i = +im.dataset.i, m = IM[i], cap = im.parentNode.querySelector(".cap"), l = [`./assets/${i + 1}.jpg`, `https://commons.wikimedia.org/wiki/Special:FilePath/${m.f}?width=1600`]; let k = 0; im.style.objectPosition = m.p; im.onerror = () => { if (++k < l.length) im.src = l[k]; else im.remove() }; im.onload = () => { cap.textContent = k ? `${m.d} · ${m.c}` : "" }; im.src = l[0] }
+    // د) رسم المشاهد: بياخد كل مشهد من S وصورته من IM ويطلّع الكارت، وبين كل مشهدين سطر الربط
+    $("list").innerHTML = S.map((s, i) => `<section class="scene" id="s${i + 1}" data-e="${s.e}" data-i="${i}">
+<div class="top"><span class="badge">مشهد ${i + 1} من ${S.length}</span><span class="tag">${{ curious: "فضول", pain: "وجع", glory: "انتصار" }[s.e]}</span><span class="yr">${s.y}</span></div>
+<h2>${s.t}</h2>
+<div class="cols"><div class="stage"><img data-i="${i}" alt=""><div class="cap"></div></div>
+<div class="side">
+<div class="box"><h3><i>١</i> اقرا (التعليق الصوتي)<button class="cp" data-i="${i}">نسخ</button></h3>
+<span class="lab">${i ? "البداية (بتجاوب على المشهد اللي قبله)" : "الافتتاح"}</span><p class="hook">${s.hook}</p>
+<span class="lab">الحكاية</span><p class="body">${s.body}</p>
+<span class="lab">${i < S.length - 1 ? "النهاية (سؤال بيودّي للمشهد الجاي)" : "الختام"}</span><p class="out">${s.out}</p></div>
+<div class="box"><h3><i>٢</i> اعرض (اللي يظهر على الشاشة)</h3><p>${s.vis}</p><p class="sm">الصورة المعروضة: ${IM[i].d}. حط صورتك في assets/${i + 1}.jpg وهتظهر الأول. كلمات بحث: ${s.img}</p></div>
+<div class="box"><h3><i>٣</i> اعمل (المونتاج والصوت)</h3><p>${s.edit}</p></div>
+</div></div>
+${i < S.length - 1 ? `<div class="cut"><b>٤ انتقل للمشهد الجاي:</b> ${s.cut}</div>` : ""}</section>`).join("");
+    document.querySelectorAll(".cp").forEach(b => b.onclick = async () => { const s = S[b.dataset.i]; try { await navigator.clipboard.writeText(s.hook + " " + s.body + " " + s.out); b.textContent = "تم" } catch (e) { b.textContent = "تعذر" } setTimeout(() => b.textContent = "نسخ", 1500) });
+    document.querySelectorAll(".stage img").forEach(ld);
+    $("nav").innerHTML = S.map((s, i) => `<a href="#s${i + 1}">${i + 1} · ${s.y}</a>`).join("");
+    // هـ) العدّاد: لما مشهد يوصل نص الشاشة، الرقم بيعدّ للقيمة v بتاعته
+    // زيادة: نجوم الألقاب (W = عدد الألقاب في كل مشهد) وخط التقدّم تحت العدّاد
+    const W = [5, 0, 1, 1, 2, 4, 5, 5];
+    function fin(i) { $("st").innerHTML = `<small>ألقاب</small><b>${"★".repeat(W[i])}</b>${"☆".repeat(5 - W[i])}`; $("prog").style.width = (i + 1) / S.length * 100 + "%" }
+    fin(0);
+    let cur = 140, raf;
+    function tick(to) {
+      cancelAnimationFrame(raf); const from = cur, t0 = performance.now(), d = R ? 0 : Math.min(1400, 500 + Math.abs(to - from) * 8);
+      (function f(t) { const k = d ? Math.min(1, (t - t0) / d) : 1; cur = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); $("num").textContent = cur; if (k < 1) raf = requestAnimationFrame(f) })(t0)
+    }
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const s = S[en.target.dataset.i]; $("lbl").textContent = s.l; tick(s.v); fin(+en.target.dataset.i) } }), { rootMargin: "-40% 0px -50% 0px" });
+    const io2 = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle("on", en.isIntersecting)), { threshold: .35 }); document.querySelectorAll(".scene").forEach(el => { io.observe(el); io2.observe(el) });
+    // و) زرار نسخ السيناريو: بيجمع البداية والحكاية والنهاية لكل المشاهد
+    $("copy").onclick = async () => { const t = S.map(s => `[${s.y}] ${s.t}\n${s.hook} ${s.body} ${s.out}`).join("\n\n"); try { await navigator.clipboard.writeText(t); $("copy").textContent = "تم النسخ" } catch (e) { alert("تعذر النسخ التلقائي") } setTimeout(() => $("copy").textContent = "نسخ السيناريو كامل", 1800) };
+  </script>
+</body>
+
+</html>
