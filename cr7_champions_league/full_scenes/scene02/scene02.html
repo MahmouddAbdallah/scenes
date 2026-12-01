@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <title>CR7 — Champions League | Scene 02 — 27 مباراة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#e6bd79;--pale:#f7dfa9;--ivory:#f4efe6;--muted:#a59b89;--red:#a51f2d;--ink:#050608}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--ivory);font-family:Cairo,Tahoma,sans-serif;user-select:none}
+    #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse at 27% 46%,#1d1b19 0,#0a0a0b 44%,#030405 100%);direction:ltr}
+    .fill{position:absolute;inset:0}
+    #ambience{background:radial-gradient(ellipse at 22% 48%,rgba(230,189,121,.12),transparent 42%),linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.64) 67%,rgba(0,0,0,.9));pointer-events:none}
+    #grain{position:absolute;inset:-50px;opacity:.12;pointer-events:none;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.44'/%3E%3C/svg%3E")}
+    #bgs{position:absolute;inset:0;overflow:hidden}
+    .bg{position:absolute;inset:-80px;background-position:center;background-size:cover;filter:blur(48px) brightness(.24) saturate(.7);opacity:0;transform:scale(1.12);transition:opacity .7s}
+    #photoArea{position:absolute;left:70px;top:90px;width:1190px;height:850px;display:flex;align-items:center;justify-content:center;overflow:visible}
+    #cards{position:absolute;inset:0}
+    .photo-card{position:absolute;display:flex;align-items:center;justify-content:center;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 35px 55px rgba(0,0,0,.62));transform-origin:center center}
+    .photo-card img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;box-shadow:0 0 0 1px rgba(247,223,169,.32),0 22px 65px rgba(0,0,0,.55)}
+    .photo-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(247,223,169,.05),transparent 32%,rgba(0,0,0,.14))}
+    .photo-label{position:absolute;left:-12px;top:-18px;padding:9px 18px;background:rgba(5,6,8,.94);border:1px solid rgba(230,189,121,.8);color:var(--pale);font:700 20px/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;white-space:nowrap;z-index:2}
+    #photoCredit{position:absolute;left:70px;bottom:104px;max-width:1060px;color:rgba(244,239,230,.42);font:600 12px/1.4 Cairo,Tahoma,sans-serif;direction:ltr;text-align:left}
+    #photoFrame{position:absolute;inset:36px;border:1px solid rgba(230,189,121,.14);pointer-events:none}
+    #photoFrame:before,#photoFrame:after{content:"";position:absolute;width:78px;height:78px;border-color:var(--gold);border-style:solid;opacity:.72}
+    #photoFrame:before{left:-1px;top:-1px;border-width:2px 0 0 2px}
+    #photoFrame:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+    #ghostYear{position:absolute;left:70px;top:34px;color:transparent;-webkit-text-stroke:1px rgba(247,223,169,.16);font:700 255px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;direction:ltr;pointer-events:none;white-space:nowrap}
+    #rightPanel{position:absolute;right:78px;top:90px;width:520px;height:850px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;direction:rtl}
+    .eyebrow{font:700 20px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;color:var(--gold);direction:ltr;text-align:right;border-bottom:1px solid rgba(230,189,121,.34);padding-bottom:14px;width:100%}
+    #counterWrap{position:relative;margin-top:20px;width:100%;display:flex;align-items:baseline;justify-content:flex-start;gap:16px;min-height:260px}
+    #counter{font:700 292px/.85 'Cormorant Garamond',Georgia,serif;color:var(--pale);direction:ltr;letter-spacing:-.04em;text-shadow:0 10px 55px rgba(230,189,121,.22);transition:color .3s,text-shadow .3s;min-width:2.1ch}
+    #counter.bump{color:#fff1c7;text-shadow:0 0 25px rgba(255,211,107,.8),0 0 90px rgba(230,189,121,.6)}
+    #counterMeta{display:flex;flex-direction:column;gap:8px;padding-top:25px}
+    #counterMeta strong{font:700 24px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--pale);letter-spacing:.16em;direction:ltr}
+    #counterMeta span{font-size:20px;color:#c8bdab}
+    .hairline{height:1px;width:100%;background:linear-gradient(90deg,transparent,rgba(230,189,121,.6));margin:14px 0 20px}
+    #matchPanel{width:100%;opacity:0;transform:translateY(18px);transition:opacity .4s,transform .4s}
+    #matchPanel.show{opacity:1;transform:translateY(0)}
+    #matchOverline{font:700 17px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;color:var(--muted);direction:ltr}
+    #matchNumber{font:700 174px/.92 'Cormorant Garamond',Georgia,serif;color:var(--ivory);direction:ltr;margin-top:2px}
+    #matchNumber span{font-size:35px;color:var(--gold);letter-spacing:.13em;margin-left:8px}
+    #matchCaption{font-size:22px;color:#d7cbb7;margin-top:4px}
+    #matchGrid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:24px;direction:ltr}
+    .match-dot{height:10px;border:1px solid rgba(230,189,121,.24);background:rgba(230,189,121,.06);transform:skewX(-14deg);transition:background .2s,border-color .2s,box-shadow .2s}
+    .match-dot.done{background:rgba(230,189,121,.42);border-color:rgba(230,189,121,.7)}
+    .match-dot.last{background:var(--gold);border-color:#fff0bd;box-shadow:0 0 22px rgba(230,189,121,.8)}
+    #storyText{position:absolute;right:78px;bottom:125px;width:520px;min-height:160px;text-align:right;direction:rtl;pointer-events:none}
+    #chapterYear{font:700 23px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--gold);letter-spacing:.2em;direction:ltr;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+    #headline{font-size:54px;font-weight:900;line-height:1.22;color:var(--ivory);text-shadow:0 4px 28px #000;opacity:0;transform:translateY(18px);transition:opacity .42s,transform .42s}
+    #headline.big{font-size:72px}
+    #subline{font:700 23px/1.25 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;color:var(--pale);direction:ltr;text-align:right;margin-top:9px;opacity:0;transform:translateY(12px);transition:opacity .45s .08s,transform .45s .08s}
+    #detail{font-size:20px;color:#c9bfad;line-height:1.7;margin-top:11px;opacity:0;transition:opacity .4s .13s}
+    #storyText.active #chapterYear,#storyText.active #headline,#storyText.active #subline,#storyText.active #detail{opacity:1;transform:translateY(0)}
+    #storyText.compact #headline{font-size:44px}
+    #storyText.moscow #headline{font-size:86px;color:var(--pale)}
+    #routeSvg{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
+    #routeSvg.show{opacity:1}
+    #routePath{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:8 13;stroke-linecap:round;stroke-dashoffset:900}
+    #routeSvg.show #routePath{animation:routeDraw 2.8s ease forwards}
+    @keyframes routeDraw{to{stroke-dashoffset:0}}
+    #routeDot{fill:var(--pale);filter:drop-shadow(0 0 12px var(--gold))}
+    #zeroRing{position:absolute;left:890px;top:445px;width:130px;height:130px;border:2px solid rgba(230,189,121,.6);border-radius:50%;opacity:0;transform:scale(.6);pointer-events:none}
+    #zeroRing.fire{animation:ring .85s ease-out}
+    @keyframes ring{0%{opacity:.8;transform:scale(.55)}100%{opacity:0;transform:scale(2.6)}}
+    #ballFlash{position:absolute;left:1000px;top:510px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--pale) 45%,#a87831 100%);box-shadow:0 0 20px rgba(230,189,121,.8);opacity:0;pointer-events:none}
+    #ballFlash.show{animation:ballPop .9s cubic-bezier(.16,.8,.3,1) forwards}
+    @keyframes ballPop{0%{opacity:0;transform:translate(-90px,60px) scale(.2)}45%{opacity:1;transform:translate(0,0) scale(1.35)}100%{opacity:0;transform:translate(25px,-35px) scale(.25)}}
+    #miniPitch{position:absolute;left:160px;bottom:110px;width:470px;height:245px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s;pointer-events:none}
+    #miniPitch.show{opacity:.76;transform:translateY(0)}
+    #miniPitch path,#miniPitch rect,#miniPitch circle{fill:none;stroke:rgba(247,223,169,.55);stroke-width:2}
+    #dribblePath{stroke:var(--gold)!important;stroke-width:5!important;stroke-dasharray:5 13;stroke-dashoffset:200;stroke-linecap:round}
+    #miniPitch.show #dribblePath{animation:routeDraw 2.3s .2s ease forwards}
+    #filmStrip{position:absolute;left:0;right:0;bottom:0;height:68px;background:linear-gradient(90deg,#050608 0%,rgba(5,6,8,.9) 50%,#050608 100%);border-top:1px solid rgba(230,189,121,.18);display:flex;align-items:center;padding:0 70px;gap:24px;direction:ltr}
+    #filmLabel{font:700 14px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;color:var(--gold);white-space:nowrap}
+    #timeline{height:4px;flex:1;background:rgba(230,189,121,.16);position:relative;overflow:hidden}
+    #timelineFill{height:100%;width:0;background:linear-gradient(90deg,#9b6b2b,var(--pale));box-shadow:0 0 15px var(--gold)}
+    #timeReadout{font:600 15px/1 'Cormorant Garamond',Georgia,serif;color:rgba(244,239,230,.6);min-width:105px;text-align:right}
+    #flash{background:#fff;opacity:0;pointer-events:none;z-index:15}
+    #gate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.82);z-index:20;transition:opacity .5s,visibility .5s}
+    #gate.hide{opacity:0;visibility:hidden}
+    #panel{width:620px;text-align:center;direction:rtl;border:1px solid rgba(230,189,121,.42);padding:48px 54px;background:linear-gradient(145deg,#101012,#050608);box-shadow:0 35px 100px #000}
+    #panel .mini{font:700 18px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;color:var(--gold);direction:ltr;margin-bottom:16px}
+    #panel h1{font-size:43px;line-height:1.3;margin-bottom:12px;color:var(--ivory)}
+    #status{color:#b7ad9c;font-size:17px;margin-bottom:25px;min-height:30px}
+    #start{border:1px solid var(--gold);background:linear-gradient(120deg,#382817,#17110a);color:var(--pale);padding:13px 52px;font:800 20px/1.7 Cairo,Tahoma,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    #start:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(230,189,121,.2)}
+    #hint{margin-top:19px;font-size:13px;color:#80796d;direction:ltr;letter-spacing:.06em}
+    #endTag{position:absolute;left:95px;top:48px;color:rgba(247,223,169,.46);font:700 14px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;direction:ltr}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="bgs"></div>
+    <div id="ambience" class="fill"></div>
+    <div id="ghostYear">2003</div>
+    <div id="photoArea"><div id="cards"></div><div id="photoFrame"></div></div>
+    <svg id="routeSvg" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path id="routePath" d="M520 775 C690 650 810 720 970 570 S1250 420 1470 350"/>
+      <circle id="routeDot" cx="1470" cy="350" r="8"/>
+    </svg>
+    <svg id="miniPitch" viewBox="0 0 470 245" aria-hidden="true">
+      <rect x="4" y="4" width="462" height="237" rx="4"/><path d="M235 4V241M235 4a52 52 0 0 0 0 104a52 52 0 0 0 0-104M4 58h76v129H4M466 58h-76v129h76"/>
+      <path id="dribblePath" d="M55 170 C105 165 110 80 180 95 S240 178 310 125 S372 62 421 84"/>
+      <circle cx="421" cy="84" r="9" fill="#f7dfa9" stroke="none"/>
+    </svg>
+    <div id="zeroRing"></div><div id="ballFlash"></div>
+    <div id="rightPanel">
+      <div class="eyebrow">UEFA CHAMPIONS LEAGUE · THE FIRST GOAL</div>
+      <div id="counterWrap">
+        <div id="counter">0</div>
+        <div id="counterMeta"><strong>GOALS</strong><span>في دوري الأبطال</span><small style="color:#887d6c;font-size:15px">العداد لسه ثابت</small></div>
+      </div>
+      <div class="hairline"></div>
+      <div id="matchPanel">
+        <div id="matchOverline">THE WAIT · 2003—2007</div>
+        <div id="matchNumber">27<span>TH</span></div>
+        <div id="matchCaption">الماتش رقم 27</div>
+        <div id="matchGrid"></div>
+      </div>
+    </div>
+    <div id="storyText">
+      <div id="chapterYear">2003</div>
+      <div id="headline">العدّاد وصل لصفر</div>
+      <div id="subline">ZERO… FOR LONGER THAN YOU THINK</div>
+      <div id="detail">0 GOALS · THE WAIT BEGINS</div>
+    </div>
+    <div id="photoCredit"></div>
+    <div id="endTag">CRISTIANO RONALDO · CHAPTER 02</div>
+    <div id="filmStrip"><div id="filmLabel">THE ROAD TO MOSCOW</div><div id="timeline"><div id="timelineFill"></div></div><div id="timeReadout">00:00 / 00:53</div></div>
+    <div id="grain" class="fill"></div>
+    <div id="flash" class="fill"></div>
+    <div id="gate"><div id="panel"><div class="mini">CHAPTER 02 · 2003—2008</div><h1>سبع وعشرين ماتش من غير هدف</h1><div id="status">بنحمّل الصور وملف التعليق الصوتي…</div><button id="start">ابدأ المشهد الثاني</button><div id="hint">ENTER restart · R reset · M mute · F fullscreen</div></div></div>
+  </div>
+  <audio id="voice" preload="auto"></audio>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const stage = $('stage'), voice = $('voice');
+    const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
+    const smooth = (a,b,t) => { const x=clamp((t-a)/(b-a)); return x*x*(3-2*x) };
+    const easeOut = (a,b,t) => 1-Math.pow(1-clamp((t-a)/(b-a)),3);
+
+    /* These cues are read from voice.currentTime on every frame: the WAV is the master clock. */
+    const T = {
+      opening:0, year:6.0, winger:14.0, skills:19.0,
+      match27:29.0, twentySix:35.0, firstGoal:36.0,
+      transformation:41.0, moscow:48.0, finish:52.8
+    };
+
+    const FILE = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+    const PHOTOS = [
+      {id:'young',tag:'EARLY UNITED YEARS · 2006',credit:'AtilaTheHun · CC BY 2.0 · Wikimedia Commons',sources:['./assets/young-ronaldo.jpg',FILE+'Cristiano_Ronaldo.jpg?width=1600']},
+      {id:'action',tag:'MANCHESTER UNITED · 29 APR 2006',credit:'Ray Booysen · CC BY 2.0 · Wikimedia Commons',sources:['./assets/ronaldo-united-action.jpg',FILE+'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600']},
+      {id:'portrait',tag:'THE YOUNG WINGER · ARCHIVE',credit:'Ray Booysen · CC BY 2.0 · Wikimedia Commons',sources:['./assets/ronaldo-young-portrait.jpg',FILE+'C_ronaldo_cropped.png?width=1000']},
+      {id:'celtic',tag:'MANCHESTER UNITED · 2008',credit:'Gordon Flood · CC BY 2.0 · Wikimedia Commons',sources:['./assets/ronaldo-celtic-2008.jpg',FILE+'Cristiano_Ronaldo_-_Celtic_2008.jpg?width=1200']},
+      {id:'moscow',tag:'MOSCOW · LUZHNIKI · 21 MAY 2008',credit:'nathan17 · CC BY 2.0 · Wikimedia Commons',sources:['./assets/moscow-2008-final.jpg',FILE+'2008_Champions_League_final_second_half.jpg?width=1600']}
+    ];
+    const SHOTS = [
+      {at:T.opening,key:'young',dir:1},
+      {at:T.year,key:'action',dir:1},
+      {at:T.winger,key:'portrait',dir:-1},
+      {at:T.match27,key:'action',dir:1},
+      {at:T.transformation,key:'celtic',dir:-1},
+      {at:T.moscow,key:'moscow',dir:1}
+    ];
+    const CHAPTERS = [
+      {at:T.opening,year:'2003',title:'العدّاد وصل لصفر',en:'ZERO… FOR LONGER THAN YOU THINK',detail:'0 GOALS · THE WAIT BEGINS',mode:'zero'},
+      {at:T.year,year:'2003',title:'بداية الرحلة',en:'MANCHESTER UNITED',detail:'أول ظهور في البطولة مع مانشستر يونايتد',mode:'normal'},
+      {at:T.winger,year:'THE YOUNG WINGER',title:'جناح شاب… مش هدّاف',en:'SKILL FIRST · GOALS LATER',detail:'سرعة ومراوغة ومتعة… لكن التسجيل ماكانش سلاحه الأول',mode:'compact'},
+      {at:T.match27,year:'THE NUMBER THAT CHANGED EVERYTHING',title:'27 ماتش',en:'27 APPEARANCES TO THE FIRST GOAL',detail:'استنى 26 مباراة كاملة… قبل ما يهز الشباك لأول مرة',mode:'number'},
+      {at:T.twentySix,year:'26 MATCHES · 0 GOALS',title:'تخيّل الانتظار ده',en:'THE COUNTER NEVER MOVED',detail:'26 مباراة… والعداد لسه واقف عند صفر',mode:'compact'},
+      {at:T.transformation,year:'THE TURNING POINT',title:'الموهبة بتتحوّل',en:'FROM WINGER TO FINISHER',detail:'السنين الجاية هتغيّر طريقته… وتحوّله لهدّاف مرعب',mode:'compact'},
+      {at:T.moscow,year:'21 MAY 2008 · MOSCOW',title:'موسكو 2008',en:'THE FIRST BIG NIGHT',detail:'أول محطة كبيرة في طريق القمة… كانت على باب نهائي أوروبا',mode:'moscow'}
+    ];
+
+    let photosReady=false, ready=false, playing=false, starting=false, mute=false, raf=0, startTimer=null, remoteAudio=false, audioCtx=null, lastChapter=-1, lastShot=-1, firstGoalTriggered=false, match27Triggered=false, prevTime=0;
+    const photosById={};
+
+    function loadPhoto(p){
+      return new Promise(resolve=>{
+        let n=0; const img=new Image(); img.decoding='async';
+        const attempt=()=>{if(n>=p.sources.length){resolve();return;}img.src=p.sources[n++];};
+        img.onload=()=>{p.img=img;resolve();}; img.onerror=attempt; attempt();
+      });
+    }
+    function buildPhotos(){
+      $('cards').innerHTML=''; $('bgs').innerHTML='';
+      SHOTS.forEach((shot,index)=>{
+        const p=PHOTOS.find(x=>x.id===shot.key); if(!p||!p.img)return;
+        const boxW=1110,boxH=810,k=Math.min(boxW/p.img.naturalWidth,boxH/p.img.naturalHeight,2.4);
+        const w=Math.round(p.img.naturalWidth*k),h=Math.round(p.img.naturalHeight*k);
+        const card=document.createElement('div');card.className='photo-card';card.dataset.shot=String(index);
+        card.style.cssText=`width:${w}px;height:${h}px;left:${(1190-w)/2}px;top:${(850-h)/2}px`;
+        const im=document.createElement('img');im.src=p.img.src;im.alt=p.tag;im.draggable=false;card.appendChild(im);
+        const tag=document.createElement('div');tag.className='photo-label';tag.textContent=p.tag;card.appendChild(tag);
+        $('cards').appendChild(card);shot.card=card;
+        const bg=document.createElement('div');bg.className='bg';bg.style.backgroundImage=`url(\"${p.img.src}\")`;$('bgs').appendChild(bg);shot.bg=bg;
+      });
+    }
+
+    function setChapter(index,t){
+      const c=CHAPTERS[index]; if(!c)return;
+      const panel=$('storyText'); panel.className='';
+      if(c.mode==='compact')panel.classList.add('compact');
+      if(c.mode==='moscow')panel.classList.add('moscow');
+      $('chapterYear').textContent=c.year;
+      $('headline').textContent=c.title;
+      $('subline').textContent=c.en;
+      $('detail').textContent=c.detail;
+      $('storyText').classList.remove('active'); void $('storyText').offsetWidth; $('storyText').classList.add('active');
+      $('ghostYear').textContent=c.mode==='moscow'?'2008':(c.mode==='zero'?'ZERO':(c.year.match(/\d{4}/)?.[0]||'2007'));
+      if(c.mode==='number'||c.mode==='compact'&&index===4){$('matchPanel').classList.add('show')}else if(c.mode==='moscow'){$('matchPanel').classList.remove('show')}
+      else if(index<3){$('matchPanel').classList.remove('show')}
+      if(index>=2&&index<=4)$('miniPitch').classList.add('show');else $('miniPitch').classList.remove('show');
+      if(c.mode==='moscow'){$('routeSvg').classList.add('show')}else $('routeSvg').classList.remove('show');
+    }
+
+    function drawPhotos(t){
+      let current=-1;SHOTS.forEach((shot,i)=>{if(t>=shot.at)current=i;});
+      SHOTS.forEach((shot,i)=>{
+        if(!shot.card||!shot.bg)return;
+        const isCurrent=i===current,isPrevious=i===current-1;
+        if(!isCurrent&&!isPrevious){shot.card.style.opacity=0;shot.bg.style.opacity=0;return;}
+        const now=SHOTS[current],age=Math.max(0,t-now.at),enter=easeOut(now.at,now.at+.75,t),leaving=smooth(now.at+.18,now.at+1.0,t);
+        if(isCurrent){const drift=Math.min(age,9)*.007;shot.card.style.opacity=clamp(enter*1.3);shot.card.style.zIndex=2;shot.card.style.transform=`translate(${(1-enter)*360*now.dir}px,${(1-enter)*28}px) rotate(${(1-enter)*5*now.dir}deg) scale(${.93+enter*.07+drift})`;shot.bg.style.opacity=enter*.9;}
+        else{shot.card.style.opacity=1-leaving;shot.card.style.zIndex=1;shot.card.style.transform=`translate(${-leaving*280*now.dir}px,0) rotate(${-leaving*4*now.dir}deg) scale(${1-leaving*.1})`;shot.bg.style.opacity=1-leaving;}
+      });
+      return current;
+    }
+
+    function pulseRing(){const r=$('zeroRing');r.classList.remove('fire');void r.offsetWidth;r.classList.add('fire');}
+    function pulseBall(){const b=$('ballFlash');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');}
+    function beep(freq=110,duration=.24,gain=.07,type='sine'){
+      if(mute)return;
+      try{if(!audioCtx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=new C();}if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,now);o.frequency.exponentialRampToValueAtTime(Math.max(38,freq*.62),now+duration);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(gain,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g).connect(audioCtx.destination);o.start(now);o.stop(now+duration+.03);}catch(e){}
+    }
+    function renderMatchGrid(t){
+      const grid=$('matchGrid');
+      if(!grid.childElementCount){grid.innerHTML=Array.from({length:27},(_,i)=>`<i class="match-dot" data-n="${i+1}"></i>`).join('');}
+      const dots=grid.querySelectorAll('.match-dot');
+      const step=clamp((t-T.match27)/Math.max(.01,T.twentySix-T.match27));
+      const completed=Math.floor(step*26);
+      dots.forEach((d,i)=>{d.classList.toggle('done',i<completed);d.classList.toggle('last',i===26&&t>=T.match27);});
+    }
+    function render(t){
+      const cIndex=CHAPTERS.reduce((n,c,i)=>t>=c.at?i:n,-1);
+      if(cIndex!==lastChapter&&cIndex>=0){setChapter(cIndex,t);lastChapter=cIndex;}
+      const shotIndex=drawPhotos(t);
+      if(shotIndex!==lastShot){lastShot=shotIndex;const p=PHOTOS.find(x=>x.id===SHOTS[shotIndex]?.key);$('photoCredit').textContent=p?p.credit:'';}
+      renderMatchGrid(t);
+      const hitGoal=t>=T.firstGoal;
+      $('counter').textContent=hitGoal?'1':'0';
+      $('counter').classList.toggle('bump',hitGoal);
+      $('counterMeta').querySelector('small').textContent=hitGoal?'أول هدف… بعد 27 ماتش':'العداد لسه ثابت';
+      $('matchNumber').innerHTML=(t>=T.twentySix&&t<T.firstGoal)?'26<span>GAMES</span>':'27<span>TH</span>';
+      $('matchCaption').textContent=t>=T.firstGoal?'أول هدف في الماتش رقم 27':((t>=T.twentySix)?'26 ماتش والنتيجة: صفر':'أول هدف… بعد 27 مباراة');
+      const duration=Number.isFinite(voice.duration)?voice.duration:53.18;
+      $('timelineFill').style.width=`${clamp(t/duration)*100}%`;
+      $('timeReadout').textContent=`${fmt(t)} / ${fmt(duration)}`;
+      $('ghostYear').style.opacity=clamp(.2+smooth(1,8,t)*.24);
+      $('photoArea').style.transform=`translateY(${Math.sin(t*.28)*4}px)`;
+      if(t>=T.moscow){$('routeSvg').classList.add('show')}else{$('routeSvg').classList.remove('show')}
+      if(t>=T.match27&&!match27Triggered){match27Triggered=true;pulseRing();beep(108,.34,.045,'sine');}
+      if(t<T.match27)match27Triggered=false;
+      if(t>=T.firstGoal&&!firstGoalTriggered){firstGoalTriggered=true;pulseBall();beep(165,.48,.075,'sine');}
+      if(t<T.firstGoal)firstGoalTriggered=false;
+      if(t>=T.moscow&&prevTime<T.moscow){beep(92,.7,.045,'triangle');}
+      prevTime=t;
+    }
+    function fmt(s){const n=Math.max(0,Math.floor(s||0));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
+
+    function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;}
+    function loop(){if(!playing)return;render(voice.currentTime||0);if(!voice.paused&&!voice.ended)raf=requestAnimationFrame(loop);}
+    function schedule(){if(!starting||startTimer||!ready||voice.readyState<2)return;startTimer=setTimeout(async()=>{startTimer=null;if(!starting)return;try{voice.currentTime=0;voice.volume=mute?0:1;playing=true;await voice.play();starting=false;cancelAnimationFrame(raf);loop();}catch(e){playing=false;starting=false;$('status').textContent='المتصفح منع تشغيل الصوت — اضغط ابدأ مرة تانية';$('gate').classList.remove('hide');}},350);}
+    function start(){if(playing||starting){reset();return;}if(!ready){$('status').textContent='لسه بنجهّز الملفات…';return;}$('gate').classList.add('hide');starting=true;firstGoalTriggered=false;match27Triggered=false;lastChapter=-1;lastShot=-1;prevTime=0;try{if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();}catch(e){}schedule();}
+    function reset(){starting=false;playing=false;clearTimeout(startTimer);startTimer=null;cancelAnimationFrame(raf);voice.pause();try{voice.currentTime=0;}catch(e){}firstGoalTriggered=false;match27Triggered=false;lastChapter=-1;lastShot=-1;prevTime=0;render(0);$('gate').classList.remove('hide');}
+    $('start').addEventListener('click',start);
+    voice.addEventListener('canplay',schedule);
+    voice.addEventListener('ended',()=>{playing=false;starting=false;cancelAnimationFrame(raf);render(Number.isFinite(voice.duration)?voice.duration:T.finish);setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'02'},'*');},550);});
+    voice.addEventListener('error',()=>{if(!remoteAudio){remoteAudio=true;voice.src='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene02/scene02.wav';voice.load();}else{$('status').textContent='ملف الصوت مش قادر يتحمّل — راجع scene02.wav';}});
+    addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_START')start();if(d.type==='CR7_MUTE'){mute=!!d.muted;voice.volume=mute?0:1;}});
+    addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat){$('gate').classList.contains('hide')?reset():start();}}else if(e.code==='KeyR'){e.preventDefault();reset();}else if(e.code==='KeyM'){mute=!mute;voice.volume=mute?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*');}else if(e.code==='KeyF'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}});
+
+    addEventListener('resize',fit);fit();render(0);
+    voice.src='./scene02.wav';voice.load();
+    const photosPromise=Promise.all(PHOTOS.map(loadPhoto));
+    Promise.race([photosPromise,new Promise(resolve=>setTimeout(resolve,11000))]).then(()=>{
+      buildPhotos();photosReady=true;ready=true;
+      const count=PHOTOS.filter(p=>p.img).length;
+      $('status').textContent=count===PHOTOS.length?'الصور جاهزة — اضغط وابدأ الحكاية':`جاهز بـ ${count} من ${PHOTOS.length} صور — تقدر تبدأ دلوقتي`;
+      render(playing?voice.currentTime:0);schedule();
+    });
+    photosPromise.then(()=>{if(ready){buildPhotos();render(playing?voice.currentTime:0);}});
+    voice.addEventListener('loadedmetadata',()=>{$('timeReadout').textContent=`00:00 / ${fmt(voice.duration)}`;});
+  </script>
+</body>
+</html>
