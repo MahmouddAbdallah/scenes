@@ -383,11 +383,56 @@
     function svg(tag, attrs) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); $('fx').appendChild(n); return n }
     const brackets = svg('path', { fill: 'none', stroke: '#f7dfa9', 'stroke-width': 6 });
     const rings = [0, 1, 2].map(() => svg('circle', { fill: 'none', stroke: '#f7dfa9' }));
-    /* one dot for every goal, one tick for every match */
-    const dots = Array.from({ length: 140 }, () => svg('circle', { r: 6, fill: '#e6bd79' }));
-    const ticks = Array.from({ length: 183 }, () => svg('rect', { width: 4, height: 15, rx: 1, fill: '#f4efe6' }));
-    const STAR = 'M0-34 8-11 32-11 13 4 20 28 0 14-20 28-13 4-32-11-8-11Z';
-    const stars = ['2008', '2014', '2016', '2017', '2018'].map(y => { const g = svg('g', {}); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', STAR); p.setAttribute('fill', '#f7dfa9'); g.appendChild(p); const x = document.createElementNS(NS, 'text'); x.textContent = y; x.setAttribute('y', 60); x.setAttribute('text-anchor', 'middle'); x.setAttribute('fill', '#f4efe6'); x.setAttribute('style', "font:700 24px 'Cormorant Garamond',Georgia,serif"); g.appendChild(x); return g });
+    /* ───────── shapes: a real football for every goal, a tiny pitch for every match, a trophy for every title ───────── */
+    const defs = svg('defs', {});
+    const ADD = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n };
+    const polar = (r, deg) => [r * Math.cos(deg * Math.PI / 180), r * Math.sin(deg * Math.PI / 180)];
+    const pts = a => a.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+    {
+      /* football: white sphere, black centre pentagon, seams, and black patches around the edge */
+      const grad = ADD(defs, 'radialGradient', { id: 'ballShade', cx: .5, cy: .5, r: .5 });
+      [[0, '#ffffff'], [.62, '#f1f2f4'], [1, '#aab0b9']].forEach(([o, c]) => ADD(grad, 'stop', { offset: o, 'stop-color': c }));
+      const clip = ADD(defs, 'clipPath', { id: 'ballClip' }); ADD(clip, 'circle', { r: 10 });
+      const ball = ADD(defs, 'g', { id: 'ball' });
+      ADD(ball, 'circle', { r: 10, fill: 'url(#ballShade)' });
+      const inner = ADD(ball, 'g', { 'clip-path': 'url(#ballClip)' });
+      const ink = '#15171c';
+      ADD(inner, 'polygon', { points: pts([0, 1, 2, 3, 4].map(k => polar(3.7, -90 + 72 * k))), fill: ink, stroke: ink, 'stroke-width': .5, 'stroke-linejoin': 'round' });
+      let seams = '';
+      for (let k = 0; k < 5; k++) {
+        const a = -90 + 72 * k, v = polar(3.7, a), j = polar(6.1, a), l = polar(7.0, a - 36), r = polar(7.0, a + 36);
+        seams += `M${v[0].toFixed(2)} ${v[1].toFixed(2)}L${j[0].toFixed(2)} ${j[1].toFixed(2)}L${l[0].toFixed(2)} ${l[1].toFixed(2)}M${j[0].toFixed(2)} ${j[1].toFixed(2)}L${r[0].toFixed(2)} ${r[1].toFixed(2)}`;
+        const th = a + 36, c = polar(10.9, th);
+        ADD(inner, 'polygon', { points: pts([0, 1, 2, 3, 4].map(m => { const q = polar(4.0, th + 180 + 72 * m); return [c[0] + q[0], c[1] + q[1]] })), fill: ink, stroke: ink, 'stroke-width': .5, 'stroke-linejoin': 'round' });
+      }
+      ADD(inner, 'path', { d: seams, fill: 'none', stroke: ink, 'stroke-width': .7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      ADD(ball, 'circle', { r: 9.7, fill: 'none', stroke: '#2b2f37', 'stroke-width': .9 });
+
+      /* football pitch seen from above (22 x 14): mowing stripes, touchlines, halfway line, centre circle, both boxes */
+      const pitch = ADD(defs, 'g', { id: 'pitch' });
+      ADD(pitch, 'rect', { x: -11, y: -7, width: 22, height: 14, rx: 1.2, fill: '#2f9a52' });
+      [-5.5, 5.5].forEach(x => ADD(pitch, 'rect', { x: x - 2.75, y: -7, width: 5.5, height: 14, fill: '#278a46' }));
+      const ln = { fill: 'none', stroke: '#ffffff', 'stroke-width': .75, 'stroke-linejoin': 'round' };
+      ADD(pitch, 'rect', Object.assign({ x: -10, y: -6, width: 20, height: 12 }, ln));
+      ADD(pitch, 'path', Object.assign({ d: 'M0 -6V6' }, ln));
+      ADD(pitch, 'circle', Object.assign({ r: 2.4 }, ln));
+      ADD(pitch, 'rect', Object.assign({ x: -10, y: -3.2, width: 3.6, height: 6.4 }, ln));
+      ADD(pitch, 'rect', Object.assign({ x: 6.4, y: -3.2, width: 3.6, height: 6.4 }, ln));
+      ADD(pitch, 'rect', { x: -11, y: -7, width: 22, height: 14, rx: 1.2, fill: 'none', stroke: '#0b3a1c', 'stroke-width': .6 });
+
+      /* trophy: bowl, handles, stem, base */
+      const gold = ADD(defs, 'linearGradient', { id: 'goldG', x1: 0, y1: 0, x2: 1, y2: 0 });
+      [[0, '#b8873a'], [.35, '#fff0bd'], [.6, '#e6bd79'], [1, '#a9782f']].forEach(([o, c]) => ADD(gold, 'stop', { offset: o, 'stop-color': c }));
+      const cup = ADD(defs, 'g', { id: 'cup' });
+      ADD(cup, 'path', { d: 'M-17-18C-33-18-33 2-13 4M17-18C33-18 33 2 13 4', fill: 'none', stroke: 'url(#goldG)', 'stroke-width': 5, 'stroke-linecap': 'round' });
+      ADD(cup, 'path', { d: 'M-18-32H18V-17C18-3 9 7 3 9V19H11L14 24H-14L-11 19H-3V9C-9 7-18-3-18-17Z', fill: 'url(#goldG)', stroke: '#6e4a14', 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
+      ADD(cup, 'rect', { x: -17, y: 24, width: 34, height: 7, rx: 1.5, fill: '#2a1c07', stroke: '#e6bd79', 'stroke-width': 1 });
+    }
+    const useOf = id => svg('use', { href: '#' + id });
+    /* one ball for every goal (28 x 5), one pitch for every match (23 x 8) */
+    const dots = Array.from({ length: 140 }, () => useOf('ball'));
+    const ticks = Array.from({ length: 183 }, () => useOf('pitch'));
+    const stars = ['2008', '2014', '2016', '2017', '2018'].map(y => { const g = svg('g', {}); const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#cup'); g.appendChild(u); const x = document.createElementNS(NS, 'text'); x.textContent = y; x.setAttribute('y', 58); x.setAttribute('text-anchor', 'middle'); x.setAttribute('fill', '#f4efe6'); x.setAttribute('style', "font:700 24px 'Cormorant Garamond',Georgia,serif"); g.appendChild(x); return g });
     const strike = svg('line', { stroke: '#e0564a', 'stroke-width': 14, 'stroke-linecap': 'round' });
     const climb = svg('path', { d: 'M90 1000 L300 930 L420 955 L640 760 L760 800 L930 520 L1040 575 L1190 150', fill: 'none', stroke: '#f7dfa9', 'stroke-width': 9, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1 });
     const summit = svg('circle', { cx: 1190, cy: 150, r: 17, fill: '#fff' });
@@ -416,25 +461,28 @@
       /* 183: same move */
       const mIn = out(T.matches, T.matches + .28, t), mFly = smooth(7.15, 7.85, t);
       el.games.textContent = t < T.rewind ? Math.round(183 * out(T.matches, T.matches + 1.2, t)) : Math.ceil(183 * (1 - rew));
-      put('games', lerp(cx, COL, mFly), lerp(cy, 655, mFly), smooth(T.matches, T.matches + .12, t), lerp(2.9 - mIn * .9, 1, mFly) * (1 - .2 * after));
-      put('gamesL', lerp(cx, COL, mFly), lerp(780, 760, mFly), span(T.matches + .4, T.rewind, t), lerp(1.9, 1, mFly));
+      put('games', lerp(cx, COL, mFly), lerp(cy, 600, mFly), smooth(T.matches, T.matches + .12, t), lerp(2.9 - mIn * .9, 1, mFly) * (1 - .2 * after));
+      put('gamesL', lerp(cx, COL, mFly), lerp(780, 700, mFly), span(T.matches + .4, T.rewind, t), lerp(1.9, 1, mFly));
       put('ucl', lerp(cx, COL, mFly), lerp(925, 75, mFly), span(6.15, T.backTo, t), lerp(1.5, .9, mFly) * back(6.15, 6.7, t));
 
       /* shock waves on the two big numbers and on zero */
       const hit = [T.goals, T.matches, T.zero].filter(x => t >= x).pop();
       rings.forEach((r, i) => { const a = hit === undefined ? 9 : t - hit - i * .14, p = clamp(a / .9); r.setAttribute('cx', cx); r.setAttribute('cy', cy); r.setAttribute('r', 60 + p * 900); r.setAttribute('stroke-width', 14 * (1 - p)); r.style.opacity = a > 0 && p < 1 ? 1 - p : 0 });
 
-      /* 140 dots shoot out of the photo; they disappear again before the goals ever happened */
+      /* 140 footballs shoot out of the photo, spinning, and settle in a grid; they drop away again before the goals ever happened */
       dots.forEach((d, i) => {
         const a = T.goals + .15 + i * .0105, p = out(a, a + .75, t), gone = smooth(T.preGoals + i * .0085, T.preGoals + i * .0085 + .25, t);
-        const x = COL - 190 + (i % 20) * 20, y = 412 + Math.floor(i / 20) * 21, ang = i * 2.4;
-        d.setAttribute('cx', lerp(cx + Math.cos(ang) * 260, x, p)); d.setAttribute('cy', lerp(cy + Math.sin(ang) * 190, y, p) + gone * (120 + (i % 5) * 40));
+        const x = COL - 276.75 + (i % 28) * 20.5, y = 430 + Math.floor(i / 28) * 20.5, ang = i * 2.4;
+        const px = lerp(cx + Math.cos(ang) * 260, x, p), py = lerp(cy + Math.sin(ang) * 190, y, p) + gone * gone * (160 + (i % 5) * 50);
+        const spin = (1 - p) * (540 + (i % 3) * 180) * (i % 2 ? 1 : -1) + gone * (i % 2 ? 240 : -240);
+        d.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${spin.toFixed(1)}) scale(${(.95 * lerp(2.3, 1, p)).toFixed(3)})`);
         d.style.opacity = smooth(a, a + .1, t) * (1 - gone)
       });
-      /* 183 ticks fill up, then empty during the rewind */
+      /* 183 tiny pitches pop in one by one, then empty out during the rewind */
       ticks.forEach((r, i) => {
         const a = T.matches + .2 + i * .0085, keep = i < Math.ceil(183 * (1 - rew)); const p = back(a, a + .35, t);
-        r.setAttribute('x', COL - 207 + (i % 46) * 9.1); r.setAttribute('y', 798 + Math.floor(i / 46) * 21 - (1 - p) * 60); r.style.opacity = keep ? smooth(a, a + .12, t) * .85 : 0
+        const x = COL - 275 + (i % 23) * 25, y = 754 + Math.floor(i / 23) * 16.5;
+        r.setAttribute('transform', `translate(${x} ${y - (1 - p) * 40}) scale(${clamp(p, 0, 1.25).toFixed(3)})`); r.style.opacity = keep ? smooth(a, a + .12, t) : 0
       });
 
       put('name', BOX.cx, 915, span(T.reached + .25, T.top, t), back(T.reached + .25, T.reached + .85, t));
@@ -443,11 +491,11 @@
       const st = out(T.rare, T.rare + .22, t);
       put('rare', 930, 190, span(T.rare, T.cups, t, .08, .25), 3 - 2 * st, -11);
 
-      /* five stars land one by one on the photo, then move to the column; they fall before the trophies */
+      /* five trophies land one by one on the photo, then move to the column; they fall before the trophies */
       stars.forEach((s, i) => {
         const a = T.cups + .15 + i * .42, p = back(a, a + .55, t), move = smooth(T.name, T.name + .7, t), fall = smooth(T.preCups + i * .17, T.preCups + i * .17 + .7, t);
         const x = lerp(lerp(cx, cx - 300 + i * 150, p), COL - 160 + i * 80, move), y = lerp(lerp(-80, 945, p), 985, move) + fall * fall * 420;
-        s.setAttribute('transform', `translate(${x} ${y}) rotate(${fall * (i % 2 ? 150 : -150) + (1 - p) * 200}) scale(${lerp(1.5, .85, move)})`); s.style.opacity = smooth(a, a + .15, t) * (1 - fall)
+        s.setAttribute('transform', `translate(${x} ${y}) rotate(${fall * (i % 2 ? 150 : -150) + (1 - p) * 200}) scale(${lerp(1.7, .9, move)})`); s.style.opacity = smooth(a, a + .15, t) * (1 - fall)
       });
       put('cups', COL, 915, span(T.name + .4, T.preCups, t));
       const beat = Math.max(0, Math.sin((t - T.name) * 7)) * .05;
@@ -470,7 +518,7 @@
       put('zeroW', cx, 760, span(T.zero - .1, T.story, t, .15, .2), back(T.zero - .1, T.zero + .3, t));
       put('begin', cx, 925, smooth(T.story + .1, T.story + .5, t), back(T.story + .1, T.story + .8, t));
       /* at the end the counters rest at zero in the column */
-      if (after > 0) { el.goalsL.style.opacity = after; el.gamesL.style.opacity = after; put('goalsL', COL, 370, after); put('gamesL', COL, 760, after) }
+      if (after > 0) { el.goalsL.style.opacity = after; el.gamesL.style.opacity = after; put('goalsL', COL, 370, after); put('gamesL', COL, 700, after) }
 
       /* camera shake on impacts, flash on every cut */
       let shake = 0;[T.goals + .28, T.matches + .28, T.rare + .22, T.notFirst + .3, T.zero].forEach(h => { const a = t - h; if (a > 0 && a < .4) shake = Math.max(shake, (1 - a / .4) * 14) });
