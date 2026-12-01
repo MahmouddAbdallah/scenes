@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Outro — الفيديو كامل على القناة | Shorts 1080×1920 | 5s</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c39a5b;--ink:#29251f;--red:#e62117}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;user-select:none}
+#vp{position:fixed;inset:0;background:#000;overflow:hidden}
+#fit{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:50% 50%}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;isolation:isolate;direction:rtl;color:var(--ink);font-family:'Alexandria',Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% 45%,#fffdf8 0%,#f4eee3 58%,#ded2bd 100%)}
+#stage:after{content:"";position:absolute;inset:0;z-index:80;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;z-index:70;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(61,48,29,.13) 100%)}
+.frame{position:absolute;inset:46px;z-index:75;border:1px solid rgba(177,137,76,.35);pointer-events:none}
+.frame:before,.frame:after{content:"";position:absolute;width:58px;height:58px;border:0 solid rgba(177,137,76,.65)}
+.frame:before{top:-1px;left:-1px;border-width:1px 0 0 1px}.frame:after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.sh{position:absolute;inset:0;z-index:100;background:#fffaf0;opacity:0;pointer-events:none}
+.s-go .sh{animation:sh .7s ease both}@keyframes sh{0%{opacity:.9}100%{opacity:0}}
+
+.glow{position:absolute;left:190px;top:217px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(243,211,151,.6),transparent 65%);filter:blur(20px);opacity:0;transition:opacity 1.2s ease}
+.s-logo .glow{opacity:1}
+.logo{position:absolute;left:330px;top:420px;width:420px;opacity:0;transform:scale(.3) rotate(-14deg);filter:drop-shadow(0 34px 40px rgba(180,20,10,.28));transition:opacity .25s ease,transform .75s cubic-bezier(.2,1.45,.3,1)}
+.s-logo .logo{opacity:1;transform:none}
+.logo svg{display:block;width:100%}
+
+.t{position:absolute;left:0;width:100%;text-align:center;font-weight:700;font-size:132px;line-height:1.2;opacity:0;transform:translateY(50px);filter:blur(10px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.9,.25,1),filter .55s ease}
+.t1{top:790px}.t2{top:955px}
+.s-t1 .t1,.s-t2 .t2{opacity:1;transform:none;filter:none}
+
+.btn{position:absolute;left:185px;top:1245px;width:520px;height:150px;border-radius:75px;background:var(--red);color:#fff;font-weight:700;font-size:64px;line-height:150px;text-align:center;box-shadow:0 22px 40px rgba(230,33,23,.32);border:2px solid transparent;opacity:0;transform:translateY(60px) scale(.9);transition:opacity .5s ease,transform .6s cubic-bezier(.2,1.3,.3,1),background .3s ease,color .3s ease,box-shadow .3s ease,border-color .3s ease}
+.btn span{position:absolute;inset:0;transition:opacity .25s ease}
+.btn .b{opacity:0}
+.s-btn .btn{opacity:1;transform:none}
+.s-press .btn{transform:scale(.94);transition-duration:.12s}
+.s-sub .btn{background:#efe8da;color:#4a4235;border-color:rgba(195,154,91,.6);box-shadow:0 14px 30px rgba(120,95,50,.22)}
+.s-sub .btn .a{opacity:0}.s-sub .btn .b{opacity:1}
+
+.bell{position:absolute;left:745px;top:1245px;width:150px;height:150px;border-radius:50%;background:#efe8da;border:2px solid rgba(195,154,91,.5);display:grid;place-items:center;opacity:0;transform:translateY(60px) scale(.9);transition:opacity .5s ease .12s,transform .6s cubic-bezier(.2,1.3,.3,1) .12s,background .3s ease,box-shadow .3s ease,border-color .3s ease}
+.s-btn .bell{opacity:1;transform:none}
+.bell svg{width:72px;height:72px;transform-origin:50% 12%}
+.bell path{fill:none;stroke:#4a4235;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:fill .3s ease,stroke .3s ease}
+.s-bell .bell{background:linear-gradient(145deg,#f3d9a4,#c39a5b);border-color:#b78a4a;box-shadow:0 0 0 14px rgba(195,154,91,.14),0 20px 40px rgba(150,110,50,.3)}
+.s-bell .bell svg{animation:ring .9s ease both}
+.s-bell .bell path{stroke:#fff;fill:rgba(255,255,255,.92)}
+.bd{position:absolute;top:2px;right:4px;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:26px;line-height:46px;text-align:center;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.8,.3,1) .35s}
+.s-bell .bd{transform:scale(1)}
+@keyframes ring{0%,100%{transform:rotate(0)}12%{transform:rotate(24deg)}30%{transform:rotate(-20deg)}48%{transform:rotate(14deg)}66%{transform:rotate(-9deg)}84%{transform:rotate(4deg)}}
+
+.cur{position:absolute;left:0;top:0;z-index:60;opacity:0;transform:translate(960px,1760px);transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .3s ease;filter:drop-shadow(0 10px 14px rgba(40,30,15,.3))}
+.s-cur .cur{opacity:1;transform:translate(458px,1336px)}
+.s-cur2 .cur{transform:translate(810px,1326px);transition-duration:.55s,.3s}
+.cur-in{transform-origin:12px 4px}.cur-in.tap{animation:tap .22s ease}
+@keyframes tap{50%{transform:scale(.78)}}
+.rp{position:absolute;z-index:50;width:30px;height:30px;margin:-15px 0 0 -15px;border:4px solid;border-radius:50%;pointer-events:none;animation:rp .8s ease-out forwards}
+@keyframes rp{to{transform:scale(9);opacity:0}}
+.sp{position:absolute;z-index:50;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--gold);pointer-events:none;animation:sp .8s ease-out forwards}
+@keyframes sp{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+.no-anim *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<div id="vp"><div id="fit"><main id="stage" aria-label="الفيديو كامل على القناة">
+  <div class="glow"></div>
+  <div class="logo"><svg viewBox="0 0 160 112" aria-hidden="true"><rect width="160" height="112" rx="28" fill="#ff0000"/><path d="M64 31 L109 56 L64 81Z" fill="#fff"/></svg></div>
+  <div class="t t1" id="L1">الفيديو كامل</div>
+  <div class="t t2" id="L2">على القناة</div>
+  <div class="btn"><span class="a">اشترك</span><span class="b">تم الاشتراك ✓</span></div>
+  <div class="bell"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.5L4 16h16l-2-3.5V9a6 6 0 0 0-6-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><div class="bd">1</div></div>
+  <div class="cur"><div class="cur-in" id="curIn"><svg width="96" height="112" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 1 L3 21 L8 16.5 L11.5 24.5 L15 23 L11.5 15.2 L18 15 Z" fill="#fff" stroke="#29251f" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
+  <div class="vig"></div><div class="frame"></div><div class="sh"></div>
+</main></div></div>
+
+<script>
+/* Outro 5s — ENTER = start · R = restart · F = fullscreen · M = mute · ?muted=1 = silent.
+   Sound effects only (synthesized, no audio file). One master clock drives picture AND sound, so they never drift. */
+(()=>{
+const stage=document.getElementById('stage'),curIn=document.getElementById('curIn'),DUR=5.0;
+let AC=null,BUS=null,mute=new URLSearchParams(location.search).get('muted')==='1',started=false,finished=false,t0=0,raf=0,k=0;
+const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+
+/* ---- audio bus: soft limiter + small room reverb ---- */
+function bus(){
+  const c=ac();if(BUS&&BUS.c===c)return BUS;
+  let s=4242;const rnd=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+  const dry=c.createGain();dry.gain.value=.78;
+  const sh=c.createWaveShaper(),N=2048,cv=new Float32Array(N);for(let i=0;i<N;i++)cv[i]=Math.tanh((i/(N-1))*2-1);
+  sh.curve=cv;sh.oversample='2x';dry.connect(sh);sh.connect(c.destination);
+  const len=Math.floor(c.sampleRate*2.2),ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const x=i/len;d[i]=(rnd()*2-1)*Math.pow(1-x,2.7)*(x<.008?x/.008:1)}}
+  const rv=c.createConvolver();rv.buffer=ir;
+  const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=520;
+  const wet=c.createGain();wet.gain.value=.55;rv.connect(hp);hp.connect(wet);wet.connect(dry);
+  const nb=c.createBuffer(1,c.sampleRate*4,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=rnd()*2-1;
+  return BUS={c,dry,rv,nb,rnd};
+}
+function killBus(){if(BUS){try{BUS.dry.disconnect()}catch(_){}BUS=null}}
+function dest(g,pan,send){
+  const B=bus(),c=B.c;let n=g;
+  if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);n=p}
+  n.connect(B.dry);
+  if(send){const x=c.createGain();x.gain.value=send;n.connect(x);x.connect(B.rv)}
+}
+function O(type,f0,f1,t,dur,peak,att,o={}){
+  const c=bus().c,os=c.createOscillator(),g=c.createGain();os.type=type;
+  os.frequency.setValueAtTime(f0,t);if(f1!==f0)os.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  let n=os;if(o.lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;n.connect(f);n=f}
+  n.connect(g);dest(g,o.pan,o.send);os.start(t);os.stop(t+dur+.05)
+}
+function NZ(t,dur,peak,att,type,f0,f1,q,o={}){
+  const B=bus(),c=B.c,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=B.nb;s.loop=true;f.type=type;f.Q.value=q;
+  f.frequency.setValueAtTime(f0,t);if(f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f);f.connect(g);dest(g,o.pan,o.send);s.start(t,B.rnd()*2);s.stop(t+dur+.05)
+}
+function bell(f,t,dur,peak,o={}){[[1,1,1],[2.76,.42,.55],[5.4,.2,.3],[8.93,.09,.18]].forEach(([m,a,kk])=>{if(f*m<11000)O('sine',f*m,f*m,t,dur*kk,peak*a,.003,o)})}
+const T0=()=>bus().c.currentTime;
+const click=(T,p)=>{NZ(T,.04,p,.001,'highpass',3200,3200,.7);O('square',2200,900,T,.03,p*.25,.001,{lp:6000})};
+const tock=(T,f)=>{O('triangle',f,f*.62,T,.2,.13,.003,{lp:2600,send:.1});NZ(T,.05,.07,.002,'highpass',4000,4000,.7)};
+const swish=(T,d,p,a,b,pan)=>NZ(T,d,p,d*.45,'bandpass',a,b,1.5,{pan,send:.15});
+
+/* ---- picture helpers ---- */
+const cls=(c,on=true)=>stage.classList.toggle(c,on);
+const tap=()=>{curIn.classList.remove('tap');void curIn.offsetWidth;curIn.classList.add('tap')};
+function ripple(x,y,col){const e=document.createElement('i');e.className='rp';e.style.cssText=`left:${x}px;top:${y}px;border-color:${col}`;stage.appendChild(e);setTimeout(()=>e.remove(),900)}
+function burst(x,y){for(let i=0;i<14;i++){const e=document.createElement('i'),a=i/14*6.283,d=150+Math.random()*110;e.className='sp';e.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d*.7}px`;stage.appendChild(e);setTimeout(()=>e.remove(),900)}}
+
+/* ---- cue table: [time s, picture, sound] — sorted ---- */
+const CUES=[
+ [0.00,()=>cls('s-go'),()=>{const T=T0();NZ(T,1.3,.05,.5,'bandpass',300,1800,.8,{send:.3});O('sine',48,72,T,1.3,.07,.7)}],
+ [0.12,()=>cls('s-logo'),()=>{const T=T0();NZ(T,.45,.08,.3,'bandpass',400,4200,1.1,{send:.25});O('sine',200,520,T,.45,.04,.3)}],
+ [0.58,()=>ripple(540,567,'rgba(230,33,23,.45)'),()=>{const T=T0();O('sine',130,40,T,.7,.3,.004,{send:.2});NZ(T,.08,.14,.002,'highpass',2500,7000,.7,{send:.3});bell(1318.5,T,1.2,.035,{send:.6});bell(1976,T+.07,1,.02,{send:.6})}],
+ [0.85,()=>cls('s-t1'),()=>tock(T0(),330)],
+ [1.20,()=>cls('s-t2'),()=>tock(T0(),392)],
+ [1.65,()=>cls('s-btn'),()=>{const T=T0();NZ(T,.35,.07,.2,'bandpass',500,2600,1.1,{send:.2});bell(880,T+.18,.5,.03,{send:.4});bell(1174.7,T+.3,.5,.025,{send:.4})}],
+ [2.05,()=>cls('s-cur'),()=>swish(T0(),.75,.05,900,2600,.5)],
+ [2.88,()=>{cls('s-press');tap();ripple(470,1340,'rgba(255,255,255,.8)')},()=>click(T0(),.2)],
+ [3.02,()=>{cls('s-press',false);cls('s-sub');burst(445,1320)},()=>{const T=T0();click(T,.1);bell(1046.5,T,.9,.045,{send:.6});bell(1568,T+.09,1.1,.045,{send:.7});bell(2093,T+.18,1.1,.025,{send:.7});O('sine',110,60,T,.3,.15,.004);NZ(T,.5,.05,.05,'highpass',6000,9000,.5,{send:.5})}],
+ [3.35,()=>cls('s-cur2'),()=>swish(T0(),.5,.04,1200,3000,.6)],
+ [3.92,()=>{tap();ripple(820,1320,'rgba(195,154,91,.7)')},()=>click(T0(),.2)],
+ [3.98,()=>cls('s-bell'),()=>{const T=T0();bell(1760,T,1,.05,{send:.7});bell(1760,T+.24,.9,.04,{send:.7});bell(2349.3,T+.48,.9,.03,{send:.7});O('sine',90,45,T,.3,.1,.004)}],
+ [4.36,null,()=>{const T=T0();O('sine',600,1500,T,.12,.08,.002);bell(2637,T+.02,.5,.025,{send:.6})}],
+ [4.60,()=>burst(820,1320),()=>{const T=T0();[523.25,659.25,783.99,1046.5,1568].forEach((f,i)=>bell(f,T+i*.04,1.4,.03,{send:.7,pan:(i-2)*.25}));NZ(T,.8,.05,.05,'highpass',5200,8200,.5,{send:.5})}]
+];
+
+function pump(now){
+  raf=requestAnimationFrame(pump);
+  const t=(now-t0)/1000;window.__t=t;
+  while(k<CUES.length&&t>=CUES[k][0]){
+    const c=CUES[k];
+    try{c[1]&&c[1]()}catch(e){console.warn('visual cue '+c[0],e)}
+    if(!mute&&c[2]&&t-c[0]<.4){try{c[2]()}catch(e){console.warn('sfx cue '+c[0],e)}}
+    k++}
+  if(t>=DUR)finish();
+}
+function start(){if(started)return;started=true;try{ac().resume()}catch(_){}k=0;t0=performance.now();raf=requestAnimationFrame(pump)}
+function finish(){finished=true;cancelAnimationFrame(raf);setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'outro'},'*')}catch(e){}},300)}
+function restart(){
+  cancelAnimationFrame(raf);killBus();started=false;finished=false;k=0;window.__t=0;
+  stage.querySelectorAll('.rp,.sp').forEach(e=>e.remove());
+  stage.className='no-anim';requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('no-anim')))
+}
+addEventListener('keydown',e=>{
+  const key=(e.key||'').toLowerCase();
+  if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)restart();if(!started)start()}
+  else if(key==='r'){e.preventDefault();restart()}
+  else if(key==='m'){mute=!mute;if(mute)killBus()}
+  else if(key==='f'){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch?.(()=>{});else document.exitFullscreen?.().catch?.(()=>{})}
+},true);
+
+/* fit 1080×1920 to any window; a click anywhere = ENTER */
+const fit=document.getElementById('fit');
+function f(){fit.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1080,innerHeight/1920)+')'}
+addEventListener('resize',f);f();
+document.getElementById('vp').addEventListener('click',()=>dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter'})));
+window.__outro={start,restart};
+})();
+</script>
+</body>
+</html>
