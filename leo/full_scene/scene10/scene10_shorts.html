@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120b06">
+<title>Lionel Messi — Scene 10 | The Comeback 2015 (Shorts 1080×1920)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;--ar:Tahoma,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:var(--ar);color:var(--cream);user-select:none}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));height:min(100vh,calc(100vw*16/9));overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 80% 60% at 50% 38%,#2c1b0d 0,#120b06 55%,#000 100%)}
+#leak,#dust,#grain,.vignette{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#leak{z-index:60;opacity:.55;background:
+ radial-gradient(ellipse 47% 56% at 88% 8%,rgba(255,168,84,.26),transparent 70%),
+ radial-gradient(ellipse 42% 65% at 4% 100%,rgba(70,150,170,.20),transparent 70%),
+ radial-gradient(ellipse 47% 56% at 70% 100%,rgba(255,150,60,.12),transparent 70%)}
+#dust{z-index:65;mix-blend-mode:screen;opacity:.8}
+#grain{z-index:82;opacity:.07}
+.vignette{z-index:70;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 45%,rgba(0,0,0,.85) 100%);opacity:.7}
+.frame{position:absolute;inset:2.4%;z-index:75;pointer-events:none;border:1px solid rgba(236,200,140,.16)}
+.frame:before,.frame:after{content:"";position:absolute;width:64px;height:64px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.frame:after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+#flash{position:absolute;inset:0;z-index:90;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:radial-gradient(circle at 50% 45%,#fff6e2 0,rgba(255,214,150,.9) 26%,rgba(255,170,90,.35) 60%,transparent 90%)}
+
+/* ===== the real photos =====
+   Full-bleed background layer: a real 16:9 photo fills the screen as it is (only dimmed so the text reads).
+   Any other shape (portrait, square, 3:2 ...) is NEVER cropped or stretched: it is shown whole, in its own
+   proportions, in a frame, over a soft blurred copy of itself. */
+#bgs{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bgp{position:absolute;inset:0;opacity:0;overflow:hidden;will-change:opacity}
+.bgp img,.bgp i{display:none;position:absolute;will-change:transform}
+.bgp img{inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) sepia(.12) brightness(.62) contrast(1.06)}
+.bgp i{inset:-50px;background-size:cover;background-position:center;filter:blur(34px) saturate(.8) brightness(.42) sepia(.2)}
+.bgp.full img{display:block}
+.bgp.blur i{display:block}
+.bgp.cold i{filter:blur(34px) saturate(.3) brightness(.36)}
+.bgp .wash{position:absolute;inset:0;background:
+ linear-gradient(180deg,rgba(12,7,3,.7) 0,rgba(12,7,3,.1) 18%,rgba(12,7,3,.1) 46%,rgba(12,7,3,.8) 60%,rgba(12,7,3,.92) 100%),
+ radial-gradient(ellipse 80% 80% at 50% 50%,transparent 50%,rgba(0,0,0,.5) 100%)}
+/* fixed 1080×1920 (9:16 Shorts) design canvas, scaled to any screen */
+#world{position:absolute;left:50%;top:50%;width:1080px;height:1920px;z-index:10;transform-origin:50% 50%}
+#frames{position:absolute;inset:0;pointer-events:none}
+.ph{position:absolute;overflow:hidden;border:1px solid rgba(236,200,140,.55);background:#150e08;box-shadow:0 30px 90px rgba(0,0,0,.65);opacity:0;display:none}
+.ph.on{display:block}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:saturate(.96) contrast(1.04) brightness(.95)}
+.ph.cold img{filter:saturate(.5) contrast(1.08) brightness(.82)}
+.sc{position:absolute;inset:0;visibility:hidden;opacity:0;will-change:transform,opacity}
+.a{position:absolute;white-space:nowrap;opacity:0}
+.c{left:0;right:0;text-align:center}
+.k{font:600 24px/1.4 var(--serif);letter-spacing:.4em;color:var(--gold);direction:ltr;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.en{font-family:var(--serif);font-weight:300;direction:ltr;line-height:1.05;color:var(--cream);text-shadow:0 0 40px rgba(229,182,106,.22),0 4px 24px rgba(0,0,0,.6);font-variant-numeric:lining-nums}
+.gold{color:var(--gold2)}
+svg.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.prog{height:2px;background:rgba(236,200,140,.2)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#aa743b,#f3d9a4);box-shadow:0 0 15px rgba(243,217,164,.8)}
+.vl{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(211,155,75,.22),rgba(5,4,3,.9) 63%)}
+.names,.cnt,.yr,.balls{justify-content:center}
+.names{display:flex;align-items:center;gap:30px;direction:ltr;white-space:nowrap}
+.names b{font:600 40px var(--serif);letter-spacing:.12em;color:var(--cream);text-shadow:0 2px 14px #000}
+.names i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.stamp{display:inline-flex;align-items:baseline;gap:18px;padding:10px 22px;border-top:1px solid rgba(243,217,164,.6);border-bottom:1px solid rgba(243,217,164,.3);direction:ltr}
+.stamp b{font:500 100px/1 var(--serif);color:var(--gold2);text-shadow:0 2px 14px #000}
+.stamp span{font:600 30px var(--serif);letter-spacing:.22em;color:var(--cream);text-shadow:0 2px 14px #000}
+.cnt{display:flex;align-items:baseline;gap:22px;direction:ltr}
+.cnt strong{font:300 300px/.85 var(--serif);color:var(--gold2);text-shadow:0 0 60px rgba(229,182,106,.35),0 4px 24px rgba(0,0,0,.6)}
+.cnt span{font:600 60px var(--serif);letter-spacing:.1em;color:rgba(241,235,224,.85);text-shadow:0 2px 14px #000}
+.balls{position:absolute;left:0;right:0;display:flex;gap:30px;direction:ltr}
+.gb{width:52px;height:52px;border-radius:50%;opacity:0;border:1px solid rgba(255,232,176,.55);
+ background:radial-gradient(circle at 29% 23%,#fff1c6 0 7%,#f1d18a 14%,#bd843c 42%,#6c421b 72%,#e7c27e 100%);
+ box-shadow:0 0 19px rgba(229,182,106,.3),inset -4px -5px 8px rgba(33,17,4,.48),inset 3px 3px 5px rgba(255,241,204,.45)}
+.yr{display:flex;gap:44px;direction:ltr}
+.yr span{font:600 50px/1 var(--serif);letter-spacing:.1em;color:rgba(241,235,224,.4);padding:0 6px 10px;border-bottom:1px solid transparent;text-shadow:0 2px 14px #000;transition:color .3s,border-color .3s}
+.yr span.on{color:var(--gold2);border-bottom-color:rgba(229,182,106,.55)}
+#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.8),rgba(5,3,2,.96));cursor:pointer}
+#startOverlay.hide{display:none}
+.st{text-align:center;direction:ltr}.st b{display:block;font:500 clamp(28px,6vw,52px) var(--serif);letter-spacing:.46em;color:var(--gold2)}
+.st span{display:block;margin-top:18px;font:500 clamp(12px,2.4vw,18px) var(--serif);letter-spacing:.34em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lionel Messi — Scene 10">
+<div id="leak"></div>
+<div id="bgs"></div>
+<div id="world">
+ <div id="frames"></div>
+
+ <!-- A · the return -->
+ <section class="sc" id="sA">
+  <svg class="full" id="haA"></svg>
+  <div class="a c k" id="aK" style="top:1010px">After The Fall · 2015</div>
+  <div class="a c en" id="aT" style="top:1066px;font-size:140px;line-height:.92;letter-spacing:.03em">THE<br>COMEBACK</div>
+  <div class="a c en gold" id="aY" style="top:1400px;font-size:110px;letter-spacing:.2em;text-indent:.2em;text-shadow:0 0 60px rgba(229,182,106,.45),0 4px 24px rgba(0,0,0,.6)">2015</div>
+  <div class="a c k" id="aS" style="top:1550px;font-size:22px">A New Season · A New Standard</div>
+ </section>
+
+ <!-- B · the treble: La Liga → Copa del Rey → Champions League → THE TREBLE -->
+ <section class="sc" id="sB">
+  <svg class="full" id="haB"></svg>
+  <div class="vl" id="trVeil"></div>
+  <div class="a c k" id="bK" style="top:1000px">FC Barcelona · 2014 / 15</div>
+  <div class="a c en" id="bT1" style="top:1070px;font-size:190px;line-height:.95;letter-spacing:.03em">LA LIGA</div>
+  <div class="a c k" id="bS1" style="top:1430px">Champions · May 2015</div>
+  <div class="a c en" id="bT2" style="top:1070px;font-size:158px;line-height:.95;letter-spacing:.03em">COPA DEL<br>REY</div>
+  <div class="a c k" id="bS2" style="top:1430px">Champions · 30 May 2015</div>
+  <div class="a c en" id="bT3" style="top:1070px;font-size:124px;line-height:.95;letter-spacing:.03em">UEFA<br>CHAMPIONS<br>LEAGUE</div>
+  <div class="a c k" id="bS3" style="top:1470px">Champions · 06 June 2015</div>
+  <div class="a prog" id="prog" style="left:260px;top:1550px;width:560px"><i id="progI"></i></div>
+  <div class="a c en gold" id="bF" style="top:1070px;font-size:196px;line-height:.92;letter-spacing:.05em;text-shadow:0 0 80px rgba(229,182,106,.5),0 4px 24px rgba(0,0,0,.6)">THE<br>TREBLE</div>
+  <div class="a c k" id="bFs" style="top:1530px;font-size:22px">2014 / 15 · Three Titles · One Legacy</div>
+ </section>
+
+ <!-- C · MSN -->
+ <section class="sc" id="sC">
+  <svg class="full" id="haC"></svg>
+  <div class="a c k" id="cK" style="top:1000px;font-size:22px">A Front Three That Changed The Game</div>
+  <div class="a c en gold" id="cT" style="top:1044px;font-size:340px;line-height:.9;letter-spacing:.07em;text-indent:.07em;text-shadow:0 0 80px rgba(229,182,106,.5),0 4px 24px rgba(0,0,0,.6)">MSN</div>
+  <div class="a c en" id="cS" style="top:1380px;font-size:56px;letter-spacing:.2em;text-indent:.2em">THE ICONIC TRIO</div>
+  <div class="a c names" id="cN" style="top:1490px"><b>MESSI</b><i></i><b>SUÁREZ</b><i></i><b>NEYMAR</b></div>
+  <div class="a c k" id="cM" style="top:1580px;font-size:20px">One Connection. Endless Possibilities.</div>
+ </section>
+
+ <!-- D · decisive moments (Messi vs Boateng) -->
+ <section class="sc" id="sD">
+  <svg class="full" id="haD"></svg>
+  <div class="a c k" id="dK" style="top:1000px;font-size:22px">The Moment That Stopped The World</div>
+  <div class="a c en" id="dT" style="top:1056px;font-size:104px;line-height:1.02;letter-spacing:.03em">ALWAYS THERE<br>WHEN IT<br><span class="gold">MATTERED.</span></div>
+  <div class="a c k" id="dM" style="top:1420px;font-size:19px;letter-spacing:.26em">UEFA Champions League · Semi-Final · May 2015</div>
+ </section>
+
+ <!-- E · fifth Ballon d’Or -->
+ <section class="sc" id="sE">
+  <svg class="full" id="haE"></svg>
+  <div class="a c k" id="eK" style="top:1010px">January 2016 · Zurich</div>
+  <div class="a c en gold" id="eT" style="top:1066px;font-size:148px;line-height:.92;letter-spacing:.02em;text-shadow:0 0 60px rgba(229,182,106,.4),0 4px 24px rgba(0,0,0,.6)">BALLON<br>D’OR 2015</div>
+  <div class="a c" id="eS" style="top:1390px"><span class="stamp"><b>5</b><span>TIME WINNER</span></span></div>
+  <div class="a c k" id="eN" style="top:1540px;font-size:19px;letter-spacing:.24em">The 2015 Award · Ceremony Held 11 January 2016</div>
+ </section>
+
+ <!-- F · five out of eight → the road moves forward -->
+ <section class="sc" id="sF">
+  <svg class="full" id="haF"></svg>
+  <div class="a c k" id="fK" style="top:985px">The Return To The Top</div>
+  <div class="a c en" id="fT" style="top:1030px;font-size:100px;letter-spacing:.2em;text-indent:.2em">THE FIFTH</div>
+  <div class="a c cnt" id="fC" style="top:1140px"><strong>5</strong><span>OUT OF 8</span></div>
+  <div class="balls" id="fB" style="top:1430px"><i class="gb"></i><i class="gb"></i><i class="gb"></i><i class="gb"></i><i class="gb"></i></div>
+  <div class="a c yr" id="fYr" style="top:1515px"><span>2015</span><span>2016</span><span>2017</span><span>2018</span></div>
+  <div class="a c k" id="fN" style="top:1590px;font-size:20px">The Next Chapter Is Waiting</div>
+ </section>
+</div>
+<canvas id="dust"></canvas><div class="vignette"></div><canvas id="grain"></canvas><div class="frame"></div><div id="flash"></div>
+<div id="startOverlay"><div class="st"><b>2015</b><span>PRESS ENTER TO PLAY</span></div></div>
+</main>
+<audio id="voice" preload="auto" playsinline src="scene10.wav"></audio>
+<script>
+(()=>{
+'use strict';
+/* Everything on screen is a pure function of one clock: the playback position of scene10.wav.
+   The only sound is the narration file, untouched (no music, no sound effects).
+   Timings below are written for a 31-unit slot and stretched to the real length of the wav (same method as scene 09).
+   If a beat lands early/late against the voice, change its number in T (units of that 31-slot). */
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const out=x=>1-Math.pow(1-x,3);
+const R=(t,a,b)=>out(ramp(t,a,b));
+const pw=(t,a,b,f=.35)=>Math.min(ramp(t,a,a+f),1-ramp(t,b-f,b));
+const set=(e,k,v)=>{if(e.style[k]!==String(v))e.style[k]=v};
+const op=(e,v)=>set(e,'opacity',clamp(v).toFixed(3));
+const tf=(e,v)=>set(e,'transform',v);
+function rv(id,t,a,d=.45,gone){const e=$('#'+id),p=R(t,a,a+d),q=gone?ramp(t,gone,gone+.22):0;
+ op(e,p*(1-q));tf(e,`translateY(${((1-p)*18-q*10).toFixed(2)}px)`);set(e,'filter',p<1?`blur(${(Math.round((1-p)*18)/2)}px)`:'none')}
+const NS='http://www.w3.org/2000/svg';
+function el(parent,tag,at={}){const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);parent.appendChild(n);return n}
+const at=(n,k,v)=>n.setAttribute(k,v);
+let seed=31;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function halo(sel,cx,cy,r){const s=$(sel),d=el(s,'defs'),g=el(d,'radialGradient',{id:'g'+sel.slice(1)});
+ el(g,'stop',{offset:0,'stop-color':'#ffd696','stop-opacity':.22});el(g,'stop',{offset:1,'stop-color':'#ffd696','stop-opacity':0});
+ el(s,'circle',{cx,cy,r:760,fill:`url(#g${sel.slice(1)})`});
+ const rs=[el(s,'circle',{cx,cy,r,fill:'none',stroke:'#e5b66a','stroke-opacity':.34}),
+  el(s,'circle',{cx,cy,r:r+44,fill:'none',stroke:'#e5b66a','stroke-opacity':.2,'stroke-dasharray':'2 9'})];
+ return {rs,cx,cy}}
+const spin=(H,t,k)=>H.rs.forEach((r,i)=>at(r,'transform',`rotate(${(t*(i?-k:k*.8)).toFixed(2)} ${H.cx} ${H.cy})`));
+
+/* ===== timing (31-unit slot) ===== */
+const B=3.15,C=9.45,D=15.15,E=20.55,F=27.1;
+const T={B,C,D,E,F,
+ aK:.1,aT:.35,aY:1.0,aS:2.0,
+ liga:3.15,copa:4.72,ucl:6.35,trF:8.03,
+ eK:E+.35,eT:E+1.2,eS:E+3.8,eN:E+4.65,
+ VOICE:31,DUR:32.3};
+const SECS=[['sA',-1,B-.05],['sB',B-.05,C-.05],['sC',C-.05,D-.05],['sD',D-.05,E-.05],['sE',E-.05,F-.05],['sF',F-.05,99]];
+const HA={A:halo('#haA',540,570,370),B:halo('#haB',540,570,370),C:halo('#haC',540,570,370),
+ D:halo('#haD',540,570,370),E:halo('#haE',540,570,370),F:halo('#haF',540,570,370)};
+
+/* ===== the photos: window = when it is on screen, slot = where the whole photo sits ===== */
+const SLOT=[40,200,1000,740];   /* x,y,w,h of the photo area (top half of the 1080×1920 frame) */
+const PH=[
+ {k:'loss',a:-1,b:2.6,f:.5,slot:SLOT,cold:1},      /* 2014 final: Messi in tears */
+ {k:'bou0',a:1.1,b:B+.25,f:.5,slot:SLOT},          /* 2015 Barcelona action */
+ {k:'liga',a:B-.2,b:4.95,slot:SLOT},
+ {k:'copa',a:4.5,b:6.55,slot:SLOT},
+ {k:'ucl', a:6.2,b:C+.25,slot:SLOT},
+ {k:'msn', a:C-.2,b:D+.25,slot:SLOT},
+ {k:'bou', a:D-.2,b:E+.25,slot:SLOT},             /* the dribble past Boateng */
+ {k:'cer', a:E-.2,b:F+.25,slot:SLOT},
+ {k:'five',a:F-.2,b:99,slot:SLOT}];
+const bgs=$('#bgs'),frames=$('#frames');
+for(const p of PH){
+ p.bg=document.createElement('div');p.bg.className='bgp'+(p.cold?' cold':'');p.bg.innerHTML='<i></i><img alt=""><div class="wash"></div>';bgs.appendChild(p.bg);
+ p.fr=document.createElement('figure');p.fr.className='ph'+(p.cold?' cold':'');p.fr.innerHTML='<img alt="">';frames.appendChild(p.fr);
+ p.bi=p.bg.querySelector('img');p.bb=p.bg.querySelector('i');p.fi=p.fr.querySelector('img');p.mode=''}
+
+/* ---------- render (t in 31-unit slot) ---------- */
+const flashes=[[.25,.22,.4],[B,.25,.5],[T.eS,.28,.5],[F,.3,.6]];
+function render(t){
+ t=clamp(t,0,T.DUR);
+ for(const [id,a,b] of SECS){const e=$('#'+id),o=Math.min(ramp(t,a-.14,a+.14),1-ramp(t,b-.14,b+.14));
+  set(e,'visibility',o>0?'visible':'hidden');op(e,o);if(o>0)tf(e,`scale(${(1+.02*ramp(t,a,Math.min(b,T.DUR))).toFixed(4)})`)}
+ const on=(a,b)=>t>a-.3&&t<b+.3;
+
+ /* real photos */
+ const vl=R(t,T.trF,T.trF+.6)*(1-ramp(t,C-.3,C));
+ for(const p of PH){
+  const o=pw(t,p.a,p.b,p.f||.3);op(p.bg,o);
+  if(o>0){const tr=`scale(${(1.05+.06*ramp(t,p.a,Math.min(p.b,T.DUR))).toFixed(4)})`;tf(p.bi,tr);tf(p.bb,tr)}
+  if(p.mode==='frame'){op(p.fr,o*(1-.9*vl));tf(p.fr,`translateY(${((1-o)*26).toFixed(1)}px) scale(${(.985+.015*o).toFixed(3)})`)}}
+ set($('#leak'),'opacity',(.55*(1-.6*(ramp(t,E-.1,E+.4)-ramp(t,F-.1,F+.4)))).toFixed(3));
+
+ /* A */
+ if(on(-1,B)){rv('aK',t,T.aK,.4);rv('aT',t,T.aT,.6);rv('aY',t,T.aY,.5);rv('aS',t,T.aS,.5);spin(HA.A,t,4)}
+ /* B */
+ if(on(B,C)){
+  rv('bK',t,B+.1,.4);
+  rv('bT1',t,T.liga,.45,T.copa-.1);rv('bS1',t,T.liga+.25,.45,T.copa-.1);
+  rv('bT2',t,T.copa,.45,T.ucl-.1);rv('bS2',t,T.copa+.25,.45,T.ucl-.1);
+  rv('bT3',t,T.ucl,.45,T.trF-.1);rv('bS3',t,T.ucl+.25,.45,T.trF-.1);
+  rv('prog',t,B+.2,.4,T.trF-.1);set($('#progI'),'width',(clamp((t-B)/(T.trF-B))*100).toFixed(1)+'%');
+  op($('#trVeil'),vl);
+  rv('bF',t,T.trF+.1,.6);rv('bFs',t,T.trF+.45,.5);
+  spin(HA.B,t,4)}
+ /* C */
+ if(on(C,D)){rv('cK',t,C+.1,.4);rv('cT',t,C+.25,.6);rv('cS',t,C+1.1,.5);rv('cN',t,C+2.0,.5);rv('cM',t,C+3.4,.5);spin(HA.C,t,4)}
+ /* D */
+ if(on(D,E)){rv('dK',t,D+.1,.4);rv('dT',t,D+.25,.6);rv('dM',t,D+1.8,.5);spin(HA.D,t,4)}
+ /* E */
+ if(on(E,F)){rv('eK',t,T.eK,.5);rv('eT',t,T.eT,.6);rv('eS',t,T.eS,.5);rv('eN',t,T.eN,.5);spin(HA.E,t,4)}
+ /* F */
+ if(t>F-.3){
+  rv('fK',t,F+.1,.4);rv('fT',t,F+.2,.55);rv('fC',t,F+.45,.6);
+  GB.forEach((g,i)=>{const p=R(t,F+.55+i*.17,F+1.0+i*.17);op(g,p);tf(g,`scale(${(.3+.7*p).toFixed(3)}) rotate(${((1-p)*-35).toFixed(1)}deg)`)});
+  rv('fYr',t,F+.8,.5);
+  const loc=t-F,idx=loc<1.05?0:loc<1.65?1:loc<2.25?2:3;
+  YR.forEach((s,i)=>{const v=i===idx;if(s.classList.contains('on')!==v)s.classList.toggle('on',v)});
+  rv('fN',t,F+2.7,.5);spin(HA.F,t,5)}
+ let f=0;for(const [a,k,d] of flashes)if(t>=a&&t<a+d)f=Math.max(f,k*Math.pow(1-(t-a)/d,2));
+ op($('#flash'),f);drawDust(t);
+}
+const GB=[...document.querySelectorAll('#fB .gb')],YR=[...document.querySelectorAll('#fYr span')];
+
+/* ---------- atmosphere ---------- */
+const stage=$('#stage'),dc=$('#dust'),dx=dc.getContext('2d'),gc=$('#grain');
+const motes=[...Array(110)].map(()=>({x:rnd(),y:rnd(),r:.4+rnd()*1.6,s:.004+rnd()*.016,p:rnd()*6.28}));
+function drawDust(t){const w=dc.width,h=dc.height;dx.clearRect(0,0,w,h);dx.fillStyle='rgba(243,217,164,.22)';dx.beginPath();for(const d of motes){const x=d.x*w+Math.sin(t*.4+d.p)*4,y=(((d.y-t*d.s)%1)+1)%1*h;dx.moveTo(x+d.r,y);dx.arc(x,y,d.r,0,6.29)}dx.fill()}
+function fit(){$('#world').style.transform=`translate(-50%,-50%) scale(${stage.clientWidth/1080})`;dc.width=540;dc.height=960;
+ gc.width=270;gc.height=480;const g=gc.getContext('2d'),im=g.createImageData(270,480);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=150}g.putImageData(im,0,0)}
+
+/* ---------- loading the real photos ----------
+   To use your own copy (handy for offline recording) drop it in full_scene/assets/ as
+   s10-loss / s10-bou0 / s10-liga / s10-copa / s10-ucl / s10-msn / s10-bou / s10-cer / s10-five (jpg, jpeg, png or webp).
+   A local file is tried first, the web link is the fallback. */
+const REMOTE={
+ loss:"https://upload.wikimedia.org/wikipedia/commons/2/27/Lionel_Messi_in_tears_after_the_final.jpg",
+ bou0:"https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2020/02/728/1214/679872cb-Messi-Boateng-Barcelona-Bayern.jpg?tl=1&ve=1",
+ liga:"https://assets.laliga.com/assets/2020/01/22/xlarge/2cf4c2758223214344bar-dep-966.jpeg",
+ copa:"https://image.demorgen.be/58724341/feature-crop/1200/1200/circusact",
+ ucl:"https://editorial.uefa.com/resources/025b-0f0589e38eec-3f555634a1cc-1000/celebration_barcelona_.jpeg",
+ msn:"https://www.fcbarcelona.com/photo-resources/2019/03/12/207b15e5-b752-4651-8818-66a3f2958a3b/ixfCoiAn.jpg?height=750&width=1200",
+ bou:"https://statics.foxsports.com/www.foxsports.com/content/uploads/2020/02/679872cb-Messi-Boateng-Barcelona-Bayern.jpg",
+ cer:"https://images.rtl.fr/~c/770v513/rtl/www/1137277-lionel-messi-recevant-son-cinquieme-ballon-d-or-a-zurich-le-11-janvier-2016.jpg",
+ five:"https://www.fcbarcelona.com/photo-resources/fcbarcelona/photo/2019/02/26/f47c8be0-4c97-4d2f-8273-8e1b49b622bd/iANcgZyW.jpg?height=750&width=1200"};
+const cache={};
+function loadKey(key,cb){
+ if(cache[key]){cache[key].im?cb(cache[key].im):cache[key].cbs.push(cb);return}
+ const c=cache[key]={cbs:[cb],im:null},list=['jpg','jpeg','png','webp'].map(e=>`../assets/s10-${key}.${e}`).concat(REMOTE[key]);let i=0;
+ const im=new Image();im.referrerPolicy='no-referrer';
+ im.onload=()=>{c.im=im;c.cbs.forEach(f=>f(im));c.cbs=[]};
+ im.onerror=()=>{if(i<list.length)im.src=list[i++]};im.onerror()}
+for(const p of PH)loadKey(p.k,im=>{
+ const ar=im.naturalWidth/im.naturalHeight;
+ p.bb.style.backgroundImage=`url("${im.src}")`;p.bi.src=im.src;p.fi.src=im.src;
+ if(ar>=.52&&ar<=.62){p.mode='full';p.bg.classList.add('full')}   /* a real 9:16 photo fills the frame as it is */
+ else{                                                               /* every other shape (16:9, 3:2, square, portrait…): shown whole, own proportions, never cropped */
+  p.mode='frame';const [sx,sy,sw,sh]=p.slot;let w=sw,h=w/ar;if(h>sh){h=sh;w=h*ar}
+  Object.assign(p.fr.style,{width:w+'px',height:h+'px',left:(sx+(sw-w)/2)+'px',top:(sy+(sh-h)/2)+'px'});
+  p.fr.classList.add('on');p.bg.classList.add('blur')}
+ draw()});
+
+/* ---------- playback: the narration WAV is the master clock ---------- */
+const voice=$('#voice'),overlay=$('#startOverlay'),params=new URLSearchParams(location.search);
+let started=false,finished=false,starting=false,paused=false,noAudio=false,raf=0,sent=0,now=0,last=0,K=52.75/T.VOICE,muted=params.get('muted')==='1';
+voice.muted=muted;voice.addEventListener('error',()=>{noAudio=true});
+function draw(){render(now/K)}
+function tick(ts){
+ if(!noAudio&&isFinite(voice.duration)&&voice.duration>1)K=voice.duration/T.VOICE;
+ if(voice.ended||noAudio){/* silent tail after the narration */
+  if(voice.ended&&now<T.VOICE*K)now=T.VOICE*K;if(!paused&&last)now+=Math.min(.1,(ts-last)/1000)}
+ else now=voice.currentTime;
+ last=ts;draw();
+ if(now/K>=T.DUR){finish();return}
+ raf=requestAnimationFrame(tick)}
+async function start(){
+ if(started||starting)return;starting=true;
+ try{voice.currentTime=0;if(!noAudio)await voice.play();started=true;finished=false;paused=false;now=0;last=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+ catch(e){if(noAudio||voice.error){started=true;finished=false;paused=false;now=0;last=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}else overlay.classList.remove('hide')}
+ starting=false}
+function finish(){finished=true;render(T.DUR);clearTimeout(sent);sent=setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'10'},'*')}catch(e){}},500)}
+function reset(){cancelAnimationFrame(raf);clearTimeout(sent);voice.pause();voice.currentTime=0;started=finished=paused=false;now=0;overlay.classList.remove('hide');render(0)}
+function togglePause(){if(!started||finished)return;paused=!paused;if(voice.ended||noAudio)return;paused?voice.pause():voice.play()}
+function setMute(m){muted=m;voice.muted=m}
+addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
+ else if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='KeyR')reset();
+ else if(e.code==='KeyM')setMute(!muted);
+ else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}});
+stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE')setMute(!!d.muted)});
+addEventListener('resize',()=>{fit();draw()});
+fit();render(0);
+if(params.get('autoplay')==='1')setTimeout(start,350);
+window.__scene10={render,start,reset,T};
+})();
+</script>
+</body>
+</html>
