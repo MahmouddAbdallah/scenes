@@ -1,126 +1,503 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050608">
-<title>CR7 — Champions League | Scene 03 — Moscow to Rome</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--gold:#e6bd79;--pale:#f7dfa9;--ivory:#f4efe6;--muted:#a99e8c;--red:#c94e45;--blue:#1d3a72}
-*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--ivory);font-family:Cairo,Tahoma,sans-serif;user-select:none}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse at 35% 42%,#17243a 0,#090d13 45%,#030405 100%);direction:ltr}
-#ambient{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 48%,rgba(230,189,121,.12),transparent 46%),linear-gradient(90deg,rgba(0,0,0,.04),rgba(0,0,0,.13) 54%,rgba(0,0,0,.62));pointer-events:none;z-index:0}
-#grain{position:absolute;inset:-50%;z-index:12;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E")}
-#topline{position:absolute;left:74px;right:74px;top:48px;height:1px;background:linear-gradient(90deg,transparent,rgba(230,189,121,.5),transparent);z-index:8}
-#chapter{position:absolute;left:80px;top:56px;z-index:8;color:rgba(247,223,169,.72);font:700 17px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.34em;direction:ltr}#chapter b{color:var(--pale);font-size:21px;margin-right:12px}
-#cards{position:absolute;inset:0;z-index:1}.card{position:absolute;opacity:0;overflow:visible;box-shadow:0 38px 100px rgba(0,0,0,.72),0 0 0 1px rgba(247,223,169,.34);will-change:transform,opacity}.card .blur{position:absolute;inset:-70px;background-position:center;background-size:cover;filter:blur(54px) brightness(.32) saturate(1.15);opacity:.78;z-index:-1}.card img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}.card .tag{position:absolute;left:0;bottom:-46px;padding:8px 17px;background:rgba(5,6,8,.94);border:1px solid rgba(230,189,121,.75);font:700 17px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;color:var(--pale);white-space:nowrap;direction:ltr}.card.cold img{filter:saturate(.58) brightness(.78) contrast(1.06)}
-#photoFrame{position:absolute;left:78px;top:120px;width:1160px;height:850px;border:1px solid rgba(247,223,169,.15);z-index:0;pointer-events:none}#photoFrame:before,#photoFrame:after{content:"";position:absolute;width:52px;height:52px;border-color:rgba(247,223,169,.7);border-style:solid}#photoFrame:before{left:-1px;top:-1px;border-width:2px 0 0 2px}#photoFrame:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
-#photoInfo{position:absolute;left:82px;bottom:27px;max-width:1130px;z-index:7;direction:ltr;text-align:left;color:rgba(240,230,211,.55);font:600 11px/1.5 Cairo,Tahoma,sans-serif;letter-spacing:.04em}#photoInfo b{color:rgba(247,223,169,.82);font-weight:700}
-#stats{position:absolute;left:1290px;top:132px;width:545px;height:810px;z-index:4;direction:ltr}.eyebrow{color:rgba(247,223,169,.72);font:700 17px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;text-transform:uppercase}.rule{height:1px;background:linear-gradient(90deg,rgba(230,189,121,.7),transparent);margin:18px 0 26px}.statPanel{position:absolute;left:0;top:66px;width:100%;opacity:0;will-change:opacity,transform}.bigNumber{font:700 196px/.78 'Cormorant Garamond',Georgia,serif;color:var(--pale);letter-spacing:-.04em;text-shadow:0 10px 55px rgba(230,189,121,.22)}.statLabel{font:900 29px/1.3 Cairo,Tahoma,sans-serif;color:var(--ivory);direction:rtl;text-align:right;margin-top:19px}.statSub{font:700 18px/1.3 'Cormorant Garamond',Georgia,serif;color:var(--gold);letter-spacing:.18em;text-align:right;margin-top:5px}.scoreline{display:flex;align-items:center;justify-content:space-between;direction:ltr;border-top:1px solid rgba(247,223,169,.25);border-bottom:1px solid rgba(247,223,169,.25);padding:18px 0;margin:22px 0}.team{font:800 19px/1 Cairo,Tahoma,sans-serif;letter-spacing:.08em;color:#eee}.score{font:700 57px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale);white-space:nowrap}.score small{font-size:32px;color:rgba(247,223,169,.5);margin:0 9px}.resultLabel{font:700 16px/1.5 'Cormorant Garamond',Georgia,serif;color:var(--muted);letter-spacing:.2em;text-align:center}.penaltyRow{display:flex;justify-content:center;gap:13px;margin:24px 0 7px}.kick{height:13px;width:13px;border:1px solid rgba(247,223,169,.55);border-radius:50%;background:rgba(247,223,169,.15)}.kick.on{background:var(--pale);box-shadow:0 0 13px rgba(247,223,169,.45)}.kick.miss{border:2px solid var(--red);background:transparent;position:relative}.kick.miss:before,.kick.miss:after{content:"";position:absolute;left:4px;top:-2px;width:2px;height:13px;background:var(--red);transform:rotate(45deg)}.kick.miss:after{transform:rotate(-45deg)}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.mini{border-left:2px solid rgba(230,189,121,.5);padding:8px 14px;background:linear-gradient(90deg,rgba(230,189,121,.08),transparent)}.mini strong{display:block;font:700 37px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale)}.mini span{display:block;margin-top:7px;font:700 12px/1.4 Cairo,Tahoma,sans-serif;color:var(--muted);letter-spacing:.1em}.romeScore{font:700 83px/1 'Cormorant Garamond',Georgia,serif;color:#d6d0c6;text-align:center;direction:ltr;margin:27px 0 14px}.romeTeams{display:flex;justify-content:space-around;font:800 16px/1 Cairo,Tahoma,sans-serif;letter-spacing:.08em;color:#c8c1b6}.painLine{height:1px;background:linear-gradient(90deg,transparent,rgba(201,78,69,.8),transparent);margin:25px 0}.decision{font:900 48px/1.25 Cairo,Tahoma,sans-serif;color:var(--ivory);direction:rtl;text-align:right;margin-top:26px}.decision small{display:block;font:700 19px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;color:var(--gold);direction:ltr;text-align:right;margin-top:12px}
-#texts{position:absolute;inset:0;z-index:6;pointer-events:none}.t{position:absolute;opacity:0;white-space:nowrap;text-align:center;will-change:transform,opacity}.ar{direction:rtl;font-family:Cairo,Tahoma,sans-serif;font-weight:900;line-height:1.2;text-shadow:0 5px 28px #000,0 0 55px #000}.en{display:block;direction:ltr;font:700 23px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.23em;text-transform:uppercase;margin-top:12px;color:var(--pale);text-shadow:0 4px 20px #000;opacity:0}.redText .ar{color:#ed8c82}#ghost{position:absolute;left:100px;top:0;font:700 290px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:2px rgba(247,223,169,.12);opacity:0;z-index:2;pointer-events:none}
-#fx{position:absolute;inset:0;z-index:5;pointer-events:none}#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:10;pointer-events:none}#wipe{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent 0%,rgba(247,223,169,.15) 48%,rgba(247,223,169,.94) 50%,rgba(247,223,169,.15) 52%,transparent 100%);mix-blend-mode:screen}#timeline{position:absolute;left:0;bottom:0;height:5px;width:0;background:linear-gradient(90deg,#9c7137,var(--pale));box-shadow:0 0 20px rgba(230,189,121,.7);z-index:14}#timecode{position:absolute;right:78px;bottom:29px;color:rgba(247,223,169,.5);font:700 13px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;direction:ltr;z-index:8}
-#gate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.82);z-index:20;transition:opacity .55s,visibility .55s}#gate.hide{opacity:0;visibility:hidden}#panel{width:660px;text-align:center;direction:rtl;border:1px solid rgba(230,189,121,.42);padding:50px 64px;background:linear-gradient(145deg,#11151b,#07090d);box-shadow:0 35px 100px rgba(0,0,0,.72)}#panel .kicker{font:700 17px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;color:var(--gold);direction:ltr}#panel h1{font:900 35px/1.5 Cairo,Tahoma,sans-serif;margin:22px 0 9px}#status{color:#b7ad9c;font-size:15px;line-height:1.8;margin-bottom:23px}#start{border:1px solid var(--gold);background:linear-gradient(120deg,#47351d,#21180d);color:var(--pale);padding:13px 50px;font:800 19px/1.6 Cairo,Tahoma,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}#start:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(230,189,121,.2)}#hint{margin-top:19px;font:600 12px/1.4 'Cormorant Garamond',Georgia,serif;color:#766f63;direction:ltr;letter-spacing:.1em}
-@media(max-width:700px){#panel{width:88%;padding:32px 22px}#panel h1{font-size:25px}#start{padding:10px 28px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<main id="stage">
- <div id="ambient"></div><div id="photoFrame"></div><div id="chapter"><b>03</b> / 08 &nbsp; THE FIRST EUROPEAN CROWN</div><div id="cards"></div><div id="ghost">MOSCOW</div>
- <section id="stats">
-  <div class="eyebrow" id="statsKicker">THE FINAL · 21 MAY 2008</div><div class="rule"></div>
-  <div class="statPanel" id="statGoals"><div class="eyebrow">2007 / 08 SEASON</div><div class="bigNumber">08</div><div class="statLabel">أهداف في دوري الأبطال</div><div class="statSub">UEFA CHAMPIONS LEAGUE TOP SCORER</div><div class="split"><div class="mini"><strong>26'</strong><span>FINAL GOAL</span></div><div class="mini"><strong>21.05</strong><span>MOSCOW · 2008</span></div></div></div>
-  <div class="statPanel" id="statPens"><div class="eyebrow">LUZHNIKI · MOSCOW</div><div class="scoreline"><span class="team">MAN UTD</span><span class="score">1<small>—</small>1</span><span class="team">CHELSEA</span></div><div class="resultLabel">AFTER EXTRA TIME · PENALTY SHOOT-OUT</div><div class="penaltyRow"><i class="kick on"></i><i class="kick on"></i><i class="kick miss"></i><i class="kick on"></i><i class="kick on"></i></div><div class="statLabel" style="text-align:center;margin-top:18px">الركلة الثالثة… ضاعت</div><div class="statSub" style="text-align:center">CRISTIANO RONALDO · SAVED</div></div>
-  <div class="statPanel" id="statWin"><div class="eyebrow">THE NIGHT UNITED WON</div><div class="scoreline"><span class="team">MAN UTD</span><span class="score">6<small>—</small>5</span><span class="team">CHELSEA</span></div><div class="resultLabel">PENALTIES · 21 MAY 2008</div><div class="statLabel" style="font-size:35px;text-align:center;margin-top:32px">أول لقب أوروبي لرونالدو</div><div class="statSub" style="text-align:center">FIRST UEFA CHAMPIONS LEAGUE TITLE</div><div class="bigNumber" style="font-size:116px;text-align:center;margin-top:30px">★</div></div>
-  <div class="statPanel" id="statRome"><div class="eyebrow">ROME · 27 MAY 2009</div><div class="romeScore">2 <span style="font-size:42px;color:#777">—</span> 0</div><div class="romeTeams"><span>BARCELONA</span><span>MAN UTD</span></div><div class="painLine"></div><div class="statLabel" style="font-size:31px">نهائي مختلف… ونهاية موجعة</div><div class="statSub">STADIO OLIMPICO · ROME</div></div>
-  <div class="statPanel" id="statDecision"><div class="eyebrow">SUMMER · 2009</div><div class="decision">من الأحمر…<br>للأبيض.<small>MANCHESTER UNITED → REAL MADRID</small></div><div class="painLine"></div><div class="resultLabel">A NEW CHAPTER BEGINS</div></div>
- </section>
- <div id="texts"></div>
- <svg id="fx" viewBox="0 0 1920 1080" preserveAspectRatio="none"><defs><radialGradient id="ballLight"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#ddd"/><stop offset="1" stop-color="#777"/></radialGradient></defs><path id="flightPath" d="M280 720 Q650 200 1120 360" fill="none" stroke="#f7dfa9" stroke-width="4" stroke-dasharray="11 16" opacity="0"/><circle id="ballGlow" cx="280" cy="720" r="31" fill="none" stroke="#f7dfa9" stroke-width="3" opacity="0"/><g id="ball" opacity="0"><circle r="22" fill="url(#ballLight)" stroke="#fff" stroke-width="2"/><path d="M0 -9 L9 -3 L6 8 L-6 8 L-9 -3 Z" fill="#17191d"/><path d="M0 -9 L0 -21 M9 -3 L20 -9 M6 8 L12 19 M-6 8 L-13 18 M-9 -3 L-20 -9" fill="none" stroke="#17191d" stroke-width="3"/></g><g id="missX" opacity="0"><circle r="64" fill="rgba(10,6,6,.82)" stroke="#c94e45" stroke-width="5"/><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="#ed8c82" stroke-width="12" stroke-linecap="round"/></g><g id="impactRings" opacity="0"><circle cx="660" cy="540" r="50" fill="none" stroke="#f7dfa9" stroke-width="5"/><circle cx="660" cy="540" r="85" fill="none" stroke="#f7dfa9" stroke-width="3"/></g><line id="wipeLine" x1="0" y1="0" x2="0" y2="1080" stroke="#f7dfa9" stroke-width="4" opacity="0"/></svg>
- <div id="flash"></div><div id="wipe"></div><div id="photoInfo"><b id="credit">PHOTO ARCHIVE</b> <span id="caption">· 2008 UEFA CHAMPIONS LEAGUE FINAL</span></div><div id="timecode">00:00 / 01:08</div><div id="timeline"></div><div id="topline"></div><div id="grain"></div>
- <div id="gate"><div id="panel"><div class="kicker">CRISTIANO RONALDO · CHAPTER 03</div><h1>موسكو… وبعدها روما</h1><div id="status">جاري تحميل الصور…</div><button id="start">ابدأ المشهد الثالث</button><div id="hint">ENTER PLAY / REPLAY &nbsp; · &nbsp; M MUTE &nbsp; · &nbsp; F FULL SCREEN</div></div></div>
-</main>
-<audio id="voice" preload="auto"></audio>
-<script>
-'use strict';
-const $=id=>document.getElementById(id),voice=$('voice'),stage=$('stage');
-const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const lerp=(a,b,p)=>a+(b-a)*p;
-const smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
-const out=(a,b,t)=>1-Math.pow(1-clamp((t-a)/(b-a)),3);
-const span=(a,b,t,i=.35,o=.35)=>smooth(a,a+i,t)*(1-smooth(b-o,b,t));
-/* Audio is the master clock. Image cuts and every title are read from voice.currentTime. */
-const T={moscow:0,season:2.8,scorer:9.25,header:13.35,headline:15.6,hard:19.4,shootout:21.1,miss:25.4,danger:28.25,win:33.35,trophy:38.65,year:44.3,rome:46.65,barca:50.75,pain:53.2,next:57.75,decision:61.55,wipe:66.5,madrid:66.6,end:68.6};
-const PHOTOS={
- moscow:{tag:'LUZHNIKI STADIUM · MOSCOW · 21 MAY 2008',credit:'ALOBA ØYVIND VIK · CC BY-SA 3.0',caption:'THE STADIUM THAT HOSTED THE 2008 FINAL',sources:['https://commons.wikimedia.org/wiki/Special:FilePath/Luzjniki_stadion_-_moskva.JPG?width=1600','https://commons.wikimedia.org/wiki/Special:FilePath/Man_utd_%281%29_v_CHELSEA_%281%29_-_C_L_Final_Moscow.jpg?width=1600']},
- header:{tag:'MANCHESTER UNITED vs CHELSEA · MOSCOW 2008',credit:'MICHAEL STEELE / GETTY IMAGES · VIA FOURFOURTWO',caption:'RONALDO HEADS THE OPENING GOAL · 26TH MINUTE',sources:['https://cdn.mos.cms.futurecdn.net/EPsRpDesGfgxjfMqiz7iFc.jpg','https://commons.wikimedia.org/wiki/Special:FilePath/2008_Champions_League_final_second_half.jpg?width=1600']},
- celebration:{tag:'RONALDO CELEBRATES · MOSCOW 2008',credit:'THE NATIONAL · EDITORIAL PHOTO',caption:'CELEBRATION AFTER HIS HEADER AGAINST CHELSEA',sources:['https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/3OWNYHDFPCJX52EWX6UK4P6M4U.jpg','https://cdn.mos.cms.futurecdn.net/EPsRpDesGfgxjfMqiz7iFc.jpg']},
- penaltySetup:{tag:'THE SHOOT-OUT · MAN UTD vs CHELSEA',credit:'FREE-ERS · CC BY 2.0 · WIKIMEDIA COMMONS',caption:'THE PLAYERS PREPARE FOR THE PENALTY SHOOT-OUT',sources:['https://commons.wikimedia.org/wiki/Special:FilePath/2008_Champions_League_final_penalties_preparation.jpg?width=1600','https://commons.wikimedia.org/wiki/Special:FilePath/2008_Champions_League_final_second_half.jpg?width=1600']},
- pens:{tag:'RONALDO vs PETR ČECH · PENALTY 2008',credit:'GETTY IMAGES · VIA UNITED IN FOCUS',caption:'THE SAVED PENALTY · ČECH DIVES AS RONALDO SHOOTS',sources:['https://cdn1.unitedinfocus.com/uploads/14/2021/09/GettyImages-523984092.jpg','https://commons.wikimedia.org/wiki/Special:FilePath/2008_Champions_League_final_penalties_preparation.jpg?width=1600']},
-  trophy:{tag:'MANCHESTER UNITED · EUROPEAN CHAMPIONS 2008',credit:'THE INDEPENDENT · EDITORIAL PHOTO',caption:'UNITED LIFT THE TROPHY AFTER BEATING CHELSEA',sources:['https://static.independent.co.uk/2022/05/21/06/47d7b873440443f5841ea99abcb879e4Y29udGVudHNlYXJjaGFwaSwxNjUzMTMyMzA5-2.5972236.jpg','https://commons.wikimedia.org/wiki/Special:FilePath/Crowning_of_champs.JPG?width=1600']},
- romeAction:{tag:'BARCELONA vs MANCHESTER UNITED · ROME 2009',credit:'DYLAN CHUBB · CC BY 2.0 · WIKIMEDIA COMMONS',caption:'XAVI PREPARES A FREE KICK IN THE 2009 FINAL',sources:['https://commons.wikimedia.org/wiki/Special:FilePath/2009_Champions_League_Final_Xavi_free_kick.jpg?width=1600','https://commons.wikimedia.org/wiki/Special:FilePath/002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600']},
- romeMedals:{tag:'ROME · BARCELONA LIFT THE TROPHY · 2009',credit:'FUNNYDAE · CC BY 2.0 · WIKIMEDIA COMMONS',caption:'MANCHESTER UNITED WATCH BARCELONA COLLECT THEIR MEDALS',sources:['https://commons.wikimedia.org/wiki/Special:FilePath/002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600','https://commons.wikimedia.org/wiki/Special:FilePath/003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600']},
- romeDefeat:{tag:'CRISTIANO RONALDO · AFTER THE ROME FINAL',credit:'FUNNYDAE · CC BY 2.0 · WIKIMEDIA COMMONS',caption:'RONALDO REFLECTS AFTER UNITED LOSE TO BARCELONA',sources:['https://commons.wikimedia.org/wiki/Special:FilePath/003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600']},
- redKit:{tag:'MANCHESTER UNITED · THE RED CHAPTER',credit:'TSUTOMU TAKASU · CC BY 2.0 · WIKIMEDIA COMMONS',caption:'RONALDO IN UNITED RED · 2008',sources:['https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg?width=1400','https://cdn.mos.cms.futurecdn.net/EPsRpDesGfgxjfMqiz7iFc.jpg']},
- madrid:{tag:'REAL MADRID · THE NEW CHAPTER · 6 JULY 2009',credit:'EPA / JUAN CARLOS HIDALGO · VIA AL JAZEERA',caption:'RONALDO PRESENTED IN THE REAL MADRID WHITE SHIRT',sources:['https://www.aljazeera.net/wp-content/uploads/2013/06/8c4e3926-4efb-48f2-9969-f8512ec9f2f1.jpeg','https://pbs.twimg.com/media/GvKRUKGXYAA9CCA?format=jpg&name=large']}
-};
-const SHOTS=[
- {at:T.moscow,key:'moscow',tone:'warm'},
- {at:T.season,key:'celebration',tone:'warm'},
- {at:T.header,key:'header',tone:'warm'},
- {at:T.hard,key:'penaltySetup',tone:'cold'},
- {at:T.shootout,key:'pens',tone:'cold'},
- {at:T.win,key:'trophy',tone:'warm'},
- {at:T.year,key:'romeAction',tone:'cold'},
- {at:T.barca,key:'romeMedals',tone:'cold'},
- {at:T.pain,key:'romeDefeat',tone:'cold'},
- {at:T.next,key:'redKit',tone:'warm'},
- {at:T.madrid,key:'madrid',tone:'warm'}
-];
-const CUES=[
- {a:0,b:2.75,x:660,y:175,size:76,ar:'موسكو، 2008',en:'THE FINAL · ONE NIGHT'},
- {a:0.9,b:2.75,x:660,y:830,size:40,ar:'نهائي كله أعصاب',en:'LUZHNIKI STADIUM'},
- {a:2.8,b:9.2,x:650,y:190,size:61,ar:'في أفضل مواسمه',en:'CRISTIANO RONALDO'},
- {a:9.25,b:13.3,x:660,y:360,size:42,ar:'وأنهى البطولة هدّافًا بـ8 أهداف',en:'TOP SCORER · 2007 / 08'},
- {a:13.35,b:15.55,x:660,y:835,size:48,ar:'في النهائي قدّام تشيلسي',en:'MAN UTD vs CHELSEA'},
- {a:15.6,b:19.3,x:660,y:835,size:52,ar:'برأسية قوية!',en:'RONALDO · 26TH MINUTE'},
- {a:19.4,b:21.05,x:660,y:540,size:67,ar:'لكن النهاية ماكانتش سهلة',en:'NOT OVER YET',cls:'redText'},
- {a:21.1,b:25.3,x:660,y:840,size:49,ar:'المباراة وصلت لركلات الترجيح',en:'ONE KICK COULD CHANGE EVERYTHING'},
- {a:25.4,b:28.2,x:660,y:545,size:62,ar:'رونالدو ضيّع ضربته!',en:'THE THIRD UNITED KICK · SAVED',cls:'redText'},
- {a:28.25,b:33.3,x:660,y:840,size:45,ar:'للحظة… كل حاجة كانت ممكن تضيع',en:'THE TROPHY WAS SLIPPING AWAY'},
- {a:33.35,b:38.6,x:660,y:180,size:69,ar:'لكن مانشستر يونايتد حسمها',en:'UNITED WIN · 6–5 ON PENALTIES'},
- {a:38.65,b:44.2,x:660,y:845,size:49,ar:'أول كأس دوري أبطال في مسيرته',en:'HIS FIRST EUROPEAN CROWN'},
- {a:44.3,b:46.6,x:660,y:190,size:65,ar:'وبعد سنة واحدة بس…',en:'ONE YEAR LATER'},
- {a:46.65,b:50.7,x:660,y:835,size:54,ar:'رجع للنهائي… في روما',en:'STADIO OLIMPICO · 27 MAY 2009'},
- {a:50.75,b:53.15,x:660,y:535,size:67,ar:'برشلونة كسب… ورونالدو خسر',en:'BARCELONA 2 — 0 MANCHESTER UNITED',cls:'redText'},
- {a:53.2,b:57.7,x:660,y:540,size:71,ar:'أخد اللقب… وأخد الوجع كمان',en:'GLORY HAS ANOTHER SIDE',cls:'redText'},
- {a:57.75,b:61.5,x:660,y:845,size:48,ar:'اللي جاي أكبر من خسارة نهائي',en:'A DECISION THAT CHANGES EVERYTHING'},
- {a:61.55,b:68.6,x:660,y:170,size:61,ar:'قرار محدش كان متوقعه',en:'SUMMER 2009'},
- {a:66.5,b:68.6,x:660,y:835,size:54,ar:'من مانشستر… إلى ريال مدريد',en:'FROM RED TO WHITE'}
-];
-const cards={};let ready=false,playing=false,starting=false,mute=false,raf=0,startTimer=null,lastT=0,AC=null,remoteAudio=false;
-function loadPhoto(key){const p=PHOTOS[key];return new Promise(resolve=>{let i=0,done=false,timer=null;const img=new Image();img.decoding='async';img.referrerPolicy='strict-origin-when-cross-origin';const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};const next=()=>{if(done)return;clearTimeout(timer);if(i>=p.sources.length){p.failed=true;finish();return}img.src=p.sources[i++];timer=setTimeout(next,9000)};img.onload=()=>{if(img.naturalWidth>=200&&img.naturalHeight>=120){p.img=img;p.failed=false;finish()}else next()};img.onerror=next;next()})}
-function buildPhotos(){const root=$('cards'),used=new Set(Object.keys(cards).map(k=>PHOTOS[k].img&&PHOTOS[k].img.src));Object.keys(PHOTOS).forEach(key=>{const p=PHOTOS[key];if(!p.img||cards[key]||used.has(p.img.src))return;used.add(p.img.src);const nw=p.img.naturalWidth,nh=p.img.naturalHeight,k=Math.min(1120/nw,880/nh,2.2),w=Math.round(nw*k),h=Math.round(nh*k),card=document.createElement('div');card.className='card '+(['romeAction','romeMedals','romeDefeat','penaltySetup','pens'].includes(key)?'cold':'warm');card.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(660-w/2)+'px;top:'+(548-h/2)+'px';const blur=document.createElement('div');blur.className='blur';blur.style.backgroundImage='url("'+p.img.src+'")';const im=document.createElement('img');im.src=p.img.src;im.alt=p.tag;im.referrerPolicy='strict-origin-when-cross-origin';im.decoding='async';const tag=document.createElement('div');tag.className='tag';tag.textContent=p.tag;card.append(blur,im,tag);root.appendChild(card);cards[key]=card})}
-function addText(c){const d=document.createElement('div');d.className='t '+(c.cls||'');d.innerHTML='<div class="ar"></div><div class="en"></div>';d.querySelector('.ar').textContent=c.ar;d.querySelector('.en').textContent=c.en;d.style.left=c.x+'px';d.style.top=c.y+'px';d.style.fontSize=c.size+'px';$('texts').appendChild(d);c.node=d}CUES.forEach(addText);
-function showPanel(id,alpha){const p=$(id);p.style.opacity=clamp(alpha);p.style.transform='translateY('+(12*(1-alpha))+'px)'}
-function updatePanels(t){showPanel('statGoals',span(T.season,T.hard,t,.5,.4));showPanel('statPens',span(T.hard,T.win,t,.45,.35));showPanel('statWin',span(T.win,T.year,t,.42,.35));showPanel('statRome',span(T.year,T.decision,t,.45,.4));showPanel('statDecision',span(T.decision,T.end,t,.5,.25));$('statsKicker').textContent=t<T.year?'THE FINAL · MOSCOW 2008':t<T.decision?'THE FINAL · ROME 2009':'THE NEXT CHAPTER · 2009'}
-function currentShot(t){let cur=SHOTS[0];for(const s of SHOTS){if(t>=s.at){if(cards[s.key]||!ready||s===SHOTS[0])cur=s}else break}return cur}
-function render(t){t=clamp(t,0,Number.isFinite(voice.duration)?voice.duration:T.end);const cur=currentShot(t),age=Math.max(0,t-cur.at);Object.keys(cards).forEach(key=>{const card=cards[key],active=key===cur.key,alpha=active?out(cur.at,cur.at+.5,t):0;card.style.opacity=alpha;const zoom=1+Math.min(age,8)*.005,drift=active?Math.sin(age*.35)*3:0;card.style.transform='translate3d(0,'+drift+'px,0) scale('+zoom+')';card.style.filter=cur.tone==='cold'&&active?'saturate(.68) brightness(.82)':'none'});CUES.forEach(c=>{const alpha=span(c.a,c.b,t,.34,.3),d=c.node,e=d.querySelector('.en');d.style.opacity=clamp(alpha);const en=clamp(alpha*1.8-.58);e.style.opacity=en;e.style.transform='translateY('+(1-en)*13+'px)';d.style.transform='translate(-50%,-50%) scale('+(1+.025*(1-alpha))+')'});updatePanels(t);
-let fl=0;SHOTS.forEach(sh=>{const a=t-sh.at;if(a>=0&&a<.32)fl=Math.max(fl,(1-a/.32)*.5)});$('flash').style.opacity=fl;
-let shake=0;HITS.forEach(h=>{const a=t-h;if(a>=0&&a<.4)shake=Math.max(shake,(1-a/.4)*12)});$('cards').style.transform=shake?'translate('+(Math.sin(t*95)*shake).toFixed(2)+'px,'+(Math.cos(t*77)*shake).toFixed(2)+'px) scale(1.012)':'none';
-const mx=span(T.miss,T.win-.8,t,.18,.5);$('missX').style.opacity=mx;$('missX').setAttribute('transform','translate(1060 250) scale('+(1+.25*(1-out(T.miss,T.miss+.35,t)))+')');
-const ghostAlpha=t<T.hard?.34*(1-smooth(T.hard,T.shootout,t)):t>=T.next?.12:0;$('ghost').style.opacity=ghostAlpha;$('ghost').textContent=t<T.year?'MOSCOW':t<T.next?'ROME':'MADRID';const flight=span(T.headline,T.hard,t,.15,.25),p=smooth(T.headline,T.hard-.6,t),bx=lerp(300,1110,p),by=lerp(760,315,p)-Math.sin(p*Math.PI)*190;$('flightPath').style.opacity=flight*.7;$('ball').setAttribute('transform','translate('+bx.toFixed(1)+' '+by.toFixed(1)+')');$('ball').style.opacity=flight;$('ballGlow').setAttribute('cx',bx);$('ballGlow').setAttribute('cy',by);$('ballGlow').style.opacity=flight*.75;const impact=span(T.headline+1.4,T.hard,t,.08,.7);$('impactRings').style.opacity=impact*.9;const miss=span(T.miss,T.win-1.2,t,.15,.7);$('wipeLine').setAttribute('x1',520+miss*520);$('wipeLine').setAttribute('x2',520+miss*520);$('wipeLine').style.opacity=miss*.6;const transition=span(T.wipe,T.wipe+1.2,t,.01,.01);$('wipe').style.opacity=transition*.8;$('timeline').style.width=(t/(Number.isFinite(voice.duration)?voice.duration:T.end)*100)+'%';const dur=Number.isFinite(voice.duration)?voice.duration:T.end;$('timecode').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')+' / '+String(Math.floor(dur/60)).padStart(2,'0')+':'+String(Math.floor(dur%60)).padStart(2,'0');const ph=PHOTOS[cur.key];$('credit').textContent=ph.credit;$('caption').textContent=' · '+ph.caption;$('stage').style.background=t>=T.year?'radial-gradient(ellipse at 35% 42%,#171820 0,#0a0b11 48%,#030405 100%)':'radial-gradient(ellipse at 35% 42%,#17243a 0,#090d13 45%,#030405 100%)'}
-function graph(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}return AC}function tone(a,b,d,g,at=0,type='sine'){if(mute||!AC)return;const now=AC.currentTime+at,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(a,now);o.frequency.exponentialRampToValueAtTime(Math.max(1,b),now+d);v.gain.setValueAtTime(.0001,now);v.gain.exponentialRampToValueAtTime(g,now+.025);v.gain.exponentialRampToValueAtTime(.0001,now+d);o.connect(v).connect(AC.destination);o.start(now);o.stop(now+d+.05)}function impactSound(){if(mute||!AC)return;tone(76,30,.3,.22,0,'sine');tone(152,58,.18,.06,0,'triangle')}
-const HITS=[T.moscow,T.headline,T.miss,T.win,T.rome,T.decision];function frame(t){render(t);if(playing){HITS.forEach(h=>{if(lastT<h&&t>=h&&t-h<.45)impactSound()});lastT=t}}function loop(){if(!playing)return;frame(voice.currentTime);if(!voice.paused&&!voice.ended)raf=requestAnimationFrame(loop)}
-function schedule(){if(!starting||startTimer||!ready||voice.readyState<2)return;startTimer=setTimeout(async()=>{startTimer=null;if(!starting)return;try{voice.currentTime=0;voice.volume=mute?0:1;lastT=0;playing=true;await voice.play();starting=false;cancelAnimationFrame(raf);loop()}catch(e){reset();$('status').textContent='المتصفح منع تشغيل الصوت — اضغط ابدأ مرة تانية'}},350)}
-function start(){if(playing||starting){reset();return}$('gate').classList.add('hide');starting=true;try{const c=graph();if(c&&c.state==='suspended')c.resume().then(impactSound).catch(()=>{});else impactSound()}catch(e){}schedule()}
-function reset(){starting=false;playing=false;clearTimeout(startTimer);startTimer=null;cancelAnimationFrame(raf);voice.pause();try{voice.currentTime=0}catch(e){}lastT=0;render(0);$('gate').classList.remove('hide')}
-$('start').addEventListener('click',start);voice.addEventListener('canplay',schedule);voice.addEventListener('ended',()=>{playing=false;starting=false;cancelAnimationFrame(raf);render(voice.duration||T.end);setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'03'},'*')},550)});
-const REMOTE_AUDIO='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene03/scene03.wav';
-voice.addEventListener('error',()=>{if(!remoteAudio){remoteAudio=true;voice.src=REMOTE_AUDIO;voice.load();return}$('status').textContent='ملف scene03.wav غير موجود أو تعذّر تحميله — حطه جنب scene03.html.';reset()});
-addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_START')start();if(d.type==='CR7_MUTE'){mute=!!d.muted;voice.volume=mute?0:1}});
-addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat){$('gate').classList.contains('hide')?reset():start()}}else if(e.code==='KeyR'){e.preventDefault();reset()}else if(e.code==='KeyM'){mute=!mute;voice.volume=mute?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*')}else if(e.code==='KeyF'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(innerWidth-1920*k)/2+'px,'+(innerHeight-1080*k)/2+'px) scale('+k+')'}addEventListener('resize',fit);fit();render(0);
-const photoPromises=Object.keys(PHOTOS).map(loadPhoto);Promise.race([Promise.all(photoPromises),new Promise(r=>setTimeout(r,12000))]).then(()=>{buildPhotos();render(playing?voice.currentTime:0);const loaded=Object.keys(cards).length,total=Object.keys(PHOTOS).length;$('status').textContent=loaded===total?'الصور جاهزة — اضغط ابدأ':'اتحمّلت '+loaded+' من '+total+' صور — اضغط ابدأ';ready=true;schedule()});Promise.all(photoPromises).then(()=>{buildPhotos();render(playing?voice.currentTime:0);const loaded=Object.keys(cards).length,total=Object.keys(PHOTOS).length;if(ready)$('status').textContent=loaded===total?'الصور جاهزة — اضغط ابدأ':'اتحمّلت '+loaded+' من '+total+' صور — اضغط ابدأ'});
-voice.src='scene03.wav';voice.load();
 
-</script>
-</body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <title>CR7 — Champions League | Scene 03</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root { --gold: #e6bd79; --pale: #f7dfa9; --ivory: #f4efe6 }
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; color: var(--ivory); font-family: Cairo, Tahoma, sans-serif; user-select: none }
+    #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: #040609; direction: ltr }
+    #world, .fill { position: absolute; inset: 0 }
+    .bg { position: absolute; inset: -90px; background: center/cover no-repeat; filter: blur(46px) brightness(.34) saturate(1.15); opacity: 0 }
+    #shade { background: radial-gradient(ellipse at 38% 50%, transparent 35%, rgba(0, 0, 0, .62)), linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, .55) 76%) }
+    #mood { position: absolute; inset: 0; pointer-events: none }
+    #mood div { position: absolute; inset: 0; opacity: 0 }
+    /* photos: the frame takes the exact aspect ratio of each photo, so nothing is cropped or stretched */
+    .card { position: absolute; opacity: 0; box-shadow: 0 40px 100px rgba(0, 0, 0, .75), 0 0 0 1px rgba(247, 223, 169, .55); will-change: transform, opacity }
+    .card img { display: block; width: 100%; height: 100% }
+    .t { position: absolute; opacity: 0; white-space: nowrap; text-align: center; will-change: transform, opacity }
+    .ar { direction: rtl; font-weight: 900; line-height: 1.25; text-shadow: 0 4px 24px #000, 0 0 60px #000 }
+    .redText { color: #ed8c82 }
+    .en { display: block; direction: ltr; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: max(.36em, 26px); line-height: 1.2; margin-top: .14em; color: var(--pale); text-shadow: 0 3px 18px #000; opacity: 0; will-change: transform, opacity }
+    .redText .en { color: #ed8c82 }
+    .chip .en { color: #2a1c07; text-shadow: none; letter-spacing: .16em; margin-top: .04em }
+    .rare .en { font-size: max(.4em, 30px) }
+    .lbl .en { font-size: 26px; letter-spacing: .3em; margin-top: .05em }
+    .num { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; color: var(--pale); font-variant-numeric: lining-nums tabular-nums; line-height: 1; text-shadow: 0 10px 50px #000, 0 0 70px rgba(230, 189, 121, .4) }
+    .num .dash { font-size: .5em; color: rgba(247, 223, 169, .5); margin: 0 .25em }
+    .ghost { font: 700 330px/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .04em; color: transparent; -webkit-text-stroke: 2px rgba(247, 223, 169, .3); left: 0; top: 0 }
+    .chip { padding: 8px 30px 14px; background: linear-gradient(120deg, #f7dfa9, #c99a50); color: #120d05; font-weight: 900; direction: rtl; box-shadow: 0 18px 50px rgba(0, 0, 0, .65) }
+    .lbl { font-size: 30px; color: var(--ivory) }
+    .rl { font: 700 21px/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .12em; color: var(--pale) }
+    /* club badges: colour + name shield. Drop an official crest in assets/crests/ and it replaces the shield */
+    .club { width: 150px }
+    .club .shield { position: relative; width: 150px; height: 178px; margin: 0 auto; display: flex; align-items: center; justify-content: center; padding: 0 14px 20px; clip-path: polygon(0 0, 100% 0, 100% 56%, 93% 70%, 78% 85%, 50% 100%, 22% 85%, 7% 70%, 0 56%) }
+    .club .shield:before { content: ""; position: absolute; inset: 0; background: var(--rim) }
+    .club .shield:after { content: ""; position: absolute; inset: 6px; background: var(--bg); clip-path: polygon(0 0, 100% 0, 100% 56%, 93% 70%, 78% 85%, 50% 100%, 22% 85%, 7% 70%, 0 56%) }
+    .club .nm { position: relative; z-index: 1; font: 900 25px/1.15 Cairo, Tahoma, sans-serif; color: var(--fg); white-space: normal; text-align: center; direction: rtl }
+    .club .shield.crest { clip-path: none }
+    .club .shield.crest:before, .club .shield.crest:after, .club .shield.crest .nm { display: none }
+    .club .shield img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.7)) }
+    .club .en { font-size: 19px; letter-spacing: .16em; margin-top: 10px }
+    #cards { position: absolute; inset: 0; z-index: 1 }
+    #fx { position: absolute; inset: 0; pointer-events: none; z-index: 2 }
+    #texts { position: absolute; inset: 0; z-index: 3 }
+    #flash { background: #fff; opacity: 0; pointer-events: none }
+    #wipe { position: absolute; top: 0; left: 0; width: 360px; height: 1080px; z-index: 4; opacity: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(90deg, transparent, rgba(247, 223, 169, .2) 44%, rgba(255, 247, 222, .95) 50%, rgba(247, 223, 169, .2) 56%, transparent) }
+    #sweep { position: absolute; top: -50px; left: 0; width: 240px; height: 1180px; z-index: 4; opacity: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(90deg, transparent, rgba(255, 244, 214, .5), transparent) }
+    #timeline { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--gold); box-shadow: 0 0 14px var(--gold); z-index: 5 }
+    #credit { position: absolute; left: 24px; bottom: 14px; font: 600 10px/1.4 Cairo, Tahoma, sans-serif; color: rgba(240, 230, 211, .4); z-index: 5 }
+    #gate { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .78); z-index: 20; transition: opacity .5s, visibility .5s }
+    #gate.hide { opacity: 0; visibility: hidden }
+    #panel { text-align: center; direction: rtl; border: 1px solid rgba(230, 189, 121, .4); padding: 46px 70px; background: #0a0b0e }
+    #panel h1 { font-size: 34px; margin-bottom: 12px }
+    #status { color: #b7ad9c; font-size: 16px; margin-bottom: 24px }
+    #start { border: 1px solid var(--gold); background: #2d2113; color: var(--pale); padding: 12px 46px; font: 800 18px/1.6 Cairo, Tahoma, sans-serif; cursor: pointer }
+    #hint { margin-top: 18px; font-size: 12px; color: #7d766a; direction: ltr }
+  </style>
+</head>
+
+<body>
+  <div id="stage">
+    <div id="world">
+      <div id="bgs"></div>
+      <div id="shade" class="fill"></div>
+      <div id="mood"><div id="moodB" style="background:rgba(25,55,130,.5)"></div><div id="moodR" style="background:rgba(150,28,22,.45)"></div><div id="moodL" style="background:rgba(255,244,214,.3)"></div></div>
+      <div id="ghosts"></div>
+      <div id="cards"></div>
+      <svg id="fx" viewBox="0 0 1920 1080"></svg>
+      <div id="texts"></div>
+    </div>
+    <div id="flash" class="fill"></div>
+    <div id="wipe"></div><div id="sweep"></div>
+    <div id="timeline"></div>
+    <div id="credit">Photos: Aloba Øyvind Vik · Michael Steele / Getty Images · The National · Free-ers · Getty Images / United In Focus · The Independent · Dylan Chubb · funnydae · Tsutomu Takasu · EPA / Juan Carlos Hidalgo</div>
+    <div id="gate">
+      <div id="panel">
+        <h1>المشهد الثالث — موسكو… وبعدها روما</h1>
+        <div id="status">بنحمّل الصور…</div>
+        <button id="start">ابدأ المشهد الثالث</button>
+        <div id="hint">ENTER restart · R reset · M mute · F fullscreen</div>
+      </div>
+    </div>
+  </div>
+  <audio id="voice" preload="auto"></audio>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id), stage = $('stage'), voice = $('voice');
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const smooth = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x) };
+    const out = (a, b, t) => 1 - Math.pow(1 - clamp((t - a) / (b - a)), 3);
+    const back = (a, b, t) => { const x = clamp((t - a) / (b - a)) - 1; return 1 + x * x * (2.7 * x + 1.7) };
+    const span = (a, b, t, i = .3, o = .3) => smooth(a, a + i, t) * (1 - smooth(b - o, b, t));
+    const slam = (a, t, from = 3, d = .22) => from - (from - 1) * out(a, a + d, t);
+
+    /* ───────── narration timing (measured from scene03.wav, 63.84 s — the voice is the master clock) ───────── */
+    const T = {
+      mosc: .2, y2008: 1.4, nerves: 3.43, cr: 6.03, best: 7.5, top: 9.25, eight: 11.0,
+      final: 13.08, che: 14.1, fly: 16.35, goal: 17.25, hard: 18.53, pens: 20.83, penPhoto: 23.33, miss: 24.3,
+      moment: 26.03, win: 29.62, uni: 30.0, winK: 31.2, cupIn: 32.4, cupLand: 33.9,
+      year: 36.9, again: 38.18, inRome: 40.2, roma: 41.5, diff: 43.38,
+      barca: 45.48, two: 46.4, lost: 48.05, took: 49.4, pain: 50.9, fall: 51.0,
+      bigger: 52.75, dec: 56.73, leave: 60.3, muOut: 61.45, wipe: 61.9, rm: 62.55, stamp2: 63.2, end: 63.84
+    };
+
+    /* ───────── photos (local file in assets/ wins, then the online source) ───────── */
+    const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
+    const FFT = 'https://cdn.mos.cms.futurecdn.net/EPsRpDesGfgxjfMqiz7iFc.jpg';
+    const PHOTOS = {
+      moscow: { srcs: ['assets/moscow-2008-final.jpg', '../scene02/assets/moscow-2008-final.jpg', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
+      stadium: { srcs: ['assets/s3-stadium.jpg', W + 'Luzjniki_stadion_-_moskva.JPG?width=1600', W + 'Man_utd_%281%29_v_CHELSEA_%281%29_-_C_L_Final_Moscow.jpg?width=1600'] },
+      celebration: { srcs: ['assets/s3-celebration.jpg', 'https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/3OWNYHDFPCJX52EWX6UK4P6M4U.jpg', FFT] },
+      header: { srcs: ['assets/s3-header.jpg', FFT, W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
+      penaltySetup: { srcs: ['assets/s3-penalty-setup.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
+      pens: { srcs: ['assets/s3-penalty-ronaldo.jpg', 'https://cdn1.unitedinfocus.com/uploads/14/2021/09/GettyImages-523984092.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600'] },
+      trophy: { srcs: ['assets/s3-trophy-2008.jpg', 'https://static.independent.co.uk/2022/05/21/06/47d7b873440443f5841ea99abcb879e4Y29udGVudHNlYXJjaGFwaSwxNjUzMTMyMzA5-2.5972236.jpg', W + 'Crowning_of_champs.JPG?width=1600'] },
+      romeAction: { srcs: ['assets/s3-rome-action.jpg', W + '2009_Champions_League_Final_Xavi_free_kick.jpg?width=1600', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
+      romeMedals: { srcs: ['assets/s3-rome-medals.jpg', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
+      romeDefeat: { srcs: ['assets/s3-rome-defeat.jpg', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
+      redKit: { srcs: ['assets/s3-red-kit.jpg', W + 'Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg?width=1400', U + '7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg', FFT] },
+      madrid: { srcs: ['assets/s3-madrid.jpg', 'https://www.aljazeera.net/wp-content/uploads/2013/06/8c4e3926-4efb-48f2-9969-f8512ec9f2f1.jpeg', 'https://pbs.twimg.com/media/GvKRUKGXYAA9CCA?format=jpg&name=large'] }
+    };
+    /* [time, photo, entry direction, flags] */
+    const CUES = [[0, 'moscow', 1], [T.nerves, 'stadium', -1], [T.cr, 'celebration', 1], [T.final, 'header', -1], [T.hard, 'penaltySetup', 1, 'fast'], [T.penPhoto, 'pens', -1, 'fast'], [T.win, 'trophy', 1], [T.year, 'romeAction', -1], [T.barca, 'romeMedals', 1], [T.lost, 'romeDefeat', -1], [T.bigger, 'redKit', 1], [T.wipe, 'madrid', 0, 'wipe']];
+    const BOX = { cx: 660, cy: 548, w: 1120, h: 880 }, CX = BOX.cx, CY = BOX.cy, COL = 1575;
+    let shots = [], ready = false;
+    function loadPhoto(key) {
+      const p = PHOTOS[key];
+      return new Promise(res => {
+        let i = 0, done = false, timer = null; const img = new Image();
+        const fin = () => { if (done) return; done = true; clearTimeout(timer); res() };
+        const next = () => { if (done) return; clearTimeout(timer); if (i >= p.srcs.length) { fin(); return } img.src = p.srcs[i++]; timer = setTimeout(next, 9000) };
+        img.onload = () => { if (img.naturalWidth >= 200 && img.naturalHeight >= 120) { p.img = img; fin() } else next() };
+        img.onerror = next; next();
+      });
+    }
+    function buildPhotos() {
+      $('cards').innerHTML = ''; $('bgs').innerHTML = ''; shots = [];
+      CUES.forEach(([at, key, dir, flag]) => {
+        const p = PHOTOS[key]; if (!p.img) return;
+        const nw = p.img.naturalWidth, nh = p.img.naturalHeight, k = Math.min(BOX.w / nw, BOX.h / nh, 2.2), w = Math.round(nw * k), h = Math.round(nh * k), left = BOX.cx - w / 2;
+        const card = document.createElement('div'); card.className = 'card'; card.style.cssText = `width:${w}px;height:${h}px;left:${left}px;top:${BOX.cy - h / 2}px`;
+        const im = p.img.cloneNode(); im.alt = key; card.appendChild(im);
+        const bg = document.createElement('div'); bg.className = 'bg'; bg.style.backgroundImage = `url("${p.img.src}")`;
+        $('cards').appendChild(card); $('bgs').appendChild(bg);
+        shots.push({ at, dir, card, bg, w, h, left, fast: flag === 'fast', wipe: flag === 'wipe' });
+      });
+    }
+    function drawPhotos(t) {
+      let cur = -1; shots.forEach((s, i) => { if (t >= s.at) cur = i });
+      shots.forEach((s, i) => {
+        const isCur = i === cur, isPrev = i === cur - 1;
+        if (!isCur && !isPrev) { s.card.style.opacity = 0; s.bg.style.opacity = 0; s.card.style.clipPath = s.bg.style.clipPath = 'none'; return }
+        const now = shots[cur], e = out(now.at, now.at + (now.fast ? .38 : .65), t), age = t - s.at, zoom = 1 + Math.min(age, 9) * .02, dr = Math.min(age, 9) * (i % 2 ? -9 : 9);
+        if (now.wipe) {
+          const lx = wipeX(t), zs = 'scale(' + zoom + ')';
+          if (isCur) { s.card.style.opacity = 1; s.bg.style.opacity = 1; s.card.style.zIndex = 2; s.card.style.transform = zs; s.card.style.clipPath = `inset(0 ${clamp(s.left + s.w - lx, 0, s.w)}px 0 0)`; s.bg.style.clipPath = `inset(0 ${clamp(2010 - lx, 0, 2100)}px 0 0)` }
+          else { const f = 1 - smooth(T.wipe + .6, T.wipe + .8, t); s.card.style.opacity = f; s.bg.style.opacity = f; s.card.style.zIndex = 1; s.card.style.transform = zs; s.card.style.clipPath = s.bg.style.clipPath = 'none' }
+          return;
+        }
+        s.card.style.clipPath = s.bg.style.clipPath = 'none';
+        if (isCur) {
+          const q = cur ? e : 1;
+          s.card.style.opacity = clamp(q * 1.6); s.bg.style.opacity = q; s.card.style.zIndex = 2;
+          s.card.style.transform = `translate(${(1 - q) * 420 * s.dir + dr}px,${(1 - q) * 40 - dr * .35}px) rotate(${(1 - q) * 7 * s.dir + (cur % 2 ? .6 : -.6)}deg) scale(${(.88 + .12 * q) * zoom})`;
+        } else {
+          s.card.style.opacity = 1 - e; s.bg.style.opacity = 1; s.card.style.zIndex = 1;
+          s.card.style.transform = `translate(${-e * 300 * now.dir}px,0) rotate(${-e * 6 * now.dir}deg) scale(${zoom * (1 - .12 * e)})`;
+        }
+      });
+      return cur < 0 ? { w: BOX.w, h: BOX.h, age: 9 } : { w: shots[cur].w, h: shots[cur].h, age: t - shots[cur].at };
+    }
+    const wipeX = t => lerp(-120, 2040, smooth(T.wipe, T.wipe + .7, t));
+
+    /* ───────── animated text, badges & shapes ───────── */
+    const el = {};
+    function make(id, cls, html, parent = 'texts', style = '', en = '') { const d = document.createElement('div'); d.id = id; d.className = 't ' + cls; d.innerHTML = html + (en ? `<span class="en">${en}</span>` : ''); d.style.cssText = style; $(parent).appendChild(d); el[id] = d; return d }
+    function put(id, x, y, o, s = 1, r = 0) { const d = el[id]; const e = d.querySelector('.en'); if (e) { const q = clamp(o * 1.7 - .55); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 16}px)` } if (!d.classList.contains('club')) d.style.filter = o < .98 ? `blur(${((1 - clamp(o * 1.5)) * 9).toFixed(1)}px)` : 'none'; d.style.opacity = clamp(o); d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.transform = `translate(-50%,-50%) rotate(${r}deg) scale(${s})` }
+    function putClub(id, x, y, o, s = 1, r = 0, gray = 0, glow = 0) { put(id, x, y, o, s, r); el[id].style.filter = ((gray ? `grayscale(${gray}) brightness(${1 - .4 * gray}) ` : '') + (glow ? `drop-shadow(0 0 ${glow}px rgba(247,223,169,.95))` : '')) || 'none' }
+    const CLUBS = {
+      mu: { ar: 'مانشستر يونايتد', en: 'Man United', bg: 'linear-gradient(160deg,#e03a2f,#a3140f)', fg: '#fff', rim: '#f7dfa9', crest: 'assets/crests/manchester-united.png' },
+      che: { ar: 'تشيلسي', en: 'Chelsea', bg: 'linear-gradient(160deg,#2a5db0,#0b2e6b)', fg: '#fff', rim: '#f7dfa9', crest: 'assets/crests/chelsea.png' },
+      bar: { ar: 'برشلونة', en: 'Barcelona', bg: 'repeating-linear-gradient(90deg,#1c3f8f 0 22px,#9b1b3a 22px 44px)', fg: '#fff', rim: '#f7dfa9', crest: 'assets/crests/barcelona.png' },
+      rm: { ar: 'ريال مدريد', en: 'Real Madrid', bg: 'linear-gradient(160deg,#ffffff,#d9dbe0)', fg: '#10131a', rim: '#e6bd79', crest: 'assets/crests/real-madrid.png' },
+      rome: { ar: 'روما', en: 'AS Roma', bg: 'linear-gradient(160deg,#2b2f38,#12141a)', fg: '#f7dfa9', rim: '#f7dfa9', crest: 'assets/crests/roma.png' }
+    };
+    function makeClub(id, key) {
+      const c = CLUBS[key], d = make(id, 'club', `<div class="shield" style="--bg:${c.bg};--fg:${c.fg};--rim:${c.rim}"><b class="nm">${c.ar}</b></div>`, 'texts', '', c.en);
+      if (c.crest) { const im = new Image(); im.onload = () => { const s = d.querySelector('.shield'); s.classList.add('crest'); s.appendChild(im) }; im.src = c.crest }
+    }
+    [['muL', 'mu'], ['cheR', 'che'], ['barL', 'bar'], ['muR2', 'mu'], ['rome', 'rome'], ['muC', 'mu'], ['rmC', 'rm']].forEach(([i, k]) => makeClub(i, k));
+
+    make('gh1', 'ghost', 'CRISTIANO', 'ghosts'); make('gh2', 'ghost', 'RONALDO', 'ghosts');
+    /* on the photo */
+    make('mosc', 'ar', 'موسكو', 'texts', 'font-size:150px;color:#f7dfa9', 'Moscow');
+    make('stamp', 'ar rare', '2008', 'texts', 'font-size:88px;border:6px solid #f7dfa9;padding:6px 34px 14px;color:#f7dfa9;background:rgba(5,6,8,.72)', 'The Moscow final');
+    make('nerves', 'ar', 'نهائي كله أعصاب', 'texts', 'font-size:84px', 'A final of pure nerves');
+    make('cr', 'ar', 'كريستيانو رونالدو', 'texts', 'font-size:96px;color:#f7dfa9', 'Cristiano Ronaldo');
+    make('best', 'chip', 'أفضل مواسمه', 'texts', 'font-size:62px', 'His best season');
+    make('top', 'chip', 'هدّاف البطولة', 'texts', 'font-size:58px', 'Top scorer');
+    make('fin', 'ar', 'النهائي', 'texts', 'font-size:100px', 'The final');
+    make('vsChe', 'ar', 'قدّام تشيلسي', 'texts', 'font-size:88px;color:#f7dfa9', 'Against Chelsea');
+    make('head', 'chip', 'برأسية قوية!', 'texts', 'font-size:72px', 'A powerful header');
+    make('goalW', 'ar', 'هدف!', 'texts', 'font-size:170px;color:#f7dfa9', 'Goal');
+    make('notEasy', 'ar redText', 'لكن النهاية ماكانتش سهلة', 'texts', 'font-size:66px', 'It was not going to be easy');
+    make('pensT', 'chip', 'ركلات الترجيح', 'texts', 'font-size:66px', 'Penalty shoot-out');
+    make('missT', 'ar redText', 'ضيّع ضربته!', 'texts', 'font-size:110px', 'Ronaldo misses');
+    make('moment', 'ar', 'للحظة… كل حاجة ممكن تضيع', 'texts', 'font-size:62px', 'For a moment, everything could slip away');
+    make('winT', 'ar', 'مانشستر يونايتد حسمها!', 'texts', 'font-size:76px;color:#f7dfa9', 'United win it');
+    make('first', 'chip', 'أول كأس دوري أبطال', 'texts', 'font-size:58px', 'His first Champions League trophy');
+    make('oneYear', 'ar', 'بعد سنة واحدة بس…', 'texts', 'font-size:84px', 'Just one year later');
+    make('again', 'ar', 'رجع للنهائي من جديد', 'texts', 'font-size:70px;color:#f7dfa9', 'Back in the final');
+    make('inRome', 'chip', 'المرة دي… في روما', 'texts', 'font-size:70px', 'This time, in Rome');
+    make('diff', 'ar', 'نهاية مختلفة تمامًا', 'texts', 'font-size:70px', 'A completely different ending');
+    make('barcaWon', 'ar', 'برشلونة كسب', 'texts', 'font-size:100px;color:#f7dfa9', 'Barcelona win');
+    make('lostT', 'ar redText', 'ورونالدو خسر النهائي', 'texts', 'font-size:66px', 'Ronaldo loses the final');
+    make('tookT', 'ar', 'أخد اللقب…', 'texts', 'font-size:100px;color:#f7dfa9', 'He took the title…');
+    make('tookP', 'ar redText', 'وأخد الوجع كمان', 'texts', 'font-size:100px', '…and the pain too');
+    make('bigger', 'ar', 'أكبر من مجرد خسارة', 'texts', 'font-size:70px', 'Bigger than one lost final');
+    make('decision', 'chip', 'قرار محدش كان متوقعه', 'texts', 'font-size:66px', 'A decision nobody expected');
+    make('leaves', 'ar redText', 'يسيب مانشستر يونايتد', 'texts', 'font-size:70px', 'Leaving Manchester United');
+    make('rmT', 'ar', 'ريال مدريد', 'texts', 'font-size:150px;color:#f7dfa9', 'Real Madrid');
+    make('stamp2', 'ar rare', '2009', 'texts', 'font-size:88px;border:6px solid #f7dfa9;padding:6px 34px 14px;color:#f7dfa9;background:rgba(5,6,8,.72)', 'The next chapter');
+    /* stats column */
+    make('ucl', 'chip', 'دوري أبطال أوروبا', 'texts', 'font-size:38px', 'UEFA Champions League');
+    make('pinL', 'ar lbl', 'موسكو', 'texts', '', 'Luzhniki Stadium');
+    make('colYear', 'num', '2008', 'texts', 'font-size:220px'); make('colYearL', 'ar lbl', 'نهائي موسكو', 'texts', '', 'The Moscow final');
+    make('seasonL', 'chip', 'موسم 2007/08', 'texts', 'font-size:40px', 'The 2007/08 season');
+    make('goals8', 'num', '0', 'texts', 'font-size:300px'); make('goals8L', 'ar lbl', 'أهداف', 'texts', '', 'Goals');
+    make('mEye', 'ar lbl', 'النهائي · 21.05.2008', 'texts', 'font-size:30px', 'Luzhniki Stadium · Moscow');
+    make('score', 'num', '', 'texts', 'font-size:92px');
+    make('sc1', 'ar lbl', 'رونالدو 26′', 'texts', 'font-size:28px;color:#f7dfa9', 'Ronaldo 26′');
+    make('sc2', 'ar lbl', 'بعد الوقت الإضافي', 'texts', 'font-size:28px', 'After extra time');
+    make('penH', 'chip', 'ركلات الترجيح', 'texts', 'font-size:34px', 'Penalty shoot-out');
+    make('rowU', 'rl', 'MAN UTD'); make('rowC', 'rl', 'CHELSEA');
+    make('penRes', 'num', '', 'texts', 'font-size:128px'); make('penResL', 'ar lbl', 'بركلات الترجيح', 'texts', 'font-size:30px', 'On penalties');
+    make('sumChip', 'chip', '<span style="direction:ltr;unicode-bidi:isolate">MAN UTD 1 – 1 CHELSEA</span>', 'texts', 'font-size:28px', 'After extra time · pens 6–5');
+    make('cupY', 'num', '2008', 'texts', 'font-size:84px'); make('cupL', 'ar', 'أول لقب أوروبي', 'texts', 'font-size:40px;color:#f7dfa9', 'First Champions League title');
+    make('yrOld', 'num', '2008', 'texts', 'font-size:220px'); make('yrNew', 'num', '2009', 'texts', 'font-size:220px');
+    make('yrL', 'ar lbl', 'بعد سنة واحدة', 'texts', '', 'One year later');
+    make('mEye2', 'ar lbl', 'نهائي روما · 27.05.2009', 'texts', 'font-size:30px', 'Stadio Olimpico · Rome');
+    make('score2', 'num', '', 'texts', 'font-size:92px');
+    make('lostStamp', 'ar rare', 'خسر', 'texts', 'font-size:44px;border:5px solid #ed8c82;padding:2px 22px 8px;color:#ed8c82;background:rgba(5,6,8,.75)', 'Lost');
+    make('qm', 'num', '?', 'texts', 'font-size:420px'); make('qmL', 'ar lbl', 'اللي جاي أكبر', 'texts', 'font-size:34px;color:#f7dfa9', 'What came next was bigger');
+    make('decC', 'chip', 'قرار', 'texts', 'font-size:56px', 'Decision');
+    make('rw', 'chip', 'من الأحمر… للأبيض', 'texts', 'font-size:46px', 'From red… to white');
+
+    const NS = 'http://www.w3.org/2000/svg';
+    function svg(tag, attrs) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); $('fx').appendChild(n); return n }
+    const ADD = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n };
+    const polar = (r, deg) => [r * Math.cos(deg * Math.PI / 180), r * Math.sin(deg * Math.PI / 180)];
+    const pts = a => a.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+    const brackets = svg('path', { fill: 'none', stroke: '#f7dfa9', 'stroke-width': 6 });
+    const defs = svg('defs', {});
+    {
+      /* football + trophy: identical drawings to scene 01 */
+      const grad = ADD(defs, 'radialGradient', { id: 'ballShade', cx: .5, cy: .5, r: .5 });
+      [[0, '#ffffff'], [.62, '#f1f2f4'], [1, '#aab0b9']].forEach(([o, c]) => ADD(grad, 'stop', { offset: o, 'stop-color': c }));
+      const clip = ADD(defs, 'clipPath', { id: 'ballClip' }); ADD(clip, 'circle', { r: 10 });
+      const ball = ADD(defs, 'g', { id: 'ball' });
+      ADD(ball, 'circle', { r: 10, fill: 'url(#ballShade)' });
+      const inner = ADD(ball, 'g', { 'clip-path': 'url(#ballClip)' }), ink = '#15171c';
+      ADD(inner, 'polygon', { points: pts([0, 1, 2, 3, 4].map(k => polar(3.7, -90 + 72 * k))), fill: ink, stroke: ink, 'stroke-width': .5, 'stroke-linejoin': 'round' });
+      let seams = '';
+      for (let k = 0; k < 5; k++) {
+        const a = -90 + 72 * k, v = polar(3.7, a), j = polar(6.1, a), l = polar(7.0, a - 36), r = polar(7.0, a + 36);
+        seams += `M${v[0].toFixed(2)} ${v[1].toFixed(2)}L${j[0].toFixed(2)} ${j[1].toFixed(2)}L${l[0].toFixed(2)} ${l[1].toFixed(2)}M${j[0].toFixed(2)} ${j[1].toFixed(2)}L${r[0].toFixed(2)} ${r[1].toFixed(2)}`;
+        const th = a + 36, c = polar(10.9, th);
+        ADD(inner, 'polygon', { points: pts([0, 1, 2, 3, 4].map(m => { const q = polar(4.0, th + 180 + 72 * m); return [c[0] + q[0], c[1] + q[1]] })), fill: ink, stroke: ink, 'stroke-width': .5, 'stroke-linejoin': 'round' });
+      }
+      ADD(inner, 'path', { d: seams, fill: 'none', stroke: ink, 'stroke-width': .7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      ADD(ball, 'circle', { r: 9.7, fill: 'none', stroke: '#2b2f37', 'stroke-width': .9 });
+      const gold = ADD(defs, 'linearGradient', { id: 'goldG', x1: 0, y1: 0, x2: 1, y2: 0 });
+      [[0, '#b8873a'], [.35, '#fff0bd'], [.6, '#e6bd79'], [1, '#a9782f']].forEach(([o, c]) => ADD(gold, 'stop', { offset: o, 'stop-color': c }));
+      const cup = ADD(defs, 'g', { id: 'cup' });
+      ADD(cup, 'path', { d: 'M-17-18C-33-18-33 2-13 4M17-18C33-18 33 2 13 4', fill: 'none', stroke: 'url(#goldG)', 'stroke-width': 5, 'stroke-linecap': 'round' });
+      ADD(cup, 'path', { d: 'M-18-32H18V-17C18-3 9 7 3 9V19H11L14 24H-14L-11 19H-3V9C-9 7-18-3-18-17Z', fill: 'url(#goldG)', stroke: '#6e4a14', 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
+      ADD(cup, 'rect', { x: -17, y: 24, width: 34, height: 7, rx: 1.5, fill: '#2a1c07', stroke: '#e6bd79', 'stroke-width': 1 });
+    }
+    const useOf = id => svg('use', { href: '#' + id });
+    const pinDot = svg('circle', { r: 16, fill: '#f7dfa9' });
+    const goalBalls = Array.from({ length: 8 }, () => useOf('ball'));
+    const flightLine = svg('path', { fill: 'none', stroke: '#f7dfa9', 'stroke-width': 5, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1 });
+    const flightBall = useOf('ball');
+    const FP = { a: [250, 820], c: [640, 110], b: [1090, 330] };
+    const bez = p => { const q = 1 - p; return [q * q * FP.a[0] + 2 * q * p * FP.c[0] + p * p * FP.b[0], q * q * FP.a[1] + 2 * q * p * FP.c[1] + p * p * FP.b[1]] };
+    flightLine.setAttribute('d', `M${FP.a} Q${FP.c} ${FP.b}`);
+    const missX = svg('g', {}); ADD(missX, 'circle', { r: 64, fill: 'rgba(10,6,6,.82)', stroke: '#c94e45', 'stroke-width': 5 }); ADD(missX, 'path', { d: 'M-30-30L30 30M30-30L-30 30', stroke: '#ed8c82', 'stroke-width': 12, 'stroke-linecap': 'round' });
+    /* penalty shoot-out, kick by kick: [side, scored, time]. Man Utd 6–5 Chelsea; Ronaldo's was United's 3rd kick (saved) */
+    const KICKS = [['U', 1, 21.9], ['C', 1, 22.25], ['U', 1, 22.6], ['C', 1, 22.95], ['U', 0, 24.3], ['C', 1, 26.2], ['U', 1, 26.65], ['C', 1, 27.1], ['U', 1, 27.55], ['C', 0, 28.0], ['U', 1, 28.45], ['C', 1, 28.9], ['U', 1, 29.35], ['C', 0, 31.2]];
+    const penEls = KICKS.map((k, i) => {
+      const idx = KICKS.filter((q, j) => j < i && q[0] === k[0]).length, g = svg('g', {});
+      const ring = ADD(g, 'circle', { r: 17, 'stroke-width': 2 }), ball = ADD(g, 'use', { href: '#ball', transform: 'scale(1.62)' });
+      const x = ADD(g, 'path', { d: 'M-9-9L9 9M9-9L-9 9', stroke: '#e0564a', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' });
+      return { k, idx, g, ring, ball, x };
+    });
+    const cupBig = useOf('cup'), cup2 = useOf('cup');
+    const sparks = Array.from({ length: 14 }, () => svg('circle', { r: 5, fill: '#f7dfa9' }));
+
+    const HITS = [
+      { t: T.y2008, x: COL, y: 430, a: 10, s: 1 }, { t: T.che, x: 1770, y: 330, a: 10, s: 1 }, { t: T.goal, x: CX, y: CY, a: 16, s: 1 },
+      { t: T.miss, x: 1000, y: 360, a: 14, s: 1 }, { t: T.winK, x: COL, y: 330, a: 16, s: 1 }, { t: T.cupLand, x: COL, y: 560, a: 12, s: 1 },
+      { t: T.roma, x: COL, y: 600, a: 12, s: 1 }, { t: T.two, x: 1380, y: 330, a: 14, s: 1 }, { t: T.fall, x: COL, y: 700, a: 8, s: 0 },
+      { t: T.bigger + .15, x: COL, y: 560, a: 0, s: 0 }, { t: T.dec, x: COL, y: 560, a: 0, s: 0 }, { t: T.leave + .2, x: COL, y: 520, a: 10, s: 1 },
+      { t: T.rm, x: COL, y: 520, a: 16, s: 1 }, { t: T.stamp2, x: CX + 300, y: 218, a: 12, s: 1 }
+    ];
+    const GH = [[T.cr, T.final, 'CRISTIANO', 'RONALDO'], [T.inRome, T.bigger, 'ROME', '2009'], [T.wipe + .5, T.end + 1, 'REAL', 'MADRID']];
+    const embers = Array.from({ length: 34 }, (_, i) => svg('circle', { r: 2 + (i % 3), fill: '#f7dfa9' }));
+    const parts = Array.from({ length: 70 }, (_, i) => svg('rect', { width: i % 3 ? 10 : 18, height: i % 3 ? 10 : 6, rx: 2 }));
+    const conf = Array.from({ length: 70 }, (_, i) => svg('rect', { width: 13, height: 8, rx: 1 }));
+    const rays = Array.from({ length: 26 }, () => svg('line', { stroke: '#fff3cf', 'stroke-linecap': 'round' }));
+    const trail = Array.from({ length: 7 }, () => useOf('ball'));
+    const palOf = t => t < T.year ? ['#f7dfa9', '#e03a2f', '#ffffff', '#e6bd79'] : t < T.leave ? ['#f7dfa9', '#2a5db0', '#c0284a', '#ffffff'] : ['#ffffff', '#f7dfa9', '#e6bd79', '#ffffff'];
+    /* no circles: drifting embers, spark bursts on every hit, light rays on the big ones, confetti when United win */
+    function fxLayer(t) {
+      embers.forEach((e, i) => { const y = 1080 - ((t * (26 + (i % 7) * 11) + i * 97) % 1200) + 60, x = (i * 131) % 1920 + Math.sin(t * .8 + i) * 34; e.setAttribute('cx', x.toFixed(1)); e.setAttribute('cy', y.toFixed(1)); e.style.opacity = .12 + .22 * (.5 + .5 * Math.sin(t * 1.6 + i * 2)) });
+      const pal = palOf(t), hit = HITS.filter(h => t >= h.t && h.a > 0).pop(), age = hit ? t - hit.t : 9;
+      parts.forEach((q, i) => { if (!hit || age > 1.7) { q.style.opacity = 0; return } const ang = i * 2.399 + (i % 5) * .1, sp = 260 + (i * 53) % 460, x = hit.x + Math.cos(ang) * sp * age, y = hit.y + Math.sin(ang) * sp * age + 520 * age * age; q.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(age * (i % 2 ? 520 : -520) + i * 40).toFixed(0)})`); q.setAttribute('fill', pal[i % 4]); q.style.opacity = 1 - smooth(.9, 1.7, age) });
+      rays.forEach((l, i) => { const k = hit ? age / .5 : 2; if (!hit || k >= 1 || hit.a < 10) { l.style.opacity = 0; return } const a = i * (Math.PI * 2 / 26) + .06, r0 = 90 + out(0, 1, k) * 520, r1 = r0 + 260 * (1 - k) * (.5 + (i % 3) * .4); l.setAttribute('x1', (hit.x + Math.cos(a) * r0).toFixed(1)); l.setAttribute('y1', (hit.y + Math.sin(a) * r0).toFixed(1)); l.setAttribute('x2', (hit.x + Math.cos(a) * r1).toFixed(1)); l.setAttribute('y2', (hit.y + Math.sin(a) * r1).toFixed(1)); l.setAttribute('stroke-width', (7 * (1 - k)).toFixed(1)); l.style.opacity = 1 - k });
+      const cc = ['#e03a2f', '#ffffff', '#f7dfa9', '#c99a50'];
+      conf.forEach((c, i) => { const s0 = (i < 35 ? T.winK : T.cupLand) + (i % 20) * .04, a = t - s0; if (a < 0 || a > 3.4) { c.style.opacity = 0; return } const x = 120 + (i * 271) % 1560 + Math.sin(a * 3 + i) * 40, y = -30 + a * (380 + (i % 5) * 80); c.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * (300 + (i * 47) % 300)).toFixed(0)})`); c.setAttribute('fill', cc[i % 4]); c.style.opacity = 1 - smooth(2.6, 3.4, a) });
+    }
+    let lastScore = '', lastScore2 = '';
+
+    function render(t) {
+      const fr = drawPhotos(t);
+      /* mood tint behind the photos (photos themselves keep their real colours) */
+      $('moodB').style.opacity = Math.max(span(T.hard, T.win, t, .7, .6), span(T.year, T.bigger, t, .8, .8)) * .55;
+      $('moodR').style.opacity = span(T.bigger, T.wipe + .6, t, 1, .6) * .5 + span(T.moment, T.win, t, .6, .3) * .18 * (1 + Math.sin(t * 7)) / 2;
+      $('moodL').style.opacity = smooth(T.wipe, T.wipe + .8, t);
+      /* giant names drifting behind the photo */
+      const g = GH.find(x => t >= x[0] && t < x[1]);
+      if (g) { el.gh1.textContent = g[2]; el.gh2.textContent = g[3]; const p = clamp((t - g[0]) / ((g[1] - g[0]) * 1.1)), o = span(g[0], g[1], t, .6, .5); put('gh1', lerp(1500, 500, p), 190, o); put('gh2', lerp(420, 1420, p), 900, o) } else { put('gh1', 0, 0, 0); put('gh2', 0, 0, 0) }
+      /* viewfinder brackets lock on after every cut */
+      { const bo = fr.age > .02 ? span(0, .75, fr.age, .12, .35) : 0, grow = 1 + (1 - back(0, .5, fr.age)) * .2, bw = fr.w / 2 * grow + 34, bh = fr.h / 2 * grow + 34;
+        brackets.setAttribute('d', [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => `M${CX + a * bw} ${CY + b * (bh - 90)}V${CY + b * bh}H${CX + a * (bw - 90)}`).join('')); brackets.style.opacity = bo }
+
+      put('ucl', COL, 75, smooth(0, .4, t));
+      /* ── hand-off from scene 02: Moscow photo, "Moscow", the 2008 stamp, the pin ── */
+      put('mosc', CX, 905, span(0, T.nerves, t, .05, .25), t < .2 ? 1 : back(T.mosc, T.mosc + .5, t));
+      put('stamp', CX + 300, 218, 1 - smooth(2.9, 3.4, t), 1 + .5 * (1 - out(T.y2008, T.y2008 + .3, t)), -9);
+      { const po = span(0, T.y2008 + .3, t, .05, .3); pinDot.setAttribute('cx', COL); pinDot.setAttribute('cy', 470); pinDot.setAttribute('r', 16 * (1 - smooth(T.y2008 - .15, T.y2008 + .1, t))); pinDot.style.opacity = po;
+        put('pinL', COL, 570, po) }
+      put('colYear', COL, 430, span(T.y2008, T.cr, t, .1, .4), slam(T.y2008, t, 2.6, .25)); put('colYearL', COL, 580, span(T.y2008 + .25, T.cr, t, .3, .3));
+      { const jt = 1 - smooth(5.0, 5.9, t); put('nerves', CX + Math.sin(t * 83) * 5 * jt, 915 + Math.cos(t * 61) * 4 * jt, span(T.nerves, T.cr - .1, t, .25, .25), back(T.nerves, T.nerves + .5, t)) }
+
+      /* ── 2007/08: best season, 8 goals ── */
+      put('cr', CX, 915, span(T.cr, T.best, t, .25, .2), back(T.cr, T.cr + .55, t));
+      put('best', CX, 915, span(T.best, T.top, t, .25, .25), back(T.best, T.best + .5, t));
+      put('top', lerp(-500, 520, back(T.top, T.top + .5, t)), 915, span(T.top, T.final, t, .15, .3), 1, -3);
+      put('seasonL', COL, 250, span(T.cr + .3, T.final, t, .3, .35), back(T.cr + .3, T.cr + .8, t));
+      el.goals8.textContent = Math.round(8 * out(T.eight, T.eight + .9, t));
+      put('goals8', COL, 520, span(T.eight, T.final, t, .1, .35) , 2.4 - 1.4 * out(T.eight, T.eight + .3, t)); put('goals8L', COL, 700, span(T.eight + .3, T.final, t, .3, .3));
+      goalBalls.forEach((b, i) => { const a = T.eight + .1 + i * .09, p = out(a, a + .7, t), ang = i * 2.4, x = COL - 210 + i * 60, y = 800;
+        b.setAttribute('transform', `translate(${lerp(CX + Math.cos(ang) * 220, x, p).toFixed(1)} ${lerp(CY + Math.sin(ang) * 160, y, p).toFixed(1)}) rotate(${((1 - p) * 540 * (i % 2 ? 1 : -1)).toFixed(0)}) scale(${(1.9 * lerp(2.3, 1, p)).toFixed(2)})`);
+        b.style.opacity = smooth(a, a + .1, t) * (1 - smooth(T.final - .35, T.final, t)) });
+
+      /* ── Man Utd vs Chelsea, Moscow ── */
+      const pv = span(T.final, T.cupIn, t, .35, .4), uni = span(T.uni, T.uni + 1, t, .1, .5), up = 1 + .16 * Math.sin(clamp((t - T.uni) / .8) * Math.PI) ;
+      put('fin', CX, 915, span(T.final, T.che, t, .2, .15), back(T.final, T.final + .5, t)); put('vsChe', CX, 915, span(T.che, T.fly, t, .2, .3), back(T.che, T.che + .45, t));
+      put('mEye', COL, 160, pv);
+      putClub('muL', lerp(1100, 1380, out(T.final, T.final + .6, t)), 330, pv * smooth(T.final, T.final + .2, t), .92 * up, 0, 0, uni * 26);
+      putClub('cheR', 1750, 330, pv * smooth(T.che, T.che + .08, t) * (1 - .55 * smooth(T.winK, T.winK + .4, t)), (.92 * (3 - 2 * out(T.che, T.che + .28, t))), 0, smooth(T.winK, T.winK + .4, t) * .9, 0);
+      const sa = t >= T.goal ? 1 : 0, sb = t >= T.hard + .15 ? 1 : 0, sk = sa + '_' + sb;
+      if (sk !== lastScore) { lastScore = sk; el.score.innerHTML = `${sa}<span class="dash">—</span>${sb}` }
+      put('score', COL, 325, pv * smooth(T.che + .15, T.che + .35, t), (1 + .45 * (1 - out(T.goal, T.goal + .3, t)) * (t >= T.goal ? 1 : 0)) + .35 * (1 - out(T.hard + .15, T.hard + .45, t)) * (t >= T.hard + .15 ? 1 : 0));
+      if (!el.score.innerHTML) el.score.innerHTML = '0<span class="dash">—</span>0';
+      put('sc1', COL, 490, span(T.goal + .2, T.hard, t, .25, .25) * pv, back(T.goal + .2, T.goal + .6, t)); put('sc2', COL, 490, span(T.hard + .3, T.cupIn, t, .3, .3) * pv);
+      put('penH', COL, 575, span(T.pens, T.cupIn, t, .35, .35), back(T.pens, T.pens + .5, t));
+      put('rowU', 1358, 665, span(T.pens, T.cupIn, t, .35, .35)); put('rowC', 1358, 735, span(T.pens, T.cupIn, t, .35, .35));
+      penEls.forEach(p => { const [side, ok, a] = p.k, rev = t >= a, q = rev ? clamp(back(a, a + .4, t), 0, 1.3) : 1, op = span(T.pens, T.cupIn, t, .4, .4);
+        p.g.setAttribute('transform', `translate(${1445 + p.idx * 55} ${side === 'U' ? 665 : 735}) scale(${q.toFixed(3)})`); p.g.style.opacity = op;
+        p.ball.style.opacity = rev && ok ? 1 : 0; p.x.style.opacity = rev && !ok ? 1 : 0;
+        p.ring.setAttribute('stroke', rev && !ok ? '#e0564a' : 'rgba(247,223,169,.5)'); p.ring.setAttribute('fill', rev && !ok ? 'rgba(224,86,74,.2)' : 'rgba(247,223,169,.1)') });
+      { const k = t >= T.winK ? '6<span class="dash">—</span>5' : ''; if (el.penRes._k !== k) { el.penRes._k = k; el.penRes.innerHTML = k } }
+      put('penRes', COL, 880, span(T.winK, T.cupIn, t, .08, .3), slam(T.winK, t, 2.6, .25)); put('penResL', COL, 975, span(T.winK + .3, T.cupIn, t, .3, .3));
+      /* header goal: the ball flies in, impact, GOAL */
+      { const fl = span(T.fly, T.goal + .25, t, .1, .25), p = smooth(T.fly, T.goal, t), b = bez(p);
+        flightLine.setAttribute('stroke-dashoffset', 1 - p); flightLine.style.opacity = fl * .7;
+        flightBall.setAttribute('transform', `translate(${b[0].toFixed(1)} ${b[1].toFixed(1)}) rotate(${(p * 1400).toFixed(0)}) scale(${(2.6 - p * .6).toFixed(2)})`); flightBall.style.opacity = fl;
+        trail.forEach((tb, k) => { const pp = Math.max(0, p - (k + 1) * .035), bb = bez(pp); tb.setAttribute('transform', `translate(${bb[0].toFixed(1)} ${bb[1].toFixed(1)}) rotate(${(pp * 1400).toFixed(0)}) scale(${((2.6 - pp * .6) * (1 - k * .1)).toFixed(2)})`); tb.style.opacity = p < 1 ? fl * (.55 - k * .07) : 0 });
+        }
+      put('head', CX, 915, span(T.fly - .1, T.hard, t, .2, .3), back(T.fly - .1, T.fly + .4, t));
+      put('goalW', CX, 300, span(T.goal, T.hard, t, .06, .3), slam(T.goal, t, 3, .24), -4);
+      put('notEasy', CX, 205, span(T.hard, T.pens, t, .3, .3), back(T.hard, T.hard + .5, t));
+      put('pensT', CX, 915, span(T.pens, T.penPhoto, t, .3, .2), back(T.pens, T.pens + .5, t));
+      put('missT', CX, 205, span(T.miss, T.moment, t, .06, .35), slam(T.miss, t, 3, .26), 3);
+      { const mx = span(T.miss, T.win, t, .12, .5); missX.setAttribute('transform', `translate(1000 360) scale(${slam(T.miss, t, 2.8, .3).toFixed(2)})`); missX.style.opacity = mx }
+      put('moment', CX + Math.sin(t * 60) * 2 * smooth(T.moment, T.win, t), 915, span(T.moment, T.win, t, .3, .2), 1 + .08 * smooth(T.moment, T.win - .3, t));
+      put('winT', CX, 205, span(T.win, T.cupIn, t, .2, .3), back(T.win + .35, T.win + .85, t));
+
+      /* ── the cup lands: United's first European title ── */
+      put('sumChip', COL, 150, span(T.cupIn + .1, T.year, t, .3, .3), back(T.cupIn + .1, T.cupIn + .6, t));
+      { const cp = back(T.cupLand, T.cupLand + .7, t), co = smooth(T.cupLand - .6, T.cupLand - .45, t) * (1 - smooth(T.year + .1, T.year + .6, t));
+        cupBig.setAttribute('transform', `translate(${COL} ${lerp(-150, 560, cp).toFixed(1)}) rotate(${((1 - cp) * 25).toFixed(1)}) scale(6)`); cupBig.style.opacity = co;
+        sparks.forEach((s, i) => { const a = (t - T.cupLand) / 1.1, pp = clamp(a), ang = i * 25.7 * Math.PI / 180, r = 90 + pp * (160 + (i % 3) * 50); s.setAttribute('cx', COL + Math.cos(ang) * r); s.setAttribute('cy', 560 + Math.sin(ang) * r * .9); s.setAttribute('r', 6 * (1 - pp)); s.style.opacity = a > 0 && pp < 1 ? 1 - pp : 0 }) }
+      put('first', CX, 915, span(T.cupIn, T.year, t, .3, .3), back(T.cupIn, T.cupIn + .5, t));
+      put('cupY', COL, 830, span(T.cupLand + .3, T.year + .3, t, .25, .3), back(T.cupLand + .3, T.cupLand + .8, t)); put('cupL', COL, 925, span(T.cupLand + .6, T.year + .3, t, .3, .3));
+
+      /* ── one year later → Rome ── */
+      put('oneYear', CX, 205, span(T.year, T.again, t, .25, .2), back(T.year, T.year + .5, t));
+      { const mv = smooth(T.roma - .3, T.roma + .3, t), yo = span(T.year, T.barca - .1, t, .3, .4), yy = lerp(430, 230, mv), ys = lerp(1, .62, mv);
+        put('yrOld', COL, 430 - 160 * smooth(T.year, T.year + .45, t), (1 - smooth(T.year, T.year + .4, t)) * (1 - smooth(T.year - 1, T.year, t) * 0) * smooth(T.cupIn, T.cupIn + .1, t), 1);
+        put('yrNew', COL, lerp(yy + 240, yy, out(T.year + .25, T.year + .75, t)), yo * smooth(T.year + .25, T.year + .45, t), ys);
+        put('yrL', COL, 580, span(T.year + .5, T.roma - .2, t, .3, .3)) }
+      put('again', CX, 915, span(T.again, T.inRome, t, .25, .2), back(T.again, T.again + .5, t));
+      put('inRome', CX, 205, span(T.inRome, T.diff, t, .25, .25), back(T.inRome, T.inRome + .5, t));
+      putClub('rome', COL, 610, span(T.roma, T.barca - .1, t, .12, .3), 1.55 * slam(T.roma, t, 2.4, .3), 0, 0, 14 * (1 - out(T.roma, T.roma + 1.2, t)));
+      put('diff', CX, 915, span(T.diff, T.barca, t, .3, .2), back(T.diff, T.diff + .5, t));
+
+      /* ── Barcelona 2–0 Man Utd ── */
+      const pv2 = span(T.barca - .1, T.bigger, t, .3, .4), won = smooth(T.two, T.two + .4, t), lost = smooth(T.lost + .1, T.lost + .5, t);
+      put('mEye2', COL, 160, pv2);
+      putClub('barL', COL - 195, 330, pv2 * smooth(T.barca, T.barca + .1, t), .92 * slam(T.barca, t, 2.4, .26) * (1 + .1 * won), 0, 0, won * 22);
+      putClub('muR2', 1750, 330, pv2 * smooth(T.barca - .1, T.barca + .2, t), .92 * (1 - .12 * lost), 6 * lost, lost, 0);
+      { const k = t >= T.two ? '2' : '0'; if (k !== lastScore2) { lastScore2 = k; el.score2.innerHTML = `${k}<span class="dash">—</span>0` } }
+      put('score2', COL, 325, pv2 * smooth(T.barca + .15, T.barca + .35, t), 1 + .45 * (1 - out(T.two, T.two + .3, t)) * (t >= T.two ? 1 : 0));
+      put('lostStamp', 1750, 420, span(T.lost + .2, T.bigger, t, .06, .3) * pv2, slam(T.lost + .2, t, 3, .24), -12);
+      put('barcaWon', CX, 205, span(T.barca, T.lost, t, .2, .25), back(T.barca, T.barca + .5, t));
+      put('lostT', CX, 915, span(T.lost, T.took, t, .25, .2), back(T.lost, T.lost + .5, t));
+      put('tookT', CX, 205, span(T.took, T.pain, t, .25, .15), back(T.took, T.took + .5, t));
+      put('tookP', CX, 205, span(T.pain, T.bigger, t, .3, .3), back(T.pain, T.pain + .6, t));
+      { const f = smooth(T.fall, T.fall + .75, t), o = smooth(T.took, T.took + .3, t) * (1 - f);
+        cup2.setAttribute('transform', `translate(${COL + f * 120} ${650 + f * f * 520}) rotate(${f * 70}) scale(${3.8 * back(T.took, T.took + .5, t)})`); cup2.style.opacity = o }
+
+      /* ── what came next ── */
+      put('bigger', CX, 915, span(T.bigger, T.dec, t, .3, .3), lerp(.8, 1.25, clamp((t - T.bigger) / 3.3)));
+      put('qm', COL, 560, span(T.bigger + .15, T.leave, t, .4, .3), (1 + .07 * Math.max(0, Math.sin((t - T.bigger) * 5))) * back(T.bigger + .15, T.bigger + .7, t));
+      put('qmL', COL, 830, span(T.bigger + .5, T.dec, t, .3, .3)); put('decC', COL, 830, span(T.dec, T.leave, t, .25, .25), back(T.dec, T.dec + .5, t));
+      put('decision', CX, 205, span(T.dec, T.leave, t, .3, .3), back(T.dec, T.dec + .55, t));
+      /* red → white */
+      { const lv = smooth(T.muOut, T.muOut + .5, t);
+        putClub('muC', COL + lv * 520, 520 + lv * lv * 380, span(T.leave, T.wipe, t, .12, .01) * (1 - lv), 1.6 * slam(T.leave + .1, t, 2.2, .3), lv * 40, 0, 0) }
+      put('leaves', CX, 915, span(T.leave, T.wipe, t, .25, .2), back(T.leave, T.leave + .5, t));
+      put('rw', COL, 800, span(T.leave + .5, T.end + 1, t, .3, .1), back(T.leave + .5, T.leave + 1, t));
+      $('wipe').style.opacity = span(T.wipe, T.wipe + .75, t, .05, .15) * .95; $('wipe').style.transform = `translateX(${(wipeX(t) - 180).toFixed(0)}px)`;
+      putClub('rmC', COL, 520, smooth(T.rm, T.rm + .1, t), 1.6 * slam(T.rm, t, 2.6, .3), 0, 0, 16 * (1 - out(T.rm, T.rm + 1.4, t)) + 4);
+      put('rmT', CX, 905, smooth(T.rm, T.rm + .1, t), slam(T.rm, t, 2.4, .3));
+      put('stamp2', CX + 300, 218, smooth(T.stamp2, T.stamp2 + .08, t), slam(T.stamp2, t, 3, .22), -9);
+
+      /* shock waves, camera shake, push-in and flash on every cut */
+      fxLayer(t);
+      let shake = 0; HITS.forEach(h => { const a = t - h.t; if (a > 0 && a < .4) shake = Math.max(shake, (1 - a / .4) * h.a) });
+      const push = 1 + .03 * smooth(T.moment, T.win - .1, t) * (1 - smooth(T.win - .1, T.win, t));
+      $('world').style.transform = shake || push > 1.0001 ? `translate(${Math.sin(t * 95) * shake}px,${Math.cos(t * 77) * shake}px) scale(${push * (shake ? 1.015 : 1)})` : 'none';
+      let fl = 0; CUES.slice(1).forEach(([at]) => { const a = t - at; if (a >= 0 && a < .35) fl = Math.max(fl, .2 * (1 - a / .35)) });
+      [[T.goal, .3], [T.winK, .3], [T.rm, .35]].forEach(([h, v]) => { const a = t - h; if (a >= 0 && a < .35) fl = Math.max(fl, v * (1 - a / .35)) });
+      $('flash').style.opacity = fl; { let sw = -1; CUES.slice(1).forEach(([at]) => { if (t >= at && t < at + .8) sw = (t - at) / .8 }); $('sweep').style.opacity = sw >= 0 ? (1 - sw) * .9 : 0; $('sweep').style.transform = `translateX(${lerp(-400, 1500, sw < 0 ? 0 : sw).toFixed(0)}px) skewX(-18deg)` } $('timeline').style.width = clamp(t / T.end) * 100 + '%';
+    }
+
+    /* ───────── playback (narration file is the master clock) ───────── */
+    let AC = null, playing = false, starting = false, mute = false, raf = 0, startTimer = null, remoteAudio = false, lastT = 0;
+    const REMOTE_AUDIO = 'https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene03/scene03.wav';
+    const THUMPS = [T.y2008, T.goal, T.miss, T.winK, T.cupLand, T.roma, T.two, T.rm, T.stamp2];
+    function graph() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C() } return AC }
+    function tone(a, b, d, g, at = 0, type = 'sine') { if (mute || !AC) return; const t = AC.currentTime + at, o = AC.createOscillator(), v = AC.createGain(); o.type = type; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(Math.max(1, b), t + d); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .025); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(AC.destination); o.start(t); o.stop(t + d + .05) }
+    function impact() { if (mute || !AC) return; tone(74, 31, .28, .24, 0, 'sine'); tone(148, 63, .18, .07, 0, 'triangle') }
+    function frame(t) { render(t); if (playing) { THUMPS.forEach(h => { if (lastT < h && t >= h && t - h < .5) impact() }); lastT = t } }
+    function loop() { if (!playing) return; frame(voice.currentTime); if (!voice.paused && !voice.ended) raf = requestAnimationFrame(loop) }
+    function schedule() {
+      if (!starting || startTimer || !ready || voice.readyState < 2) return;
+      startTimer = setTimeout(async () => {
+        startTimer = null; if (!starting) return;
+        try { voice.currentTime = 0; voice.volume = mute ? 0 : 1; lastT = 0; playing = true; await voice.play(); starting = false; cancelAnimationFrame(raf); loop() }
+        catch (e) { reset(); $('status').textContent = 'المتصفح منع الصوت — اضغط ابدأ تاني' }
+      }, 500);
+    }
+    function start() {
+      if (playing || starting) { reset(); return }
+      $('gate').classList.add('hide'); starting = true;
+      try { const c = graph(); if (c && c.state === 'suspended') c.resume().then(impact).catch(() => { }); else impact() } catch (e) { }
+      schedule();
+    }
+    function reset() { starting = false; playing = false; clearTimeout(startTimer); startTimer = null; cancelAnimationFrame(raf); voice.pause(); try { voice.currentTime = 0 } catch (e) { } lastT = 0; render(0); $('gate').classList.remove('hide') }
+    $('start').addEventListener('click', start);
+    voice.addEventListener('canplay', schedule);
+    voice.addEventListener('ended', () => { playing = false; starting = false; cancelAnimationFrame(raf); render(T.end); setTimeout(() => { if (window.parent !== window) window.parent.postMessage({ type: 'CR7_SCENE_ENDED', scene: '03' }, '*') }, 550) });
+    voice.addEventListener('error', () => { if (!remoteAudio) { remoteAudio = true; voice.src = REMOTE_AUDIO; voice.load() } else { reset(); $('status').textContent = 'ملف الصوت ما اتحمّلش' } });
+    addEventListener('message', e => { const d = e.data || {}; if (d.type === 'CR7_START') start(); if (d.type === 'CR7_MUTE') { mute = !!d.muted; voice.volume = mute ? 0 : 1 } });
+    addEventListener('keydown', e => {
+      if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) { $('gate').classList.contains('hide') ? reset() : start() } }
+      else if (e.code === 'KeyR') { e.preventDefault(); reset() }
+      else if (e.code === 'KeyM') { mute = !mute; voice.volume = mute ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted: mute }, '*') }
+      else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { })
+    });
+    function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})` }
+    addEventListener('resize', fit); fit(); render(0);
+    const whenLoaded = Promise.all(Object.keys(PHOTOS).map(loadPhoto));
+    const count = () => Object.values(PHOTOS).filter(p => p.img).length + ' من ' + Object.keys(PHOTOS).length;
+    Promise.race([whenLoaded, new Promise(r => setTimeout(r, 12000))]).then(() => { ready = true; buildPhotos(); render(playing ? voice.currentTime : 0); $('status').textContent = 'الصور الجاهزة: ' + count(); schedule() });
+    whenLoaded.then(() => { if (!playing && !starting) { buildPhotos(); render(0); $('status').textContent = 'الصور الجاهزة: ' + count() } });
+    voice.src = 'scene03.wav'; voice.load();
+  </script>
+</body>
+
+</html>
