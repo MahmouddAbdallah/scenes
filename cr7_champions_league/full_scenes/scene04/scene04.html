@@ -228,4 +228,5 @@ function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.tr
 const photoPromises=Object.keys(PHOTO).map(loadPhoto);Promise.race([Promise.all(photoPromises),new Promise(r=>setTimeout(r,20000))]).then(()=>{buildPhotos();render(playing?voice.currentTime:0);const loaded=Object.values(PHOTO).filter(p=>p.img).length,total=Object.keys(PHOTO).length;$('status').textContent=loaded===total?'كل الصور جاهزة — اضغط ابدأ':'اتحمّلت '+loaded+' من '+total+' صور — شغّل أداة تنزيل الصور لو عايزها محليًا';ready=true;schedule()});Promise.all(photoPromises).then(()=>{buildPhotos();render(playing?voice.currentTime:0);if(ready){const loaded=Object.values(PHOTO).filter(p=>p.img).length,total=Object.keys(PHOTO).length;$('status').textContent=loaded===total?'كل الصور جاهزة — اضغط ابدأ':'اتحمّلت '+loaded+' من '+total+' صور — راجع اتصال الإنترنت'}});
 voice.src='scene04.wav';voice.load();
 </script>
+<script src="scene04-fx.js"></script>
 </body></html>
