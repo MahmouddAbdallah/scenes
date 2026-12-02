@@ -76,35 +76,43 @@ const T={q:0,cities:1.4,derby:4.44,again:9.6,pens:13.14,chance:17.49,kick:20.92,
 /* ───── photos: one slot per sentence. Your file assets/<name>.jpg|jpeg|png|webp wins; the fallback is only a stand-in (a slot with no file and no fallback keeps the previous photo) ───── */
 const W='https://commons.wikimedia.org/wiki/Special:FilePath/',L=n=>['jpg','jpeg','png','webp'].map(e=>`assets/${n}.${e}`);
 const FB={
+ milanTrophyHero:'https://cdn.mos.cms.futurecdn.net/2UbpZEZWUnrM2MopYhkGEN-2560-80.jpg',
  sanSiro:W+'Stadio_San_Siro.jpg?width=1600',
- milanDecisive:'https://s.hdnux.com/photos/46/57/60/10157112/4/rawImage.jpg',
- undecima:'https://cdn.mos.cms.futurecdn.net/tyGkaaVeBMZLoTSoA239ik.jpg',
- cardiffGoal1:'https://editorial.uefa.com/resources/0250-0c5117c0071e-fd548f53d93a-1000/format/wide1/cristiano_ronaldo_revels_in_scoring_the_opening_goal_of_the_final_in_the_20th_minute_for_real_madrid.jpeg?imwidth=1600',
- cardiffGoal2:'https://cdn.mos.cms.futurecdn.net/xAoEVVGp2Q75nqBUDkrQye.jpg',
+ derbyAction:'https://img.asmedia.epimg.net/resizer/v2/QJXOYYG67JP2VBHJZE52TXX5T4.jpg?auth=319c132f7ae1400562562568ad75bb13263a3b06f2596d6b014f5e075235f6e9&width=1600',
+ juanfranPost:'https://i.guim.co.uk/img/media/d0cb73f8ee8a5236a417c315a74c571edb7e0269/0_0_3292_2211/master/3292.jpg?crop=none&dpr=1&s=none&width=1600',
+ ronaldoShootoutSetup:'https://fotografias.antena3.com/clipping/cmsimages02/2016/05/28/675D3499-9A57-46A0-9C15-782754AB82E1/104.jpg?crop=720%2C720%2Cx297%2Cy0&format=webply&height=1200&optimize=low&width=1200',
+ decisiveKick:'https://editorial.uefa.com/resources/022d-0e947e673fef-9563b19654f0-1000/cristiano_ronaldo_tucks_in_the_decisive_penalty_as_real_madrid_win_the_shoot-out_5-3.jpeg?purpose=inline',
+ postPenaltyCelebration:'https://img.asmedia.epimg.net/resizer/v2/BIGNFOB3LBPPFGBLOOTEHKRSVI.jpg?auth=e77ab14524feb20898b4863b01a98ea1928137c85becb9c5f5be48b89380dec8&width=1600',
+ cardiffPortrait:'https://img2.rtve.es/i/?crop=yes&i=1496516487757.JPG&w=1600',
+ cardiffVenue:'https://static.dw.com/image/39109244_604.jpg',
+ cardiffDuel:'https://i.guim.co.uk/img/media/36608f3272632ddef1927d2b59f87d4ec3623f4c/0_0_3500_2434/master/3500.jpg?crop=none&dpr=1&s=none&width=1600',
+ cardiffGoal20:'https://editorial.uefa.com/resources/0250-0c5117c0071e-fd548f53d93a-1000/format/wide1/cristiano_ronaldo_revels_in_scoring_the_opening_goal_of_the_final_in_the_20th_minute_for_real_madrid.jpeg?imwidth=1600',
+ cardiffGoal64:'https://i.guim.co.uk/img/media/ac294ec216fb00a1adccf9f78e3c13e759f21658/0_0_3500_2232/master/3500.jpg?crop=none&dpr=1&s=none&width=1600',
+ threeFinalsCelebration:'https://i.guim.co.uk/img/media/e012a632e3ab05dd12cefe4e99af00e70eb07856/0_0_2300_1596/master/2300.jpg?crop=none&dpr=1&s=none&width=1600',
+ cardiffTrophy:'https://publish.realmadrid.com/content/dam/portals/realmadrid-com/es-es/news/generic/2023/06/03/not-efemeride-duodecima-copa-europa-2023/assets/1330781126580.jpg',
+ turinBicycle:'https://static.republika.co.id/uploads/images/inpicture_slide/gol-spektakuler-cristiano-ronaldo-ke-gawang-juventus-pada-_180404202932-158.jpg',
  cardiffCrowd:'https://www.soccerbible.com/media/51509/champions-league-final-nate_0003_cardiff2017_197.jpg',
- winnerMedals:W+'2017_UEFA_Champions_League_Winner_medals_CR7Museum.jpg?width=1200',
- turinOvation:'https://images.rtl.fr/~c/1200v800/rtl/www/1294611-cristiano-ronaldo-a-turin-le-3-avril-2018.jpg',
  turinFans:'https://medias.lequipe.fr/img-photo-jpg/foto-ipp-massimo-rana-torino-03-04-2018-ottavi-calcio-champions-league-2017-2018-juventus-real-madri/1500000001231214/4%3A82%2C2386%3A1625-850-550-75/a723a.jpg'
 };
-const P=(tag,name,fb)=>({tag,srcs:[...L(name),...(fb?[FB[fb]]:[])]});
+const P=(tag,name,...sources)=>({tag,srcs:[...L(name),...sources.map(key=>FB[key]).filter(Boolean)]});
 const PHOTOS={
- open:P('CAN HE DO IT AGAIN?','ronaldo-trophy','undecima'),
- sansiro:P('SAN SIRO · MILANO','san-siro','sanSiro'),
- derby:P('REAL × ATLÉTICO · 2016 FINAL','derby-rematch','sanSiro'),
- shootout:P('PENALTY SHOOT-OUT · 5–3','shootout','milanDecisive'),
- ready:P('RONALDO · THE LAST KICK','ronaldo-walks','milanDecisive'),
- penalty:P('THE DECISIVE PENALTY','penalty','milanDecisive'),
- undecima:P('LA UNDÉCIMA · 2016','undecima','undecima'),
- notdone:P('NOT DONE YET','ronaldo-focus','undecima'),
- cardiff:P('CARDIFF · 3 JUNE 2017','cardiff','cardiffCrowd'),
- juve:P('REAL MADRID × JUVENTUS','juventus-final','cardiffGoal2'),
- goal1:P("20' · FIRST GOAL",'goal1','cardiffGoal1'),
- goal2:P("64' · SECOND GOAL",'goal2','cardiffGoal2'),
- medals:P('THREE SCORING FINALS','three-finals','winnerMedals'),
- trophy:P('FOUR CHAMPIONS LEAGUE TITLES','four-titles','winnerMedals'),
- serious:P('BUT NEXT TIME…','ronaldo-serious','turinOvation'),
- fans:P('CARDIFF · THE CROWD','cardiff-fans','cardiffCrowd'),
- turin:P('TORINO · JUVENTUS FANS','turin','turinFans')
+ open:P('CAN HE DO IT AGAIN?','ronaldo-trophy','milanTrophyHero'),
+ sansiro:P('SAN SIRO · MILANO 2016','san-siro','sanSiro'),
+ derby:P('REAL × ATLÉTICO · THE REMATCH','derby-rematch','derbyAction'),
+ shootout:P('JUANFRAN · THE POST','shootout','juanfranPost'),
+ ready:P('RONALDO · BEFORE THE DECISIVE KICK','ronaldo-walks','ronaldoShootoutSetup'),
+ penalty:P('RONALDO · THE WINNING PENALTY','penalty','decisiveKick'),
+ undecima:P('LA UNDÉCIMA · THE CELEBRATION','undecima','postPenaltyCelebration'),
+ notdone:P('CARDIFF · RONALDO BEFORE THE FINAL','ronaldo-focus','cardiffPortrait'),
+ cardiff:P('CARDIFF · 3 JUNE 2017','cardiff','cardiffVenue'),
+ juve:P('REAL MADRID × JUVENTUS','juventus-final','cardiffDuel'),
+ goal1:P("20' · RONALDO OPENS THE SCORING",'goal1','cardiffGoal20'),
+ goal2:P("64' · RONALDO'S SECOND GOAL",'goal2','cardiffGoal64'),
+ medals:P('THREE SCORING FINALS','three-finals','threeFinalsCelebration'),
+ trophy:P('THE TWELFTH EUROPEAN CUP','four-titles','cardiffTrophy'),
+ serious:P('TURIN · THE BICYCLE KICK','ronaldo-serious','turinBicycle'),
+ fans:P('CARDIFF · THE FINAL CROWD','cardiff-fans','cardiffCrowd'),
+ turin:P('TORINO · THE JUVENTUS OVATION','turin','turinFans')
 };
 /* [time, photo, entry direction, wipe?] — the last cut wipes from the right: Cardiff's crowd becomes Turin's */
 const CUES=[[0,'open',1],[T.derby,'sansiro',1],[T.again,'derby',-1],[T.pens,'shootout',1],[T.chance,'ready',-1],[T.kick,'penalty',1],[T.title,'undecima',-1],[T.more,'notdone',1],[T.cardiff,'cardiff',-1],[T.juve,'juve',1],[T.goals,'goal1',-1],[T.two,'goal2',1],[T.three,'medals',-1],[T.cups,'trophy',1],[T.but,'serious',-1],[T.crowd,'fans',1],[T.turin,'turin',1,1]];
