@@ -3,174 +3,298 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CR7 — Champions League | Scene 06 — Milano & Cardiff</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#050608">
+<title>CR7 — Champions League | Scene 06 — ميلانو وكارديف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#e6bd79;--pale:#f7dfa9;--ivory:#f4efe6;--muted:#a99e8c;--red:#cf5b50}
+:root{--gold:#e6bd79;--pale:#f7dfa9;--ivory:#f4efe6}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--ivory);font-family:Cairo,Tahoma,sans-serif;user-select:none}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse at 35% 45%,#202638,#090c13 48%,#030405)}
-.abs{position:absolute}
-.serif,#chapter,.micro,.en,#timecode,#note{font-family:'Cormorant Garamond',Georgia,serif;direction:ltr}
-#fx,#crowd{position:absolute;inset:0;pointer-events:none}
-#chapter{position:absolute;left:80px;top:54px;color:var(--pale);font-weight:700;font-size:19px;letter-spacing:.34em}
-#line{position:absolute;left:74px;right:74px;top:92px;height:1px;background:linear-gradient(90deg,transparent,rgba(230,189,121,.56),transparent)}
-#view{position:absolute;left:78px;top:120px;width:1160px;height:850px;border:1px solid rgba(247,223,169,.2);overflow:hidden;background:rgba(6,9,15,.55)}
-.shot{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
-.shot>svg{position:absolute;inset:0;width:100%;height:100%}
-.center{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap}
-.micro{font-weight:700;font-size:22px;letter-spacing:.34em;color:var(--gold)}
-.huge{font:700 118px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--pale);direction:ltr;text-shadow:0 0 50px rgba(230,189,121,.35)}
-.ar{direction:rtl;font-weight:900;font-size:44px;text-shadow:0 4px 24px #000}
-.city{position:absolute;top:410px;width:440px;height:230px;border:1px solid rgba(247,223,169,.45);background:rgba(230,189,121,.08);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.city b{font:700 70px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale);letter-spacing:.08em}
-.city span{font-weight:800;font-size:25px;direction:rtl;margin-top:12px}
-canvas.flag{width:96px;height:66px;margin-top:14px}
-.back,.card{position:absolute;inset:0;opacity:0;overflow:hidden}
-.back img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.15)}
-.card{display:flex;align-items:center;justify-content:center;background:#05060a}
-.card .blur{position:absolute;inset:-60px;background:center/cover;filter:blur(40px) brightness(.35)}
-.card figure{position:relative}
-.card img{display:block;max-width:1080px;max-height:730px;border:2px solid var(--gold);box-shadow:0 40px 100px #000}
-.tag{position:absolute;left:24px;bottom:20px;padding:8px 18px;background:rgba(5,6,8,.88);border:1px solid var(--gold);font:700 19px 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;color:var(--pale);direction:ltr;white-space:nowrap}
-#stats{position:absolute;left:1290px;top:132px;width:552px;height:820px}
-.panel{position:absolute;inset:0;opacity:0}
-.panel h3{font:700 19px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;color:var(--gold);border-bottom:1px solid rgba(230,189,121,.6);padding-bottom:16px;margin-bottom:26px}
-.row{display:grid;grid-template-columns:1fr auto;align-items:center;direction:rtl;padding:15px 12px;border-bottom:1px solid rgba(247,223,169,.16);font-weight:800;font-size:24px;opacity:0}
-.row b{font:700 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale);direction:ltr}
-.score{display:flex;justify-content:space-between;align-items:center;font:800 21px Cairo,Tahoma,sans-serif;margin-bottom:22px}
-.score strong{font:700 84px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale)}
-.big{font:700 210px/.9 'Cormorant Garamond',Georgia,serif;color:var(--pale);text-align:center}
-.label{direction:rtl;text-align:center;font-weight:900;font-size:30px;margin:14px 0 24px}
-.kicks{display:grid;grid-template-columns:150px repeat(5,54px);gap:12px;align-items:center;margin:18px 0;font:800 18px Cairo,Tahoma,sans-serif}
-.kicks i{width:54px;height:54px;border-radius:50%;border:2px solid rgba(247,223,169,.4);font:900 28px/50px Cairo,Tahoma,sans-serif;font-style:normal;text-align:center}
-.kicks i.g{background:#2f9a52;border-color:#8fe0a8}.kicks i.m{background:#8e2f2a;border-color:#ed8c82}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#note{position:absolute;left:82px;bottom:30px;font-size:13px;letter-spacing:.1em;color:rgba(240,230,211,.5)}
-#timecode{position:absolute;right:82px;bottom:30px;font-size:14px;color:rgba(240,230,211,.55)}
-#timeline{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,#987344,var(--pale))}
-#gate{position:absolute;inset:0;display:grid;place-items:center;background:rgba(2,3,5,.96);transition:opacity .5s,visibility .5s}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#040609;direction:ltr}
+#world,.fill{position:absolute;inset:0}
+.bg{position:absolute;inset:-90px;background:center/cover no-repeat;filter:blur(46px) brightness(.34) saturate(1.15);opacity:0}
+#shade{background:radial-gradient(ellipse at 38% 50%,transparent 35%,rgba(0,0,0,.62)),linear-gradient(90deg,transparent 55%,rgba(0,0,0,.55) 76%)}
+/* every photo gets a frame with its own aspect ratio: no crop, no stretch */
+.card{position:absolute;opacity:0;box-shadow:0 40px 100px rgba(0,0,0,.75),0 0 0 1px rgba(247,223,169,.55);will-change:transform,opacity}
+.card img{display:block;width:100%;height:100%}
+.t{position:absolute;opacity:0;white-space:nowrap;text-align:center;will-change:transform,opacity}
+.ar{direction:rtl;font-weight:900;line-height:1.25;text-shadow:0 4px 24px #000,0 0 60px #000}
+.en{display:block;direction:ltr;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:max(.36em,26px);line-height:1.2;margin-top:.14em;color:var(--pale);text-shadow:0 3px 18px #000;opacity:0;will-change:transform,opacity}
+.chip .en{color:#2a1c07;text-shadow:none;letter-spacing:.16em;margin-top:.04em}
+.lbl .en{font-size:26px;letter-spacing:.3em;margin-top:.05em}
+.num{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;color:var(--pale);font-variant-numeric:lining-nums tabular-nums;line-height:1;text-shadow:0 10px 50px #000,0 0 70px rgba(230,189,121,.4)}
+.ghost{font:700 330px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:2px rgba(247,223,169,.3);left:0;top:0}
+.chip{padding:8px 30px 14px;background:linear-gradient(120deg,#f7dfa9,#c99a50);color:#120d05;font-weight:900;direction:rtl;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.lbl{font-size:30px;color:var(--ivory)}
+#cards{position:absolute;inset:0;z-index:1}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+#texts{position:absolute;inset:0;z-index:3}
+#flash{background:#fff;opacity:0;pointer-events:none}
+#timeline{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+#credit{position:absolute;left:24px;bottom:14px;font:600 10px/1.4 Cairo,Tahoma,sans-serif;color:rgba(240,230,211,.4)}
+#gate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:20;transition:opacity .5s,visibility .5s}
 #gate.hide{opacity:0;visibility:hidden}
-#gate div{width:850px;text-align:center;padding:60px;border:1px solid rgba(247,223,169,.34)}
-#gate h1{font-size:50px;margin:24px 0}
-#status{color:var(--muted);margin-bottom:24px}
-#start{border:1px solid var(--pale);background:rgba(230,189,121,.14);color:var(--pale);padding:15px 42px;font:900 20px Cairo,Tahoma,sans-serif;cursor:pointer}
+#panel{text-align:center;direction:rtl;border:1px solid rgba(230,189,121,.4);padding:46px 70px;background:#0a0b0e}
+#panel h1{font-size:34px;margin-bottom:12px}
+#status{color:#b7ad9c;font-size:16px;margin-bottom:24px}
+#start{border:1px solid var(--gold);background:#2d2113;color:var(--pale);padding:12px 46px;font:800 18px/1.6 Cairo,Tahoma,sans-serif;cursor:pointer}
+#hint{margin-top:18px;font-size:12px;color:#7d766a;direction:ltr}
 </style>
 </head>
 <body>
-<main id="stage">
-<canvas id="fx" width="1920" height="1080"></canvas>
-<div id="chapter">06 / 08 &nbsp;·&nbsp; MILANO &amp; CARDIFF</div><div id="line"></div>
+<div id="stage">
+ <div id="world"><div id="bgs"></div><div id="shade" class="fill"></div><div id="ghosts"></div><div id="cards"></div><svg id="fx" viewBox="0 0 1920 1080"></svg><div id="texts"></div></div>
+ <div id="flash" class="fill"></div><div id="timeline"></div>
+ <div id="credit">Fallback photos: Wikimedia Commons (MTrizzino · CR7 Museum · Jan S0L0 · Alejandro Ramos) — put your own licensed photos in assets/ and they win</div>
+ <div id="gate"><div id="panel"><h1>المشهد السادس — ميلانو وكارديف</h1><div id="status">بنحمّل الصور…</div><button id="start">ابدأ المشهد السادس</button><div id="hint">ENTER restart · R reset · M mute · F fullscreen</div></div></div>
+</div>
+<audio id="voice" preload="auto"></audio>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),stage=$('stage'),voice=$('voice');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p;
+const smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
+const out=(a,b,t)=>1-Math.pow(1-clamp((t-a)/(b-a)),3);
+const back=(a,b,t)=>{const x=clamp((t-a)/(b-a))-1;return 1+x*x*(2.7*x+1.7)};
+const span=(a,b,t,i=.3,o=.3)=>smooth(a,a+i,t)*(1-smooth(b-o,b,t));
 
-<section id="view">
-  <div id="backs"></div>
-  <!-- 1: السؤال -->
-  <div class="shot" id="sQ">
-    <div class="center huge" id="qEn" style="top:150px;font-size:88px">CAN HE DO IT AGAIN?</div>
-    <div class="city" id="cMi" style="left:100px"><b>MILANO</b><span>2016</span><canvas class="flag" data-f="it" width="96" height="66"></canvas></div>
-    <div class="city" id="cCa" style="left:620px"><b>CARDIFF</b><span>2017</span><span style="color:var(--gold)">ويلز</span></div>
-  </div>
-  <!-- 2: المواجهة -->
-  <div class="shot" id="sDerby">
-    <div class="center micro" style="top:80px">SAN SIRO · 28 MAY 2016</div>
-    <div class="city" id="dL" style="left:60px;top:230px"><b>REAL</b><span>ريال مدريد</span><canvas class="flag" data-f="es" width="96" height="66"></canvas></div>
-    <div class="city" id="dR" style="left:660px;top:230px"><b>ATLÉTICO</b><span>أتلتيكو مدريد</span><canvas class="flag" data-f="es" width="96" height="66"></canvas></div>
-    <div class="center huge" id="vs" style="top:285px;font-size:70px">VS</div>
-    <div class="center ar" id="again" style="top:540px;color:var(--pale)">نفس النهائي… للمرة التانية</div>
-    <div class="center huge" id="years" style="top:640px;font-size:76px">2014 ⟲ 2016</div>
-  </div>
-  <!-- 3: ركلة الحسم -->
-  <div class="shot" id="sPen">
-    <svg viewBox="0 0 1160 850" id="penSvg">
-      <rect y="520" width="1160" height="330" fill="#1f6b3a"/>
-      <path d="M0 560H1160" stroke="#fff" stroke-width="4" opacity=".7"/>
-      <g id="net" stroke="#fff" stroke-width="1" opacity=".28"></g>
-      <path id="frame" d="M250 560V240H910V560" fill="none" stroke="#fff" stroke-width="13"/>
-      <g id="keeper" stroke="#f0c93a" stroke-width="22" stroke-linecap="round" fill="none"><path d="M580 420V490M580 435L520 400M580 435L640 400M580 490L545 556M580 490L615 556"/><circle cx="580" cy="385" r="24" fill="#f0c93a" stroke="none"/></g>
-      <circle cx="580" cy="700" r="7" fill="#fff"/>
-      <g id="kicker"><path d="M455 640Q500 610 545 640L536 735H464Z" fill="#f4efe6"/><circle cx="500" cy="588" r="29" fill="#20242e"/><path d="M478 730L462 835M522 730L540 835" stroke="#f4efe6" stroke-width="27" stroke-linecap="round"/><text x="500" y="703" text-anchor="middle" font-family="Cairo,Tahoma" font-weight="900" font-size="52" fill="#1c2233">7</text></g>
-      <g id="pball"><circle r="23" fill="#fff" stroke="#222" stroke-width="3"/><path d="M0-9L9-3 5 8H-5L-9-3Z" fill="#222"/></g>
-    </svg>
-    <div class="center ar" id="penAr" style="top:70px"></div>
-    <div class="center huge" id="goalW" style="top:70px">GOAL!</div>
-  </div>
-  <!-- 4: اللقب 11 -->
-  <div class="shot" id="s11">
-    <div class="center micro" style="top:120px">CHAMPIONS OF EUROPE · 2016</div>
-    <div class="center huge" style="top:190px;font-size:330px" id="n11">11</div>
-    <div class="center huge" style="top:590px;letter-spacing:.14em">LA UNDÉCIMA</div>
-    <div class="center ar" id="more" style="top:735px">… ولسه</div>
-  </div>
-  <!-- 5: كارديف -->
-  <div class="shot" id="sCar">
-    <div class="center micro" style="top:110px">ONE YEAR LATER</div>
-    <div class="center huge" id="carW" style="top:190px;font-size:190px">CARDIFF</div>
-    <div class="center huge" style="top:420px;font-size:70px">3 JUNE 2017</div>
-    <div class="center ar" id="juv" style="top:590px">ريال مدريد × يوفنتوس</div>
-  </div>
-  <!-- 6: الهدفين -->
-  <div class="shot" id="sGoals">
-    <svg viewBox="0 0 1160 850">
-      <g fill="#1f6b3a"><rect width="1160" height="850"/></g>
-      <g fill="#fff" opacity=".045"><rect y="0" width="1160" height="106"/><rect y="212" width="1160" height="106"/><rect y="424" width="1160" height="106"/><rect y="636" width="1160" height="106"/></g>
-      <g fill="none" stroke="#fff" stroke-width="4" opacity=".75"><path d="M40 90H1120"/><rect x="230" y="90" width="700" height="370"/><rect x="420" y="90" width="320" height="130"/><path d="M480 460Q580 540 680 460"/><rect x="500" y="45" width="160" height="45"/></g>
-      <path id="p1" d="M770 560L1000 400L700 480L525 66" fill="none" stroke="#f7dfa9" stroke-width="7" stroke-linejoin="round"/>
-      <path id="p2" d="M1060 330L1010 180L630 160L610 68" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
-      <circle id="b1" r="17" fill="#fff" stroke="#222" stroke-width="4"/><circle id="b2" r="17" fill="#fff" stroke="#222" stroke-width="4"/>
-    </svg>
-    <div class="center huge" id="gW" style="top:590px;font-size:130px"></div>
-    <div class="center ar" id="gAr" style="top:745px;font-size:34px"></div>
-  </div>
-  <!-- 7: ثلاث نهائيات -->
-  <div class="shot" id="sThree">
-    <div class="center micro" style="top:80px">SCORED IN THREE CHAMPIONS LEAGUE FINALS</div>
-    <div class="city trio" style="left:40px;top:220px;width:340px;height:360px"><b>2008</b><span>موسكو · تشيلسي</span><span style="color:var(--gold)">⚽ هدف</span></div>
-    <div class="city trio" style="left:410px;top:220px;width:340px;height:360px"><b>2014</b><span>لشبونة · أتلتيكو</span><span style="color:var(--gold)">⚽ هدف</span></div>
-    <div class="city trio" style="left:780px;top:220px;width:340px;height:360px"><b>2017</b><span>كارديف · يوفنتوس</span><span style="color:var(--gold)">⚽⚽ هدفين</span></div>
-    <div class="center ar" id="first3" style="top:650px;color:var(--pale)">أول لاعب يعملها في عصر دوري الأبطال</div>
-  </div>
-  <!-- 8: لقب ورا لقب -->
-  <div class="shot" id="sCups">
-    <div class="center micro" style="top:110px">TITLE AFTER TITLE</div>
-    <div id="cups"></div>
-    <div class="center ar" id="hist" style="top:620px">تاريخ جديد بيتكتب</div>
-    <div class="center huge" id="but" style="top:710px;font-size:62px">NEXT TIME… DIFFERENT</div>
-  </div>
-  <!-- 9: الجماهير: كارديف ← تورينو -->
-  <div class="shot" id="sCrowd">
-    <canvas id="crowd" width="1160" height="850"></canvas>
-    <div class="center huge" id="place" style="top:55px;font-size:86px"></div>
-    <div class="center ar" id="rise" style="top:180px">حتى المنافس… وقف</div>
-    <div class="abs" style="left:532px;top:265px"><canvas class="flag" id="itEnd" data-f="it" width="96" height="66"></canvas></div>
-  </div>
-  <div id="cards"></div>
-</section>
+/* ───── narration timing (measured from scene06.wav — the voice is the master clock) ───── */
+const T={q:0,cities:1.4,derby:4.44,again:9.6,pens:13.14,chance:17.49,kick:20.92,title:23.2,more:26.35,cardiff:28.64,juve:32.9,goals:34.75,two:36.9,three:40.72,cups:46.57,but:50.53,crowd:53.71,turin:56.89,end:60.31};
 
-<aside id="stats">
-  <div class="panel" id="pIntro"><h3>THE STORY SO FAR</h3>
-    <div class="row">مانشستر يونايتد · موسكو<b>2008</b></div><div class="row">ريال مدريد · لشبونة<b>2014</b></div><div class="row">ميلانو<b>?</b></div><div class="row">كارديف<b>?</b></div></div>
-  <div class="panel" id="pMilan"><h3>FINAL · MILANO 2016</h3>
-    <div class="score"><span>REAL</span><strong>1 — 1</strong><span>ATLÉTICO</span></div>
-    <div class="row">راموس<b>15’</b></div><div class="row">كاراسكو<b>79’</b></div><div class="row">وقت إضافي من غير أهداف<b>120’</b></div><div class="row">الحسم: ركلات الترجيح<b>PEN</b></div></div>
-  <div class="panel" id="pShoot"><h3>PENALTY SHOOT-OUT</h3>
-    <div class="score"><span>REAL</span><strong><span id="sr">0</span> — <span id="sa">0</span></strong><span>ATLÉTICO</span></div>
-    <div class="kicks" id="kr"><span>REAL</span><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="kicks" id="ka"><span>ATLÉTICO</span><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="label" id="kName" style="margin-top:44px"></div></div>
-  <div class="panel" id="pTitle"><h3>REAL MADRID · EUROPEAN CUPS</h3><div class="big" id="cnt">10</div><div class="label">لقب في تاريخ ريال مدريد</div><div class="row">لشبونة<b>10 · 2014</b></div><div class="row">ميلانو<b>11 · 2016</b></div></div>
-  <div class="panel" id="pCardiff"><h3>FINAL · CARDIFF 2017</h3>
-    <div class="score"><span>JUVENTUS</span><strong><span id="cj">0</span> — <span id="cr">0</span></strong><span>REAL</span></div>
-    <div class="row g">رونالدو<b>20’</b></div><div class="row g">ماندزوكيتش<b>27’</b></div><div class="row g">كاسيميرو<b>61’</b></div><div class="row g">رونالدو<b>64’</b></div><div class="row g">أسينسيو<b>90’</b></div></div>
-  <div class="panel" id="pThree"><h3>RONALDO · GOALS IN UCL FINALS</h3><div class="big" id="fg">0</div><div class="label">أهداف في النهائيات لحد 2017</div><div class="row">موسكو 2008<b>1</b></div><div class="row">لشبونة 2014<b>1</b></div><div class="row">كارديف 2017<b>2</b></div></div>
-  <div class="panel" id="pCups"><h3>RONALDO · CHAMPIONS LEAGUE TITLES</h3><div class="big" id="tc">1</div><div class="label">ألقاب لحد 2017</div><div class="row">مانشستر يونايتد<b>2008</b></div><div class="row">ريال مدريد<b>2014</b></div><div class="row">ريال مدريد<b>2016</b></div><div class="row">ريال مدريد<b>2017</b></div></div>
-  <div class="panel" id="pNext"><h3>NEXT CHAPTER</h3><div class="big" style="font-size:130px;margin-top:80px">07</div><div class="label">لما المنافس يصفّق</div><div class="label en" style="color:var(--gold)">TORINO · 2018</div></div>
-</aside>
+/* ───── photos: one slot per sentence. Your file assets/<name>.jpg|jpeg|png|webp wins; the fallback is only a stand-in (a slot with no file and no fallback keeps the previous photo) ───── */
+const W='https://commons.wikimedia.org/wiki/Special:FilePath/',L=n=>['jpg','jpeg','png','webp'].map(e=>`assets/${n}.${e}`);
+const FB={
+ y18:W+'Ronaldo_in_2018.jpg?width=1400',hero:W+'Gol_de_Cristiano_Ronaldo_(3970342814).jpg?width=1600',angle:W+'Christiano_Ronaldo_y_gol.jpg?width=1600',
+ mu08:W+'Cristiano_Ronaldo_of_Manchester_United,_November_5,_2008.jpg?width=1400',mu06:W+'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600',
+ rm15:W+'Cristiano_Ronaldo_(35480124482).jpg?width=1600',rm16:W+'Cristiano_RonaldoEn_el_Real_Madrid.JPG?width=1400',moscow:W+'2008_Champions_League_final_second_half.jpg?width=1600',
+ cardiff:W+'UEFA_Champions_League_Final_Cardiff_2017.jpg?width=1600',medals:W+'2017_UEFA_Champions_League_Winner_medals_CR7Museum.jpg?width=1200',
+ motm:W+'2017_UEFA_Champions_League_Final_Man_of_the_Match_Award.jpg?width=1200',turin:W+'Juventus_v_Real_Madrid,_Champions_League,_Stadium,_Turin,_2013.jpg?width=1600'};
+const P=(tag,name,fb)=>({tag,srcs:[...L(name),...(fb?[FB[fb]]:[])]});
+const PHOTOS={
+ open:P('CAN HE DO IT AGAIN?','ronaldo-trophy','moscow'),
+ sansiro:P('SAN SIRO · MILANO','san-siro'),
+ derby:P('REAL × ATLÉTICO · AGAIN','derby-rematch','mu06'),
+ shootout:P('PENALTY SHOOT-OUT','shootout','rm15'),
+ ready:P('ONE KICK TO WIN IT','ronaldo-walks','y18'),
+ penalty:P('THE LAST KICK','penalty','hero'),
+ undecima:P('LA UNDÉCIMA','undecima','mu08'),
+ notdone:P('NOT DONE YET','ronaldo-focus','angle'),
+ cardiff:P('CARDIFF · 3 JUNE 2017','cardiff','cardiff'),
+ juve:P('VS JUVENTUS','juventus-final','rm16'),
+ goal1:P("20' · FIRST GOAL",'goal1','rm15'),
+ goal2:P("64' · SECOND GOAL",'goal2','mu06'),
+ medals:P('THREE SCORING FINALS','three-finals','medals'),
+ trophy:P('FOUR TITLES','four-titles','motm'),
+ serious:P('BUT NEXT TIME…','ronaldo-serious','y18'),
+ fans:P('CARDIFF · THE FANS','cardiff-fans','cardiff'),
+ turin:P('TORINO · JUVENTUS STADIUM','turin','turin')
+};
+/* [time, photo, entry direction, wipe?] — the last cut wipes from the right: Cardiff's crowd becomes Turin's */
+const CUES=[[0,'open',1],[T.derby,'sansiro',1],[T.again,'derby',-1],[T.pens,'shootout',1],[T.chance,'ready',-1],[T.kick,'penalty',1],[T.title,'undecima',-1],[T.more,'notdone',1],[T.cardiff,'cardiff',-1],[T.juve,'juve',1],[T.goals,'goal1',-1],[T.two,'goal2',1],[T.three,'medals',-1],[T.cups,'trophy',1],[T.but,'serious',-1],[T.crowd,'fans',1],[T.turin,'turin',1,1]];
+const BOX={cx:660,cy:548,w:1120,h:880},CX=BOX.cx,CY=BOX.cy,COL=1575;
+let shots=[],ready=false,wipeShot=null;
+function loadPhoto(k){const p=PHOTOS[k];return new Promise(res=>{let i=0;const img=new Image();const next=()=>{if(i>=p.srcs.length){res();return}img.src=p.srcs[i++]};img.onload=()=>{p.img=img;res()};img.onerror=next;next()})}
+function buildPhotos(){
+ $('cards').innerHTML='';$('bgs').innerHTML='';shots=[];wipeShot=null;
+ CUES.forEach(([at,key,dir,wipe])=>{const p=PHOTOS[key];if(!p.img)return;
+  const nw=p.img.naturalWidth,nh=p.img.naturalHeight,k=Math.min(BOX.w/nw,BOX.h/nh,2.2),w=Math.round(nw*k),h=Math.round(nh*k);
+  const card=document.createElement('div');card.className='card';card.style.cssText=`width:${w}px;height:${h}px;left:${CX-w/2}px;top:${CY-h/2}px`;
+  const im=p.img.cloneNode();im.alt=p.tag;card.appendChild(im);
+  const bg=document.createElement('div');bg.className='bg';bg.style.backgroundImage=`url("${p.img.src}")`;
+  $('cards').appendChild(card);$('bgs').appendChild(bg);
+  const s={at,dir,card,bg,w,h,wipe};shots.push(s);if(wipe)wipeShot=s});
+}
+function drawPhotos(t){
+ let cur=-1;shots.forEach((s,i)=>{if(t>=s.at)cur=i});
+ shots.forEach((s,i)=>{
+  const isCur=i===cur,isPrev=i===cur-1;
+  if(!isCur&&!isPrev){s.card.style.opacity=0;s.bg.style.opacity=0;s.card.style.clipPath='none';return}
+  const now=shots[cur],e=out(now.at,now.at+.65,t),age=t-s.at,zoom=1+Math.min(age,9)*.006;
+  if(isCur){
+   const q=cur?e:out(0,1.1,t);s.bg.style.opacity=q;s.card.style.zIndex=2;
+   if(s.wipe){s.card.style.opacity=1;s.card.style.clipPath=`inset(0 0 0 ${(1-out(s.at,s.at+1.8,t))*100}%)`;s.card.style.transform=`scale(${zoom})`}
+   else{s.card.style.opacity=clamp(q*1.6);s.card.style.clipPath='none';s.card.style.transform=`translate(${(1-q)*420*s.dir}px,${(1-q)*40}px) rotate(${(1-q)*7*s.dir+(cur%2?.6:-.6)}deg) scale(${(.88+.12*q)*zoom})`}
+  }else{
+   s.bg.style.opacity=1;s.card.style.zIndex=1;
+   if(now.wipe){s.card.style.opacity=1;s.card.style.transform=`scale(${zoom})`}
+   else{s.card.style.opacity=1-e;s.card.style.transform=`translate(${-e*300*now.dir}px,0) rotate(${-e*6*now.dir}deg) scale(${zoom*(1-.12*e)})`}
+  }
+ });
+ return cur<0?{w:BOX.w,h:BOX.h}:shots[cur];
+}
 
-<div id="note">GRAPHIC ILLUSTRATION · STADIUM PHOTOS: WIKIMEDIA COMMONS</div><div id="timecode">00:00 / 01:00</div><div id="timeline"></div><div id="flash"></div>
-<div id="gate"><div><div class="micro">CRISTIANO RONALDO · CHAPTER 06 / 08</div><h1>ميلانو وكارديف</h1><p id="status">جاري تجهيز الصوت…</p><button id="start" disabled>ابدأ المشهد السادس</button><p class="micro" style="font-size:13px;margin-top:26px">ENTER PLAY / REPLAY · R RESET · M MUTE · F FULL SCREEN</p></div></div>
-</main>
-<audio id="voice" preload="auto" src="scene06.wav"></audio>
-<script src="photos.js"></script>
-<script src="scene06.js"></script>
+/* ───── animated text (same system as scenes 01–02) ───── */
+const el={};
+function make(id,cls,html,parent='texts',style='',en=''){const d=document.createElement('div');d.id=id;d.className='t '+cls;d.innerHTML=html+(en?`<span class="en">${en}</span>`:'');d.style.cssText=style;$(parent).appendChild(d);el[id]=d}
+function put(id,x,y,o,s=1,r=0){const d=el[id],e=d.querySelector('.en');if(e){const q=clamp(o*1.7-.55);e.style.opacity=q;e.style.transform=`translateY(${(1-q)*16}px)`}d.style.opacity=clamp(o);d.style.left=x+'px';d.style.top=y+'px';d.style.transform=`translate(-50%,-50%) rotate(${r}deg) scale(${s})`}
+make('gh1','ghost','MILANO 2016','ghosts');make('gh2','ghost','CARDIFF 2017','ghosts');
+make('q','ar','ينفع يكرره؟','texts','font-size:104px','Can he do it again?');
+make('ucl','chip','دوري أبطال أوروبا','texts','font-size:38px','UEFA Champions League');
+make('cMi','chip','ميلانو · 2016','texts','font-size:46px','Milan 2016');make('cCa','chip','كارديف · 2017','texts','font-size:46px','Cardiff 2017');
+make('may','chip','مايو 2016','texts','font-size:52px','May 2016');
+make('vs','ar','ريال مدريد × أتلتيكو','texts','font-size:84px','Real Madrid vs Atlético');
+make('rmC','chip','ريال مدريد','texts','font-size:44px','Real Madrid');make('atC','chip','أتلتيكو مدريد','texts','font-size:44px','Atlético Madrid');
+make('again','ar','نفس النهائي… تاني!','texts','font-size:78px;color:#f7dfa9','The same final. Again.');
+make('yrs','num','2014 → 2016','texts','font-size:92px');
+make('pen','ar','ركلات الترجيح','texts','font-size:96px','Penalty shoot-out');
+make('one','ar','ركلة واحدة… واللقب','texts','font-size:76px;color:#f7dfa9','One kick. The title.');
+make('win','chip','ركلة الحسم!','texts','font-size:92px','The winning penalty');
+make('n11','num','11','texts','font-size:440px');
+make('und','chip','اللقب الحادي عشر','texts','font-size:62px','La Undécima');
+make('more','ar','ما اكتفاش!','texts','font-size:104px','He was not done');
+make('card','ar','كارديف 2017','texts','font-size:98px;color:#f7dfa9','Cardiff 2017');
+make('ago','chip','بعد سنة','texts','font-size:52px','One year later');
+make('juv','chip','ضد يوفنتوس','texts','font-size:70px','vs Juventus');
+make('not1','ar','مش هدف واحد!','texts','font-size:92px','Not just one goal');
+make('g1','chip','الدقيقة 20','texts','font-size:56px','20th minute');make('g2','chip','الدقيقة 64','texts','font-size:56px','64th minute');
+make('s41','num','4 – 1','texts','font-size:330px');
+make('first','ar','أول لاعب يسجّل في 3 نهائيات','texts','font-size:70px;color:#f7dfa9','First to score in three Champions League finals');
+make('title2','ar','لقب ورا لقب','texts','font-size:96px','Title after title');make('hist','chip','بيكتب التاريخ','texts','font-size:56px','Writing history');
+make('but','ar','لكن المرة الجاية…','texts','font-size:92px','But next time…');make('diff','chip','مختلفة تمامًا','texts','font-size:52px','Completely different');
+make('fans','ar','جماهير فريقه بتحتفل','texts','font-size:84px','His own fans celebrate');
+make('tur','chip','تورينو · 2018','texts','font-size:54px','Turin 2018');
+make('rival','ar','جمهور المنافس… واقف يصفّق!','texts','font-size:70px;color:#f7dfa9',"The rival's fans. On their feet.");
+make('big','num','','texts','font-size:230px');make('bigL','ar lbl','','texts','');
+make('lblR','ar lbl','ريال مدريد');make('lblA','ar lbl','أتلتيكو مدريد');make('kName','ar','','texts','font-size:40px;color:#f7dfa9');
+
+/* ───── shapes: football, trophy, shoot-out tracker ───── */
+const NS='http://www.w3.org/2000/svg';
+const ADD=(p,tag,a)=>{const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);p.appendChild(n);return n};
+const svg=(tag,a)=>ADD($('fx'),tag,a);
+const polar=(r,d)=>[r*Math.cos(d*Math.PI/180),r*Math.sin(d*Math.PI/180)],pts=a=>a.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+const defs=svg('defs',{});
+{const gr=ADD(defs,'radialGradient',{id:'bs',cx:.5,cy:.5,r:.5});[[0,'#fff'],[.62,'#f1f2f4'],[1,'#aab0b9']].forEach(([o,c])=>ADD(gr,'stop',{offset:o,'stop-color':c}));
+ const cl=ADD(defs,'clipPath',{id:'bc'});ADD(cl,'circle',{r:10});const b=ADD(defs,'g',{id:'ball'});ADD(b,'circle',{r:10,fill:'url(#bs)'});
+ const inn=ADD(b,'g',{'clip-path':'url(#bc)'}),ink='#15171c';ADD(inn,'polygon',{points:pts([0,1,2,3,4].map(k=>polar(3.7,-90+72*k))),fill:ink});
+ let sm='';for(let k=0;k<5;k++){const a=-90+72*k,v=polar(3.7,a),j=polar(6.1,a),l=polar(7,a-36),r=polar(7,a+36);sm+=`M${v}L${j}L${l}M${j}L${r}`;const th=a+36,c=polar(10.9,th);ADD(inn,'polygon',{points:pts([0,1,2,3,4].map(m=>{const q=polar(4,th+180+72*m);return[c[0]+q[0],c[1]+q[1]]})),fill:ink})}
+ ADD(inn,'path',{d:sm,fill:'none',stroke:ink,'stroke-width':.7});ADD(b,'circle',{r:9.7,fill:'none',stroke:'#2b2f37','stroke-width':.9});
+ const gd=ADD(defs,'linearGradient',{id:'goldG',x1:0,y1:0,x2:1,y2:0});[[0,'#b8873a'],[.35,'#fff0bd'],[.6,'#e6bd79'],[1,'#a9782f']].forEach(([o,c])=>ADD(gd,'stop',{offset:o,'stop-color':c}));
+ const cup=ADD(defs,'g',{id:'cup'});ADD(cup,'path',{d:'M-17-18C-33-18-33 2-13 4M17-18C33-18 33 2 13 4',fill:'none',stroke:'url(#goldG)','stroke-width':5,'stroke-linecap':'round'});
+ ADD(cup,'path',{d:'M-18-32H18V-17C18-3 9 7 3 9V19H11L14 24H-14L-11 19H-3V9C-9 7-18-3-18-17Z',fill:'url(#goldG)',stroke:'#6e4a14','stroke-width':1.2,'stroke-linejoin':'round'});
+ ADD(cup,'rect',{x:-17,y:24,width:34,height:7,rx:1.5,fill:'#2a1c07',stroke:'#e6bd79','stroke-width':1})}
+const brackets=svg('path',{fill:'none',stroke:'#f7dfa9','stroke-width':6});
+const rings=[0,1,2].map(()=>svg('circle',{fill:'none',stroke:'#f7dfa9'}));
+const wl=svg('line',{stroke:'#f7dfa9','stroke-width':7,'stroke-linecap':'round'});
+const GB=[0,1].map(()=>svg('use',{href:'#ball'}));
+/* the shoot-out: Real Madrid beat Atlético 5–3 — [side, time, taker, scored] */
+const KICKS=[['r',13.6,'لوكاس فاسكيز',1],['a',14.4,'جريزمان',1],['r',15.2,'مارسيلو',1],['a',16,'جابي',1],['r',16.8,'بيل',1],['a',17.8,'ساؤول',1],['r',18.6,'راموس',1],['a',19.5,'خوانفران — في القائم',0],['r',T.kick+.55,'رونالدو… الحسم',1]];
+const TR=KICKS.map(([sd,at,,ok],i)=>{const n=KICKS.slice(0,i).filter(k=>k[0]===sd).length,x=COL-160+n*80,y=sd==='r'?365:475,g=svg('g',{});
+ const c=ADD(g,'circle',{cx:x,cy:y,r:26,fill:'none',stroke:'rgba(247,223,169,.5)','stroke-width':3,'stroke-dasharray':'5 6'});
+ const tx=ADD(g,'text',{x,y:y+12,'text-anchor':'middle',fill:'#fff',style:'font:900 34px Cairo,sans-serif'});return{g,c,tx,at,ok,x,y}});
+/* the column: counter + labels, and four trophies (2016 is the one he didn't score in) */
+const BIG=[[T.title+1.3,'11',1],[T.cardiff,'0',2],[T.goals+1.5,'1',2],[T.two+1,'2',2],[T.three,'3',3],[T.cups+.15,'1',4],[T.cups+.65,'2',4],[T.cups+1.15,'3',4],[T.cups+1.65,'4',4],[T.but+1.5,'',0],[T.turin,'؟',5]];
+const LAB=['ركلات الترجيح','لقب أوروبي لريال مدريد','أهداف رونالدو في النهائي','نهائيات سجّل فيها','ألقاب دوري الأبطال','ليه وقفوا يصفّقوا؟'];
+const LABEN=['Penalties','European titles for Real Madrid',"Ronaldo's goals in the final",'Finals he scored in','Champions League titles','Why did they stand?'];
+const YRS=[2008,2014,2016,2017],APP=[T.three+.4,T.three+1.2,T.cups+1.15,T.three+2],CUPX=i=>COL-157+i*105;
+const cups=YRS.map(y=>{const g=svg('g',{});ADD(g,'use',{href:'#cup'});const x=ADD(g,'text',{y:58,'text-anchor':'middle',fill:'#f4efe6',style:"font:700 24px 'Cormorant Garamond',Georgia,serif"});x.textContent=y;return g});
+const HITS=[T.kick+.55,T.title+1.3,T.goals+1.5,T.two+1,T.two+2.3,T.three,...[0,1,2,3,4,5].map(k=>T.turin+1.2+k*.55)];
+const SHAKE=[[T.kick+.55,14],[T.title+1.3,16],[T.two+2.3,14],[T.three,9],[T.goals+1.5,8]],THUMPS=[T.kick+.55,T.title+1.3,T.two+2.3,T.three];
+
+function render(t){
+ const f=drawPhotos(t);
+ put('gh1',lerp(1500,500,clamp(t/T.cardiff)),190,span(0,T.cardiff,t,.8,.6)*.9);
+ put('gh2',lerp(1400,500,clamp((t-T.cardiff)/(T.end-T.cardiff))),900,span(T.cardiff,T.end+2,t,.8,.5));
+ /* viewfinder: locks on at the start and again for the shoot-out */
+ const bo=Math.max(span(.15,T.cities+.4,t,.3,.3),span(T.pens+.2,T.kick+.3,t,.4,.2)),grow=t<T.derby?1+(1-back(.15,1.15,t))*.45:1+(1-back(T.pens+.2,T.pens+1,t))*.3;
+ const bw=f.w/2*grow+34,bh=f.h/2*grow+34;
+ brackets.setAttribute('d',[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>`M${CX+a*bw} ${CY+b*(bh-90)}V${CY+b*bh}H${CX+a*(bw-90)}`).join(''));brackets.style.opacity=bo;
+ /* intro */
+ put('q',CX,915,span(.1,T.derby-.1,t,.25,.25),back(.1,.7,t));
+ put('ucl',COL,75,smooth(.3,.7,t),back(.3,.9,t)*.9);
+ put('cMi',COL,330,span(T.cities+.3,T.derby-.1,t),back(T.cities+.3,T.cities+.8,t),-2);
+ put('cCa',COL,520,span(T.cities+1.2,T.derby-.1,t),back(T.cities+1.2,T.cities+1.7,t),2);
+ /* Milan 2016 */
+ put('may',CX+190,135,span(T.derby,T.pens,t),back(T.derby,T.derby+.5,t),-2);
+ put('vs',CX,915,span(T.derby+.3,T.again,t),back(T.derby+.3,T.derby+.85,t));
+ put('rmC',COL,300,span(T.derby+.6,T.pens,t),back(T.derby+.6,T.derby+1.1,t),-2);
+ put('atC',COL,470,span(T.derby+1.2,T.pens,t),back(T.derby+1.2,T.derby+1.7,t),2);
+ put('again',CX,915,span(T.again,T.pens,t),back(T.again,T.again+.55,t));
+ put('yrs',COL,660,span(T.again+.5,T.pens,t),back(T.again+.5,T.again+1,t));
+ /* the shoot-out */
+ put('pen',CX,915,span(T.pens,T.chance,t),back(T.pens,T.pens+.55,t));
+ put('one',CX,915,span(T.chance,T.kick,t,.3,.2),back(T.chance,T.chance+.55,t));
+ put('win',CX,915,span(T.kick+.5,T.title,t,.08,.25),3.2-2.2*out(T.kick+.5,T.kick+.75,t),-2);
+ const trO=span(T.pens,T.title+1.3,t,.4,.25);
+ TR.forEach(k=>{const on=t>=k.at,p=on?back(k.at,k.at+.35,t):1;k.g.style.opacity=trO*(on?1:.55);k.c.setAttribute('fill',on?(k.ok?'#2f9a52':'#c93d34'):'none');k.c.setAttribute('stroke',on?'#fff':'rgba(247,223,169,.5)');k.c.setAttribute('stroke-dasharray',on?'none':'5 6');k.tx.textContent=on?(k.ok?'✓':'✕'):'';k.g.setAttribute('transform',`translate(${k.x} ${k.y}) scale(${p.toFixed(3)}) translate(${-k.x} ${-k.y})`)});
+ put('lblR',COL,322,trO);put('lblA',COL,432,trO);
+ let nm='';KICKS.forEach(k=>{if(t>=k[1])nm=k[2]});el.kName.textContent=nm;put('kName',COL,560,nm?trO:0);
+ /* La Undécima */
+ put('und',CX,915,span(T.title+.2,T.more,t),back(T.title+.2,T.title+.75,t),-2);
+ put('n11',CX,CY,smooth(T.title+1.3,T.title+1.4,t)*(1-smooth(T.more-.2,T.more+.3,t)),lerp(2.6,1.5,out(T.title+1.3,T.title+1.58,t)));
+ put('more',CX,915,span(T.more,T.cardiff,t,.3,.25),back(T.more,T.more+.55,t));
+ /* Cardiff 2017 */
+ put('card',CX,915,span(T.cardiff,T.juve,t,.3,.2),back(T.cardiff,T.cardiff+.55,t));
+ put('ago',CX+190,135,span(T.cardiff+.5,T.goals,t),back(T.cardiff+.5,T.cardiff+1,t),-2);
+ put('juv',CX,915,span(T.juve,T.goals,t,.3,.2),back(T.juve,T.juve+.55,t),-2);
+ put('not1',CX,915,span(T.goals,T.two,t,.3,.2),back(T.goals,T.goals+.55,t));
+ put('g1',CX+190,135,span(T.goals+1.2,T.two,t,.2,.3),back(T.goals+1.2,T.goals+1.7,t),-3);
+ put('g2',CX+190,135,span(T.two+.8,T.three,t,.2,.3),back(T.two+.8,T.two+1.3,t),3);
+ /* each goal is a ball that flies from the photo into the column counter */
+ [[T.goals+.2,T.goals+1.5],[T.two,T.two+1]].forEach(([a,b],i)=>{const q=out(a,b,t);GB[i].setAttribute('transform',`translate(${lerp(CX,COL,q).toFixed(1)} ${(lerp(CY,225,q)-Math.sin(q*Math.PI)*160).toFixed(1)}) rotate(${(q*900).toFixed(0)}) scale(${lerp(5,1.5,q).toFixed(3)})`);GB[i].style.opacity=t>=a&&t<b+.05?1:0});
+ put('s41',CX,CY,smooth(T.two+2.3,T.two+2.4,t)*(1-smooth(T.three-.25,T.three+.1,t)),lerp(2.6,1.2,out(T.two+2.3,T.two+2.58,t)));
+ /* three scoring finals, then four titles */
+ put('first',CX,915,span(T.three+.1,T.cups,t,.3,.25),back(T.three+.1,T.three+.65,t));
+ cups.forEach((g,i)=>{const a=APP[i],p=back(a,a+.55,t),c0=T.cups+.15+i*.5,bn=t>=c0?.25*Math.max(0,1-(t-c0)/.4):0;
+  g.setAttribute('transform',`translate(${CUPX(i)} ${(800-(1-p)*260).toFixed(1)}) rotate(${((1-p)*160).toFixed(0)}) scale(${(1.25*(1+bn)).toFixed(3)})`);
+  g.style.opacity=t>=a?smooth(a,a+.15,t)*(1-smooth(T.but+1.5,T.but+2,t)):0});
+ put('title2',CX,915,span(T.cups,T.but,t,.3,.25),back(T.cups,T.cups+.55,t));
+ put('hist',CX+190,135,span(T.cups+1.6,T.but,t),back(T.cups+1.6,T.cups+2.1,t),-2);
+ /* the column counter */
+ let bs=null;
+ if(t>=T.pens){let r=0,a=0,s=T.pens;KICKS.forEach(([sd,at,,ok])=>{if(t>=at){if(ok)sd==='r'?r++:a++;s=at}});bs=[r+' – '+a,s,0];BIG.forEach(([at,tx,k])=>{if(t>=at)bs=[tx,at,k]})}
+ if(bs&&el.bigL._k!==bs[2]){el.bigL._k=bs[2];el.bigL.innerHTML=LAB[bs[2]]+'<span class="en">'+LABEN[bs[2]]+'</span>'}
+ const bo2=bs&&bs[0]?smooth(T.pens,T.pens+.4,t):0;el.big.textContent=bs?bs[0]:'';
+ put('big',COL,225,bo2,(bs?1+.3*Math.max(0,1-(t-bs[1])/.5):1)*(bs&&bs[0].length>3?.78:1));put('bigL',COL,370,bo2);
+ /* the ending */
+ put('but',CX,915,span(T.but,T.crowd,t,.3,.25),back(T.but,T.but+.55,t));
+ put('diff',CX+190,135,span(T.but+1.4,T.crowd,t),back(T.but+1.4,T.but+1.9,t),-2);
+ put('fans',CX,915,span(T.crowd,T.turin,t,.3,.25),back(T.crowd,T.crowd+.55,t));
+ put('tur',CX+190,135,smooth(T.turin+.2,T.turin+.5,t),back(T.turin+.2,T.turin+.7,t),-2);
+ put('rival',CX,915,smooth(T.turin+.1,T.turin+.5,t),back(T.turin+.1,T.turin+.7,t));
+ const wp=out(T.turin,T.turin+1.8,t),wx=wipeShot?CX-wipeShot.w/2+wipeShot.w*(1-wp):0;
+ if(wipeShot&&t>=T.turin&&wp<1){wl.setAttribute('x1',wx);wl.setAttribute('x2',wx);wl.setAttribute('y1',CY-wipeShot.h/2);wl.setAttribute('y2',CY+wipeShot.h/2);wl.style.opacity=1}else wl.style.opacity=0;
+ /* shock waves on the big hits (and a pulse for every clap in Turin) */
+ const hit=HITS.filter(h=>t>=h).pop();
+ rings.forEach((r,i)=>{const a=hit?t-hit-i*.14:9,p=clamp(a/.9);r.setAttribute('cx',CX);r.setAttribute('cy',CY);r.setAttribute('r',60+p*900);r.setAttribute('stroke-width',14*(1-p));r.style.opacity=a>0&&p<1?1-p:0});
+ let sh=0;SHAKE.forEach(([h,a])=>{const d=t-h;if(d>0&&d<.4)sh=Math.max(sh,(1-d/.4)*a)});
+ $('world').style.transform=sh?`translate(${Math.sin(t*95)*sh}px,${Math.cos(t*77)*sh}px) scale(1.015)`:'none';
+ let fl=0;CUES.slice(1).forEach(([a])=>{const d=t-a;if(d>=0&&d<.35)fl=.2*(1-d/.35)});{const d=t-T.kick-.55;if(d>=0&&d<.35)fl=Math.max(fl,.35*(1-d/.35))}$('flash').style.opacity=fl;
+ $('timeline').style.width=clamp(t/T.end)*100+'%';
+}
+
+/* ───── playback (narration file is the master clock; untouched) ───── */
+let AC=null,playing=false,starting=false,mute=false,raf=0,startTimer=null,remoteAudio=false,lastT=0;
+const REMOTE_AUDIO='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene06/scene06.wav';
+function graph(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}return AC}
+function tone(a,b,d,g,at=0,type='sine'){if(mute||!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,b),t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.025);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+function impact(){if(mute||!AC)return;tone(74,31,.28,.24,0,'sine');tone(148,63,.18,.07,0,'triangle')}
+function frame(t){render(t);if(playing){THUMPS.forEach(h=>{if(lastT<h&&t>=h&&t-h<.5)impact()});lastT=t}}
+function loop(){if(!playing)return;frame(voice.currentTime);if(!voice.paused&&!voice.ended)raf=requestAnimationFrame(loop)}
+function schedule(){
+ if(!starting||startTimer||!ready||voice.readyState<2)return;
+ startTimer=setTimeout(async()=>{startTimer=null;if(!starting)return;
+  try{voice.currentTime=0;voice.volume=mute?0:1;lastT=0;playing=true;await voice.play();starting=false;cancelAnimationFrame(raf);loop()}
+  catch(e){reset();$('status').textContent='المتصفح منع الصوت — اضغط ابدأ تاني'}},500);
+}
+function start(){if(playing||starting){reset();return}$('gate').classList.add('hide');starting=true;try{const c=graph();if(c&&c.state==='suspended')c.resume().then(impact).catch(()=>{});else impact()}catch(e){}schedule()}
+function reset(){starting=false;playing=false;clearTimeout(startTimer);startTimer=null;cancelAnimationFrame(raf);voice.pause();try{voice.currentTime=0}catch(e){}lastT=0;render(0);$('gate').classList.remove('hide')}
+$('start').addEventListener('click',start);
+voice.addEventListener('canplay',schedule);
+voice.addEventListener('ended',()=>{playing=false;starting=false;cancelAnimationFrame(raf);render(T.end);setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'06'},'*')},550)});
+voice.addEventListener('error',()=>{if(!remoteAudio){remoteAudio=true;voice.src=REMOTE_AUDIO;voice.load()}else{reset();$('status').textContent='ملف الصوت ما اتحمّلش'}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_START')start();if(d.type==='CR7_MUTE'){mute=!!d.muted;voice.volume=mute?0:1}});
+addEventListener('keydown',e=>{
+ if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat){$('gate').classList.contains('hide')?reset():start()}}
+ else if(e.code==='KeyR'){e.preventDefault();reset()}
+ else if(e.code==='KeyM'){mute=!mute;voice.volume=mute?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*')}
+ else if(e.code==='KeyF')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})});
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();render(0);
+const whenLoaded=Promise.all(Object.keys(PHOTOS).map(loadPhoto));
+Promise.race([whenLoaded,new Promise(r=>setTimeout(r,12000))]).then(()=>{ready=true;buildPhotos();render(playing?voice.currentTime:0);
+ const n=Object.values(PHOTOS).filter(p=>p.img).length,all=Object.keys(PHOTOS).length;$('status').textContent=n===all?'كل الصور جاهزة':`اتحمّل ${n} من ${all} صور — راجع الإنترنت`;schedule()});
+whenLoaded.then(()=>{if(!playing&&!starting){buildPhotos();render(0)}});
+voice.src='scene06.wav';voice.load();
+</script>
 </body>
 </html>
