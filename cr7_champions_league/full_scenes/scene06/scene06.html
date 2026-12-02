@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CR7 — Champions League | Scene 06 — Milano & Cardiff</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e6bd79;--pale:#f7dfa9;--ivory:#f4efe6;--muted:#a99e8c;--red:#cf5b50}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--ivory);font-family:Cairo,Tahoma,sans-serif;user-select:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse at 35% 45%,#202638,#090c13 48%,#030405)}
+.abs{position:absolute}
+.serif,#chapter,.micro,.en,#timecode,#note{font-family:'Cormorant Garamond',Georgia,serif;direction:ltr}
+#fx,#crowd{position:absolute;inset:0;pointer-events:none}
+#chapter{position:absolute;left:80px;top:54px;color:var(--pale);font-weight:700;font-size:19px;letter-spacing:.34em}
+#line{position:absolute;left:74px;right:74px;top:92px;height:1px;background:linear-gradient(90deg,transparent,rgba(230,189,121,.56),transparent)}
+#view{position:absolute;left:78px;top:120px;width:1160px;height:850px;border:1px solid rgba(247,223,169,.2);overflow:hidden;background:rgba(6,9,15,.55)}
+.shot{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.shot>svg{position:absolute;inset:0;width:100%;height:100%}
+.center{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap}
+.micro{font-weight:700;font-size:22px;letter-spacing:.34em;color:var(--gold)}
+.huge{font:700 118px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--pale);direction:ltr;text-shadow:0 0 50px rgba(230,189,121,.35)}
+.ar{direction:rtl;font-weight:900;font-size:44px;text-shadow:0 4px 24px #000}
+.city{position:absolute;top:410px;width:440px;height:230px;border:1px solid rgba(247,223,169,.45);background:rgba(230,189,121,.08);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.city b{font:700 70px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale);letter-spacing:.08em}
+.city span{font-weight:800;font-size:25px;direction:rtl;margin-top:12px}
+canvas.flag{width:96px;height:66px;margin-top:14px}
+.back,.card{position:absolute;inset:0;opacity:0;overflow:hidden}
+.back img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.15)}
+.card{display:flex;align-items:center;justify-content:center;background:#05060a}
+.card .blur{position:absolute;inset:-60px;background:center/cover;filter:blur(40px) brightness(.35)}
+.card figure{position:relative}
+.card img{display:block;max-width:1080px;max-height:730px;border:2px solid var(--gold);box-shadow:0 40px 100px #000}
+.tag{position:absolute;left:24px;bottom:20px;padding:8px 18px;background:rgba(5,6,8,.88);border:1px solid var(--gold);font:700 19px 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;color:var(--pale);direction:ltr;white-space:nowrap}
+#stats{position:absolute;left:1290px;top:132px;width:552px;height:820px}
+.panel{position:absolute;inset:0;opacity:0}
+.panel h3{font:700 19px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;color:var(--gold);border-bottom:1px solid rgba(230,189,121,.6);padding-bottom:16px;margin-bottom:26px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;direction:rtl;padding:15px 12px;border-bottom:1px solid rgba(247,223,169,.16);font-weight:800;font-size:24px;opacity:0}
+.row b{font:700 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale);direction:ltr}
+.score{display:flex;justify-content:space-between;align-items:center;font:800 21px Cairo,Tahoma,sans-serif;margin-bottom:22px}
+.score strong{font:700 84px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale)}
+.big{font:700 210px/.9 'Cormorant Garamond',Georgia,serif;color:var(--pale);text-align:center}
+.label{direction:rtl;text-align:center;font-weight:900;font-size:30px;margin:14px 0 24px}
+.kicks{display:grid;grid-template-columns:150px repeat(5,54px);gap:12px;align-items:center;margin:18px 0;font:800 18px Cairo,Tahoma,sans-serif}
+.kicks i{width:54px;height:54px;border-radius:50%;border:2px solid rgba(247,223,169,.4);font:900 28px/50px Cairo,Tahoma,sans-serif;font-style:normal;text-align:center}
+.kicks i.g{background:#2f9a52;border-color:#8fe0a8}.kicks i.m{background:#8e2f2a;border-color:#ed8c82}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#note{position:absolute;left:82px;bottom:30px;font-size:13px;letter-spacing:.1em;color:rgba(240,230,211,.5)}
+#timecode{position:absolute;right:82px;bottom:30px;font-size:14px;color:rgba(240,230,211,.55)}
+#timeline{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,#987344,var(--pale))}
+#gate{position:absolute;inset:0;display:grid;place-items:center;background:rgba(2,3,5,.96);transition:opacity .5s,visibility .5s}
+#gate.hide{opacity:0;visibility:hidden}
+#gate div{width:850px;text-align:center;padding:60px;border:1px solid rgba(247,223,169,.34)}
+#gate h1{font-size:50px;margin:24px 0}
+#status{color:var(--muted);margin-bottom:24px}
+#start{border:1px solid var(--pale);background:rgba(230,189,121,.14);color:var(--pale);padding:15px 42px;font:900 20px Cairo,Tahoma,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main id="stage">
+<canvas id="fx" width="1920" height="1080"></canvas>
+<div id="chapter">06 / 08 &nbsp;·&nbsp; MILANO &amp; CARDIFF</div><div id="line"></div>
+
+<section id="view">
+  <div id="backs"></div>
+  <!-- 1: السؤال -->
+  <div class="shot" id="sQ">
+    <div class="center huge" id="qEn" style="top:150px;font-size:88px">CAN HE DO IT AGAIN?</div>
+    <div class="city" id="cMi" style="left:100px"><b>MILANO</b><span>2016</span><canvas class="flag" data-f="it" width="96" height="66"></canvas></div>
+    <div class="city" id="cCa" style="left:620px"><b>CARDIFF</b><span>2017</span><span style="color:var(--gold)">ويلز</span></div>
+  </div>
+  <!-- 2: المواجهة -->
+  <div class="shot" id="sDerby">
+    <div class="center micro" style="top:80px">SAN SIRO · 28 MAY 2016</div>
+    <div class="city" id="dL" style="left:60px;top:230px"><b>REAL</b><span>ريال مدريد</span><canvas class="flag" data-f="es" width="96" height="66"></canvas></div>
+    <div class="city" id="dR" style="left:660px;top:230px"><b>ATLÉTICO</b><span>أتلتيكو مدريد</span><canvas class="flag" data-f="es" width="96" height="66"></canvas></div>
+    <div class="center huge" id="vs" style="top:285px;font-size:70px">VS</div>
+    <div class="center ar" id="again" style="top:540px;color:var(--pale)">نفس النهائي… للمرة التانية</div>
+    <div class="center huge" id="years" style="top:640px;font-size:76px">2014 ⟲ 2016</div>
+  </div>
+  <!-- 3: ركلة الحسم -->
+  <div class="shot" id="sPen">
+    <svg viewBox="0 0 1160 850" id="penSvg">
+      <rect y="520" width="1160" height="330" fill="#1f6b3a"/>
+      <path d="M0 560H1160" stroke="#fff" stroke-width="4" opacity=".7"/>
+      <g id="net" stroke="#fff" stroke-width="1" opacity=".28"></g>
+      <path id="frame" d="M250 560V240H910V560" fill="none" stroke="#fff" stroke-width="13"/>
+      <g id="keeper" stroke="#f0c93a" stroke-width="22" stroke-linecap="round" fill="none"><path d="M580 420V490M580 435L520 400M580 435L640 400M580 490L545 556M580 490L615 556"/><circle cx="580" cy="385" r="24" fill="#f0c93a" stroke="none"/></g>
+      <circle cx="580" cy="700" r="7" fill="#fff"/>
+      <g id="kicker"><path d="M455 640Q500 610 545 640L536 735H464Z" fill="#f4efe6"/><circle cx="500" cy="588" r="29" fill="#20242e"/><path d="M478 730L462 835M522 730L540 835" stroke="#f4efe6" stroke-width="27" stroke-linecap="round"/><text x="500" y="703" text-anchor="middle" font-family="Cairo,Tahoma" font-weight="900" font-size="52" fill="#1c2233">7</text></g>
+      <g id="pball"><circle r="23" fill="#fff" stroke="#222" stroke-width="3"/><path d="M0-9L9-3 5 8H-5L-9-3Z" fill="#222"/></g>
+    </svg>
+    <div class="center ar" id="penAr" style="top:70px"></div>
+    <div class="center huge" id="goalW" style="top:70px">GOAL!</div>
+  </div>
+  <!-- 4: اللقب 11 -->
+  <div class="shot" id="s11">
+    <div class="center micro" style="top:120px">CHAMPIONS OF EUROPE · 2016</div>
+    <div class="center huge" style="top:190px;font-size:330px" id="n11">11</div>
+    <div class="center huge" style="top:590px;letter-spacing:.14em">LA UNDÉCIMA</div>
+    <div class="center ar" id="more" style="top:735px">… ولسه</div>
+  </div>
+  <!-- 5: كارديف -->
+  <div class="shot" id="sCar">
+    <div class="center micro" style="top:110px">ONE YEAR LATER</div>
+    <div class="center huge" id="carW" style="top:190px;font-size:190px">CARDIFF</div>
+    <div class="center huge" style="top:420px;font-size:70px">3 JUNE 2017</div>
+    <div class="center ar" id="juv" style="top:590px">ريال مدريد × يوفنتوس</div>
+  </div>
+  <!-- 6: الهدفين -->
+  <div class="shot" id="sGoals">
+    <svg viewBox="0 0 1160 850">
+      <g fill="#1f6b3a"><rect width="1160" height="850"/></g>
+      <g fill="#fff" opacity=".045"><rect y="0" width="1160" height="106"/><rect y="212" width="1160" height="106"/><rect y="424" width="1160" height="106"/><rect y="636" width="1160" height="106"/></g>
+      <g fill="none" stroke="#fff" stroke-width="4" opacity=".75"><path d="M40 90H1120"/><rect x="230" y="90" width="700" height="370"/><rect x="420" y="90" width="320" height="130"/><path d="M480 460Q580 540 680 460"/><rect x="500" y="45" width="160" height="45"/></g>
+      <path id="p1" d="M770 560L1000 400L700 480L525 66" fill="none" stroke="#f7dfa9" stroke-width="7" stroke-linejoin="round"/>
+      <path id="p2" d="M1060 330L1010 180L630 160L610 68" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+      <circle id="b1" r="17" fill="#fff" stroke="#222" stroke-width="4"/><circle id="b2" r="17" fill="#fff" stroke="#222" stroke-width="4"/>
+    </svg>
+    <div class="center huge" id="gW" style="top:590px;font-size:130px"></div>
+    <div class="center ar" id="gAr" style="top:745px;font-size:34px"></div>
+  </div>
+  <!-- 7: ثلاث نهائيات -->
+  <div class="shot" id="sThree">
+    <div class="center micro" style="top:80px">SCORED IN THREE CHAMPIONS LEAGUE FINALS</div>
+    <div class="city trio" style="left:40px;top:220px;width:340px;height:360px"><b>2008</b><span>موسكو · تشيلسي</span><span style="color:var(--gold)">⚽ هدف</span></div>
+    <div class="city trio" style="left:410px;top:220px;width:340px;height:360px"><b>2014</b><span>لشبونة · أتلتيكو</span><span style="color:var(--gold)">⚽ هدف</span></div>
+    <div class="city trio" style="left:780px;top:220px;width:340px;height:360px"><b>2017</b><span>كارديف · يوفنتوس</span><span style="color:var(--gold)">⚽⚽ هدفين</span></div>
+    <div class="center ar" id="first3" style="top:650px;color:var(--pale)">أول لاعب يعملها في عصر دوري الأبطال</div>
+  </div>
+  <!-- 8: لقب ورا لقب -->
+  <div class="shot" id="sCups">
+    <div class="center micro" style="top:110px">TITLE AFTER TITLE</div>
+    <div id="cups"></div>
+    <div class="center ar" id="hist" style="top:620px">تاريخ جديد بيتكتب</div>
+    <div class="center huge" id="but" style="top:710px;font-size:62px">NEXT TIME… DIFFERENT</div>
+  </div>
+  <!-- 9: الجماهير: كارديف ← تورينو -->
+  <div class="shot" id="sCrowd">
+    <canvas id="crowd" width="1160" height="850"></canvas>
+    <div class="center huge" id="place" style="top:55px;font-size:86px"></div>
+    <div class="center ar" id="rise" style="top:180px">حتى المنافس… وقف</div>
+    <div class="abs" style="left:532px;top:265px"><canvas class="flag" id="itEnd" data-f="it" width="96" height="66"></canvas></div>
+  </div>
+  <div id="cards"></div>
+</section>
+
+<aside id="stats">
+  <div class="panel" id="pIntro"><h3>THE STORY SO FAR</h3>
+    <div class="row">مانشستر يونايتد · موسكو<b>2008</b></div><div class="row">ريال مدريد · لشبونة<b>2014</b></div><div class="row">ميلانو<b>?</b></div><div class="row">كارديف<b>?</b></div></div>
+  <div class="panel" id="pMilan"><h3>FINAL · MILANO 2016</h3>
+    <div class="score"><span>REAL</span><strong>1 — 1</strong><span>ATLÉTICO</span></div>
+    <div class="row">راموس<b>15’</b></div><div class="row">كاراسكو<b>79’</b></div><div class="row">وقت إضافي من غير أهداف<b>120’</b></div><div class="row">الحسم: ركلات الترجيح<b>PEN</b></div></div>
+  <div class="panel" id="pShoot"><h3>PENALTY SHOOT-OUT</h3>
+    <div class="score"><span>REAL</span><strong><span id="sr">0</span> — <span id="sa">0</span></strong><span>ATLÉTICO</span></div>
+    <div class="kicks" id="kr"><span>REAL</span><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="kicks" id="ka"><span>ATLÉTICO</span><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="label" id="kName" style="margin-top:44px"></div></div>
+  <div class="panel" id="pTitle"><h3>REAL MADRID · EUROPEAN CUPS</h3><div class="big" id="cnt">10</div><div class="label">لقب في تاريخ ريال مدريد</div><div class="row">لشبونة<b>10 · 2014</b></div><div class="row">ميلانو<b>11 · 2016</b></div></div>
+  <div class="panel" id="pCardiff"><h3>FINAL · CARDIFF 2017</h3>
+    <div class="score"><span>JUVENTUS</span><strong><span id="cj">0</span> — <span id="cr">0</span></strong><span>REAL</span></div>
+    <div class="row g">رونالدو<b>20’</b></div><div class="row g">ماندزوكيتش<b>27’</b></div><div class="row g">كاسيميرو<b>61’</b></div><div class="row g">رونالدو<b>64’</b></div><div class="row g">أسينسيو<b>90’</b></div></div>
+  <div class="panel" id="pThree"><h3>RONALDO · GOALS IN UCL FINALS</h3><div class="big" id="fg">0</div><div class="label">أهداف في النهائيات لحد 2017</div><div class="row">موسكو 2008<b>1</b></div><div class="row">لشبونة 2014<b>1</b></div><div class="row">كارديف 2017<b>2</b></div></div>
+  <div class="panel" id="pCups"><h3>RONALDO · CHAMPIONS LEAGUE TITLES</h3><div class="big" id="tc">1</div><div class="label">ألقاب لحد 2017</div><div class="row">مانشستر يونايتد<b>2008</b></div><div class="row">ريال مدريد<b>2014</b></div><div class="row">ريال مدريد<b>2016</b></div><div class="row">ريال مدريد<b>2017</b></div></div>
+  <div class="panel" id="pNext"><h3>NEXT CHAPTER</h3><div class="big" style="font-size:130px;margin-top:80px">07</div><div class="label">لما المنافس يصفّق</div><div class="label en" style="color:var(--gold)">TORINO · 2018</div></div>
+</aside>
+
+<div id="note">GRAPHIC ILLUSTRATION · STADIUM PHOTOS: WIKIMEDIA COMMONS</div><div id="timecode">00:00 / 01:00</div><div id="timeline"></div><div id="flash"></div>
+<div id="gate"><div><div class="micro">CRISTIANO RONALDO · CHAPTER 06 / 08</div><h1>ميلانو وكارديف</h1><p id="status">جاري تجهيز الصوت…</p><button id="start" disabled>ابدأ المشهد السادس</button><p class="micro" style="font-size:13px;margin-top:26px">ENTER PLAY / REPLAY · R RESET · M MUTE · F FULL SCREEN</p></div></div>
+</main>
+<audio id="voice" preload="auto" src="scene06.wav"></audio>
+<script src="photos.js"></script>
+<script src="scene06.js"></script>
+</body>
+</html>
