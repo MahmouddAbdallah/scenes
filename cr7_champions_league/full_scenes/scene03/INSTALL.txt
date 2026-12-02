@@ -1,0 +1,4 @@
+فك الـ zip فوق الريبو (نفس المسارات) وخلاص:
+  cr7_champions_league/full_scenes/scene03/scene03.html   (معدّل — فيه سطر تحميل scene03-fx.js)
+  cr7_champions_league/full_scenes/scene03/scene03-fx.js  (الإضافات الجديدة)
+الصوت والتوقيتات ما اتغيروش.
