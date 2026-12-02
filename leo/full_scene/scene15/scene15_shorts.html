@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120b06">
+<title>Lionel Messi — Scene 15 (Shorts 1080×1920) | World Cup 2022 & The Eighth Ballon d'Or</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Amiri:wght@400;700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:1.35;--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;
+ --ar:'Amiri','El Messiri','Noto Naskh Arabic','Segoe UI',Tahoma,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:var(--serif);color:var(--cream);user-select:none}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#000}
+/* fixed 1080x1920 (9:16, YouTube Shorts) canvas, scaled to fit any window. At a 1080x1920 viewport the scale is exactly 1. */
+#cv{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;isolation:isolate;transform-origin:50% 50%;
+ background:radial-gradient(ellipse 80% 60% at 50% 40%,#2c1b0d 0,#120b06 55%,#000 100%)}
+.vignette,.frame{position:absolute;inset:0;pointer-events:none}
+.vignette{z-index:70;background:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 100%);opacity:.7}
+.frame{inset:2.4%;z-index:75;border:1px solid rgba(236,200,140,.16)}
+.frame:before,.frame:after{content:"";position:absolute;width:64px;height:64px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.frame:after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+
+/* backdrops: real photos, natural colours, dimmed a little so the text reads */
+#bgs{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bgp{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;will-change:opacity}
+.bgp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;will-change:transform;
+ filter:saturate(.95) contrast(1.04) brightness(.72)}
+.bgp i{position:absolute;inset:-40px;display:none;background-size:cover;background-position:center;filter:blur(28px) saturate(.9) brightness(.42)}
+.bgp .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,3,.25) 0,rgba(10,6,3,.1) 40%,rgba(10,6,3,.78) 54%,rgba(10,6,3,.94) 100%)}
+.bgp.full img{display:block}
+.bgp.fit i{display:block}
+.bgp.fit .wash{background:linear-gradient(180deg,rgba(10,6,3,.35) 0,rgba(10,6,3,.2) 42%,rgba(10,6,3,.78) 54%,rgba(10,6,3,.94) 100%)}
+
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:10}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.col{position:absolute;left:60px;top:900px;height:800px;width:960px;display:flex;flex-direction:column;justify-content:center;align-items:center;direction:ltr;text-align:center}
+.a{opacity:0;will-change:opacity,transform}
+.k{font:500 27px/1.4 var(--serif);letter-spacing:.4em;padding-left:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:30px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.big{white-space:nowrap;font:300 108px/.96 var(--serif);letter-spacing:.035em;text-transform:uppercase;color:var(--cream);text-shadow:0 0 40px rgba(229,182,106,.2),0 4px 24px rgba(0,0,0,.65)}
+.big em{font-style:normal;color:var(--gold2)}
+.yr{font:300 320px/.9 var(--serif);letter-spacing:.03em;color:var(--gold2);text-shadow:0 0 70px rgba(229,182,106,.4),0 4px 24px rgba(0,0,0,.6);font-variant-numeric:lining-nums}
+.nm{font:500 40px/1.3 var(--serif);letter-spacing:.24em;padding-left:.24em;color:var(--cream);text-transform:uppercase;margin-top:22px;text-shadow:0 2px 12px #000}
+.line{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:34px auto 0}
+.ar{width:940px;direction:rtl;text-align:center;font:700 78px/1.4 var(--ar);letter-spacing:0;color:var(--cream);margin-top:26px;
+ text-shadow:0 2px 16px rgba(0,0,0,.85),0 0 40px rgba(229,182,106,.15)}
+.ar b{font-weight:700;color:var(--gold2)}
+.ar.sm{font-size:62px;margin-top:12px}
+
+/* framed photo: shown whole, at its own proportions (never cropped) */
+.ph{position:absolute;opacity:0;display:none;background:#150e08;outline:1px solid rgba(236,200,140,.55);outline-offset:14px;box-shadow:0 30px 90px rgba(0,0,0,.65);will-change:transform}
+.ph img{display:block;width:100%;height:100%}
+.fit .ph{display:block}
+
+
+/* match board: flags, score, scorers, Messi's numbers */
+.bd{position:absolute;left:60px;top:150px;width:960px;height:790px;padding:36px 44px;direction:ltr;text-align:left;
+ background:rgba(10,6,3,.84);backdrop-filter:blur(6px);border:1px solid rgba(236,200,140,.5);box-shadow:0 30px 90px rgba(0,0,0,.6);
+ display:flex;flex-direction:column;justify-content:center}
+.bk{font:500 25px/1.4 var(--serif);letter-spacing:.3em;color:var(--gold);text-transform:uppercase;text-align:center;margin-bottom:32px}
+.fl{display:block;width:180px;height:120px;border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 26px rgba(0,0,0,.55)}
+.vs,.sc2{display:flex;align-items:center;justify-content:space-between}
+.sc2 .tm{width:240px}
+.tm{display:flex;flex-direction:column;align-items:center;gap:14px;width:280px}
+.tm b{font:500 33px var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--cream)}
+.tm span{font:700 38px var(--ar);color:var(--gold2)}
+.tm.win .fl{outline:2px solid var(--gold);outline-offset:6px}
+.vsx{font:300 72px var(--serif);color:var(--gold2)}
+.bf{margin-top:36px;text-align:center;font:500 25px var(--serif);letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.bf b{color:var(--gold2)}
+.bf.bfa{font:700 40px/1.4 var(--ar);letter-spacing:0;text-transform:none;color:var(--cream)}
+.num{white-space:nowrap;font:300 150px/1 var(--serif);color:var(--cream);text-shadow:0 0 50px rgba(229,182,106,.35)}
+.num s{text-decoration:none;color:var(--gold);margin:0 .12em;font-size:.6em;vertical-align:.12em}
+.num.gold{color:var(--gold2)}
+.champ{margin-top:30px;text-align:center;font:500 31px var(--serif);letter-spacing:.2em;text-transform:uppercase;color:#1a1008;
+ background:linear-gradient(90deg,#b8842f,#f6dc9c,#b8842f);padding:14px 10px}
+.gr{display:flex;align-items:center;gap:18px;padding:11px 16px;border-bottom:1px solid rgba(236,200,140,.14);font:500 31px var(--serif);letter-spacing:.06em}
+.gr .fl{width:58px;height:39px;box-shadow:none}
+.gr .mn{width:84px;color:var(--gold);font-weight:600}
+.gr .pl{flex:1;text-transform:uppercase;letter-spacing:.14em}
+.gr .ex{font-size:20px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.gr .gb{font-style:normal;font-size:28px;width:36px;text-align:center}
+.gr.hi{background:linear-gradient(90deg,rgba(229,182,106,.28),rgba(229,182,106,.06));outline:1px solid rgba(243,217,164,.55);color:var(--gold2)}
+.chips{display:flex;gap:18px;margin-top:26px}
+.chip{flex:1;border:1px solid rgba(236,200,140,.4);padding:14px 10px;text-align:center;font:500 22px var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
+.chip em{display:block;font-style:normal;font-size:17px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.chip b{font-size:48px;font-weight:600;color:var(--gold2);margin:0 4px 0 10px;letter-spacing:0}
+.chip b:first-of-type{margin-left:0}
+#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.8),rgba(5,3,2,.96));cursor:pointer}
+#startOverlay.hide{display:none}
+.st{text-align:center;direction:ltr}
+.st b{display:block;font:500 46px var(--serif);letter-spacing:.4em;color:var(--gold2)}
+.st span{display:block;margin-top:22px;font:500 22px var(--serif);letter-spacing:.3em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lionel Messi — Scene 15">
+<div id="cv">
+<div id="bgs"></div>
+<div id="world">
+
+ <!-- 0 · after all the years and the losses -->
+ <section class="sc" id="sWait">
+  <div class="col">
+   <div class="k a" data-at="0.1" data-off="1.95">The Long Road</div>
+   <div class="big a" data-at="0.2" data-off="1.95" style="font-size:calc(72px*var(--k))">After All<br><em>These Years.</em></div>
+   <div class="ar a" data-at="0.25" data-off="1.95">بعد كل <b>السنين دي</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="2.2" data-off="5.1">Losses · Waiting</div>
+   <div class="big a" data-at="2.3" data-off="5.1" style="font-size:calc(66px*var(--k))">After Every<br><em>Loss.</em></div>
+   <div class="ar a" data-at="2.5" data-off="5.1">وبعد كل <b>الخسارات</b> والانتظار</div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="5.35" data-off="6.45">Finally</div>
+   <div class="big a" data-at="5.4" data-off="6.45" style="font-size:calc(72px*var(--k))">The Time<br><em>Had Come.</em></div>
+   <div class="ar a" data-at="5.45" data-off="6.45">جه <b>الوقت</b></div>
+  </div>
+ </section>
+
+ <!-- 1 · the dream, Qatar 2022 -->
+ <section class="sc" id="sDream">
+  <div class="col">
+   <div class="k a" data-at="6.6" data-off="11.2">A Lifelong Dream</div>
+   <div class="big a" data-at="6.7" data-off="11.2" style="font-size:calc(66px*var(--k))">The Dream He<br><em>Waited For.</em></div>
+   <div class="ar a" data-at="7.8" data-off="11.2">الحلم اللي <b>استناه طول عمره</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="11.5" data-off="13.5">FIFA World Cup</div>
+   <div class="yr a" data-at="11.6" data-off="13.5">2022</div>
+   <div class="nm a" data-at="12.2" data-off="13.5">Qatar</div>
+   <div class="ar sm a" data-at="12.3" data-off="13.5">في <b>قطر</b></div>
+  </div>
+ </section>
+
+ <!-- 2 · the final vs France -->
+ <section class="sc" id="sFinal">
+  <div class="col">
+   <div class="k a" data-at="13.9" data-off="15.0">Captain</div>
+   <div class="big a" data-at="14.0" data-off="15.0" style="font-size:calc(64px*var(--k))">He Led<br><em>Argentina.</em></div>
+   <div class="ar a" data-at="14.05" data-off="15.0">قاد <b>الأرجنتين</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="15.1" data-off="16.5">World Cup</div>
+   <div class="big a" data-at="15.2" data-off="16.5" style="font-size:calc(64px*var(--k))">To Win<br><em>The Cup.</em></div>
+   <div class="ar a" data-at="15.3" data-off="16.5">للفوز بـ<b>كأس العالم</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="16.6" data-off="18.2">The Final</div>
+   <div class="big a" data-at="16.7" data-off="18.2" style="font-size:calc(60px*var(--k))">A Final Never<br><em>Forgotten.</em></div>
+   <div class="ar a" data-at="16.9" data-off="18.2">نهائي <b>ما يتنسيش</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="18.3" data-off="19.4">18 December 2022</div>
+   <div class="big a" data-at="18.35" data-off="19.4" style="font-size:calc(72px*var(--k))">Against<br><em>France.</em></div>
+   <div class="ar a" data-at="18.4" data-off="19.4">قدام <b>فرنسا</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="19.55" data-off="20.75">Lusail</div>
+   <div class="big a" data-at="19.6" data-off="20.75" style="font-size:calc(72px*var(--k))">Messi<br><em>Scored.</em></div>
+   <div class="ar a" data-at="19.65" data-off="20.75">ميسي <b>سجل</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="20.85" data-off="22.1">3 — 3 · Extra Time</div>
+   <div class="big a" data-at="20.9" data-off="22.1" style="font-size:calc(66px*var(--k))">They Took<br><em>The Title.</em></div>
+   <div class="ar a" data-at="20.95" data-off="22.1">وحسمت <b>اللقب</b></div>
+  </div>
+ 
+  <div class="bd a" data-at="18.3" data-off="19.45">
+   <div class="bk">FIFA World Cup Final</div>
+   <div class="vs"><div class="tm"><svg class="fl" viewBox="0 0 150 100" aria-label="Argentina"><rect width="150" height="100" fill="#74acdf"/><rect y="33.3" width="150" height="33.4" fill="#fff"/><circle cx="75" cy="50" r="8.5" fill="#f6b40e"/><circle cx="75" cy="50" r="13" fill="none" stroke="#f6b40e" stroke-width="5" stroke-dasharray="2 3.1"/></svg><b>Argentina</b><span>الأرجنتين</span></div><div class="vsx">VS</div><div class="tm"><svg class="fl" viewBox="0 0 150 100" aria-label="France"><rect width="50" height="100" fill="#0055a4"/><rect x="50" width="50" height="100" fill="#fff"/><rect x="100" width="50" height="100" fill="#ef4135"/></svg><b>France</b><span>فرنسا</span></div></div>
+   <div class="bf">Lusail Stadium · 18 December 2022</div>
+  </div>
+  <div class="bd a" data-at="19.5" data-off="20.8">
+   <div class="bk">The Goals · Argentina 3 — 3 France</div>
+   <div class="gr hi"><svg class="fl" viewBox="0 0 150 100" aria-label="Argentina"><rect width="150" height="100" fill="#74acdf"/><rect y="33.3" width="150" height="33.4" fill="#fff"/><circle cx="75" cy="50" r="8.5" fill="#f6b40e"/><circle cx="75" cy="50" r="13" fill="none" stroke="#f6b40e" stroke-width="5" stroke-dasharray="2 3.1"/></svg><span class="mn">23'</span><span class="pl">Messi</span><span class="ex">Penalty</span><i class="gb">⚽</i></div>
+   <div class="gr"><svg class="fl" viewBox="0 0 150 100" aria-label="Argentina"><rect width="150" height="100" fill="#74acdf"/><rect y="33.3" width="150" height="33.4" fill="#fff"/><circle cx="75" cy="50" r="8.5" fill="#f6b40e"/><circle cx="75" cy="50" r="13" fill="none" stroke="#f6b40e" stroke-width="5" stroke-dasharray="2 3.1"/></svg><span class="mn">36'</span><span class="pl">Di María</span><span class="ex"></span><i class="gb">⚽</i></div>
+   <div class="gr"><svg class="fl" viewBox="0 0 150 100" aria-label="France"><rect width="50" height="100" fill="#0055a4"/><rect x="50" width="50" height="100" fill="#fff"/><rect x="100" width="50" height="100" fill="#ef4135"/></svg><span class="mn">80'</span><span class="pl">Mbappé</span><span class="ex">Penalty</span><i class="gb">⚽</i></div>
+   <div class="gr"><svg class="fl" viewBox="0 0 150 100" aria-label="France"><rect width="50" height="100" fill="#0055a4"/><rect x="50" width="50" height="100" fill="#fff"/><rect x="100" width="50" height="100" fill="#ef4135"/></svg><span class="mn">81'</span><span class="pl">Mbappé</span><span class="ex"></span><i class="gb">⚽</i></div>
+   <div class="gr hi"><svg class="fl" viewBox="0 0 150 100" aria-label="Argentina"><rect width="150" height="100" fill="#74acdf"/><rect y="33.3" width="150" height="33.4" fill="#fff"/><circle cx="75" cy="50" r="8.5" fill="#f6b40e"/><circle cx="75" cy="50" r="13" fill="none" stroke="#f6b40e" stroke-width="5" stroke-dasharray="2 3.1"/></svg><span class="mn">108'</span><span class="pl">Messi</span><span class="ex">Extra time</span><i class="gb">⚽</i></div>
+   <div class="gr"><svg class="fl" viewBox="0 0 150 100" aria-label="France"><rect width="50" height="100" fill="#0055a4"/><rect x="50" width="50" height="100" fill="#fff"/><rect x="100" width="50" height="100" fill="#ef4135"/></svg><span class="mn">118'</span><span class="pl">Mbappé</span><span class="ex">Penalty</span><i class="gb">⚽</i></div>
+   <div class="chips"><div class="chip"><em>Messi · The Final</em><b>2</b> Goals <b>0</b> Assists</div><div class="chip"><em>Messi · The Tournament</em><b>7</b> Goals <b>3</b> Assists</div></div>
+   <div class="bf bfa" dir="rtl">ميسي: <b>هدفين</b> في النهائي</div>
+  </div>
+  <div class="bd a" data-at="20.85" data-off="22.15">
+   <div class="bk">Full Time · After Extra Time</div>
+   <div class="sc2"><div class="tm win"><svg class="fl" viewBox="0 0 150 100" aria-label="Argentina"><rect width="150" height="100" fill="#74acdf"/><rect y="33.3" width="150" height="33.4" fill="#fff"/><circle cx="75" cy="50" r="8.5" fill="#f6b40e"/><circle cx="75" cy="50" r="13" fill="none" stroke="#f6b40e" stroke-width="5" stroke-dasharray="2 3.1"/></svg><b>Argentina</b></div><div class="num">3<s>—</s>3</div><div class="tm"><svg class="fl" viewBox="0 0 150 100" aria-label="France"><rect width="50" height="100" fill="#0055a4"/><rect x="50" width="50" height="100" fill="#fff"/><rect x="100" width="50" height="100" fill="#ef4135"/></svg><b>France</b></div></div>
+   <div class="champ">Argentina · World Champions</div>
+   <div class="bf bfa" dir="rtl">الأرجنتين <b>بطلة العالم</b></div>
+  </div>
+ </section>
+
+ <!-- 3 · penalties -->
+ <section class="sc" id="sPens">
+  <div class="col">
+   <div class="k a" data-at="22.2" data-off="23.7">Argentina Win 4 — 2</div>
+   <div class="big a" data-at="22.25" data-off="23.7" style="font-size:calc(66px*var(--k))">On<br><em>Penalties.</em></div>
+   <div class="ar a" data-at="22.3" data-off="23.7">بـ<b>ركلات الترجيح</b></div>
+  </div>
+ 
+  <div class="bd a" data-at="22.2" data-off="23.75">
+   <div class="bk">Penalty Shootout</div>
+   <div class="sc2"><div class="tm win"><svg class="fl" viewBox="0 0 150 100" aria-label="Argentina"><rect width="150" height="100" fill="#74acdf"/><rect y="33.3" width="150" height="33.4" fill="#fff"/><circle cx="75" cy="50" r="8.5" fill="#f6b40e"/><circle cx="75" cy="50" r="13" fill="none" stroke="#f6b40e" stroke-width="5" stroke-dasharray="2 3.1"/></svg><b>Argentina</b></div><div class="num gold">4<s>—</s>2</div><div class="tm"><svg class="fl" viewBox="0 0 150 100" aria-label="France"><rect width="50" height="100" fill="#0055a4"/><rect x="50" width="50" height="100" fill="#fff"/><rect x="100" width="50" height="100" fill="#ef4135"/></svg><b>France</b></div></div>
+   <div class="champ">Argentina Win The World Cup</div>
+   <div class="bf bfa" dir="rtl">الأرجنتين كسبت <b>بركلات الترجيح</b> · ميسي سجّل أول ركلة</div>
+  </div>
+ </section>
+
+ <!-- 4 · the World Cup Golden Ball -->
+ <section class="sc" id="sGolden">
+  <div class="col">
+   <div class="k a" data-at="23.8" data-off="26.3">Player Of The Tournament</div>
+   <div class="big a" data-at="23.9" data-off="26.3" style="font-size:calc(60px*var(--k))">Best Player<br><em>Of The Tournament.</em></div>
+   <div class="ar a" data-at="24.6" data-off="26.3">أفضل لاعب <b>في البطولة</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="26.5" data-off="29.3">FIFA World Cup</div>
+   <div class="big a" data-at="26.6" data-off="29.3" style="font-size:calc(66px*var(--k))">The <em>Golden</em><br>Ball.</div>
+   <div class="ar a" data-at="26.8" data-off="29.3"><b>الكرة الذهبية</b> لكأس العالم</div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="29.65" data-off="32.9">A Different Award</div>
+   <div class="big a" data-at="29.75" data-off="32.9" style="font-size:calc(58px*var(--k))">Not The Annual<br><em>Ballon d’Or.</em></div>
+   <div class="ar a" data-at="30.2" data-off="32.9">غير الكرة الذهبية <b>السنوية</b></div>
+  </div>
+ </section>
+
+ <!-- 5 · Paris 2023, the eighth -->
+ <section class="sc" id="sBallon">
+  <div class="col">
+   <div class="k a" data-at="33.2" data-off="34.0">Then</div>
+   <div class="big a" data-at="33.25" data-off="34.0" style="font-size:calc(72px*var(--k))">And<br><em>Then…</em></div>
+   <div class="ar a" data-at="33.3" data-off="34.0"><b>وبعدها</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="34.15" data-off="36.45">The Ceremony</div>
+   <div class="big a" data-at="34.2" data-off="36.45" style="font-size:calc(72px*var(--k))">30 October<br><em>2023.</em></div>
+   <div class="ar a" data-at="34.3" data-off="36.45">يوم <b>30 أكتوبر 2023</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="36.6" data-off="37.4">Théâtre du Châtelet</div>
+   <div class="big a" data-at="36.65" data-off="37.4" style="font-size:calc(72px*var(--k))">In<br><em>Paris.</em></div>
+   <div class="ar a" data-at="36.7" data-off="37.4">في <b>باريس</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="37.6" data-off="39.9">A New Chapter</div>
+   <div class="big a" data-at="37.7" data-off="39.9" style="font-size:calc(60px*var(--k))">A New Moment<br>In <em>History.</em></div>
+   <div class="ar a" data-at="38.1" data-off="39.9">لحظة جديدة في <b>تاريخ ميسي</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="40.1" data-off="43.1">Ballon d’Or 2023</div>
+   <div class="big a" data-at="40.2" data-off="43.1" style="font-size:calc(64px*var(--k))">Messi Received<br>The <em>Ballon d’Or.</em></div>
+   <div class="ar a" data-at="41.0" data-off="43.1">استلم <b>الكرة الذهبية</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="43.2" data-off="45.2">The Eighth Time</div>
+   <div class="yr a" data-at="43.3" data-off="45.2">08</div>
+   <div class="nm a" data-at="43.8" data-off="45.2">The Eighth Ballon d’Or</div>
+   <div class="ar sm a" data-at="43.9" data-off="45.2">للمرة <b>الثامنة</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="45.4" data-off="47.5">A Record</div>
+   <div class="big a" data-at="45.5" data-off="47.5" style="font-size:calc(60px*var(--k))">A Number No One<br><em>Had Reached.</em></div>
+   <div class="ar a" data-at="45.9" data-off="47.5">رقم <b>ما وصلوش</b> لاعب قبله</div>
+  </div>
+ </section>
+
+ <!-- 6 · from Rosario to the top of the world -->
+ <section class="sc" id="sRos">
+  <div class="col">
+   <div class="k a" data-at="47.65" data-off="49.0">Where It Began</div>
+   <div class="big a" data-at="47.7" data-off="49.0" style="font-size:calc(72px*var(--k))">From<br><em>Rosario.</em></div>
+   <div class="ar a" data-at="47.8" data-off="49.0">ومن <b>روزاريو</b></div>
+  </div>
+ </section>
+ <section class="sc" id="sTop">
+  <div class="col">
+   <div class="k a" data-at="49.2" data-off="51.0">Argentina · 2022</div>
+   <div class="big a" data-at="49.25" data-off="51.0" style="font-size:calc(64px*var(--k))">To The Top<br>Of <em>The World.</em></div>
+   <div class="ar a" data-at="49.35" data-off="51.0">لحد <b>قمة العالم</b></div>
+  </div>
+ </section>
+
+ <!-- 7 · the story: years, victory, waiting, loss, pain -->
+ <section class="sc" id="sDebut">
+  <div class="col">
+   <div class="k a" data-at="51.3" data-off="53.2">The Story</div>
+   <div class="big a" data-at="51.35" data-off="53.2" style="font-size:calc(66px*var(--k))">It Took<br><em>Long Years.</em></div>
+   <div class="ar a" data-at="51.5" data-off="53.2">الحكاية خدت <b>سنين طويلة</b></div>
+  </div>
+ </section>
+ <section class="sc" id="sWin">
+  <div class="col">
+   <div class="k a" data-at="53.35" data-off="54.85">Along The Way</div>
+   <div class="big a" data-at="53.55" data-off="54.85" style="font-size:calc(80px*var(--k))"><em>Victory.</em></div>
+   <div class="ar sm a" data-at="53.6" data-off="54.85"><b>فوز</b></div>
+   <div class="big a" data-at="54.0" data-off="54.85" style="font-size:calc(80px*var(--k));margin-top:14px">Waiting.</div>
+   <div class="ar sm a" data-at="54.05" data-off="54.85"><b>وانتظار</b></div>
+  </div>
+ </section>
+ <section class="sc" id="sLoss">
+  <div class="col">
+   <div class="big a" data-at="54.9" data-off="56.6" style="font-size:calc(80px*var(--k))"><em>Loss.</em></div>
+   <div class="ar sm a" data-at="54.95" data-off="56.6"><b>وخسارة</b></div>
+   <div class="big a" data-at="55.55" data-off="56.6" style="font-size:calc(80px*var(--k));margin-top:14px">Pain.</div>
+   <div class="ar sm a" data-at="55.6" data-off="56.6"><b>ووجع</b></div>
+  </div>
+ </section>
+
+ <!-- 8 · maybe that is why: a whole life of love for the game -->
+ <section class="sc" id="sLife1">
+  <div class="col">
+   <div class="k a" data-at="56.8" data-off="58.2">Maybe That Is Why</div>
+   <div class="big a" data-at="56.9" data-off="58.2" style="font-size:calc(64px*var(--k))">This<br><em>Number.</em></div>
+   <div class="ar a" data-at="57.0" data-off="58.2">الرقم <b>ده</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="58.3" data-off="59.9">Eight Ballons d’Or</div>
+   <div class="big a" data-at="58.4" data-off="59.9" style="font-size:calc(64px*var(--k))">Is Not<br>Just <em>Eight.</em></div>
+   <div class="ar a" data-at="58.5" data-off="59.9">مش مجرد <b>8 كرات</b></div>
+  </div>
+ </section>
+ <section class="sc" id="sLife2">
+  <div class="col">
+   <div class="k a" data-at="60.05" data-off="61.05">A Whole Life</div>
+   <div class="big a" data-at="60.1" data-off="61.05" style="font-size:calc(72px*var(--k))">A Full<br><em>Lifetime.</em></div>
+   <div class="ar a" data-at="60.15" data-off="61.05">ده <b>عمر كامل</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="61.15" data-off="64.2">Since Rosario</div>
+   <div class="big a" data-at="61.25" data-off="64.2" style="font-size:calc(66px*var(--k))">Of Love<br>For <em>The Game.</em></div>
+   <div class="ar a" data-at="61.4" data-off="64.2">من <b>الحب للكورة</b></div>
+  </div>
+ </section>
+
+ <!-- 9 · the record -->
+ <section class="sc" id="sEnd">
+  <div class="col">
+   <div class="k a" data-at="64.4" data-off="65.25">The Man</div>
+   <div class="big a" data-at="64.45" data-off="65.25" style="font-size:calc(72px*var(--k))">For<br><em>Messi.</em></div>
+   <div class="ar a" data-at="64.5" data-off="65.25">لـ<b>ميسي</b></div>
+  </div>
+  <div class="col">
+   <div class="k a" data-at="65.3">The Record · Rosario To The World</div>
+   <div class="yr a" data-at="65.4">8</div>
+   <div class="nm a" data-at="66.4">Eight Ballons d’Or</div>
+   <div class="ar sm a" data-at="66.5">صاحب الرقم القياسي</div>
+   <div class="line a" data-at="68.0"></div>
+  </div>
+ </section>
+
+</div>
+<div class="vignette"></div><div class="frame"></div>
+<div id="startOverlay"><div class="st"><b>THE EIGHTH · 2023</b><span>PRESS ENTER TO PLAY</span></div></div>
+</div>
+</main>
+<audio id="voice" preload="auto" playsinline src="scene15.wav"></audio>
+<script>
+(()=>{
+'use strict';
+/* Everything on screen is a pure function of ONE clock: the playback position of scene15.wav, in real seconds.
+   Only the narration plays (no music, no generated sound), like Scenes 01–14.
+   Times were set from the real narration file (what is said, and when):
+   "بعد كل السنين دي" 0 · "وبعد كل الخسارات والانتظارات" 2.1 · "جه الوقت" 5.3 · "اللي ميسي حقق فيه الحلم" 6.5 ·
+   "في قطر 2022" 11.5 · "قاد الأرجنتين" 13.9 · "للفوز بكأس العالم" 15.1 · "نهائي ما يتنسيش" 16.6 · "قدام فرنسا" 18.3 ·
+   "ميسي سجل في النهائي" 19.5 · "والأرجنتين حسمت اللقب" 20.8 · "بركلات الترجيح" 22.2 · "وهو كمان أخد جايزة أفضل لاعب" 23.7 ·
+   "الكرة الذهبية لكأس العالم" 26.5 · "وده غير الكرة الذهبية السنوية" 29.6 · "وبعدها" 33.2 · "يوم 30 أكتوبر 2023" 34.1 ·
+   "في باريس" 36.6 · "لحظة جديدة في تاريخ ميسي" 37.6 · "ميسي استلم الكرة الذهبية" 40.1 · "للمرة الثامنة" 43.2 ·
+   "رقم ما وصلوش لاعب قبله" 45.4 · "ومن روزاريو" 47.6 · "لحد قمة العالم" 49.2 · "الحكاية خدت سنين طويلة" 51.3 ·
+   "فوز وانتظار وخسارة ووجع" 53.4 · "ويمكن عشان كده الرقم ده" 56.7 · "مش مجرد 8 كرات" 58.3 · "ده عمر كامل" 60.0 ·
+   "من الحب للكورة" 61.1 · "لميسي" 64.4 · "هو صاحب الرقم القياسي بالتمن كرات ذهبية" 65.3.
+   To nudge a moment: edit SEC (when each picture shows) or data-at / data-off (when a text appears / leaves). */
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x*x*(3-2*x), out=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const F=.5, OUTD=.18; /* OUTD = text fade-out time: short, so a headline is gone before the next one lands on top of it */
+let END=71.4; /* narration is 68.8s + a 2s hold on the last picture; updated from the real file length */
+
+/* where each picture lives on the voice timeline (seconds). Sections that share one photo crossfade without a jump. */
+const SEC=[
+ {id:'sWait',  key:'lost',     a:0,    b:6.9 },
+ {id:'sDream', key:'entrance', a:6.4,  b:13.95},
+ {id:'sFinal', key:'goals',    a:13.7, b:22.55},
+ {id:'sPens',  key:'pens',     a:22.0, b:24.15},
+ {id:'sGolden',key:'golden',   a:23.6, b:33.35},
+ {id:'sBallon',key:'ballon',   a:33.0, b:47.95},
+ {id:'sRos',   key:'youth',    a:47.5, b:49.45},
+ {id:'sTop',   key:'lift',     a:49.0, b:51.45},
+ {id:'sDebut', key:'debut',    a:51.1, b:53.65},
+ {id:'sWin',   key:'win21',    a:53.2, b:55.3 },
+ {id:'sLoss',  key:'lost',     a:54.8, b:57.05},
+ {id:'sLife1', key:'prime',    a:56.6, b:60.35},
+ {id:'sLife2', key:'kid',      a:59.9, b:64.65},
+ {id:'sEnd',   key:'ballon',   a:64.2, b:Infinity, zoom:1.08}
+];
+
+/* The pictures. A local copy is tried first: drop your own file in full_scene/assets/ as
+   s15-<key>.jpg|jpeg|png|webp (keys: lost entrance goals pens golden lift ballon win21 youth debut prime kid).
+   Then the listed addresses (local assets of the project, then the web). If every one fails, the closest picture is used. */
+const SAFE_AP_LIFT='https://cloudfront-us-east-1.images.arcpublishing.com/gmg/5LQEJA5UHVGDZCTO7DIYGTPJLE.jpg';
+const REMOTE={
+ lost:["https://upload.wikimedia.org/wikipedia/commons/2/27/Lionel_Messi_in_tears_after_the_final.jpg",
+       "https://www.tz.de/assets/images/4/885/4885312-132472542-wm-finale-2014-jubel-4h1JShd8lTec.jpg"], /* 2014 final */
+ entrance:["https://media.diariouno.com.ar/p/b470784ea066ee4a975027acab0e4eb5/adjuntos/298/imagenes/009/091/0009091233/1200x0/smart/seleccion-argentinajpg.jpg",
+           "https://www.aljazeera.com/wp-content/uploads/2022/12/SSS17918_1.jpg?fit=1170%2C780&quality=80"], /* walk-out, Lusail */
+ goals:["https://f.rpp-noticias.io/2022/12/18/1363249000-334e7mmjpg.jpg",
+        "https://www.aljazeera.com/wp-content/uploads/2022/12/SOR1661.jpg?fit=1170%2C781&quality=80",
+        "https://s.yimg.com/ny/api/res/1.2/aeyQZcJf7r7.Pbo1wI513w--/YXBwaWQ9aGlnaGxhbmRlcjt3PTI0MDA7aD0xNjAwO2NmPXdlYnAt/https%3A/s.yimg.com/os/creatr-uploaded-images/2022-12/540e01f0-7ee8-11ed-bfbe-8040bc0b342b"], /* final */
+ pens:["https://static.grupojoly.com/clip/64d87ea2-e9f1-43d9-92b8-056e33be8319_source-aspect-ratio_1600w_0.jpg",
+       "https://images.livemint.com/img/2022/12/19/original/SOCCER-WORLDCUP-ARG-FRA-REPORT-938_1671429350260_1671429350260.JPG",
+       "https://derivates.kicker.de/image/fetch/w_617%2Cq_auto%3Abest/https%3A/mediadb.kicker.de/wcms/7975/90166/BA4DE448-8DD4-4C9A-A0DC-1235C89CD7D9.jpg"], /* shoot-out */
+ golden:["https://cloudfront-us-east-1.images.arcpublishing.com/copesa/NQ47KMMVOKEM34OU6SNELFT4TU.jpg",
+         "https://www.aljazeera.com/wp-content/uploads/2022/12/SSS18990.jpg?fit=1170%2C780&quality=80",
+         "https://www.japantimes.co.jp/uploads/imported_images/uploads/2022/12/np_file_200317.jpeg"], /* World Cup Golden Ball */
+ lift:["https://static.euronews.com/articles/stories/07/25/82/12/1200x713_cmsv2_81e4c9f3-46c3-54d2-8cab-ce25f4cf424b-7258212.jpg",
+       SAFE_AP_LIFT,
+       "https://static1.purepeople.com/articles/1/50/19/01/%40/7308822-lionel-messi-arg-soulevant-le-trophee-1200x0-2.jpg"], /* trophy lift */
+ ballon:["https://media.revistagq.com/photos/6540c885e18b0ded9b161f0f/1%3A1/w_2240%2Ch_2240%2Cc_limit/Messi%20Balon%20oro%202023%20GettyImages-1754429776.jpg",
+         "https://cloudfront-us-east-2.images.arcpublishing.com/reuters/HSB24EJNANIXXF5FO7LVY4KG54.jpg",
+         "https://cloudfront-us-east-1.images.arcpublishing.com/infobae/BNW26DBRWVCMPNKIFZ22CYTXXE.jpg"], /* Ballon d'Or 2023 */
+ win21:["https://cdn-images.vtv.vn/thumb_w/640/2021/7/11/20210711t022631z1774267943up1eh7b06s5f0rtrmadp3soccercopabraargreport-1625973816759436491197.jpg",
+        "https://media.assettype.com/gulfnews%2Fimport%2F2021%2F07%2F11%2FCopy-of-292597-01-02-1625972898137_17a93897959_medium.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"], /* Copa América 2021 */
+ youth:["../assets/messi-youth-portrait.jpg"],        /* Rosario / youth (local) */
+ debut:["../assets/messi-official-debut-2004.jpg"],   /* Barcelona debut (local) */
+ prime:["../assets/messi-2005.jpg"],                  /* Barcelona years (local) */
+ kid:["../assets/lamasia-training.jpg","../assets/messi-youth-training.jpg"] /* La Masia training (local) */
+};
+const FALLBACK={lost:'goals',entrance:'goals',goals:'entrance',pens:'goals',golden:'lift',lift:'golden',ballon:'golden',win21:'lift',
+ youth:'debut',debut:'youth',prime:'debut',kid:'youth'};
+const SLOT=[70,150,940,800]; /* x,y,w,h area (in the 1080x1920 canvas) where a framed photo is centred */
+
+/* build backdrop + frame for every section */
+const bgs=$('#bgs');
+const LAYERS={col:[],bd:[]}; /* text columns share one spot on screen; match boards share another */
+for(const s of SEC){
+ s.sc=$('#'+s.id);
+ s.bg=document.createElement('div');s.bg.className='bgp';s.bg.innerHTML='<i></i><img alt=""><div class="wash"></div>';bgs.appendChild(s.bg);
+ s.ph=document.createElement('figure');s.ph.className='ph';s.ph.innerHTML='<img alt="">';s.sc.prepend(s.ph);
+ s.txt=[...s.sc.querySelectorAll('[data-at]')];
+ s.txt.forEach(e=>{e.dataset.t=e.dataset.at});
+ s.sc.querySelectorAll(':scope > .col, :scope > .bd').forEach(g=>{
+  const els=[...g.querySelectorAll('[data-at]')].concat(g.dataset.at?[g]:[]);
+  const at=Math.min(...els.map(e=>+e.dataset.at));
+  LAYERS[g.classList.contains('bd')?'bd':'col'].push({els,at});
+ });
+ s.za=s.a;s.zb=s.b===Infinity?END:s.b;
+}
+for(const L of Object.values(LAYERS)){
+ L.sort((x,y)=>x.at-y.at);
+ L.forEach((g,i)=>{
+  const nx=L[i+1]; if(!nx)return;
+  const lim=nx.at-OUTD-.02; /* last moment this group may start leaving */
+  g.els.forEach(e=>{if(e.dataset.off&&+e.dataset.off>lim)e.dataset.off=Math.max(lim,+e.dataset.at+.7).toFixed(3)});
+ });
+}
+const CARD={lost:'The Long Wait',entrance:'Lusail · 2022',goals:'The Final',pens:'Penalties',golden:'The Golden Ball',lift:'World Champions',
+ ballon:'The Eighth Ballon d’Or',win21:'Copa América 2021',youth:'Rosario',debut:'Barcelona',prime:'Barcelona',kid:'La Masia'};
+function cardImage(key,cb){ /* offline last resort: a clean title card instead of an empty screen */
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="940" height="760"><defs><radialGradient id="g" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#3a2411"/><stop offset=".6" stop-color="#150d07"/><stop offset="1" stop-color="#000"/></radialGradient></defs><rect width="940" height="760" fill="url(#g)"/>${['entrance','goals','pens','golden','lift','ballon'].includes(key)?`<g transform="translate(470 -20)"><defs><linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#b8842f"/><stop offset=".45" stop-color="#f6dc9c"/><stop offset="1" stop-color="#9a6a22"/></linearGradient></defs><circle cx="0" cy="250" r="95" fill="url(#au)"/><ellipse cx="0" cy="250" rx="40" ry="95" fill="none" stroke="#7a5218" stroke-opacity=".55" stroke-width="3"/><path d="M-95 250H95M-82 205H82M-82 295H82" stroke="#7a5218" stroke-opacity=".45" stroke-width="3" fill="none"/><path d="M-26 340Q-60 420 -48 500H48Q60 420 26 340Z" fill="url(#au)"/><rect x="-95" y="500" width="190" height="34" rx="6" fill="url(#au)"/><rect x="-70" y="534" width="140" height="22" rx="5" fill="#8a5d1c"/></g>`:''}<text x="470" y="600" text-anchor="middle" font-family="Georgia,serif" font-size="40" letter-spacing="8" fill="#f3d9a4">${(CARD[key]||'MESSI').toUpperCase()}</text><text x="470" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="22" letter-spacing="10" fill="#b9ab92">LIONEL MESSI</text></svg>`;
+ const im=new Image();im.onload=()=>cb(im);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function tryLoad(key,ok,seen=[key]){
+ const list=['jpg','jpeg','png','webp'].map(e=>`../assets/s15-${key}.${e}`).concat(REMOTE[key]||[]);
+ let i=0;
+ const next=()=>{
+  if(i>=list.length){
+   const k=FALLBACK[key];
+   if(k&&!seen.includes(k)){seen.push(k);tryLoad(k,ok,seen)}
+   else{console.warn('scene15: no picture could be loaded for',seen.join('>'));cardImage(seen[0],ok)}
+   return;
+  }
+  const im=new Image();let settled=false;
+  const settle=good=>{if(settled)return;settled=true;clearTimeout(to);if(good&&im.naturalWidth>1)ok(im);else{im.onload=im.onerror=null;next()}};
+  const to=setTimeout(()=>settle(false),7000); /* a slow or blocked host must not stall the scene */
+  im.onload=()=>settle(true);im.onerror=()=>settle(false);
+  im.referrerPolicy='no-referrer';im.src=list[i++];
+ };
+ next();
+}
+let pending=SEC.length,ready=false,onReady=[];
+const markReady=()=>{if(ready)return;ready=true;overlay2&&(overlay2.textContent='PRESS ENTER TO PLAY');onReady.splice(0).forEach(f=>f())};
+const overlay2=document.querySelector('#startOverlay span');
+if(overlay2)overlay2.textContent='LOADING PICTURES…';
+setTimeout(markReady,9000);
+for(const s of SEC){
+ tryLoad(s.key,im=>{
+  if(!s.done){s.done=true;if(--pending<=0)markReady()}
+  const w=im.naturalWidth,h=im.naturalHeight,ar=w/h;
+  /* a sharp picture already shaped like the 9:16 screen fills the background as it is;
+     any other shape (portrait, square, 3:2, 4:3…) — or a small low-resolution one — is shown WHOLE at its own
+     proportions over a soft blurred copy of itself. Nothing is ever cropped or stretched. */
+  if(ar>=.5&&ar<=.64&&h>=1400){
+   s.mode='full';s.bg.classList.add('full');s.bg.querySelector('img').src=im.src;
+  }else{
+   s.mode='fit';s.bg.classList.add('fit');s.sc.classList.add('fit');
+   s.bg.querySelector('i').style.backgroundImage=`url("${im.src}")`;
+   const [sx,sy,sw,sh]=SLOT;let fw=Math.min(sw,w*1.8),fh=fw/ar;if(fh>sh){fh=sh;fw=fh*ar}
+   Object.assign(s.ph.style,{width:fw+'px',height:fh+'px',left:(sx+(sw-fw)/2)+'px',top:(sy+(sh-fh)/2)+'px'});
+   s.ph.querySelector('img').src=im.src;
+  }
+  draw();
+ });
+}
+
+/* ---------- drawing ---------- */
+function render(t){
+ for(const s of SEC){
+  const b=s.b===Infinity?END+5:s.b;
+  const v=Math.min(ramp(t,s.a,s.a+F),s.b===Infinity?1:1-ramp(t,b-F,b));
+  const on=v>.003;
+  for(const el of [s.sc,s.bg]){el.style.opacity=v.toFixed(3);el.style.visibility=on?'visible':'hidden'}
+  if(!on)continue;
+  const p=ease(ramp(t,s.za,s.zb>=END?END:s.zb));
+  if(s.mode==='full'){s.bg.querySelector('img').style.transform=`scale(${lerp(1.0,s.zoom?1.14:1.06,p).toFixed(4)})`}
+  else if(s.mode==='fit'){
+   s.ph.style.opacity='1';
+   s.ph.style.transform=`scale(${lerp(.975,s.zoom||1,p).toFixed(4)})`;
+   s.bg.querySelector('i').style.transform=`scale(${lerp(1,1.06,p).toFixed(4)})`;
+  }
+  for(const e of s.txt){
+   let q=out(ramp(t,+e.dataset.t,+e.dataset.t+.55));
+   if(e.dataset.off)q*=1-ramp(t,+e.dataset.off,+e.dataset.off+OUTD);
+   e.style.opacity=q.toFixed(3);
+   e.style.transform=`translateY(${((1-q)*16).toFixed(1)}px)`;
+  }
+ }
+}
+
+/* ---------- playback: the narration WAV is the master clock ---------- */
+const voice=$('#voice'),overlay=$('#startOverlay'),stage=$('#stage'),params=new URLSearchParams(location.search);
+let lastTs=0,started=false,finished=false,starting=false,paused=false,noAudio=false,raf=0,sent=0,now=0,tailT0=0,tailBase=0,muted=params.get('muted')==='1';
+voice.muted=muted;
+voice.addEventListener('error',()=>{noAudio=true});
+voice.addEventListener('loadedmetadata',()=>{if(isFinite(voice.duration)&&voice.duration>1){END=voice.duration+2;for(const s of SEC)if(s.b===Infinity)s.zb=END}});
+function fitText(){ /* shrink any headline that would run into the photo (fonts differ per device) */
+ document.querySelectorAll('.big').forEach(e=>{
+  const base=e.dataset.fs||(e.dataset.fs=parseFloat(getComputedStyle(e).fontSize));
+  e.style.fontSize=base+'px';const w=e.offsetWidth;
+  if(w>900)e.style.fontSize=(base*900/w).toFixed(1)+'px';
+ });
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitText);
+addEventListener('load',fitText);
+function draw(){render(now)}
+function tick(ts){
+ if(!noAudio&&!voice.ended){now=voice.currentTime;tailT0=0}
+ else{ /* silent hold on the last picture after the last word */
+  if(!tailT0){tailT0=ts;tailBase=voice.ended?(voice.duration||now):now}
+  if(paused&&lastTs)tailT0+=ts-lastTs; /* frozen while paused: push the start forward by the time spent paused */
+  now=tailBase+(ts-tailT0)/1000;
+ }
+ lastTs=ts;
+ draw();
+ if(now>=END){finish();return}
+ raf=requestAnimationFrame(tick);
+}
+async function start(){
+ if(started||starting)return;starting=true;
+ if(!ready)await new Promise(r=>onReady.push(r));
+ const go=()=>{started=true;finished=false;paused=false;now=0;tailT0=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
+ try{voice.currentTime=0;if(!noAudio)await voice.play();go()}
+ catch(e){if(noAudio||voice.error)go();else overlay.classList.remove('hide')}
+ starting=false;
+}
+function finish(){
+ finished=true;render(END);clearTimeout(sent);
+ sent=setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'15'},'*')}catch(e){}},400);
+}
+function reset(){
+ cancelAnimationFrame(raf);clearTimeout(sent);voice.pause();try{voice.currentTime=0}catch(e){}
+ started=finished=paused=false;now=0;tailT0=0;overlay.classList.remove('hide');render(0);
+}
+function togglePause(){if(!started||finished)return;paused=!paused;lastTs=0;if(voice.ended||noAudio)return;paused?voice.pause():voice.play()}
+function setMute(m){muted=m;voice.muted=m}
+function fit(){$('#cv').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1080,innerHeight/1920)})`}
+
+addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
+ else if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='KeyR')reset();
+ else if(e.code==='KeyM'){setMute(!muted);try{parent.postMessage({type:'leo_MUTE',muted},'*')}catch(_){}}
+ else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE')setMute(!!d.muted)});
+addEventListener('resize',()=>{fit();draw()});
+fit();render(0);
+if(params.get('autoplay')==='1')setTimeout(start,350);
+window.__scene15={render,start,reset,SEC};
+})();
+</script>
+</body>
+</html>

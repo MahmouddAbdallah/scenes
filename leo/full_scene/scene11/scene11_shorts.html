@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120b06">
+<title>Lionel Messi — Scene 11 | Three Years Without the Ballon d'Or 2016–2018</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:var(--serif);color:var(--cream);user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 68% 79% at 50% 58%,#2c1b0d 0,#120b06 55%,#000 100%)}
+.vignette,.frame{position:absolute;inset:0;pointer-events:none}
+.vignette{z-index:70;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 100%);opacity:.7}
+.frame{inset:2.4%;z-index:75;border:1px solid rgba(236,200,140,.16)}
+.frame:before,.frame:after{content:"";position:absolute;width:72px;height:72px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.frame:after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+
+/* ---- backdrops: the real photos, only dimmed so the text reads ---- */
+#bgs{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bgp{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;will-change:opacity}
+.bgp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;will-change:transform;
+ filter:saturate(.95) contrast(1.04) brightness(.7)}
+.bgp i{position:absolute;inset:-40px;display:none;background-size:cover;background-position:center;filter:blur(28px) saturate(.9) brightness(.42)}
+.bgp .wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,3,.9) 0,rgba(10,6,3,.6) 36%,rgba(10,6,3,.08) 74%,rgba(10,6,3,.3) 100%),
+ linear-gradient(0deg,rgba(10,6,3,.55),transparent 45%)}
+.bgp.full img{display:block}
+.bgp.fit i{display:block}
+.bgp.fit .wash{background:linear-gradient(180deg,rgba(10,6,3,.82) 0,rgba(10,6,3,.5) 38%,rgba(10,6,3,.22) 100%)}
+
+/* ---- fixed 1080x1920 (YouTube Shorts) canvas, scaled to fit any screen ---- */
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:10}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.col{position:absolute;left:70px;top:210px;height:560px;width:940px;display:flex;flex-direction:column;justify-content:center;align-items:center;direction:ltr;text-align:center}
+.a{opacity:0;will-change:opacity,transform}
+.k{font:500 25px/1.4 var(--serif);letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:30px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.big{white-space:nowrap;font:300 104px/.98 var(--serif);letter-spacing:.035em;text-transform:uppercase;color:var(--cream);text-shadow:0 0 40px rgba(229,182,106,.2),0 4px 24px rgba(0,0,0,.65)}
+.big em{font-style:normal;color:var(--gold2)}
+.mid{white-space:nowrap;font:300 86px/1 var(--serif);letter-spacing:.04em;text-transform:uppercase;color:var(--cream);text-shadow:0 4px 24px rgba(0,0,0,.65)}
+.mid em{font-style:normal;color:var(--gold2)}
+.yr{font:300 290px/.9 var(--serif);letter-spacing:.03em;color:var(--gold2);text-shadow:0 0 70px rgba(229,182,106,.4),0 4px 24px rgba(0,0,0,.6);font-variant-numeric:lining-nums}
+.range{font:500 70px/1 var(--serif);letter-spacing:.2em;color:var(--gold2);margin-top:40px;text-shadow:0 2px 14px #000;font-variant-numeric:lining-nums}
+.nm{font:500 40px/1.3 var(--serif);letter-spacing:.22em;color:var(--cream);text-transform:uppercase;margin-top:10px;text-shadow:0 2px 12px #000}
+.sub{font:500 25px/1.5 var(--serif);letter-spacing:.26em;color:rgba(241,235,224,.82);text-transform:uppercase;margin-top:30px;text-shadow:0 2px 12px #000}
+.line{width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-top:34px}
+.flag{height:4px;width:120px;margin-top:30px;background:linear-gradient(90deg,#8eb5c3 0 33%,#f1eee8 33% 66%,#8eb5c3 66%);opacity:.85}
+
+/* framed photo: shown whole, at its own proportions (never cropped) */
+.ph{position:absolute;opacity:0;display:none;background:#150e08;outline:1px solid rgba(236,200,140,.55);outline-offset:12px;box-shadow:0 30px 90px rgba(0,0,0,.65);will-change:transform}
+.ph img{display:block;width:100%;height:100%}
+.fit .ph{display:block}
+
+#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.8),rgba(5,3,2,.96));cursor:pointer}
+#startOverlay.hide{display:none}
+.st{text-align:center;direction:ltr}
+.st b{display:block;font:500 56px var(--serif);letter-spacing:.4em;color:var(--gold2)}
+.st span{display:block;margin-top:24px;font:500 22px var(--serif);letter-spacing:.3em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lionel Messi — Scene 11">
+<div id="bgs"></div>
+<div id="world">
+
+ <section class="sc" id="sOpen" data-key="open">
+  <div class="col">
+   <div class="k a" data-at="0.7">The Years After The Fifth</div>
+   <div class="big a" data-at="1.0" style="font-size:84px">Three Years<br><em>Without</em><br>The Ballon d’Or</div>
+   <div class="range a" data-at="9.2">2016 — 2018</div>
+   <div class="sub a" data-at="12.0">The award moved on</div>
+  </div>
+ </section>
+
+ <section class="sc" id="sA16" data-key="a16">
+  <div class="col">
+   <div class="k a" data-at="15.0">France Football · Ballon d’Or</div>
+   <div class="nm a" data-at="15.0" style="margin:0 0 4px">Cristiano Ronaldo</div>
+   <div class="yr a" data-at="16.9">2016</div>
+   <div class="line a" data-at="17.0"></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sA17" data-key="a17">
+  <div class="col">
+   <div class="k a" data-at="17.7">France Football · Ballon d’Or</div>
+   <div class="nm a" data-at="17.7" style="margin:0 0 4px">Cristiano Ronaldo</div>
+   <div class="yr a" data-at="17.9">2017</div>
+   <div class="line a" data-at="18.2"></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sA18" data-key="a18">
+  <div class="col">
+   <div class="k a" data-at="19.5">France Football · Ballon d’Or</div>
+   <div class="nm a" data-at="19.5" style="margin:0 0 4px">Luka Modrić</div>
+   <div class="yr a" data-at="20.9">2018</div>
+   <div class="line a" data-at="21.2"></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sC15" data-key="c15">
+  <div class="col">
+   <div class="k a" data-at="23.0">Argentina · A Whole Country’s Dream</div>
+   <div class="big a" data-at="27.7">Copa América<br><em>2015</em></div>
+   <div class="sub a" data-at="28.9">Runner-up · 4 July 2015</div>
+   <div class="flag a" data-at="28.9"></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sC16" data-key="c16">
+  <div class="col">
+   <div class="k a" data-at="29.8">East Rutherford · 26 June 2016</div>
+   <div class="big a" data-at="29.9" style="font-size:88px">Copa América<br><em>Centenario 2016</em></div>
+   <div class="sub a" data-at="30.6">Runner-up</div>
+   <div class="flag a" data-at="30.6"></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sRet" data-key="ret">
+  <div class="col">
+   <div class="k a" data-at="31.5">June 2016 · The Decision</div>
+   <div class="big a" data-at="31.7">One moment<br>of <em>doubt.</em></div>
+   <div class="sub a" data-at="33.1">12 August 2016 · Return confirmed</div>
+   <div class="line a" data-at="33.1"></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sQuiet" data-key="quiet">
+  <div class="col">
+   <div class="k a" data-at="34.5">2016 — 2018 · Pressure · Doubt</div>
+   <div class="mid a" data-at="34.7">Even the greatest<br>have to find<br><em>a way back.</em></div>
+   <div class="line a" data-at="37.8"></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sBarca" data-key="barca">
+  <div class="col">
+   <div class="k a" data-at="40.3">The Light Comes Back · 2019</div>
+   <div class="big a" data-at="40.5">He never<br><em>disappeared.</em></div>
+   <div class="line a" data-at="41.3"></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sFin" data-key="fin">
+  <div class="col">
+   <div class="k a" data-at="42.0">FC Barcelona · 2019</div>
+   <div class="big a" data-at="42.2">The story<br><em>isn’t over.</em></div>
+   <div class="line a" data-at="43.0"></div>
+   <div class="sub a" data-at="43.3">The next chapter is waiting</div>
+  </div>
+ </section>
+
+</div>
+<div class="vignette"></div><div class="frame"></div>
+<div id="startOverlay"><div class="st"><b>2016 — 2018</b><span>PRESS ENTER TO PLAY</span></div></div>
+</main>
+<audio id="voice" preload="auto" playsinline src="scene11.wav"></audio>
+<script>
+(()=>{
+'use strict';
+/* Everything on screen is a pure function of ONE clock: the playback position of scene11.wav, in real seconds.
+   (No stretching, no preview clock, no generated sound.) Only the narration plays — like Scenes 01–10.
+   Section times below were set from a transcript of the real narration file (what is said, and when). To nudge a moment, edit SEC / data-at. */
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x*x*(3-2*x), out=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const F=.5;
+let END=44.5; /* narration is 43.87s + a short hold; updated from the real file length */
+
+/* where each picture lives on the voice timeline (seconds) */
+const SEC=[
+ {id:'sOpen', key:'open', a:0,    b:14.7},
+ {id:'sA16',  key:'a16',  a:14.55,b:17.85},
+ {id:'sA17',  key:'a17',  a:17.6, b:19.6},
+ {id:'sA18',  key:'a18',  a:19.4, b:23.0},
+ {id:'sC15',  key:'c15',  a:22.8, b:29.9},
+ {id:'sC16',  key:'c16',  a:29.5, b:31.7},
+ {id:'sRet',  key:'ret',  a:31.4, b:34.4},
+ {id:'sQuiet',key:'quiet',a:34.2, b:40.5},
+ {id:'sBarca',key:'barca',a:40.2, b:42.2},
+ {id:'sFin',  key:'fin',  a:41.9, b:Infinity,zoom:1.1}
+];
+
+/* the real photos. To use your own copy (handy for offline / recording) drop it in full_scene/assets/ as
+   s11-open / s11-a16 / s11-a17 / s11-a18 / s11-c15 / s11-c16 / s11-ret / s11-quiet / s11-barca / s11-fin
+   (jpg, jpeg, png or webp): a local file is tried first, the web link is the fallback. */
+const REMOTE={
+ open:"https://www.fcbarcelona.com/photo-resources/fcbarcelona/photo/2019/02/26/f47c8be0-4c97-4d2f-8273-8e1b49b622bd/iANcgZyW.jpg?height=750&width=1200",
+ a16:"https://hadfnews.ps/img/a9e361fc71a61f165cc21f234c829455.jpg",
+ a17:"https://prod-media.beinsports.com/image/1681458967007_e2644615-54cc-4aa4-a792-589fd4111cfa.jpg",
+ a18:"https://reshape.sport1.de/c/t/956a2ef0-f6e9-11e8-b08e-b8ca3a67761c/1200x1200",
+ c15:"https://i.pinimg.com/originals/7a/5d/a0/7a5da0d278793790f4ee3144b6855ae7.jpg",
+ c16:"https://images.indianexpress.com/2016/06/messi-penalty-m.jpg",
+ ret:"https://media.lmneuquen.com/p/9478301b7d6da2c8f28a884d5401eab9/adjuntos/195/imagenes/002/072/0002072615/el-mundo-del-futbol-conmovido-la-renuncia-messi.jpg",
+ quiet:"https://static.independent.co.uk/s3fs-public/thumbnails/image/2017/10/06/11/messi-l.jpg",
+ barca:"https://f.i.uol.com.br/fotografia/2019/05/06/15571764885cd0a0a8bdfa1_1557176488_3x2_rt.jpg",
+ fin:"https://www.lequipe.fr/_medias/img-photo-jpg/lionel-messi-face-a-majorque-le-7-decembre-2019-e-garnier-l-equipe/1500000001543921/0%3A0%2C1998%3A1332-828-552-75/db3af.jpg"
+};
+const SLOT=[60,820,960,760]; /* x,y,w,h area (in the 1080x1920 canvas) where a framed photo is centred — text sits above it, bottom ~340px left clear for Shorts UI */
+
+/* build backdrop + frame for every section */
+const bgs=$('#bgs');
+for(const s of SEC){
+ s.sc=$('#'+s.id);
+ s.bg=document.createElement('div');s.bg.className='bgp';s.bg.innerHTML='<i></i><img alt=""><div class="wash"></div>';bgs.appendChild(s.bg);
+ s.ph=document.createElement('figure');s.ph.className='ph';s.ph.innerHTML='<img alt="">';s.sc.prepend(s.ph);
+ s.txt=[...s.sc.querySelectorAll('[data-at]')];
+ s.txt.forEach(e=>e.dataset.t=e.dataset.at);
+}
+function tryLoad(key,ok){
+ const list=['jpg','jpeg','png','webp'].map(e=>`../assets/s11-${key}.${e}`).concat(REMOTE[key]);
+ let i=0;const im=new Image();im.referrerPolicy='no-referrer';
+ im.onload=()=>ok(im);
+ im.onerror=()=>{if(i<list.length)im.src=list[i++]};
+ im.onerror();
+}
+for(const s of SEC){
+ tryLoad(s.key,im=>{
+  const w=im.naturalWidth,h=im.naturalHeight,ar=w/h;
+  /* a picture already shaped like the screen fills the background as it is;
+     any other shape (portrait, square, 3:2…) is shown WHOLE at its own proportions over a soft blurred copy of itself */
+  if(false){ /* portrait canvas: every picture is shown whole (no 16:9 crop) */
+   s.mode='full';s.bg.classList.add('full');s.bg.querySelector('img').src=im.src;
+  }else{
+   s.mode='fit';s.bg.classList.add('fit');s.sc.classList.add('fit');
+   s.bg.querySelector('i').style.backgroundImage=`url("${im.src}")`;
+   const [sx,sy,sw,sh]=SLOT;let fw=sw,fh=fw/ar;if(fh>sh){fh=sh;fw=fh*ar}
+   Object.assign(s.ph.style,{width:fw+'px',height:fh+'px',left:(sx+(sw-fw)/2)+'px',top:(sy+(sh-fh)/2)+'px'});
+   s.ph.querySelector('img').src=im.src;
+  }
+  draw();
+ });
+}
+
+/* ---------- drawing ---------- */
+function render(t){
+ for(const s of SEC){
+  const b=s.b===Infinity?END+5:s.b;
+  const v=Math.min(ramp(t,s.a,s.a+F),s.b===Infinity?1:1-ramp(t,b-F,b));
+  const on=v>.003;
+  for(const el of [s.sc,s.bg]){el.style.opacity=v.toFixed(3);el.style.visibility=on?'visible':'hidden'}
+  if(!on)continue;
+  const p=ease(ramp(t,s.a,s.b===Infinity?END:s.b));
+  if(s.mode==='full'){s.bg.querySelector('img').style.transform=`scale(${lerp(1.0,s.zoom?1.14:1.06,p).toFixed(4)})`}
+  else if(s.mode==='fit'){
+   s.ph.style.opacity='1';
+   s.ph.style.transform=`scale(${lerp(.975,s.zoom||1,p).toFixed(4)})`;
+   s.bg.querySelector('i').style.transform=`scale(${lerp(1,1.06,p).toFixed(4)})`;
+  }
+  for(const e of s.txt){
+   const q=out(ramp(t,+e.dataset.t,+e.dataset.t+.55));
+   e.style.opacity=q.toFixed(3);
+   e.style.transform=`translateY(${((1-q)*16).toFixed(1)}px)`;
+  }
+ }
+}
+
+/* ---------- playback: the narration WAV is the master clock ---------- */
+const voice=$('#voice'),overlay=$('#startOverlay'),stage=$('#stage'),params=new URLSearchParams(location.search);
+let started=false,finished=false,starting=false,paused=false,noAudio=false,raf=0,sent=0,now=0,tailT0=0,tailBase=0,muted=params.get('muted')==='1';
+voice.muted=muted;
+voice.addEventListener('error',()=>{noAudio=true});
+voice.addEventListener('loadedmetadata',()=>{if(isFinite(voice.duration)&&voice.duration>1)END=voice.duration+.6});
+function draw(){render(now)}
+function tick(ts){
+ if(!noAudio&&!voice.ended){now=voice.currentTime;tailT0=0}
+ else if(!paused){ /* silent hold after the last word */
+  if(!tailT0){tailT0=ts;tailBase=voice.ended?(voice.duration||now):now}
+  now=tailBase+(ts-tailT0)/1000;
+ }
+ draw();
+ if(now>=END){finish();return}
+ raf=requestAnimationFrame(tick);
+}
+async function start(){
+ if(started||starting)return;starting=true;
+ const go=()=>{started=true;finished=false;paused=false;now=0;tailT0=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
+ try{voice.currentTime=0;if(!noAudio)await voice.play();go()}
+ catch(e){if(noAudio||voice.error)go();else overlay.classList.remove('hide')}
+ starting=false;
+}
+function finish(){
+ finished=true;render(END);clearTimeout(sent);
+ sent=setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'11'},'*')}catch(e){}},400);
+}
+function reset(){
+ cancelAnimationFrame(raf);clearTimeout(sent);voice.pause();try{voice.currentTime=0}catch(e){}
+ started=finished=paused=false;now=0;tailT0=0;overlay.classList.remove('hide');render(0);
+}
+function togglePause(){if(!started||finished)return;paused=!paused;if(voice.ended||noAudio)return;paused?voice.pause():voice.play()}
+function setMute(m){muted=m;voice.muted=m}
+function fit(){$('#stage').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1080,innerHeight/1920)})`}
+
+addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
+ else if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='KeyR')reset();
+ else if(e.code==='KeyM'){setMute(!muted);try{parent.postMessage({type:'leo_MUTE',muted},'*')}catch(_){}}
+ else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE')setMute(!!d.muted)});
+addEventListener('resize',()=>{fit();draw()});
+fit();render(0);
+if(params.get('autoplay')==='1')setTimeout(start,350);
+window.__scene11={render,start,reset,SEC};
+})();
+</script>
+</body>
+</html>

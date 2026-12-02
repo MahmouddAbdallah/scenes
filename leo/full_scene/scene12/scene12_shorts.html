@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120b06">
+<title>Lionel Messi — Scene 12 | The Sixth Ballon d'Or 2019 (9:16 · 1080×1920)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Amiri:wght@400;700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;
+ --ar:'Amiri','El Messiri','Noto Naskh Arabic','Segoe UI',Tahoma,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:var(--serif);color:var(--cream);user-select:none}
+/* VERTICAL 9:16 — fixed 1080x1920 canvas (YouTube Shorts / Reels / TikTok), scaled to fit any window */
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 80% 60% at 50% 55%,#2c1b0d 0,#120b06 55%,#000 100%)}
+.vignette,.frame{position:absolute;inset:0;pointer-events:none}
+.vignette{z-index:70;background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 100%);opacity:.7}
+.frame{inset:30px;z-index:75;border:1px solid rgba(236,200,140,.16)}
+.frame:before,.frame:after{content:"";position:absolute;width:64px;height:64px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.frame:after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+
+/* ---- backdrops: blurred copy of the real photo fills the tall frame; the photo itself is shown whole above ---- */
+#bgs{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bgp{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;will-change:opacity}
+.bgp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;will-change:transform;
+ filter:saturate(.95) contrast(1.04) brightness(.72)}
+.bgp i{position:absolute;inset:-60px;display:none;background-size:cover;background-position:center;filter:blur(34px) saturate(.9) brightness(.42)}
+.bgp .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,3,.25) 0,rgba(10,6,3,.1) 35%,rgba(10,6,3,.82) 62%,rgba(10,6,3,.92) 100%)}
+.bgp.full img{display:block}
+.bgp.fit i{display:block}
+.bgp.fit .wash{background:linear-gradient(180deg,rgba(10,6,3,.3) 0,rgba(10,6,3,.1) 34%,rgba(10,6,3,.78) 58%,rgba(10,6,3,.9) 100%)}
+
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:10}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+/* text block: lower part of the screen, centred (keeps clear of the Shorts UI at the very bottom) */
+.col{position:absolute;left:70px;top:960px;height:700px;width:940px;display:flex;flex-direction:column;justify-content:center;align-items:center;direction:ltr;text-align:center}
+.col.abs{position:absolute}
+.a{opacity:0;will-change:opacity,transform}
+.k{font:500 24px/1.4 var(--serif);letter-spacing:.38em;color:var(--gold);text-transform:uppercase;margin-bottom:30px;text-shadow:0 2px 12px rgba(0,0,0,.8);padding-left:.38em}
+.big{white-space:nowrap;font:300 104px/.98 var(--serif);letter-spacing:.035em;text-transform:uppercase;color:var(--cream);text-shadow:0 0 40px rgba(229,182,106,.2),0 4px 24px rgba(0,0,0,.65)}
+.big em{font-style:normal;color:var(--gold2)}
+.yr{font:300 300px/.9 var(--serif);letter-spacing:.03em;color:var(--gold2);text-shadow:0 0 70px rgba(229,182,106,.4),0 4px 24px rgba(0,0,0,.6);font-variant-numeric:lining-nums}
+.nm{font:500 40px/1.3 var(--serif);letter-spacing:.2em;color:var(--cream);text-transform:uppercase;margin-top:22px;text-shadow:0 2px 12px #000;padding-left:.2em}
+.sub{font:500 25px/1.5 var(--serif);letter-spacing:.28em;color:rgba(241,235,224,.78);text-transform:uppercase;margin-top:26px;text-shadow:0 2px 12px #000;padding-left:.28em}
+.line{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-top:30px}
+/* Arabic display line: part of the layout, not a subtitle */
+.ar{width:940px;direction:rtl;text-align:center;font:700 70px/1.4 var(--ar);letter-spacing:0;color:var(--cream);margin-top:24px;
+ text-shadow:0 2px 16px rgba(0,0,0,.85),0 0 40px rgba(229,182,106,.15)}
+.ar b{font-weight:700;color:var(--gold2)}
+.ar.sm{font-size:56px;margin-top:12px}
+.yrs{display:flex;justify-content:center;gap:26px;margin-top:36px;font:500 44px/1 var(--serif);letter-spacing:.08em;color:rgba(241,235,224,.82);font-variant-numeric:lining-nums;text-shadow:0 2px 12px #000}
+.yrs span{opacity:0}
+.yrs .hot{color:var(--gold2);font-size:54px;margin-top:-7px}
+
+/* framed photo: shown whole, at its own proportions (never cropped) */
+.ph{position:absolute;opacity:0;display:none;background:#150e08;outline:1px solid rgba(236,200,140,.55);outline-offset:14px;box-shadow:0 30px 90px rgba(0,0,0,.65);will-change:transform}
+.ph img{display:block;width:100%;height:100%}
+.fit .ph{display:block}
+
+/* six golden lights (Scene 12 → 13 handoff) */
+.lights{position:absolute;left:70px;top:470px;width:940px;display:flex;justify-content:space-between}
+.lt{width:120px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.lt .o{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff4d2,#e5b66a 55%,#8a5d1f);box-shadow:0 0 56px rgba(229,182,106,.75),0 0 130px rgba(229,182,106,.35)}
+.lt .y{font:500 28px/1 var(--serif);letter-spacing:.14em;color:var(--gold2);font-variant-numeric:lining-nums}
+
+#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(44,27,13,.8),rgba(5,3,2,.96));cursor:pointer}
+#startOverlay.hide{display:none}
+.st{text-align:center;direction:ltr}
+.st b{display:block;font:500 44px var(--serif);letter-spacing:.4em;color:var(--gold2);padding-left:.4em}
+.st span{display:block;margin-top:22px;font:500 18px var(--serif);letter-spacing:.34em;color:var(--muted);padding-left:.34em}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lionel Messi — Scene 12">
+<div id="bgs"></div>
+<div id="world">
+
+ <!-- 1+2 · four years… can he do it again? (one photo, two text beats) -->
+ <section class="sc" id="sOpen" data-key="open">
+  <div class="col">
+   <div class="k a" data-at="0.3" data-off="2.95">The Wait · 2015 — 2019</div>
+   <div class="big a" data-at="0.5" data-off="2.95">Four Years<br><em>Later.</em></div>
+   <div class="ar a" data-at="0.45" data-off="2.95"><b>أربع سنين</b> بعيد عن المنصة</div>
+   <div class="yrs"><span class="a" data-at="1.0" data-off="2.95">2015</span><span class="a" data-at="1.45" data-off="2.95">2016</span><span class="a" data-at="1.85" data-off="2.95">2017</span><span class="a" data-at="2.2" data-off="2.95">2018</span><span class="a hot" data-at="2.5" data-off="2.95">2019</span></div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="3.45">The Question</div>
+   <div class="big a" data-at="3.6" style="font-size:94px">Can He<br><em>Do It Again?</em></div>
+   <div class="ar a" data-at="4.7">هل لسه <b>قادر يرجع</b>؟</div>
+   <div class="line a" data-at="5.6"></div>
+  </div>
+ </section>
+
+ <!-- 3 · 2019 he is back -->
+ <section class="sc" id="sBack" data-key="back">
+  <div class="col">
+   <div class="k a" data-at="7.6">Ballon d’Or · 2019</div>
+   <div class="yr a" data-at="7.75">2019</div>
+   <div class="nm a" data-at="8.3">He’s Back.</div>
+   <div class="ar a" data-at="9.2">رجع <b>يمسك الكرة الذهبية</b></div>
+   <div class="line a" data-at="10.2"></div>
+  </div>
+ </section>
+
+ <!-- 4 · the sixth, the first in four years -->
+ <section class="sc" id="sSixth" data-key="sixth">
+  <div class="col">
+   <div class="k a" data-at="12.4">Paris · 2 December 2019</div>
+   <div class="yr a" data-at="12.55">06</div>
+   <div class="nm a" data-at="12.95">The Sixth Ballon d’Or</div>
+   <div class="ar a" data-at="12.5" style="margin-top:16px">الكرة الذهبية <b>السادسة</b></div>
+   <div class="ar sm a" data-at="14.0">والأولى بعد <b>أربع سنين</b></div>
+   <div class="sub a" data-at="14.5">First since 2015</div>
+  </div>
+ </section>
+
+ <!-- 5+6 · the season, and the Champions League night (one photo, two text beats) -->
+ <section class="sc" id="sSeason" data-key="season">
+  <div class="col">
+   <div class="k a" data-at="17.3" data-off="22.0">The Season · Barcelona</div>
+   <div class="big a" data-at="17.45" data-off="22.0" style="font-size:94px">Still In<br><em>The Race.</em></div>
+   <div class="ar sm a" data-at="18.35" data-off="22.0"><b>أرقام وأداء</b></div>
+   <div class="ar sm a" data-at="20.1" data-off="22.0">اسمه <b>حاضر</b> في السباق</div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="22.45">UEFA Champions League · 2019</div>
+   <div class="big a" data-at="22.55" style="font-size:80px">No Champions<br>League <em>Title.</em></div>
+   <div class="ar a" data-at="23.6">من غير <b>لقب</b> الأبطال</div>
+   <div class="sub a" data-at="24.2">Barcelona · Semi-final exit</div>
+  </div>
+ </section>
+
+ <!-- 7 · the night: the number is six -->
+ <section class="sc" id="sNight" data-key="night">
+  <div class="col">
+   <div class="k a" data-at="25.7">The Ceremony</div>
+   <div class="big a" data-at="26.85">The Number<br>Is <em>Six.</em></div>
+   <div class="ar a" data-at="26.95">الرقم بقى <b>ستة</b></div>
+   <div class="yrs"><span class="a" data-at="27.15">2009</span><span class="a" data-at="27.35">2010</span><span class="a" data-at="27.55">2011</span><span class="a" data-at="27.75">2012</span><span class="a" data-at="27.95">2015</span><span class="a hot" data-at="28.2">2019</span></div>
+  </div>
+ </section>
+
+ <!-- 8 · many thought the story was over -->
+ <section class="sc" id="sOver" data-key="over">
+  <div class="col">
+   <div class="k a" data-at="29.0">Six Of Eight</div>
+   <div class="big a" data-at="29.2" style="font-size:96px">Many Thought<br>The Story<br>Was <em>Over.</em></div>
+   <div class="ar a" data-at="30.0">ناس كتير <b>فاكرة</b> إنها النهاية</div>
+  </div>
+ </section>
+
+ <!-- 9 · but what came next was different — the six lights go out one by one -->
+ <section class="sc" id="sLights" data-key="lights">
+  <div class="col">
+   <div class="k a" data-at="32.0">Six Moments · One Legacy</div>
+   <div class="big a" data-at="32.2" style="font-size:84px">What Came Next<br>Was <em>Different.</em></div>
+   <div class="ar a" data-at="33.25">اللي جاي <b>مختلف تمامًا</b></div>
+  </div>
+  <div class="lights" id="lights">
+   <div class="lt"><div class="o"></div><div class="y">2009</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2010</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2011</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2012</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2015</div></div>
+   <div class="lt"><div class="o"></div><div class="y">2019</div></div>
+  </div>
+ </section>
+
+ <!-- 10 · one year later the world stops -->
+ <section class="sc" id="sWorld" data-key="world">
+  <div class="col">
+   <div class="k a" data-at="35.45">One Year Later</div>
+   <div class="yr a" data-at="36.0">2020</div>
+   <div class="nm a" data-at="36.85">The World Stops</div>
+   <div class="ar a" data-at="37.2">العالم كله <b>هيقف</b></div>
+   <div class="sub a" data-at="38.5">A moment of silence</div>
+  </div>
+ </section>
+
+</div>
+<div class="vignette"></div><div class="frame"></div>
+<div id="startOverlay"><div class="st"><b>THE SIXTH · 2019</b><span>PRESS ENTER TO PLAY</span></div></div>
+</main>
+<audio id="voice" preload="auto" playsinline src="scene12.wav"></audio>
+<script>
+(()=>{
+'use strict';
+/* Everything on screen is a pure function of ONE clock: the playback position of scene12.wav, in real seconds.
+   (No stretching, no preview clock, no generated sound.) Only the narration plays — like Scenes 01–11.
+   Times below were set from the pauses of the real narration file (what is said, and when).
+   To nudge a moment: edit SEC (when each picture shows) or data-at / data-off (when a text appears / leaves). */
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x*x*(3-2*x), out=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const F=.5;
+let END=40.5; /* narration is 39.86s + a short hold; updated from the real file length */
+
+/* where each picture lives on the voice timeline (seconds) */
+const SEC=[
+ {id:'sOpen',  key:'open',   a:0,    b:7.5 },
+ {id:'sBack',  key:'back',   a:7.3,  b:12.2},
+ {id:'sSixth', key:'sixth',  a:12.0, b:17.0},
+ {id:'sSeason',key:'season', a:16.8, b:25.6},
+ {id:'sNight', key:'night',  a:25.4, b:29.0},
+ {id:'sOver',  key:'over',   a:28.8, b:32.0},
+ {id:'sLights',key:'lights', a:31.8, b:35.5,noimg:true},
+ {id:'sWorld', key:'world',  a:35.2, b:Infinity,zoom:1.08}
+];
+/* the six lights go out one by one; the last one stays a moment, then goes */
+const LIGHT_OFF=[32.6,33.05,33.5,33.95,34.4,35.05];
+
+/* the real photos (same ones as before). To use your own copy drop it in full_scene/assets/ as
+   s12-open / s12-back / s12-sixth / s12-season / s12-night / s12-over / s12-world (jpg, jpeg, png or webp):
+   a local file is tried first, the web link is the fallback. */
+const REMOTE={
+ open:["https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/blt91c2ff2a1047f757/69887886196cf4679f039cbe/lionel-messi-trophy-2015-fifa-ballon-dor-award.jpg?auto=webp&branch=production&quality=75&width=3840",
+       "https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/blt91c2ff2a1047f757/69887886196cf4679f039cbe/lionel-messi-trophy-2015-fifa-ballon-dor-award.jpg?auto=webp&branch=production&crop=3%3A2&quality=75&width=3840"],
+ back:["https://cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JXCUBGW2IBFQVLHROH34BNS57U.jpg"],
+ sixth:["https://cdn.shopify.com/s/files/1/2017/7541/files/2019-12-02t205834z-1703487012-rc28nd9jd013-rtrmadp-3-soccer-ballon_2048x2048.jpg?v=1576331957"],
+ season:["https://img.championat.com/news/big/q/i/igraj-kak-messi-trenirovka-napadajuschego-snjataja-ot-pervogo-lica_1558516540954601110.jpg"],
+ night:["https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/2VN5IY2PGRDGPJDBITR3O6O6PA.jpg"],
+ over:["https://www.thenationalnews.com/resizer/v2/LQ2IOEOCSUSEW57TAAGSQ4RMUM.jpg?auth=06afda7d103cad31f5b8746db5af5d6b0219a0426ab8a79dd0f9c4515be34392&height=225&smart=true&width=400"],
+ world:["https://img.asmedia.epimg.net/resizer/v2/RI2AFO43JZIX3JEDBEKOPXX7PI.jpg?auth=f12b453663a525152cdc9b25a5861267b583dce40cc85e3a376d0cc1382d4515&height=828&smart=true&width=1472"]
+};
+const SLOT=[70,170,940,740]; /* x,y,w,h area (in the 1080x1920 canvas) where a framed photo is centred */
+
+/* build backdrop + frame for every section */
+const bgs=$('#bgs');
+for(const s of SEC){
+ s.sc=$('#'+s.id);
+ s.bg=document.createElement('div');s.bg.className='bgp';s.bg.innerHTML='<i></i><img alt=""><div class="wash"></div>';bgs.appendChild(s.bg);
+ s.ph=document.createElement('figure');s.ph.className='ph';s.ph.innerHTML='<img alt="">';s.sc.prepend(s.ph);
+ s.txt=[...s.sc.querySelectorAll('[data-at]')];
+ s.txt.forEach(e=>{e.dataset.t=e.dataset.at});
+ if(s.noimg){s.bg.querySelector('.wash').style.background='radial-gradient(ellipse 70% 30% at 50% 30%,rgba(60,38,16,.55),rgba(0,0,0,.0) 70%)';s.mode='none'}
+}
+const lightEls=[...document.querySelectorAll('#lights .lt')];
+function tryLoad(key,ok){
+ const list=['jpg','jpeg','png','webp'].map(e=>`../assets/s12-${key}.${e}`).concat(REMOTE[key]);
+ let i=0;const im=new Image();im.referrerPolicy='no-referrer';
+ im.onload=()=>ok(im);
+ im.onerror=()=>{if(i<list.length)im.src=list[i++]};
+ im.onerror();
+}
+for(const s of SEC){
+ if(s.noimg)continue;
+ tryLoad(s.key,im=>{
+  const w=im.naturalWidth,h=im.naturalHeight,ar=w/h;
+  /* a sharp picture already shaped like the screen fills the background as it is;
+     any other shape (portrait, square, 3:2…) — or a small low-resolution one — is shown WHOLE at its own
+     proportions over a soft blurred copy of itself. Nothing is ever cropped or stretched. */
+  if(false){ /* 9:16 canvas: a wide photo would be cropped badly, so EVERY photo is shown whole */
+   s.mode='full';s.bg.classList.add('full');s.bg.querySelector('img').src=im.src;
+  }else{
+   s.mode='fit';s.bg.classList.add('fit');s.sc.classList.add('fit');
+   s.bg.querySelector('i').style.backgroundImage=`url("${im.src}")`;
+   const [sx,sy,sw,sh]=SLOT;let fw=Math.min(sw,w*1.8),fh=fw/ar;if(fh>sh){fh=sh;fw=fh*ar}
+   Object.assign(s.ph.style,{width:fw+'px',height:fh+'px',left:(sx+(sw-fw)/2)+'px',top:(sy+(sh-fh)/2)+'px'});
+   s.ph.querySelector('img').src=im.src;
+  }
+  draw();
+ });
+}
+
+/* ---------- drawing ---------- */
+function render(t){
+ for(const s of SEC){
+  const b=s.b===Infinity?END+5:s.b;
+  const v=Math.min(ramp(t,s.a,s.a+F),s.b===Infinity?1:1-ramp(t,b-F,b));
+  const on=v>.003;
+  for(const el of [s.sc,s.bg]){el.style.opacity=v.toFixed(3);el.style.visibility=on?'visible':'hidden'}
+  if(!on)continue;
+  const p=ease(ramp(t,s.a,s.b===Infinity?END:s.b));
+  if(s.mode==='full'){s.bg.querySelector('img').style.transform=`scale(${lerp(1.0,s.zoom?1.14:1.06,p).toFixed(4)})`}
+  else if(s.mode==='fit'){
+   s.ph.style.opacity='1';
+   s.ph.style.transform=`scale(${lerp(.975,s.zoom||1,p).toFixed(4)})`;
+   s.bg.querySelector('i').style.transform=`scale(${lerp(1,1.06,p).toFixed(4)})`;
+  }
+  for(const e of s.txt){
+   let q=out(ramp(t,+e.dataset.t,+e.dataset.t+.55));
+   if(e.dataset.off)q*=1-ramp(t,+e.dataset.off,+e.dataset.off+.4);
+   e.style.opacity=q.toFixed(3);
+   e.style.transform=`translateY(${((1-q)*16).toFixed(1)}px)`;
+  }
+  if(s.id==='sLights'){
+   lightEls.forEach((el,i)=>{
+    const k=ease(ramp(t,LIGHT_OFF[i],LIGHT_OFF[i]+.4));
+    el.style.opacity=lerp(1,.06,k).toFixed(3);
+    el.style.transform=`scale(${lerp(1,.9,k).toFixed(3)})`;
+   });
+  }
+ }
+}
+
+/* ---------- playback: the narration WAV is the master clock ---------- */
+const voice=$('#voice'),overlay=$('#startOverlay'),stage=$('#stage'),params=new URLSearchParams(location.search);
+let started=false,finished=false,starting=false,paused=false,noAudio=false,raf=0,sent=0,now=0,tailT0=0,tailBase=0,muted=params.get('muted')==='1';
+voice.muted=muted;
+voice.addEventListener('error',()=>{noAudio=true});
+voice.addEventListener('loadedmetadata',()=>{if(isFinite(voice.duration)&&voice.duration>1)END=voice.duration+.6});
+function draw(){render(now)}
+function tick(ts){
+ if(!noAudio&&!voice.ended){now=voice.currentTime;tailT0=0}
+ else if(!paused){ /* silent hold after the last word */
+  if(!tailT0){tailT0=ts;tailBase=voice.ended?(voice.duration||now):now}
+  now=tailBase+(ts-tailT0)/1000;
+ }
+ draw();
+ if(now>=END){finish();return}
+ raf=requestAnimationFrame(tick);
+}
+async function start(){
+ if(started||starting)return;starting=true;
+ const go=()=>{started=true;finished=false;paused=false;now=0;tailT0=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
+ try{voice.currentTime=0;if(!noAudio)await voice.play();go()}
+ catch(e){if(noAudio||voice.error)go();else overlay.classList.remove('hide')}
+ starting=false;
+}
+function finish(){
+ finished=true;render(END);clearTimeout(sent);
+ sent=setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'12'},'*')}catch(e){}},400);
+}
+function reset(){
+ cancelAnimationFrame(raf);clearTimeout(sent);voice.pause();try{voice.currentTime=0}catch(e){}
+ started=finished=paused=false;now=0;tailT0=0;overlay.classList.remove('hide');render(0);
+}
+function togglePause(){if(!started||finished)return;paused=!paused;if(voice.ended||noAudio)return;paused?voice.pause():voice.play()}
+function setMute(m){muted=m;voice.muted=m}
+function fit(){$('#stage').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1080,innerHeight/1920)})`}
+
+addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
+ else if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='KeyR')reset();
+ else if(e.code==='KeyM'){setMute(!muted);try{parent.postMessage({type:'leo_MUTE',muted},'*')}catch(_){}}
+ else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE')setMute(!!d.muted)});
+addEventListener('resize',()=>{fit();draw()});
+fit();render(0);
+if(params.get('autoplay')==='1')setTimeout(start,350);
+window.__scene12={render,start,reset,SEC};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120b06">
+<title>Lionel Messi — Scene 14 | Copa América & The Seventh Ballon d'Or 2021</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Amiri:wght@400;700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e5b66a;--gold2:#f3d9a4;--cream:#f1ebe0;--muted:#b9ab92;
+ --serif:'Cormorant Garamond','Didot','Bodoni 72',Georgia,serif;
+ --ar:'Amiri','El Messiri','Noto Naskh Arabic','Segoe UI',Tahoma,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:var(--serif);color:var(--cream);user-select:none}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse 68% 79% at 50% 58%,#2c1b0d 0,#120b06 55%,#000 100%)}
+.vignette,.frame{position:absolute;inset:0;pointer-events:none}
+.vignette{z-index:70;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 100%);opacity:.7}
+.frame{inset:2.4%;z-index:75;border:1px solid rgba(236,200,140,.16)}
+.frame:before,.frame:after{content:"";position:absolute;width:56px;height:56px;border:0 solid rgba(236,200,140,.75)}
+.frame:before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.frame:after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+
+/* ---- backdrops: the real photos, natural colours, only dimmed a little so the text reads ---- */
+#bgs{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bgp{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;will-change:opacity}
+.bgp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;will-change:transform;
+ filter:saturate(.95) contrast(1.04) brightness(.72)}
+.bgp i{position:absolute;inset:-40px;display:none;background-size:cover;background-position:center;filter:blur(28px) saturate(.9) brightness(.42)}
+.bgp .wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,3,.9) 0,rgba(10,6,3,.6) 36%,rgba(10,6,3,.08) 74%,rgba(10,6,3,.3) 100%),
+ linear-gradient(0deg,rgba(10,6,3,.55),transparent 45%)}
+.bgp.full img{display:block}
+.bgp.fit i{display:block}
+.bgp.fit .wash{background:linear-gradient(90deg,rgba(10,6,3,.55),rgba(10,6,3,.15) 55%,rgba(10,6,3,.25))}
+
+/* ---- fixed 1600x900 design canvas, scaled to any screen ---- */
+#world{position:absolute;left:50%;top:50%;width:1600px;height:900px;z-index:10;transform-origin:50% 50%}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.col{position:absolute;left:110px;top:0;height:900px;width:620px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;direction:ltr;text-align:left}
+.col.abs{position:absolute}
+.a{opacity:0;will-change:opacity,transform}
+.k{font:500 17px/1.4 var(--serif);letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:24px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.big{white-space:nowrap;font:300 80px/.96 var(--serif);letter-spacing:.035em;text-transform:uppercase;color:var(--cream);text-shadow:0 0 40px rgba(229,182,106,.2),0 4px 24px rgba(0,0,0,.65)}
+.big em{font-style:normal;color:var(--gold2)}
+.yr{font:300 210px/.9 var(--serif);letter-spacing:.03em;color:var(--gold2);text-shadow:0 0 70px rgba(229,182,106,.4),0 4px 24px rgba(0,0,0,.6);font-variant-numeric:lining-nums}
+.nm{font:500 26px/1.3 var(--serif);letter-spacing:.24em;color:var(--cream);text-transform:uppercase;margin-top:18px;text-shadow:0 2px 12px #000}
+.sub{font:500 17px/1.5 var(--serif);letter-spacing:.3em;color:rgba(241,235,224,.78);text-transform:uppercase;margin-top:22px;text-shadow:0 2px 12px #000}
+.line{width:70px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:26px}
+/* Arabic display line: part of the layout (like Scene 01), not a subtitle */
+.ar{width:620px;direction:rtl;text-align:left;font:700 54px/1.4 var(--ar);letter-spacing:0;color:var(--cream);margin-top:20px;
+ text-shadow:0 2px 16px rgba(0,0,0,.85),0 0 40px rgba(229,182,106,.15)}
+.ar b{font-weight:700;color:var(--gold2)}
+.ar.sm{font-size:42px;margin-top:10px}
+.yrs{display:flex;gap:24px;margin-top:30px;font:500 32px/1 var(--serif);letter-spacing:.1em;color:rgba(241,235,224,.82);font-variant-numeric:lining-nums;text-shadow:0 2px 12px #000}
+.yrs span{opacity:0}
+.yrs .hot{color:var(--gold2);font-size:40px;margin-top:-5px}
+
+/* framed photo: shown whole, at its own proportions (never cropped) */
+.ph{position:absolute;opacity:0;display:none;background:#150e08;outline:1px solid rgba(236,200,140,.55);outline-offset:12px;box-shadow:0 30px 90px rgba(0,0,0,.65);will-change:transform}
+.ph img{display:block;width:100%;height:100%}
+.fit .ph{display:block}
+
+.flagslot{width:480px;height:320px}
+.panel{position:absolute;left:840px;top:0;height:900px;width:660px;display:flex;flex-direction:column;justify-content:center;align-items:center;direction:ltr;text-align:center}
+.panel .k{margin-bottom:30px;text-align:center}
+.board{display:flex;align-items:center;gap:22px}
+.team{display:flex;flex-direction:column;align-items:center;width:150px}
+.team svg{width:132px;height:88px;display:block;outline:1px solid rgba(236,200,140,.55);outline-offset:6px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.team .en{margin-top:22px;font:500 20px/1.2 var(--serif);letter-spacing:.3em;color:var(--cream);text-transform:uppercase;text-shadow:0 2px 10px #000}
+.team .arn{margin-top:6px;font:700 24px/1.2 var(--ar);color:var(--gold2);text-shadow:0 2px 10px #000}
+.sbox{position:relative;width:96px;height:170px}
+.sbox .d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:300 150px/1 var(--serif);color:var(--cream);text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.sbox .d.win{color:var(--gold2);text-shadow:0 0 60px rgba(229,182,106,.7),0 4px 24px rgba(0,0,0,.6)}
+.dash{font:300 90px/1 var(--serif);color:rgba(241,235,224,.6);margin:0 -2px}
+.scorer{margin-top:34px;display:flex;align-items:center;gap:18px;font:500 28px/1 var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--cream);text-shadow:0 2px 12px #000}
+.tag{font:600 18px/1 var(--serif);letter-spacing:.2em;color:#1a1008;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:9px 14px;box-shadow:0 0 30px rgba(229,182,106,.5)}
+.panel .ar.c{width:100%;text-align:center;direction:rtl;font-size:40px;margin-top:14px}
+.stats{display:flex;gap:70px;align-items:flex-end}
+.stat{text-align:center}
+.num{font:300 190px/.9 var(--serif);color:var(--gold2);text-shadow:0 0 70px rgba(229,182,106,.55),0 4px 24px rgba(0,0,0,.6);font-variant-numeric:lining-nums}
+.lbl{margin-top:12px;font:500 20px/1 var(--serif);letter-spacing:.4em;color:var(--cream);text-transform:uppercase;text-shadow:0 2px 10px #000}
+.chips{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.chip{font:600 17px/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:#1a1008;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:11px 16px;box-shadow:0 0 32px rgba(229,182,106,.5)}
+#flash{position:absolute;inset:0;z-index:71;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(255,236,190,.9),rgba(229,182,106,.35) 60%,transparent 100%)}
+#sweep{position:absolute;top:-10%;bottom:-10%;width:20%;left:-30%;z-index:71;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,232,170,.4),transparent)}
+#fx{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#startOverlay{position:absolute;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(ellipse 46% 55% at 50% 50%,rgba(44,27,13,.8),rgba(5,3,2,.96));cursor:pointer}
+#startOverlay.hide{display:none}
+.st{text-align:center;direction:ltr}
+.st b{display:block;font:500 clamp(20px,2.4vw,36px) var(--serif);letter-spacing:.46em;color:var(--gold2)}
+.st span{display:block;margin-top:16px;font:500 12px var(--serif);letter-spacing:.34em;color:var(--muted)}
+
+/* ===== SHORTS 1080x1920 ===== */
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:50% 50%}
+#world{left:0;top:0;width:1080px;height:1920px;transform:none!important}
+#fx{width:1080px;height:1920px}
+.col{left:70px;top:150px;width:940px;height:800px;align-items:center;text-align:center}
+.k{font-size:27px;letter-spacing:.3em;margin-bottom:30px;text-align:center}
+.big{font-size:96px;text-align:center}.panel .big{font-size:116px}
+.yr{font-size:340px;text-align:center}
+.nm{font-size:40px;letter-spacing:.2em;text-align:center}
+.sub{font-size:26px;letter-spacing:.24em;text-align:center}
+.ar{width:940px;font-size:68px;text-align:center;margin-top:26px}.ar.sm{font-size:56px}
+.line{width:160px;height:2px;margin-top:40px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.yrs{gap:44px;font-size:52px;justify-content:center}
+.panel{left:70px;top:930px;width:940px;height:680px}.panel .k{margin-bottom:40px}
+.board{gap:14px}.team{width:240px}.team svg{width:200px;height:133px}.team .en{font-size:28px;letter-spacing:.24em}.team .arn{font-size:34px}
+.sbox{width:120px;height:220px}.sbox .d{font-size:200px}.dash{font-size:110px}
+.scorer{font-size:34px;margin-top:44px}.tag{font-size:26px;padding:12px 18px}
+.panel .ar.c{font-size:54px;width:100%}
+.stats{gap:110px}.num{font-size:300px}.lbl{font-size:30px;letter-spacing:.3em}
+.chips{gap:16px;margin-top:50px}.chip{font-size:26px;padding:15px 22px}
+.vignette{background:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 100%)}
+.bgp .wash{background:linear-gradient(180deg,rgba(10,6,3,.85),rgba(10,6,3,.55) 38%,rgba(10,6,3,.08) 65%,rgba(10,6,3,.4))!important}
+.bgp.fit .wash{background:linear-gradient(180deg,rgba(10,6,3,.5),rgba(10,6,3,.15) 60%,rgba(10,6,3,.3))!important}
+.st b{font-size:44px}.st span{font-size:20px}
+.frame:before,.frame:after{width:70px;height:70px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Lionel Messi — Scene 14">
+<div id="bgs"></div>
+<div id="world">
+ <canvas id="fx" width="1080" height="1920"></canvas>
+
+ <!-- 1 · years of waiting and losses (dark, text only) -->
+ <section class="sc" id="sWait" data-key="wait">
+  <div class="col">
+   <div class="k a" data-at="0.3">The Long Wait</div>
+   <div class="big a" data-at="0.45">Years Of<br><em>Waiting.</em></div>
+   <div class="ar a" data-at="0.5">سنين <b>انتظار</b> وخسارات</div>
+   <div class="line a" data-at="1.9"></div>
+  </div>
+ </section>
+
+ <!-- 2 · the day finally came · the dream (Copa América photo 1) -->
+ <section class="sc" id="sDay" data-key="copa1">
+  <div class="col">
+   <div class="k a" data-at="3.6" data-off="7.1">Argentina · The Dream</div>
+   <div class="big a" data-at="3.7" data-off="7.1">The Day<br><em>Finally Came.</em></div>
+   <div class="ar a" data-at="4.3" data-off="7.1">أخيرًا <b>جه اليوم</b></div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="7.5" data-off="9.4">A Lifelong Dream</div>
+   <div class="big a" data-at="7.6" data-off="9.4">The Dream He<br><em>Waited For.</em></div>
+   <div class="ar a" data-at="8.1" data-off="9.4">الحلم اللي <b>استناه</b></div>
+  </div>
+  </section>
+
+ <!-- 3+4 · 2021 · first major title (Copa América photo 2) -->
+ <section class="sc" id="sYear" data-key="copa2">
+  <div class="col abs">
+   <div class="k a" data-at="9.7" data-off="13.8">Copa América</div>
+   <div class="yr a" data-at="9.85" data-off="13.8" data-from="2014" data-to="2021">2021</div>
+   <div class="nm a" data-at="11.3" data-off="13.8">He Finally Did It.</div>
+   <div class="ar sm a" data-at="11.4" data-off="13.8">حاجة <b>مستنيها سنين</b></div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="14.1">Argentina · Senior Team</div>
+   <div class="big a" data-at="14.2">First Major<br><em>Title.</em></div>
+   <div class="ar a" data-at="14.9">أول لقب <b>كبير</b> مع الأرجنتين</div>
+   <div class="line a" data-at="16.2"></div>
+  </div>
+ </section>
+
+ <!-- 5..9 · the final: Brazil, Maracanã, bigger than a statistic, hard finals, many attempts -->
+ <section class="sc" id="sFinal" data-key="copa1">
+  <div class="col">
+   <div class="k a" data-at="17.9" data-off="20.3">Copa América Final</div>
+   <div class="big a" data-at="18.0" data-off="20.3">Argentina<br><em>Beat Brazil.</em></div>
+   <div class="ar a" data-at="18.9" data-off="20.3">الفوز على <b>البرازيل</b></div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="20.6" data-off="23.2">Rio de Janeiro</div>
+   <div class="big a" data-at="20.7" data-off="23.2">At The<br><em>Maracanã.</em></div>
+   <div class="ar a" data-at="21.2" data-off="23.2">في ملعب <b>ماراكانا</b></div>
+  </div>
+  
+  <div class="panel">
+   <div class="k a" data-at="18.3" data-off="23.2">Copa América Final · 10 July 2021</div>
+   <div class="board">
+    <div class="team a" data-at="18.5" data-off="23.2"><svg viewBox="0 0 90 60"><rect width="90" height="60" fill="#74acdf"/><rect y="20" width="90" height="20" fill="#fff"/><circle cx="45" cy="30" r="5.5" fill="#f6b40e"/></svg><span class="en">Argentina</span><span class="arn">الأرجنتين</span></div>
+    <div class="sbox"><span class="d a" data-at="18.7" data-off="19.4">0</span><span class="d win a pop" data-at="19.4" data-off="23.2">1</span></div>
+    <div class="dash a" data-at="18.7" data-off="23.2">–</div>
+    <div class="sbox"><span class="d a" data-at="18.7" data-off="23.2">0</span></div>
+    <div class="team a" data-at="18.5" data-off="23.2"><svg viewBox="0 0 90 60"><rect width="90" height="60" fill="#009b3a"/><polygon points="45,6 83,30 45,54 7,30" fill="#fedf00"/><circle cx="45" cy="30" r="12" fill="#002776"/><path d="M33.5 28 Q45 24 56.5 33" stroke="#fff" stroke-width="2" fill="none"/></svg><span class="en">Brazil</span><span class="arn">البرازيل</span></div>
+   </div>
+   <div class="scorer a" data-at="19.7" data-off="23.2"><span class="tag">GOAL · 22′</span><span>Ángel Di María</span></div>
+   <div class="ar c a" data-at="19.9" data-off="23.2">هدف <b>دي ماريا</b> في الدقيقة 22</div>
+  </div>
+ </section>
+
+ <section class="sc" id="sMoment" data-key="copa2">
+  <div class="col abs">
+   <div class="k a" data-at="23.5" data-off="26.1">The Moment</div>
+   <div class="big a" data-at="23.6" data-off="26.1">Bigger Than<br>Any <em>Statistic.</em></div>
+   <div class="ar a" data-at="24.4" data-off="26.1">أكبر من <b>أي رقم</b></div>
+  </div>
+  
+  <div class="panel">
+   <div class="k a" data-at="23.6" data-off="26.1">Lionel Messi · Copa América 2021</div>
+   <div class="stats">
+    <div class="stat"><div class="num a" data-at="23.8" data-off="26.1" data-from="0" data-to="4">4</div><div class="lbl a" data-at="24.0" data-off="26.1">Goals</div></div>
+    <div class="stat"><div class="num a" data-at="23.95" data-off="26.1" data-from="0" data-to="5">5</div><div class="lbl a" data-at="24.15" data-off="26.1">Assists</div></div>
+   </div>
+   <div class="chips">
+    <span class="chip a pop" data-at="24.6" data-off="26.1">Chile</span><span class="chip a pop" data-at="24.85" data-off="26.1">Bolivia</span><span class="chip a pop" data-at="25.1" data-off="26.1">Bolivia</span><span class="chip a pop" data-at="25.35" data-off="26.1">Ecuador</span>
+   </div>
+   <div class="sub a" data-at="25.6" data-off="26.1">Top Scorer · Top Assists · Best Player</div>
+  </div>
+ </section>
+
+ <!-- flashback: the lost finals (2014 final photo) -->
+ <section class="sc" id="sRoad" data-key="road14">
+  <div class="col abs">
+   <div class="k a" data-at="26.4" data-off="28.2">The Road Here</div>
+   <div class="big a" data-at="26.5" data-off="28.2">After Hard<br><em>Finals.</em></div>
+   <div class="ar a" data-at="27.0" data-off="28.2">بعد نهائيات <b>صعبة</b></div>
+   <div class="yrs"><span data-at="27.25" data-off="28.2">2014</span><span data-at="27.6" data-off="28.2">2015</span><span data-at="27.95" data-off="28.2">2016</span></div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="28.5">Never Gave Up</div>
+   <div class="big a" data-at="28.6">And Many<br><em>Attempts.</em></div>
+   <div class="ar a" data-at="29.0">ومحاولات <b>كتير</b></div>
+  </div>
+ </section>
+
+ <!-- 10..13 · same year: the seventh Ballon d'Or, more than recognition, the dream came true -->
+ <section class="sc" id="sBallon" data-key="ballon">
+  <div class="col">
+   <div class="k a" data-at="30.3" data-off="31.7">2021 · Same Year</div>
+   <div class="big a" data-at="30.4" data-off="31.7">That Same<br><em>Year.</em></div>
+   <div class="ar a" data-at="30.7" data-off="31.7">وفي نفس <b>السنة</b></div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="32.0" data-off="35.5">Paris · 29 November 2021</div>
+   <div class="yr a" data-at="32.15" data-off="35.5" data-from="0" data-to="7" data-pad="2">07</div>
+   <div class="nm a" data-at="32.7" data-off="35.5">The Seventh Ballon d’Or</div>
+   <div class="ar a" data-at="33.0" data-off="35.5" style="margin-top:14px">الكرة الذهبية <b>السابعة</b></div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="35.9" data-off="39.1">This Time</div>
+   <div class="big a" data-at="36.0" data-off="39.1">Not Only<br><em>Recognition.</em></div>
+   <div class="ar a" data-at="36.9" data-off="39.1">مش بس <b>تقدير</b> لمستواه</div>
+  </div>
+  </section>
+
+ <!-- closing: the dream came true (back to the Copa América trophy) -->
+ <section class="sc" id="sDream" data-key="copa1">
+  <div class="col abs">
+   <div class="k a" data-at="39.4" data-off="40.9">2021</div>
+   <div class="big a" data-at="39.5" data-off="40.9">One Year.<br>One <em>Dream.</em></div>
+   <div class="ar a" data-at="40.0" data-off="40.9">جزء من <b>سنة</b> مختلفة</div>
+  </div>
+  <div class="col abs">
+   <div class="k a" data-at="41.2">The Argentine Dream</div>
+   <div class="big a" data-at="41.3">The Dream<br>Came <em>True.</em></div>
+   <div class="ar a" data-at="41.9">الحلم <b>اتحقق</b></div>
+   <div class="line a" data-at="43.1"></div>
+  </div>
+ 
+  <div class="panel" style="justify-content:flex-start;padding-top:20px;top:880px">
+   <div class="flagslot"></div>
+   <div class="k a" data-at="41.2" style="margin:36px 0 12px">Argentina · Copa América 2021</div>
+   <div class="big a" data-at="41.3"><em>Champions.</em></div>
+   <div class="ar c a" data-at="41.9">أبطال <b>كوبا أمريكا</b> 2021</div>
+   <div class="sub a" data-at="42.6">15th Title · First Since 1993</div>
+  </div>
+ </section>
+
+</div>
+<div id="flash"></div><div id="sweep"></div>
+<div class="vignette"></div><div class="frame"></div>
+<div id="startOverlay"><div class="st"><b>THE SEVENTH · 2021</b><span>PRESS ENTER TO PLAY</span></div></div>
+</main>
+<audio id="voice" preload="auto" playsinline src="scene14.wav"></audio>
+<script>
+(()=>{
+'use strict';
+/* Everything on screen is a pure function of ONE clock: the playback position of scene14.wav, in real seconds.
+   (No stretching, no preview clock, no generated sound.) Only the narration plays — like Scenes 01–13.
+   Times below were set from the pauses of the real narration file (what is said, and when):
+   "بعد سنين من الانتظار" 0 · "أخيرًا جه اليوم" 3.55 · "اللي استناه طول عمره" 7.4 · "في 2021" 9.5 ·
+   "ميسي حقق حاجة" 11.2 · "أول لقب كبير" 14.05 · "الفوز على البرازيل" 17.75 · "ماراكانا" 20.5 ·
+   "اللحظة دي… أكبر من أي إحصائية" 23.45 · "نهائيات صعبة" 26.3 · "ومحاولات كتير" 28.4 ·
+   "وفي نفس السنة" 30.25 · "الكرة الذهبية السابعة" 31.85 · "المرة دي… مش بس تقدير" 35.7 ·
+   "جزء من سنة" 39.3 · "الحلم الأرجنتيني بيتحقق" 41.05.
+   To nudge a moment: edit SEC (when each picture shows) or data-at / data-off (when a text appears / leaves). */
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x*x*(3-2*x), out=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const F=.5;
+let END=45.4; /* narration is 44.77s + a short hold; updated from the real file length */
+
+/* where each picture lives on the voice timeline (seconds).
+   za/zb = the slow zoom runs across the whole span of one photo, so two sections that share the same
+   photo crossfade without any visible "jump". */
+/* cam:[x0,y0,zoom0, x1,y1,zoom1] = where the camera looks (x,y in % of the photo) and how close it is, at the start
+   and the end of the shot. Each shot has its own move, so the same photo never looks like the same shot twice.
+   Want a shot to feel different? change these numbers only. */
+const SEC=[
+ {id:'sWait',  key:'lost18', a:0,    b:3.9, cam:[35,50,1.08, 65,50,1.22]},
+ {id:'sDay',   key:'copa1',  a:3.35, b:9.9, cam:[70,45,1.06, 55,40,1.30]},
+ {id:'sYear',  key:'copa2',  a:9.6,  b:18.0,cam:[30,55,1.45, 70,45,1.12]},
+ {id:'sFinal', noimg:true,   a:17.6, b:23.5},   /* no photo: animated gold light show (no picture is ever shown twice) */
+ {id:'sMoment',noimg:true,   a:23.1, b:26.5},
+ {id:'sRoad',  key:'road14', a:26.1, b:30.4,cam:[60,50,1.30, 30,50,1.08]},
+ {id:'sBallon',key:'ballon', a:29.9, b:39.8},
+ {id:'sDream', noimg:true,   a:39.2, b:Infinity, celeb:true}
+];
+
+/* the real photos (the two used in the project page). To use your own copy drop it in full_scene/assets/ as
+   s14-copa / s14-final / s14-ballon (jpg, jpeg, png or webp): a local file is tried first, the web link is the
+   fallback. If "final" has no photo of its own it re-uses the Copa América photo. */
+const REMOTE={
+ lost18:["https://cloudfront-us-east-1.images.arcpublishing.com/canal26/5KZISJMEOBBORPQ3T3Z3BHCVGM.jpg"],  /* 2018 exit vs France */
+ road14:["https://www.tz.de/assets/images/4/885/4885312-132472542-wm-finale-2014-jubel-4h1JShd8lTec.jpg"], /* 2014 World Cup final */
+ copa1:["https://media.assettype.com/gulfnews%2Fimport%2F2021%2F07%2F11%2FCopy-of-292597-01-02-1625972898137_17a93897959_medium.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"], /* AFP · Copa América 2021 */
+ copa2:["https://assets.goal.com/images/v3/bltcdac6c2463c4d5ad/68eeae6872442ad6d0a25e0b218884e39045653c.jpg?auto=webp&format=pjpg&quality=60&width=3840",
+        "https://assets.goal.com/images/v3/bltcdac6c2463c4d5ad/68eeae6872442ad6d0a25e0b218884e39045653c.jpg"],
+ ballon:["https://media.revistagq.com/photos/61a5f8a6fe590a137a761235/4%3A3/w_2966%2Ch_2224%2Cc_limit/GettyImages-1356249180.jpg"]
+};
+/* if a picture fails to load, the scene uses the closest one instead of going black */
+const FALLBACK={copa1b:'copa1',copa1c:'copa1',copa2b:'copa2',copa1:'copa2',copa2:'copa1',lost18:'road14',road14:'lost18',ballon:'copa2'};
+const SLOT=[70,1010,940,640]; /* x,y,w,h area (in the 1600x900 canvas) where a framed photo is centred */
+
+/* build backdrop + frame for every section */
+const bgs=$('#bgs');
+for(const s of SEC){
+ s.sc=$('#'+s.id);
+ s.bg=document.createElement('div');s.bg.className='bgp';s.bg.innerHTML='<i></i><img alt=""><div class="wash"></div>';bgs.appendChild(s.bg);
+ s.ph=document.createElement('figure');s.ph.className='ph';s.ph.innerHTML='<img alt="">';s.sc.prepend(s.ph);
+ s.txt=[...s.sc.querySelectorAll('[data-at]')];
+ s.txt.forEach(e=>{e.dataset.t=e.dataset.at});
+ if(s.za===undefined){s.za=s.a;s.zb=s.b===Infinity?END:s.b}
+ if(s.noimg){s.bg.querySelector('.wash').style.background='radial-gradient(ellipse 60% 60% at 62% 52%,rgba(60,38,16,.55),rgba(0,0,0,.0) 70%)';s.mode='none'}
+}
+function tryLoad(key,ok,seen=[]){
+ seen.push(key);
+ const list=['jpg','jpeg','png','webp'].map(e=>`../assets/s14-${key}.${e}`).concat(REMOTE[key]||[]);
+ let i=0,done=false;const im=new Image();im.referrerPolicy='no-referrer';
+ im.onload=()=>{done=true;ok(im)};
+ im.onerror=()=>{
+  if(i<list.length)im.src=list[i++];
+  else if(!done){done=true;const k=FALLBACK[key];
+   if(k&&!seen.includes(k))tryLoad(k,ok,seen);
+   else console.warn('scene14: no picture could be loaded for',seen.join('>'))}
+ };
+ im.onerror();
+}
+for(const s of SEC){
+ if(s.noimg)continue;
+ tryLoad(s.key,im=>{
+  const w=im.naturalWidth,h=im.naturalHeight,ar=w/h;
+  /* a sharp picture already shaped like the screen fills the background as it is;
+     any other shape (portrait, square, 3:2, 4:3…) — or a small low-resolution one — is shown WHOLE at its own
+     proportions over a soft blurred copy of itself. Nothing is ever cropped or stretched. */
+  if((ar>=1.65&&ar<=1.95&&h>=1400)||ar<=.75){
+   s.mode='full';s.bg.classList.add('full');s.bg.querySelector('img').src=im.src;
+  }else{
+   s.mode='fit';s.bg.classList.add('fit');s.sc.classList.add('fit');
+   s.bg.querySelector('i').style.backgroundImage=`url("${im.src}")`;
+   const [sx,sy,sw,sh]=SLOT;let fw=Math.min(sw,w*1.8),fh=fw/ar;if(fh>sh){fh=sh;fw=fh*ar}
+   Object.assign(s.ph.style,{width:fw+'px',height:fh+'px',left:(sx+(sw-fw)/2)+'px',top:(sy+(sh-fh)/2)+'px'});
+   s.ph.querySelector('img').src=im.src;
+  }
+  draw();
+ });
+}
+
+/* ---------- drawing ---------- */
+const flashEl=$('#flash'),sweepEl=$('#sweep'),fxc=$('#fx').getContext('2d');
+const flagOff=document.createElement('canvas');flagOff.width=480;flagOff.height=320;
+(function(){const c=flagOff.getContext('2d');
+ c.fillStyle='#74acdf';c.fillRect(0,0,480,320);c.fillStyle='#fff';c.fillRect(0,107,480,106);
+ c.fillStyle='#f6b40e';c.translate(240,160);
+ for(let i=0;i<32;i++){c.rotate(Math.PI/16);c.beginPath();c.moveTo(-5,28);c.lineTo(0,i%2?58:48);c.lineTo(5,28);c.fill();}
+ c.setTransform(1,0,0,1,0,0);c.beginPath();c.arc(240,160,30,0,6.2832);c.fill();c.strokeStyle='#85340a';c.lineWidth=2;c.stroke();
+})();
+/* waving Argentina flag (closing shot) */
+function fxFlag(t,cel){
+ const e=out(ramp(t,39.6,40.7)),al=Math.min(cel,e);if(al<.01)return;
+ fxc.globalCompositeOperation='source-over';fxc.globalAlpha=al;
+ const X=300,Y=900-(1-e)*40;
+ fxc.fillStyle='#e5b66a';fxc.fillRect(X-12,Y-14,7,372);fxc.beginPath();fxc.arc(X-8.5,Y-18,7,0,6.2832);fxc.fill();
+ for(let x=0;x<480;x+=4){
+  const g=x/480+.1,ph=x*.022-t*3.2,dy=Math.sin(ph)*14*g;
+  fxc.drawImage(flagOff,x,0,4,320,X+x,Y+dy,4,320);
+  const sh=Math.cos(ph)*.22*g;
+  fxc.fillStyle=sh>0?'rgba(255,255,255,'+sh.toFixed(3)+')':'rgba(0,0,0,'+(-sh).toFixed(3)+')';
+  fxc.fillRect(X+x,Y+dy,4,320);
+ }
+ fxc.globalAlpha=1;
+}
+/* confetti when "the dream came true" */
+function fxConf(t,cel){
+ if(t<41.1||cel<.01)return;fxc.globalCompositeOperation='source-over';
+ const cols=['#74acdf','#ffffff','#f3d9a4'];
+ for(let i=0;i<70;i++){
+  const t0=41.1+(i%14)*.06,u=t-t0;if(u<0)continue;
+  const sp=140+(i%7)*35,y=-20+(u*sp)%2000,x=(i*263.1)%1080+Math.sin(u*2+i)*30;
+  fxc.save();fxc.globalAlpha=Math.min(cel,.85);fxc.translate(x,y);fxc.rotate(u*3+i);
+  fxc.fillStyle=cols[i%3];fxc.fillRect(-6,-3,12,6);fxc.restore();
+ }
+}
+function fxRays(t,k){
+ if(k<.01)return;fxc.globalCompositeOperation='lighter';
+ for(let i=0;i<7;i++){
+  const ang=Math.PI/2+Math.sin(t*.5+i*1.3)*.55+(i-3)*.16,len=2300,w=.07+.03*Math.sin(t+i),x0=540+(i-3)*70,y0=-60;
+  const g=fxc.createLinearGradient(x0,y0,x0+Math.cos(ang)*len,y0+Math.sin(ang)*len);
+  g.addColorStop(0,'rgba(243,217,164,'+(.2*k).toFixed(3)+')');g.addColorStop(1,'rgba(243,217,164,0)');
+  fxc.fillStyle=g;fxc.beginPath();fxc.moveTo(x0,y0);
+  fxc.lineTo(x0+Math.cos(ang-w)*len,y0+Math.sin(ang-w)*len);
+  fxc.lineTo(x0+Math.cos(ang+w)*len,y0+Math.sin(ang+w)*len);fxc.closePath();fxc.fill();
+ }
+ for(let j=0;j<4;j++){const u=(t*.35+j/4)%1;
+  fxc.strokeStyle='rgba(229,182,106,'+((1-u)*.35*k).toFixed(3)+')';fxc.lineWidth=2;
+  fxc.beginPath();fxc.arc(540,1100,80+u*700,0,6.2832);fxc.stroke();}
+}
+function fxDraw(t,k,cel){
+ fxc.clearRect(0,0,1080,1920);fxRays(t,k);fxc.globalCompositeOperation='lighter';
+ for(let i=0;i<70;i++){
+  const sp=14+(i%9)*7,y=1940-((t*sp+i*97)%1960),x=(i*173.7)%1080+Math.sin(t*.6+i)*22;
+  const r=1+(i%4)*.7,a=(.22+.35*Math.abs(Math.sin(t*1.3+i*1.7)))*clamp(y/120)*clamp((1940-y)/80);
+  fxc.fillStyle='rgba(243,217,164,'+a.toFixed(3)+')';fxc.beginPath();fxc.arc(x,y,r,0,6.2832);fxc.fill();
+  fxc.fillStyle='rgba(229,182,106,'+(a*.14).toFixed(3)+')';fxc.beginPath();fxc.arc(x,y,r*4,0,6.2832);fxc.fill();
+ }
+ fxFlag(t,cel);fxConf(t,cel);
+}
+function render(t){
+ let fl=0,sw=null,rays=0,cel=0;
+ for(const s of SEC){
+  const idx=SEC.indexOf(s);
+  const b=s.b===Infinity?END+5:s.b;
+  const v=Math.min(ramp(t,s.a,s.a+F),s.b===Infinity?1:1-ramp(t,b-F,b));
+  const on=v>.003;
+  if(s.noimg)rays=Math.max(rays,v);
+  if(s.celeb)cel=Math.max(cel,v);
+  /* a golden flash + light sweep on every cut */
+  if(s.a>0){const u=t-s.a;
+   if(u>=0&&u<.45)fl=Math.max(fl,.4*(1-u/.45));
+   if(u>=0&&u<1.1)sw={x:lerp(-30,130,ease(u/1.1)),o:Math.sin(Math.PI*u/1.1)};}
+  for(const el of [s.sc,s.bg]){el.style.opacity=v.toFixed(3);el.style.visibility=on?'visible':'hidden'}
+  if(!on)continue;
+  const p=ease(ramp(t,s.za,s.s_zb||(s.zb>=END?END:s.zb)));
+  const punch=s.a>0?1+.07*(1-out(ramp(t,s.a,s.a+1))):1;   /* quick push-in when the shot starts */
+  if(s.mode==='full'){
+   const c=s.cam||[50,50,1.0,50,50,1.1],im=s.bg.querySelector('img');
+   im.style.objectPosition=lerp(c[0],c[3],p).toFixed(2)+'% '+lerp(c[1],c[4],p).toFixed(2)+'%';
+   const dx=Math.sin(t*.9+idx)*7,dy=Math.cos(t*.7+idx)*5;        /* tiny hand-held drift */
+   im.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${(lerp(c[2],c[5],p)*punch).toFixed(4)})`;
+  }
+  else if(s.mode==='fit'){
+   const ein=out(ramp(t,s.a,s.a+.9));
+   s.ph.style.opacity='1';
+   s.ph.style.transform=`translate(${(Math.sin(t*.8)*4).toFixed(1)}px,${((1-ein)*90+lerp(0,-24,p)).toFixed(1)}px) rotate(${(lerp(-2,0,ein)+lerp(0,.6,p)).toFixed(2)}deg) scale(${lerp(.95,1.03,p).toFixed(4)})`;
+   s.bg.querySelector('i').style.transform=`scale(${lerp(1,1.12,p).toFixed(4)})`;
+  }
+  for(const e of s.txt){
+   let q=out(ramp(t,+e.dataset.t,+e.dataset.t+.7));
+   if(e.dataset.off)q*=1-ramp(t,+e.dataset.off,+e.dataset.off+.4);
+   e.style.opacity=Math.min(1,q*1.4).toFixed(3);
+   const c=e.classList;
+   if(e.dataset.to){const cp=ease(ramp(t,+e.dataset.t+.05,+e.dataset.t+1.3));
+    let str=String(Math.round(lerp(+e.dataset.from,+e.dataset.to,cp)));
+    if(e.dataset.pad)str=str.padStart(+e.dataset.pad,'0');
+    if(e.textContent!==str)e.textContent=str;}
+   if(c.contains('pop')){e.style.transform=`scale(${(1+(1-q)*.9).toFixed(3)})`}
+   else if(c.contains('big')){
+    e.style.letterSpacing=lerp(.1,.035,q).toFixed(3)+'em';
+    e.style.filter=q<.995?`blur(${((1-q)*10).toFixed(1)}px)`:'none';
+    e.style.transform=`translateY(${((1-q)*26).toFixed(1)}px)`;
+   }else if(c.contains('yr')){
+    if(e.dataset.to){const cp=ease(ramp(t,+e.dataset.t+.05,+e.dataset.t+1.6));
+     let str=String(Math.round(lerp(+e.dataset.from,+e.dataset.to,cp)));
+     if(e.dataset.pad)str=str.padStart(+e.dataset.pad,'0');
+     if(e.textContent!==str)e.textContent=str;}
+    e.style.transform=`scale(${(1+(1-q)*.3).toFixed(3)})`;e.style.transformOrigin='center center';
+   }else if(c.contains('line')){
+    e.style.transform=`scaleX(${q.toFixed(3)})`;e.style.transformOrigin='center center';
+   }else e.style.transform=`translateY(${((1-q)*18).toFixed(1)}px)`;
+  }
+ }
+ flashEl.style.opacity=fl.toFixed(3);
+ if(sw){sweepEl.style.left=sw.x.toFixed(1)+'%';sweepEl.style.opacity=(sw.o*.9).toFixed(3)}else sweepEl.style.opacity='0';
+ fxDraw(t,rays,cel);
+}
+
+/* ---------- playback: the narration WAV is the master clock ---------- */
+const voice=$('#voice'),overlay=$('#startOverlay'),stage=$('#stage'),params=new URLSearchParams(location.search);
+let started=false,finished=false,starting=false,paused=false,noAudio=false,raf=0,sent=0,now=0,tailT0=0,tailBase=0,muted=params.get('muted')==='1';
+voice.muted=muted;
+voice.addEventListener('error',()=>{noAudio=true});
+voice.addEventListener('loadedmetadata',()=>{if(isFinite(voice.duration)&&voice.duration>1)END=voice.duration+.6});
+function draw(){render(now)}
+function tick(ts){
+ if(!noAudio&&!voice.ended){now=voice.currentTime;tailT0=0}
+ else if(!paused){ /* silent hold after the last word */
+  if(!tailT0){tailT0=ts;tailBase=voice.ended?(voice.duration||now):now}
+  now=tailBase+(ts-tailT0)/1000;
+ }
+ draw();
+ if(now>=END){finish();return}
+ raf=requestAnimationFrame(tick);
+}
+async function start(){
+ if(started||starting)return;starting=true;
+ const go=()=>{started=true;finished=false;paused=false;now=0;tailT0=0;overlay.classList.add('hide');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
+ try{voice.currentTime=0;if(!noAudio)await voice.play();go()}
+ catch(e){if(noAudio||voice.error)go();else overlay.classList.remove('hide')}
+ starting=false;
+}
+function finish(){
+ finished=true;render(END);clearTimeout(sent);
+ sent=setTimeout(()=>{try{parent.postMessage({type:'leo_SCENE_ENDED',scene:'14'},'*')}catch(e){}},400);
+}
+function reset(){
+ cancelAnimationFrame(raf);clearTimeout(sent);voice.pause();try{voice.currentTime=0}catch(e){}
+ started=finished=paused=false;now=0;tailT0=0;overlay.classList.remove('hide');render(0);
+}
+function togglePause(){if(!started||finished)return;paused=!paused;if(voice.ended||noAudio)return;paused?voice.pause():voice.play()}
+function setMute(m){muted=m;voice.muted=m}
+function fit(){stage.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1080,innerHeight/1920)})`}
+function fitText(){document.querySelectorAll('.big').forEach(e=>{e.style.fontSize='';e.style.letterSpacing='.035em';const f=parseFloat(getComputedStyle(e).fontSize),w=e.offsetWidth;if(w>920)e.style.fontSize=(f*920/w).toFixed(1)+'px'});draw()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitText);
+
+addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.repeat)return;if(finished)reset();start()}
+ else if(e.code==='Space'){e.preventDefault();togglePause()}
+ else if(e.code==='KeyR')reset();
+ else if(e.code==='KeyM'){setMute(!muted);try{parent.postMessage({type:'leo_MUTE',muted},'*')}catch(_){}}
+ else if(e.code==='KeyF'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+stage.addEventListener('pointerdown',()=>{if(!started||finished){if(finished)reset();start()}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='leo_START')start();else if(d.type==='leo_MUTE')setMute(!!d.muted)});
+addEventListener('resize',()=>{fit();draw()});
+fit();fitText();render(0);
+if(params.get('autoplay')==='1')setTimeout(start,350);
+window.__scene14={render,start,reset,SEC};
+})();
+</script>
+</body>
+</html>
