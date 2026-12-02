@@ -267,5 +267,6 @@ function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.tr
 const photoPromises=Object.keys(PHOTO).map(loadPhoto);Promise.race([Promise.all(photoPromises),new Promise(r=>setTimeout(r,16000))]).then(()=>{buildPhotos();render(playing?voice.currentTime:0)});Promise.all(photoPromises).then(()=>{buildPhotos();render(playing?voice.currentTime:0)});
 voice.src='scene05.wav';voice.load();
 </script>
+<script src="scene05-anim.js"></script>
 </body>
 </html>
