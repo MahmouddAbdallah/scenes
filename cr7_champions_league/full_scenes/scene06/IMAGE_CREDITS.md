@@ -22,3 +22,15 @@ The HTML tries local files in `assets/` first. The URLs below are fallbacks only
 - BBC Sport, Juventus fans' standing ovation in Turin (3 April 2018): https://www.bbc.co.uk/sport/football/43636379
 
 The ending’s Turin event is the 3 April 2018 Juventus–Real Madrid quarter-final first leg: Juventus supporters stood to applaud Ronaldo after his bicycle kick. The match and applause are not part of the 2017 Cardiff final; they are deliberately introduced as the next chapter.
+
+
+## Actual fallback URLs used by the current HTML
+
+- San Siro background: https://commons.wikimedia.org/wiki/File:Stadio_San_Siro.jpg — verify file author/license at the Commons file page.
+- Ronaldo's 20th-minute Cardiff goal: UEFA editorial image, Getty Images credit on UEFA's official match recap: https://www.uefa.com/uefachampionsleague/news/0250-0c5117c008df-de0901ea6dae-1000/ — rights-managed; permission/license may be required.
+- Ronaldo's second Cardiff goal / celebration: https://cdn.mos.cms.futurecdn.net/xAoEVVGp2Q75nqBUDkrQye.jpg — editorial photograph; verify the image's owner and reuse terms.
+- Turin ovation still: RTL image reference, see https://www.rtl.fr/sport/football/video-ligue-des-champions-juventus-real-madrid-ronaldo-but-extraordinaire-7792886478 — editorial photograph; permission/license may be required.
+- Turin crowd reference: Massimo Rana / L'Équipe photo page, as linked above; editorial usage only unless licensed.
+- Applause audio: Amada44, “Sound Effects - Applause after a concert.ogg”, Wikimedia Commons, CC0 1.0, https://commons.wikimedia.org/wiki/File:Sound_Effects_-_Applause_after_a_concert.ogg
+
+**Important:** External fallback images are not automatically licensed for a public YouTube upload. The local `assets/<slot>.<extension>` files take priority; replace editorial fallbacks with your own or properly licensed images before publication.
