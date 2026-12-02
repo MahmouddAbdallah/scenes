@@ -77,6 +77,7 @@ const T={q:0,cities:1.4,derby:4.44,again:9.6,pens:13.14,chance:17.49,kick:20.92,
 const W='https://commons.wikimedia.org/wiki/Special:FilePath/',L=n=>['jpg','jpeg','png','webp'].map(e=>`assets/${n}.${e}`);
 const FB={
  sanSiro:W+'Stadio_San_Siro.jpg?width=1600',
+ cardiffGoal1:'https://editorial.uefa.com/resources/0250-0c5117c0071e-fd548f53d93a-1000/format/wide1/cristiano_ronaldo_revels_in_scoring_the_opening_goal_of_the_final_in_the_20th_minute_for_real_madrid.jpeg?imwidth=1600',
  milanDecisive:'https://2.bp.blogspot.com/-Jfww26dsXbM/V0oTBdE4XXI/AAAAAAAAcHY/DeWo7f-NmwU-7VLqL1QWxm_F3Dc-0aAvACLcB/s1600/Cristiano%2BRonaldo%2B90.jpg',
  undecima:'https://cdn.mos.cms.futurecdn.net/tyGkaaVeBMZLoTSoA239ik.jpg',
  cardiffGoal1:'https://editorial.uefa.com/resources/0250-0c5117c0071e-fd548f53d93a-1000/format/wide1/cristiano_ronaldo_revels_in_scoring_the_opening_goal_of_the_final_in_the_20th_minute_for_real_madrid.jpeg?imwidth=1600',
@@ -323,7 +324,8 @@ function start(){
  starting=true;
  try{
   voice.currentTime=0;voice.volume=mute?0:1;lastT=0;
-  crowdStarted=false;crowdAudio.pause();try{crowdAudio.currentTime=0}catch(e){}
+  crowdStarted=false;crowdAudio.pause();crowdAudio.volume=0;try{crowdAudio.currentTime=0}catch(e){}
+  try{const prime=crowdAudio.play();Promise.resolve(prime).then(()=>{crowdAudio.pause();try{crowdAudio.currentTime=0}catch(e){}crowdAudio.volume=0}).catch(()=>{})}catch(e){}
   const playback=voice.play(),c=graph();
   if(c&&c.state==='suspended')c.resume().catch(()=>{});
   Promise.resolve(playback).then(()=>{
