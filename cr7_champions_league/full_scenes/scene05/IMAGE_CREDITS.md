@@ -1,6 +1,6 @@
 # Scene 05 — Photo sources and rights
 
-The scene now uses **real match photographs**, not generic stadium shots or generated substitutes. Each photograph is mapped to the relevant narration beat in `scene05.html` and is preloaded before it is displayed. The HTML tries a local copy in `assets/photos/` first, then the original image URL, then a backup source where available.
+The scene now uses **real match photographs**, not generic stadium shots or generated substitutes. Each photograph is mapped to the relevant narration beat in `scene05-anim.js` and is preloaded before it is displayed. The HTML tries a local copy in `assets/photos/` first, then the original image URL, then a backup source where available.
 
 ## Exact image-to-narration mapping
 
@@ -90,4 +90,8 @@ No third-party image binaries are redistributed in this ZIP. The HTML loads the 
 python download_scene05_photos.py
 ```
 
-The script saves the files under `assets/photos/`; the HTML already checks those local paths first. If an image URL changes or permission requires a replacement, change only the relevant `sources` list in `scene05.html`.
+The script saves the files under `assets/photos/`; the scene already checks those local paths first. If an image URL changes or permission requires a replacement, change only the relevant `PHOTOS` entry in `scene05-anim.js`.
+
+## Flags and fonts
+
+Flag artwork from `flag-icons` (MIT, © Panayiotis Lipiridis), embedded in `scene05-flags.js`. Cormorant Garamond and Cairo are bundled under the SIL Open Font License (`assets/fonts/`).

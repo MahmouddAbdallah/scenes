@@ -3,271 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050608">
+<meta name="theme-color" content="#120b06">
 <title>CR7 — Champions League | Scene 05 — La Décima</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#e6bd79;--pale:#f7dfa9;--ivory:#f4efe6;--muted:#a99e8c;--red:#cf5b50;--blue:#1d3a72;--green:#b7c7a0}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
+@font-face{font-family:'Cairo';font-weight:700;font-display:block;src:url(assets/fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-weight:700;font-display:block;src:url(assets/fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Cairo';font-weight:800;font-display:block;src:url(assets/fonts/cairo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-weight:800;font-display:block;src:url(assets/fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Cairo';font-weight:900;font-display:block;src:url(assets/fonts/cairo-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-weight:900;font-display:block;src:url(assets/fonts/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+:root{--cream:#f1ebe0;--gold:#e5b66a;--gold2:#f3d9a4;--muted:#b9ab92;--serif:'Cormorant Garamond','Didot',Georgia,serif;--ar:Tahoma,'Segoe UI',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--ivory);font-family:Cairo,Tahoma,sans-serif;user-select:none}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse at 35% 45%,#202638 0,#090c13 48%,#030405 100%)}
-#ambient{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 29% 46%,rgba(230,189,121,.14),transparent 42%),linear-gradient(90deg,rgba(0,0,0,.02),rgba(0,0,0,.24) 58%,rgba(0,0,0,.79))}
-#grain{position:absolute;inset:-50%;z-index:10;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");mix-blend-mode:soft-light;animation:grain .22s steps(2) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(1%,-1%)}50%{transform:translate(-1%,1%)}75%{transform:translate(1%,1%)}100%{transform:translate(-1%,-1%)}}
-#topline{position:absolute;left:74px;right:74px;top:48px;height:1px;z-index:12;background:linear-gradient(90deg,transparent,rgba(230,189,121,.56),transparent)}
-#chapter{position:absolute;left:80px;top:56px;z-index:12;color:rgba(247,223,169,.76);font:700 17px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.34em;direction:ltr}
-#chapter b{color:var(--pale);font-size:21px;margin-right:12px}
-#live{position:absolute;right:80px;top:55px;z-index:12;color:rgba(247,223,169,.42);font:700 11px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;direction:ltr}
-#photoFrame{position:absolute;left:78px;top:120px;width:1160px;height:850px;border:1px solid rgba(247,223,169,.16);z-index:1;pointer-events:none}
-#photoFrame:before,#photoFrame:after{content:"";position:absolute;width:55px;height:55px;border-color:rgba(247,223,169,.76);border-style:solid}
-#photoFrame:before{left:-1px;top:-1px;border-width:2px 0 0 2px}#photoFrame:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
-#visuals{position:absolute;inset:0;z-index:2;pointer-events:none}
-.photoCard{position:absolute;opacity:0;overflow:visible;box-shadow:0 38px 100px rgba(0,0,0,.74),0 0 0 1px rgba(247,223,169,.34);will-change:transform,opacity}
-.photoCard .blur{position:absolute;inset:-65px;background-position:center;background-size:cover;filter:blur(54px) brightness(.29) saturate(1.12);opacity:.86;z-index:-1}
-.photoCard img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent}
-.photoCard .tag{position:absolute;left:0;bottom:-46px;padding:8px 17px;background:rgba(5,6,8,.94);border:1px solid rgba(230,189,121,.72);font:700 16px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;color:var(--pale);white-space:nowrap;direction:ltr}
-.art{position:absolute;left:112px;top:176px;width:1090px;height:720px;opacity:0;transform:translateX(60px) scale(.97);border:1px solid rgba(247,223,169,.28);background:radial-gradient(ellipse at 50% 38%,rgba(28,37,55,.76),rgba(6,9,15,.82) 68%);box-shadow:0 35px 100px rgba(0,0,0,.65),inset 0 0 90px rgba(230,189,121,.06);display:flex;align-items:center;justify-content:center;flex-direction:column;will-change:opacity,transform}
-.art:before,.art:after{content:"";position:absolute;width:60px;height:60px;border-color:rgba(247,223,169,.76);border-style:solid}
-.art:before{left:0;top:0;border-width:2px 0 0 2px}.art:after{right:0;bottom:0;border-width:0 2px 2px 0}
-.art .micro{font:700 17px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;color:rgba(247,223,169,.67);direction:ltr;text-transform:uppercase}
-.art .huge{font:700 275px/.78 'Cormorant Garamond',Georgia,serif;color:var(--pale);letter-spacing:-.055em;text-shadow:0 10px 65px rgba(230,189,121,.22);margin:36px 0 18px}
-.art .sub{font:900 32px/1.3 Cairo,Tahoma,sans-serif;color:var(--ivory);letter-spacing:.04em;text-align:center;direction:rtl}
-.art .subEn{margin-top:13px;color:var(--gold);font:700 22px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;direction:ltr}
-.goalTiles{display:grid;grid-template-columns:repeat(6,48px);gap:13px;margin-top:40px;direction:ltr}
-.goalTiles i{width:48px;height:48px;border-radius:50%;border:1px solid rgba(247,223,169,.5);background:radial-gradient(circle at 35% 28%,#fff 0,#d8cfbd 28%,#242933 80%);opacity:.13;transform:scale(.68);box-shadow:0 0 0 rgba(247,223,169,0)}
-.goalTiles i.on{opacity:1;transform:scale(1);box-shadow:0 0 17px rgba(247,223,169,.24)}
-#schalkeArt{background:radial-gradient(ellipse at 51% 42%,rgba(21,52,92,.9),rgba(6,9,16,.99) 68%)}
-.legs{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:850px;margin-top:60px}
-.leg{height:220px;border:1px solid rgba(247,223,169,.25);background:linear-gradient(145deg,rgba(230,189,121,.09),rgba(8,12,21,.24));display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative}
-.leg small{font:700 16px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;color:var(--gold)}
-.leg strong{font:700 84px/.95 'Cormorant Garamond',Georgia,serif;color:var(--pale);margin:20px 0 7px}
-.leg span{font:800 17px/1 Cairo,Tahoma,sans-serif;color:var(--ivory);letter-spacing:.08em}
-.leg:after{content:"2 GOALS";position:absolute;right:18px;bottom:14px;color:rgba(247,223,169,.35);font:700 12px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em}
-#bayernArt{background:radial-gradient(ellipse at 50% 45%,rgba(114,27,39,.3),rgba(8,10,17,.99) 65%)}
-.missTrack{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:54px;direction:ltr}
-.missTrack i{width:55px;height:55px;border:1px solid rgba(247,223,169,.45);border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,#b8b0a1 30%,#222 100%);opacity:.78}
-.missTrack i:last-child{background:transparent;border:2px solid rgba(207,91,80,.95);box-shadow:0 0 26px rgba(207,91,80,.25);opacity:1;position:relative}
-.missTrack i:last-child:after{content:"×";position:absolute;inset:0;text-align:center;font:700 46px/51px 'Cormorant Garamond',Georgia,serif;color:#ed8c82}
-#penaltyGraphic{position:absolute;left:120px;top:205px;width:1050px;height:650px;opacity:0;z-index:7;pointer-events:none;filter:drop-shadow(0 20px 42px rgba(0,0,0,.7))}
-#penaltyLabel{position:absolute;left:170px;top:240px;z-index:8;opacity:0;direction:ltr;color:var(--pale);font:700 24px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;text-shadow:0 2px 20px #000}
-#trophyOverlay{position:absolute;left:78px;top:120px;width:1160px;height:850px;z-index:8;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 48%,rgba(230,189,121,.13),transparent 52%)}
-#trophyOverlay svg{width:250px;height:360px;filter:drop-shadow(0 0 30px rgba(247,223,169,.45));transform:translateY(40px) scale(.8);transition:none}
-#trophyWord{position:absolute;left:50%;top:77%;transform:translate(-50%,-50%);font:700 60px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;color:var(--pale);text-shadow:0 0 36px rgba(247,223,169,.5);white-space:nowrap;direction:ltr}
-#stageStamp{position:absolute;left:660px;top:166px;z-index:9;transform:translateX(-50%);font:700 16px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;color:rgba(247,223,169,.0);direction:ltr;white-space:nowrap}
-#stats{position:absolute;left:1290px;top:132px;width:545px;height:810px;z-index:5;direction:ltr}
-.eyebrow{color:rgba(247,223,169,.72);font:700 17px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;text-transform:uppercase}
-.rule{height:1px;background:linear-gradient(90deg,rgba(230,189,121,.7),transparent);margin:18px 0 26px}
-.panel{position:absolute;left:0;top:66px;width:100%;opacity:0;transform:translateY(15px);will-change:opacity,transform;pointer-events:none}
-.bigNumber{font:700 174px/.82 'Cormorant Garamond',Georgia,serif;color:var(--pale);letter-spacing:-.045em;text-shadow:0 10px 55px rgba(230,189,121,.22)}
-.statLabel{font:900 28px/1.35 Cairo,Tahoma,sans-serif;color:var(--ivory);direction:rtl;text-align:right;margin-top:20px}
-.statSub{font:700 17px/1.4 'Cormorant Garamond',Georgia,serif;color:var(--gold);letter-spacing:.15em;text-align:right;margin-top:9px}
-.splitStat{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid rgba(247,223,169,.22);border-bottom:1px solid rgba(247,223,169,.22);padding:17px 0;margin:23px 0 14px}
-.splitStat strong{font:700 56px/.9 'Cormorant Garamond',Georgia,serif;color:var(--pale)}
-.splitStat span{font:700 13px/1.4 'Cormorant Garamond',Georgia,serif;color:var(--muted);letter-spacing:.16em;text-align:right}
-#rightGoalDots{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:24px}
-#rightGoalDots i{aspect-ratio:1;border-radius:50%;border:1px solid rgba(247,223,169,.4);background:radial-gradient(circle at 35% 28%,#fff 0,#d1c9b9 31%,#333 100%);opacity:.13;transform:scale(.78)}
-#rightGoalDots i.on{opacity:.95;transform:scale(1);box-shadow:0 0 11px rgba(247,223,169,.2)}
-.schStatRow{display:grid;grid-template-columns:74px 1fr 82px;align-items:center;gap:12px;padding:18px 12px;margin:13px 0;border:1px solid rgba(247,223,169,.2);background:linear-gradient(90deg,rgba(230,189,121,.08),transparent)}
-.schStatRow .legNo{font:700 26px/1 'Cormorant Garamond',Georgia,serif;color:var(--gold)}
-.schStatRow .legName{font:900 17px/1.3 Cairo,Tahoma,sans-serif;color:var(--ivory);text-align:right}
-.schStatRow .legGoals{font:700 38px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale);text-align:center}
-.note{margin-top:18px;text-align:right;color:var(--muted);font-size:14px;line-height:1.8}
-#bayernNoGoal{margin:18px 0 20px;padding:20px;border:1px solid rgba(207,91,80,.52);background:linear-gradient(110deg,rgba(207,91,80,.12),transparent)}
-#bayernNoGoal strong{display:block;color:#ed8c82;font:700 82px/.9 'Cormorant Garamond',Georgia,serif}
-#bayernNoGoal span{display:block;margin-top:9px;font:900 17px/1.4 Cairo,Tahoma,sans-serif;color:var(--ivory);text-align:right}
-.scoreline{display:flex;align-items:center;justify-content:space-between;direction:ltr;border-top:1px solid rgba(247,223,169,.25);border-bottom:1px solid rgba(247,223,169,.25);padding:18px 0;margin:17px 0}
-.scoreTeam{font:800 14px/1.2 Cairo,Tahoma,sans-serif;letter-spacing:.04em;color:#eee;width:120px;text-align:center}
-.score{font:700 64px/1 'Cormorant Garamond',Georgia,serif;color:var(--pale);white-space:nowrap}
-.score small{font-size:30px;color:rgba(247,223,169,.5);margin:0 9px}
-.scoreCaption{text-align:center;color:var(--muted);font:700 13px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em}
-.finalList{margin-top:18px}
-.finalLine{display:grid;grid-template-columns:57px 1fr 92px;gap:10px;align-items:center;padding:10px 9px;border-bottom:1px solid rgba(247,223,169,.12);opacity:.34;transform:translateX(0)}
-.finalLine .minute{font:700 22px/1 'Cormorant Garamond',Georgia,serif;color:var(--gold);direction:ltr}
-.finalLine .scorer{font:800 15px/1.25 Cairo,Tahoma,sans-serif;color:var(--ivory);text-align:right}
-.finalLine .club{font:700 11px/1 'Cormorant Garamond',Georgia,serif;color:var(--muted);letter-spacing:.08em;text-align:right}
-.finalLine.active{opacity:1;border-bottom-color:rgba(247,223,169,.48);background:linear-gradient(90deg,rgba(230,189,121,.10),transparent);transform:translateX(-5px)}
-.finalLine.active .minute{color:var(--pale)}
-#deciPanel .bigNumber{font-size:140px}
-#decimaWord{font:700 47px/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.17em;color:var(--pale);margin-top:16px}
-#careerPanel .bigNumber{font-size:166px}
-#careerPanel .smallBadge{display:inline-block;margin-top:24px;padding:9px 15px;border:1px solid rgba(247,223,169,.45);font:700 15px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.19em;color:var(--gold)}
-#texts{position:absolute;inset:0;z-index:11;pointer-events:none}
-#texts:before{content:"";position:absolute;left:0;top:735px;width:1340px;height:345px;background:linear-gradient(transparent,rgba(0,0,0,.58))}
-.cue{position:absolute;left:660px;top:915px;transform:translate(-50%,-50%);width:1250px;opacity:0;text-align:center;white-space:normal;will-change:opacity,transform}
-.cue .ar{display:block;direction:rtl;font-family:Cairo,Tahoma,sans-serif;font-weight:900;line-height:1.25;color:var(--ivory);font-size:49px;text-shadow:0 5px 28px #000,0 0 55px #000}
-.cue .en{display:block;direction:ltr;font:700 21px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;text-transform:uppercase;margin-top:12px;color:var(--pale);text-shadow:0 4px 20px #000;opacity:0}
-.cue.gold .ar{color:var(--pale)}.cue.red .ar{color:#ed8c82}
-#timecode{position:absolute;right:82px;bottom:26px;z-index:13;color:rgba(240,230,211,.55);font:700 13px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;direction:ltr}
-#credit{position:absolute;left:82px;bottom:25px;max-width:1120px;z-index:13;color:rgba(240,230,211,.52);font:600 11px/1.5 'Cormorant Garamond',Georgia,serif;letter-spacing:.05em;direction:ltr;text-align:left}
-#timeline{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#987344,var(--pale));z-index:14;box-shadow:0 0 14px rgba(247,223,169,.5)}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15;pointer-events:none}
-#wipe{position:absolute;inset:0;z-index:14;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent 0%,rgba(247,223,169,.12) 46%,rgba(247,223,169,.95) 50%,rgba(247,223,169,.12) 54%,transparent 100%);mix-blend-mode:screen}
-#endBridge{position:absolute;left:660px;top:555px;transform:translate(-50%,-50%);z-index:12;opacity:0;color:var(--pale);font:700 24px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.4em;direction:ltr;text-shadow:0 0 30px rgba(247,223,169,.6);white-space:nowrap}
-#gate{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,rgba(30,34,44,.93),rgba(2,3,5,.985) 65%);transition:opacity .55s,visibility .55s}
-#gate.hide{opacity:0;visibility:hidden;pointer-events:none}
-#panelGate{width:850px;text-align:center;padding:55px 60px 50px;border:1px solid rgba(247,223,169,.34);background:linear-gradient(145deg,rgba(230,189,121,.09),rgba(7,9,14,.72));box-shadow:0 35px 100px rgba(0,0,0,.5);position:relative}
-#panelGate:before,#panelGate:after{content:"";position:absolute;width:46px;height:46px;border-color:var(--pale);border-style:solid}
-#panelGate:before{left:-1px;top:-1px;border-width:2px 0 0 2px}#panelGate:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
-.kicker{font:700 16px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;color:rgba(247,223,169,.78);direction:ltr}
-#panelGate h1{font:900 49px/1.3 Cairo,Tahoma,sans-serif;color:var(--ivory);margin:29px 0 14px}
-#status{font:600 15px/1.8 Cairo,Tahoma,sans-serif;color:var(--muted);margin-bottom:26px}
-#start{appearance:none;border:1px solid rgba(247,223,169,.76);background:linear-gradient(110deg,rgba(230,189,121,.22),rgba(230,189,121,.08));color:var(--pale);padding:15px 42px;font:900 20px Cairo,Tahoma,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
-#start:hover{transform:translateY(-3px);background:rgba(230,189,121,.22)}#start:disabled{opacity:.45;cursor:wait;transform:none}
-#hint{margin-top:28px;color:rgba(247,223,169,.42);font:700 11px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;direction:ltr}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-/* real football + mini pitches (same drawings as scenes 01-04) */
-.goalTiles i,#rightGoalDots i{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-.goalTiles i svg,#rightGoalDots i svg,.missTrack i svg{display:block;width:100%;height:100%}
-.goalTiles i.on,#rightGoalDots i.on{filter:drop-shadow(0 0 6px rgba(247,223,169,.4))}
-.missTrack i.b{border:0;border-radius:0;background:none;opacity:.92}
-#matchPitches{display:flex;gap:5px;margin-top:18px;direction:ltr}
-#matchPitches i{flex:1;aspect-ratio:22/14;opacity:.15;transform:scale(.82)}
-#matchPitches i.on{opacity:1;transform:scale(1)}#matchPitches i svg{display:block;width:100%;height:100%}
-.legBalls{position:absolute;left:18px;bottom:12px;display:flex;gap:6px}.legBalls svg{width:30px;height:30px}
-#penaltyGraphic{left:880px!important;top:150px!important;width:330px!important;height:230px!important;border:1px solid rgba(247,223,169,.6)}
-#penaltyLabel{left:880px!important;top:392px!important;font-size:13px!important;letter-spacing:.08em!important;background:rgba(5,6,8,.9);border:1px solid rgba(230,189,121,.6);padding:7px 11px}
-.art{z-index:5;background:radial-gradient(ellipse at 50% 38%,rgba(28,37,55,.58),rgba(6,9,15,.64) 68%)}
-#schalkeArt{background:radial-gradient(ellipse at 51% 42%,rgba(21,52,92,.62),rgba(6,9,16,.7) 68%)}
-#bayernArt{background:radial-gradient(ellipse at 50% 45%,rgba(114,27,39,.3),rgba(8,10,17,.7) 65%)}
-.photoCard .tag{z-index:1}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--cream);font-family:var(--ar);user-select:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse 68% 79% at 50% 58%,#2c1b0d 0,#120b06 55%,#000 100%)}
+.layer,.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+.shot{visibility:hidden}
+#leak{mix-blend-mode:screen;opacity:.85;z-index:60;background:radial-gradient(ellipse 47% 56% at 88% 8%,rgba(255,168,84,.30),transparent 70%),radial-gradient(ellipse 42% 65% at 4% 100%,rgba(70,150,170,.22),transparent 70%),radial-gradient(ellipse 47% 56% at 70% 100%,rgba(255,150,60,.14),transparent 70%)}
+#dust{z-index:65;mix-blend-mode:screen;opacity:.8}
+#vignette{z-index:70;opacity:.7;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 45%,rgba(0,0,0,.85) 100%)}
+#grain{z-index:82;mix-blend-mode:overlay;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#frameLine{z-index:75;left:46px;top:26px;width:1828px;height:1028px;border:1px solid rgba(236,200,140,.16)}
+#frameLine:before,#frameLine:after{content:"";position:absolute;width:76px;height:76px;border:0 solid rgba(236,200,140,.75)}
+#frameLine:before{left:-1px;top:-1px;border-width:2px 0 0 2px}
+#frameLine:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+#sweep{position:absolute;top:-60px;left:-420px;width:420px;height:1200px;z-index:95;mix-blend-mode:screen;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,236,190,.35) 40%,rgba(255,255,255,.95) 50%,rgba(255,236,190,.35) 60%,transparent)}
+#flash{z-index:100;background:#fff3dc;opacity:0}
+.t{position:absolute;white-space:nowrap;text-align:center;opacity:0}
+.kicker{font:500 28px/1 var(--serif);letter-spacing:.5em;padding-left:.5em;color:var(--gold);text-transform:uppercase}
+.ar{direction:rtl;font-family:var(--ar);line-height:1.35;color:var(--cream);text-shadow:0 5px 30px rgba(0,0,0,.9)}
+.num{font:400 300px/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums;text-shadow:0 10px 60px rgba(229,182,106,.35),0 6px 30px #000}
+.title{font:400 112px/1 var(--serif);letter-spacing:.08em;padding-left:.08em;text-shadow:0 6px 30px #000}
+.goldline{width:170px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card{position:absolute;opacity:0;border:1px solid rgba(222,190,131,.6);box-shadow:0 32px 100px rgba(0,0,0,.6)}
+.card img{display:block;width:100%;height:100%}
+.card span{position:absolute;left:0;bottom:-62px;white-space:nowrap;font:500 22px/1 var(--serif);letter-spacing:.36em;color:var(--gold)}
+svg.layer{overflow:visible}
+.num,.title,.gilt{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%),linear-gradient(180deg,#fffaf0 8%,#f7dc9c 34%,#c8923f 52%,#8f6126 62%,#e9c378 76%,#fff0c6 92%);background-size:280% 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.num{padding:.06em .08em}
+.ar.gilt{color:transparent;text-shadow:none;line-height:1.6;padding:0 20px}
+.card{padding:0;border:0;box-shadow:0 0 0 3px #f7dfa9,0 0 0 9px #6f4b1c,0 0 0 11px #e5b66a,0 0 0 24px #120b06,0 0 0 25px rgba(229,182,106,.65),0 50px 110px 24px rgba(0,0,0,.65),0 0 140px 20px rgba(229,182,106,.2)}
+.card i{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.card i:after{content:"";position:absolute;top:-20%;bottom:-20%;width:26%;left:var(--sheen,-60%);transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,240,205,.3),transparent)}
+.card b{position:absolute;width:54px;height:54px;border:0 solid #fff0c6}
+.card b:nth-of-type(1){left:-24px;top:-24px;border-width:4px 0 0 4px}
+.card b:nth-of-type(2){right:-24px;top:-24px;border-width:4px 4px 0 0}
+.card b:nth-of-type(3){left:-24px;bottom:-24px;border-width:0 0 4px 4px}
+.card b:nth-of-type(4){right:-24px;bottom:-24px;border-width:0 4px 4px 0}
+#gate{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.82);transition:opacity .5s,visibility .5s}
+#gate.hide{opacity:0;visibility:hidden}
+#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:46px 70px;background:#120b06}
+#panel h1{font-size:34px;font-weight:400;margin-bottom:12px}
+#status{color:var(--muted);font-size:16px;margin-bottom:24px}
+#start{border:1px solid var(--gold);background:#2c1b0d;color:var(--gold2);padding:12px 46px;font:18px/1.6 var(--ar);cursor:pointer}
+#hint{margin-top:18px;font-size:12px;color:#7d766a;direction:ltr}
+#credit{position:absolute;left:64px;bottom:34px;z-index:90;font:10px var(--ar);color:rgba(240,230,211,.35)}
+</style>
+<style>.flag{position:absolute;pointer-events:none;filter:drop-shadow(0 16px 18px rgba(0,0,0,.65))}.card span{font-size:18px;letter-spacing:.26em}</style>
+<style>
+.name{font:600 34px/1.1 var(--serif);letter-spacing:.2em;padding-left:.2em;color:var(--cream);text-shadow:0 4px 20px #000}
+.card.empty{display:flex;align-items:center;justify-content:center;background:#1a1007;font:600 30px var(--serif);letter-spacing:.2em;color:var(--gold)}
 </style>
 </head>
 <body>
-<main id="stage">
- <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="ballShade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f1f2f4"/><stop offset="1" stop-color="#aab0b9"/></radialGradient><clipPath id="ballClip"><circle r="10"/></clipPath><g id="ball"><circle r="10" fill="url(#ballShade)"/><g clip-path="url(#ballClip)"><polygon points="0.00,-3.70 3.52,-1.14 2.17,2.99 -2.17,2.99 -3.52,-1.14" fill="#15171c" stroke="#15171c" stroke-width=".5" stroke-linejoin="round"/><polygon points="4.06,-5.58 2.60,-10.05 6.41,-12.82 10.21,-10.05 8.76,-5.58" fill="#15171c" stroke="#15171c" stroke-width=".5" stroke-linejoin="round"/><polygon points="6.56,2.13 10.37,-0.63 14.17,2.13 12.72,6.60 8.02,6.60" fill="#15171c" stroke="#15171c" stroke-width=".5" stroke-linejoin="round"/><polygon points="-0.00,6.90 3.80,9.66 2.35,14.14 -2.35,14.14 -3.80,9.66" fill="#15171c" stroke="#15171c" stroke-width=".5" stroke-linejoin="round"/><polygon points="-6.56,2.13 -8.02,6.60 -12.72,6.60 -14.17,2.13 -10.37,-0.63" fill="#15171c" stroke="#15171c" stroke-width=".5" stroke-linejoin="round"/><polygon points="-4.06,-5.58 -8.76,-5.58 -10.21,-10.05 -6.41,-12.82 -2.60,-10.05" fill="#15171c" stroke="#15171c" stroke-width=".5" stroke-linejoin="round"/><path d="M0.00 -3.70L0.00 -6.10L-4.11 -5.66M0.00 -6.10L4.11 -5.66M3.52 -1.14L5.80 -1.89L4.11 -5.66M5.80 -1.89L6.66 2.16M2.17 2.99L3.59 4.94L6.66 2.16M3.59 4.94L0.00 7.00M-2.17 2.99L-3.59 4.94L0.00 7.00M-3.59 4.94L-6.66 2.16M-3.52 -1.14L-5.80 -1.89L-6.66 2.16M-5.80 -1.89L-4.11 -5.66" fill="none" stroke="#15171c" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/></g><circle r="9.7" fill="none" stroke="#2b2f37" stroke-width=".9"/></g><radialGradient id="ballLight"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#ddd"/><stop offset="1" stop-color="#777"/></radialGradient><g id="pitch"><rect x="-11" y="-7" width="22" height="14" rx="1.2" fill="#2f9a52"/><rect x="-8.25" y="-7" width="5.5" height="14" fill="#278a46"/><rect x="2.75" y="-7" width="5.5" height="14" fill="#278a46"/><g fill="none" stroke="#fff" stroke-width=".75" stroke-linejoin="round"><rect x="-10" y="-6" width="20" height="12"/><path d="M0-6V6"/><circle r="2.4"/><rect x="-10" y="-3.2" width="3.6" height="6.4"/><rect x="6.4" y="-3.2" width="3.6" height="6.4"/></g><rect x="-11" y="-7" width="22" height="14" rx="1.2" fill="none" stroke="#0b3a1c" stroke-width=".6"/></g></defs></svg>
- <div id="ambient"></div><div id="grain"></div>
- <div id="chapter"><b>05</b> / 08 &nbsp; · &nbsp; THE DÉCIMA</div><div id="live">A SEASON THAT BECAME HISTORY</div>
- <div id="photoFrame"></div>
- <section id="visuals">
-  <div id="photoCards"></div>
-  <div class="art" id="recordArt"><div class="micro">UEFA CHAMPIONS LEAGUE · 2013 / 14</div><div class="huge">17</div><div class="sub">هدفًا في موسم واحد</div><div class="subEn">11 MATCHES · ALL-TIME SEASON RECORD</div><div class="goalTiles" id="mainGoalTiles"></div></div>
-  <div class="art" id="schalkeArt"><div class="micro">ROUND OF 16 · REAL MADRID × SCHALKE 04</div><div class="sub" style="margin-top:26px;font-size:38px">أربع أهداف في مواجهتين</div><div class="legs"><div class="leg"><small>FIRST LEG</small><strong>02</strong><span>CRISTIANO RONALDO</span><b class="legBalls"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></b></div><div class="leg"><small>SECOND LEG</small><strong>02</strong><span>CRISTIANO RONALDO</span><b class="legBalls"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></b></div></div><div class="subEn" style="margin-top:28px">TWO GOALS IN EACH LEG</div></div>
-  <div class="art" id="bayernArt"><div class="micro">THE ONE EXCEPTION · SEMI-FINAL · FIRST LEG</div><div class="huge" style="font-size:210px;color:#ed8c82">01</div><div class="sub">مباراة واحدة من غير هدف</div><div class="missTrack" id="missTrack"><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i class="b"><svg viewBox="-10 -10 20 20"><use href="#ball"/></svg></i><i></i></div><div class="subEn">BAYERN MÜNCHEN · 23 APRIL 2014</div></div>
- </section>
- <svg id="penaltyGraphic" viewBox="0 0 330 230" aria-hidden="true"><rect width="330" height="230" fill="#2f9a52"/><rect x="0" y="23" width="330" height="23" fill="#278a46"/><rect x="0" y="69" width="330" height="23" fill="#278a46"/><rect x="0" y="115" width="330" height="23" fill="#278a46"/><rect x="0" y="161" width="330" height="23" fill="#278a46"/><rect x="0" y="207" width="330" height="23" fill="#278a46"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M15 14H315"/><rect x="60" y="14" width="210" height="110"/><rect x="115" y="14" width="100" height="40"/><path d="M138 124A45 45 0 0 0 192 124"/></g><rect id="penGoal" x="135" y="3" width="60" height="11" fill="none" stroke="#f7dfa9" stroke-width="3"/><circle cx="165" cy="88" r="2.6" fill="#fff"/><path id="penTrail" d="M165 88L189 11" stroke="#f7dfa9" stroke-width="2.5" stroke-dasharray="6 6" fill="none" opacity="0"/><g transform="translate(150 150)"><circle r="11" fill="#f4efe6" stroke="#e6bd79" stroke-width="2"/><text y="5" text-anchor="middle" font-family="Cairo,Tahoma,sans-serif" font-weight="900" font-size="14" fill="#222935">7</text></g><circle id="penRing" cx="189" cy="11" r="4" fill="none" stroke="#f7dfa9" stroke-width="2.5" opacity="0"/><g id="penBall" transform="translate(165 88) scale(1.5)"><use href="#ball"/></g></svg>
- <div id="penaltyLabel">120’ · PENALTY · CRISTIANO RONALDO</div>
- <div id="trophyOverlay">
-  <svg viewBox="0 0 240 340" aria-hidden="true">
-   <defs><linearGradient id="cupGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4cb"/><stop offset=".33" stop-color="#d9ad65"/><stop offset=".58" stop-color="#fff0b8"/><stop offset="1" stop-color="#8d6331"/></linearGradient></defs>
-   <path d="M62 22H178L168 126Q163 184 120 198Q77 184 72 126Z" fill="url(#cupGold)" stroke="#fff1c6" stroke-width="3"/>
-   <path d="M62 35H25Q20 111 83 128M178 35H215Q220 111 157 128" fill="none" stroke="url(#cupGold)" stroke-width="17"/>
-   <path d="M105 195H135L145 250H95Z" fill="url(#cupGold)"/><path d="M79 250H161V274H79Z" fill="url(#cupGold)"/><path d="M62 277H178V301H62Z" fill="url(#cupGold)"/>
-   <path d="M83 55H157" stroke="#fff8da" stroke-width="3" opacity=".55"/><path d="M90 92Q120 111 150 92" stroke="#fff8da" stroke-width="2" fill="none" opacity=".5"/>
-  </svg>
-  <div id="trophyWord">LA DÉCIMA</div>
- </div>
- <div id="stats">
-  <div class="eyebrow" id="statEyebrow">THE RECORD SEASON</div><div class="rule"></div>
-  <div class="panel" id="recordPanel"><div class="bigNumber" id="recordNumber">00</div><div class="statLabel">هدف في موسم واحد</div><div class="statSub">2013 / 14 · UEFA CHAMPIONS LEAGUE RECORD</div><div class="splitStat"><div><strong>11</strong><span> MATCHES PLAYED</span></div><div style="text-align:right"><strong>17</strong><span> GOALS SCORED</span></div></div><div id="rightGoalDots"></div><div id="matchPitches"></div></div>
-  <div class="panel" id="schalkePanel"><div class="eyebrow">ROUND OF 16 · SCHALKE 04</div><div class="statLabel" style="font-size:26px;margin-top:22px">هدفين في كل مباراة</div><div class="schStatRow"><span class="legNo">01</span><span class="legName">ذهاب دور الـ16</span><strong class="legGoals">02</strong></div><div class="schStatRow"><span class="legNo">02</span><span class="legName">إياب دور الـ16</span><strong class="legGoals">02</strong></div><div class="note">أربعة أهداف لرونالدو في مواجهتي شالكه</div><div class="statSub">FOUR GOALS · TWO MATCHES</div></div>
-  <div class="panel" id="bayernPanel"><div class="eyebrow">THE ONLY BLANK · 2013 / 14</div><div id="bayernNoGoal"><strong>01</strong><span>المباراة الوحيدة التي لم يسجل فيها</span></div><div class="statLabel" style="font-size:25px">ذهاب نصف النهائي أمام بايرن</div><div class="statSub">BAYERN MÜNCHEN · 23 APR 2014</div><div class="note">في الإياب؟ عاد وسجّل هدفين.</div></div>
-  <div class="panel" id="finalPanel"><div class="eyebrow">UEFA CHAMPIONS LEAGUE FINAL · LISBON</div><div class="scoreline"><span class="scoreTeam">REAL MADRID</span><strong class="score"><span id="rmScore">0</span><small>—</small><span id="atScore">1</span></strong><span class="scoreTeam">ATLÉTICO</span></div><div class="scoreCaption">24 MAY 2014 · ESTÁDIO DA LUZ</div><div class="finalList">
-   <div class="finalLine" data-final="0"><span class="minute">36’</span><span class="scorer">غودين</span><span class="club">ATLÉTICO</span></div>
-   <div class="finalLine" data-final="1"><span class="minute">93’</span><span class="scorer">راموس</span><span class="club">REAL MADRID</span></div>
-   <div class="finalLine" data-final="2"><span class="minute">110’</span><span class="scorer">بيل</span><span class="club">REAL MADRID</span></div>
-   <div class="finalLine" data-final="3"><span class="minute">118’</span><span class="scorer">مارسيلو</span><span class="club">REAL MADRID</span></div>
-   <div class="finalLine" data-final="4"><span class="minute">120’</span><span class="scorer">رونالدو (ركلة جزاء)</span><span class="club">REAL MADRID</span></div>
+<div id="stage">
+  <div id="world" class="layer"></div>
+  <div id="leak" class="layer"></div>
+  <canvas id="dust" class="layer" width="1920" height="1080"></canvas>
+  <div id="vignette" class="layer"></div>
+  <div id="grain" class="layer"></div>
+  <div id="frameLine" class="layer"></div>
+  <div id="flash" class="layer"></div>
+  <div id="sweep"></div>
+  <div id="credit"></div>
+  <div id="gate"><div id="panel">
+    <h1>المشهد الخامس — لشبونة… الديسيما 2013 – 14</h1>
+    <div id="status">بنحمّل الصور…</div>
+    <button id="start">ابدأ المشهد الخامس</button>
+    <div id="hint">ENTER play / restart · R reset · M mute · F fullscreen</div>
   </div></div>
-  <div class="panel" id="deciPanel"><div class="eyebrow">THE TENTH · MADRID'S WAIT IS OVER</div><div class="bigNumber">10</div><div id="decimaWord">LA DÉCIMA</div><div class="statLabel">اللقب العاشر لريال مدريد</div><div class="note">وأول دوري أبطال لرونالدو بقميص النادي</div><div class="statSub">24 MAY 2014 · LISBON</div></div>
-  <div class="panel" id="careerPanel"><div class="eyebrow">RONALDO · CAREER TOTAL AT THAT MOMENT</div><div class="bigNumber">67</div><div class="statLabel">هدف في دوري أبطال أوروبا</div><div class="statSub">HIS UCL CAREER TOTAL · MAY 2014</div><span class="smallBadge">17 IN ONE HISTORIC SEASON</span></div>
- </div>
- <div id="texts"></div>
- <div id="stageStamp">LISBON · 2014</div><div id="endBridge">NEXT · MILANO 2016</div>
- <div id="credit">PHOTO ARCHIVE · WIKIMEDIA COMMONS</div><div id="timecode">00:00 / 01:15</div><div id="timeline"></div>
- <div id="flash"></div><div id="wipe"></div>
- <div id="gate"><div id="panelGate"><div class="kicker">CRISTIANO RONALDO · CHAPTER 05 / 08</div><h1>لشبونة… الديسيما</h1><div id="status">جاري تجهيز الصور والصوت…</div><button id="start" disabled>ابدأ المشهد الخامس</button><div id="hint">ENTER PLAY / REPLAY &nbsp; · &nbsp; R RESET &nbsp; · &nbsp; M MUTE &nbsp; · &nbsp; F FULL SCREEN</div></div></div>
-</main>
+</div>
 <audio id="voice" preload="auto"></audio>
-<script>
-'use strict';
-const $=id=>document.getElementById(id),voice=$('voice'),stage=$('stage');
-const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const lerp=(a,b,p)=>a+(b-a)*p;
-const smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
-const out=(a,b,t)=>1-Math.pow(1-clamp((t-a)/(b-a)),3);
-const span=(a,b,t,i=.3,o=.3)=>smooth(a,a+i,t)*(1-smooth(b-o,b,t));
-/* كل التوقيتات تقرأ من currentTime للصوت نفسه؛ لا يوجد مسار زمني مستقل للأنيميشن. */
-const T={start:0,season:5.43,record:13.40,schalke:21.95,schalkeMid:24.95,bayern:28.05,lisbon:35.46,final:39.41,ramos:43.70,bale:46.20,baleCelebrate:47.18,marcelo:48.20,penalty:50.55,penaltyCelebrate:52.72,decima:54.84,career:58.59,dream:62.85,question:67.11,end:75.16};
-const PHOTO={
- schalkeAction:{tag:'CRISTIANO RONALDO · SCHALKE · FIRST LEG',credit:'REUTERS · VIA AHRAM ONLINE',caption:'RONALDO IN ACTION DURING THE 1–6 WIN IN GELSENKIRCHEN',sources:['./assets/photos/schalke-first-leg-ronaldo.jpg','https://english.ahram.org.eg/Media/News/2014/2/27/2014-635290989746742070-674.jpg','https://english.ahram.org.eg/Media/News/2014/2/27/2014-635290989744867238-486.jpg']},
- schalkeCelebrate:{tag:'RONALDO & BALE · SCHALKE · SECOND LEG',credit:'AP · VIA AHRAM ONLINE',caption:'RONALDO CELEBRATES WITH BALE AFTER SCORING AT THE BERNABÉU',sources:['./assets/photos/schalke-second-leg-celebration.jpg','https://english.ahram.org.eg/Media/News/2014/3/19/2014-635308279399421415-942.jpg','https://english.ahram.org.eg/Media/News/2014/3/19/2014-635308279401296415-129.jpg']},
- recordGoal:{tag:'17 GOALS · 11 MATCHES · 2013 / 14',credit:'AP · VIA AHRAM ONLINE',caption:'A SECOND-LEG RONALDO GOAL MOMENT AGAINST SCHALKE',sources:['./assets/photos/schalke-second-leg-action.jpg','https://english.ahram.org.eg/Media/News/2014/3/19/2014-635308282024265165-426.jpg','https://english.ahram.org.eg/Media/News/2014/3/19/2014-635308279399421415-942.jpg']},
- schalkeFirst:{tag:'ROUND OF 16 · FIRST LEG · 6–1',credit:'REUTERS · VIA AHRAM ONLINE',caption:'A GOAL-MOUTH MOMENT FROM THE 6–1 WIN IN GELSENKIRCHEN',sources:['./assets/photos/schalke-first-leg-goal.jpg','https://english.ahram.org.eg/Media/News/2014/2/27/2014-635290989744867238-486.jpg','https://english.ahram.org.eg/Media/News/2014/2/27/2014-635290989746742070-674.jpg']},
- schalkeSecond:{tag:'ROUND OF 16 · SECOND LEG · 3–1',credit:'AP · VIA AHRAM ONLINE',caption:'RONALDO AND HIS TEAM-MATES CELEBRATE IN THE SECOND LEG',sources:['./assets/photos/schalke-second-leg-team-celebration.jpg','https://english.ahram.org.eg/Media/News/2014/3/19/2014-635308279401296415-129.jpg','https://english.ahram.org.eg/Media/News/2014/3/19/2014-635308282024265165-426.jpg']},
- bayernNoGoal:{tag:'THE ONE BLANK · BAYERN · 23 APR 2014',credit:'REUTERS · VIA AHRAM ONLINE',caption:'FIRST-LEG ACTION AGAINST BAYERN · RONALDO DID NOT SCORE',sources:['./assets/photos/bayern-first-leg.jpg','https://english.ahram.org.eg/Media/News/2014/4/24/2014-635339447813003583-300.jpg']},
- stadium:{tag:'ESTÁDIO DA LUZ · LISBON · 24 MAY 2014',credit:'BISER TODOROV · CC BY-SA 4.0 · WIKIMEDIA COMMONS',caption:'THE 2014 UEFA CHAMPIONS LEAGUE FINAL VENUE',sources:['./assets/photos/lisbon-stadium.jpg','https://upload.wikimedia.org/wikipedia/commons/6/6b/Final_Champions_League_2014_Lesboa.jpg','https://upload.wikimedia.org/wikipedia/commons/b/bd/Real_Madird_4-1_Atletico_2014_Final_Champions_Lisboa_2.jpg']},
- godin:{tag:'36’ · DIEGO GODÍN · ATLÉTICO LEAD 1–0',credit:'REUTERS / SERGIO PEREZ · HOSTED BY RTVE',caption:'ATLÉTICO CELEBRATE GODÍN’S OPENING GOAL',sources:['./assets/photos/final-godin-36.jpg','https://img.rtve.es/i/?crop=yes&i=1400965052270.JPG&w=800','https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/5/24/1400959803490/Atletico-Madrids-Godin-ju-015.jpg?crop=none&dpr=1&s=none&width=375']},
- ramos:{tag:'93’ · SERGIO RAMOS · 1–1',credit:'EFE / LAVANDEIRA JR. · HOSTED BY RTVE',caption:'REAL MADRID CELEBRATE THE LATE EQUALIZER',sources:['./assets/photos/final-ramos-93.jpg','https://img.rtve.es/i/?crop=yes&i=1400965053613.jpg&w=800','https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/5/24/1400964158293/Real-Madrids-Ramos-shoots-023.jpg?crop=none&dpr=1&s=none&width=375']},
- baleGoal:{tag:'110’ · GARETH BALE · 2–1',credit:'REUTERS / PAUL HANNA · HOSTED BY RTVE',caption:'BALE HEADS REAL MADRID IN FRONT IN EXTRA TIME',sources:['./assets/photos/final-bale-110.jpg','https://img.rtve.es/i/?crop=yes&h=800&i=1400966615848.JPG','https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/5/24/1400966201419/Real-Madrids-Bale-027.jpg?crop=none&dpr=1&s=none&width=375']},
- baleCelebrate:{tag:'GARETH BALE · THE TURNING POINT',credit:'REUTERS / KAI PFAFFENBACH · HOSTED BY RTVE',caption:'BALE CELEBRATES HIS EXTRA-TIME WINNER',sources:['./assets/photos/final-bale-celebrate.jpg','https://img.rtve.es/i/?crop=yes&i=1400966614896.JPG&w=800','https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/5/24/1400966716799/Real-Madrids-Bale-028.jpg?crop=none&dpr=1&s=none&width=375']},
- marcelo:{tag:'118’ · MARCELO · 3–1',credit:'AFP / MIGUEL RIOPA · HOSTED BY RTVE',caption:'MARCELO CELEBRATES THE THIRD GOAL',sources:['./assets/photos/final-marcelo-118.jpg','https://img2.rtve.es/i/?crop=yes&i=1400966735216.jpg&w=800','https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/5/24/1400966937227/Real-Madrid-v-Atletico-de-030.jpg?crop=none&dpr=1&s=none&width=375']},
- penalty:{tag:'120’ · CRISTIANO RONALDO · PENALTY · 4–1',credit:'REUTERS / MICHAEL DALDER · HOSTED BY RTVE',caption:'RONALDO TAKES THE LATE PENALTY IN LISBON',sources:['./assets/photos/final-ronaldo-penalty.jpg','https://img2.rtve.es/i/?crop=yes&i=1400967038452.JPG&w=800','https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/5/24/1400966934753/Real-Madrid-v-Atletico-de-029.jpg?crop=none&dpr=1&s=none&width=375']},
- ronaldoCelebrate:{tag:'CRISTIANO RONALDO · THE FINAL MOMENT',credit:'AFP / FRANCK FIFE · HOSTED BY RTVE',caption:'RONALDO CELEBRATES AFTER MAKING IT 4–1',sources:['./assets/photos/final-ronaldo-celebration.jpg','https://img2.rtve.es/i/?crop=yes&i=1400967037949.jpg&w=800','https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/5/24/1400966934753/Real-Madrid-v-Atletico-de-029.jpg?crop=none&dpr=1&s=none&width=375']},
- trophyLift:{tag:'LA DÉCIMA · IKER CASILLAS LIFTS THE CUP',credit:'REUTERS / MICHAEL DALDER · HOSTED BY RTVE',caption:'REAL MADRID LIFT THE TENTH EUROPEAN CUP',sources:['./assets/photos/la-decima-casillas-cup.jpg','https://img.rtve.es/i/?crop=yes&i=1400968241800.JPG&w=800','https://upload.wikimedia.org/wikipedia/commons/a/a8/Final_Champions_League_2014_Real_Madrid_-_Atl%C3%A9tico_de_Madrid_%2814081181609%29.jpg']},
- trophyTeam:{tag:'REAL MADRID · EUROPEAN CHAMPIONS · 2014',credit:'AFP / FRANCISCO LEONG · HOSTED BY RTVE',caption:'THE TEAM CELEBRATE THE DÉCIMA TOGETHER',sources:['./assets/photos/la-decima-team-celebration.jpg','https://img.rtve.es/i/?crop=yes&i=1400968238238.jpg&w=800','https://english.ahram.org.eg/Media/News/2014/5/25/2014-635366053963053750-305.jpg']},
- trophyClose:{tag:'LISBON · THE TENTH · 24 MAY 2014',credit:'REUTERS / MICHAEL DALDER · HOSTED BY RTVE',caption:'THE TROPHY ABOVE THE REAL MADRID PLAYERS',sources:['./assets/photos/la-decima-cup-close.jpg','https://img.rtve.es/i/?crop=yes&i=1400968241800.JPG&w=800','https://english.ahram.org.eg/Media/News/2014/5/25/2014-635366055818835000-883.jpg']}
-};
-const SHOTS=[
- {at:T.start,key:'schalkeAction',dir:1},
- {at:T.season,key:'schalkeCelebrate',dir:-1},
- {at:T.record,key:'recordGoal',dir:1},
- {at:T.schalke,key:'schalkeFirst',dir:-1},
- {at:T.schalkeMid,key:'schalkeSecond',dir:1},
- {at:T.bayern,key:'bayernNoGoal',dir:-1},
- {at:T.lisbon,key:'stadium',dir:1},
- {at:T.final,key:'godin',dir:-1},
- {at:T.ramos,key:'ramos',dir:1},
- {at:T.bale,key:'baleGoal',dir:-1},
- {at:T.baleCelebrate,key:'baleCelebrate',dir:1},
- {at:T.marcelo,key:'marcelo',dir:-1},
- {at:T.penalty,key:'penalty',dir:-1},
- {at:T.penaltyCelebrate,key:'ronaldoCelebrate',dir:1},
- {at:T.decima,key:'trophyLift',dir:-1},
- {at:T.career,key:'trophyTeam',dir:1},
- {at:T.dream,key:'trophyClose',dir:-1},
- {at:T.question,key:'trophyLift',dir:1}
-];
-const CUES=[
- {a:T.start,b:T.season,x:660,y:915,size:51,ar:'الموسم ده ماكانش موسم... ده كان هجوم!',en:'THIS WAS NOT JUST A SEASON. IT WAS AN ATTACK.',cls:'gold'},
- {a:T.season,b:T.record,x:660,y:915,size:47,ar:'موسم 2013–2014... رونالدو قرر يكتب اسمه في التاريخ',en:'A SEASON THAT WOULD MAKE HISTORY'},
- {a:T.record,b:T.schalke,x:660,y:915,size:52,ar:'17 هدف في 11 ماتش!',en:'17 GOALS · 11 MATCHES · A NEW RECORD',cls:'gold'},
- {a:T.schalke,b:T.bayern,x:660,y:915,size:48,ar:'هدفين في كل مباراة من مباراتي شالكه',en:'TWO GOALS IN BOTH LEGS'},
- {a:T.bayern,b:T.lisbon,x:660,y:915,size:47,ar:'وما غابش عن التسجيل غير قدام بايرن... مرة واحدة',en:'THE ONLY MATCH WITHOUT A GOAL',cls:'red'},
- {a:T.lisbon,b:T.final,x:660,y:915,size:48,ar:'وبعد رحلة الأهداف دي... نهائي لشبونة',en:'THE FINAL · LISBON 2014',cls:'gold'},
- {a:T.final,b:T.penalty,x:660,y:915,size:46,ar:'ريال مدريد كان متأخر... والوقت بيجري',en:'ONE GOAL DOWN · THE CLOCK IS RUNNING'},
- {a:T.penalty,b:T.decima,x:660,y:915,size:49,ar:'ركلة رونالدو في الدقيقة 120... والنتيجة 4–1!',en:'120’ · THE FINAL GOAL',cls:'gold'},
- {a:T.decima,b:T.career,x:660,y:915,size:53,ar:'اللقب العاشر... الديسيما!',en:'LA DÉCIMA · THE TENTH',cls:'gold'},
- {a:T.career,b:T.dream,x:660,y:915,size:48,ar:'67 هدف في مسيرته بالبطولة لحد اللحظة دي',en:'67 UEFA CHAMPIONS LEAGUE GOALS',cls:'gold'},
- {a:T.dream,b:T.question,x:660,y:915,size:47,ar:'وحلم ريال مدريد اللي استناه سنين اتحقق أخيرًا',en:'A DREAM THAT TOOK 12 YEARS'},
- {a:T.question,b:T.end+.25,x:660,y:915,size:48,ar:'بعد الإنجاز ده... هل رونالدو يقدر يكرر المعجزة؟',en:'CAN HE DO IT AGAIN? · MILAN 2016 AWAITS',cls:'gold'}
-];
-const BOX={cx:658,cy:545,w:1120,h:850};
-const cards={};let ready=false,playing=false,starting=false,mute=false,raf=0,startTimer=null,lastT=0,AC=null,remoteAudio=false,endedTimer=null;
-function loadPhoto(key){const p=PHOTO[key];return new Promise(resolve=>{let i=0,done=false,timer=null;const img=new Image();img.decoding='async';img.loading='eager';img.referrerPolicy='no-referrer';const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};const next=()=>{if(done)return;clearTimeout(timer);if(i>=p.sources.length){p.failed=true;finish();return}img.src=p.sources[i++];timer=setTimeout(next,4200)};img.onload=()=>{if(img.naturalWidth>=220&&img.naturalHeight>=140){p.img=img;p.failed=false;p.loadedFrom=img.src;finish()}else next()};img.onerror=next;next()})}
-function buildPhotos(){const root=$('photoCards');Object.keys(PHOTO).forEach(key=>{const p=PHOTO[key];if(cards[key]&&(!p.img||!cards[key].classList.contains('fallback')))return;if(cards[key]){cards[key].remove();delete cards[key]}let card;if(p.img){const nw=p.img.naturalWidth,nh=p.img.naturalHeight,k=Math.min(BOX.w/nw,BOX.h/nh,2.2),w=Math.round(nw*k),h=Math.round(nh*k);p.w=w;p.h=h;card=document.createElement('div');card.className='photoCard';card.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(BOX.cx-w/2)+'px;top:'+(BOX.cy-h/2)+'px';const blur=document.createElement('div');blur.className='blur';blur.style.backgroundImage='url("'+p.img.src+'")';const im=document.createElement('img');im.src=p.img.src;im.alt=p.tag;im.decoding='async';const tag=document.createElement('div');tag.className='tag';tag.textContent=p.tag;card.append(blur,im,tag)}else{card=document.createElement('div');card.className='photoCard fallback';card.style.cssText='width:1040px;height:660px;left:138px;top:210px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#283451 0,#101723 55%,#06080d 100%);border:1px solid rgba(247,223,169,.38)';const d=document.createElement('div');d.style.cssText='text-align:center;padding:35px;max-width:900px';const kicker=document.createElement('div');kicker.style.cssText='font:700 18px Cormorant Garamond;color:#e6bd79;letter-spacing:.3em';kicker.textContent='PHOTO ARCHIVE';const title=document.createElement('div');title.style.cssText='font:700 54px Cairo;color:#f7dfa9;margin:24px 0;line-height:1.35';title.textContent=p.tag;const sub=document.createElement('div');sub.style.cssText='font:700 20px Cormorant Garamond;color:#f4efe6;letter-spacing:.08em';sub.textContent=p.caption;d.append(kicker,title,sub);card.appendChild(d);p.w=1040;p.h=660}root.appendChild(card);cards[key]=card})}
-const shots=SHOTS;
-function currentShot(t){let s=shots[0];for(const x of shots)if(t>=x.at)s=x;else break;return s}
-function addCueNodes(){const root=$('texts');CUES.forEach((c,i)=>{const d=document.createElement('div');d.className='cue '+(c.cls||'');d.style.left=c.x+'px';d.style.top=c.y+'px';d.innerHTML='<span class="ar"></span><span class="en"></span>';d.querySelector('.ar').textContent=c.ar;d.querySelector('.ar').style.fontSize=c.size+'px';d.querySelector('.en').textContent=c.en;root.appendChild(d);c.node=d})}
-const BALL_SVG='<svg viewBox="-10 -10 20 20"><use href="#ball"/></svg>',PITCH_SVG='<svg viewBox="-11 -7 22 14"><use href="#pitch"/></svg>';function buildDots(){for(let i=0;i<11;i++){const m=document.createElement('i');m.innerHTML=PITCH_SVG;$('matchPitches').appendChild(m)}for(let i=0;i<17;i++){const a=document.createElement('i'),b=document.createElement('i');a.innerHTML=BALL_SVG;b.innerHTML=BALL_SVG;$('mainGoalTiles').appendChild(a);$('rightGoalDots').appendChild(b)}}
-function updatePanels(t){const sections=[['recordPanel',T.record,T.schalke],['schalkePanel',T.schalke,T.bayern],['bayernPanel',T.bayern,T.lisbon],['finalPanel',T.lisbon,T.decima],['deciPanel',T.decima,T.career],['careerPanel',T.career,T.end+.5]];sections.forEach(([id,a,b])=>{const el=$(id),v=span(a,b,t,.34,.25);el.style.opacity=v;el.style.transform='translateY('+(15*(1-v))+'px)'});const label=t<T.record?'THE NEW WHITE CHAPTER':t<T.schalke?'THE RECORD SEASON':t<T.bayern?'SCHALKE · FOUR GOALS':t<T.lisbon?'THE ONE EXCEPTION':t<T.decima?'LISBON · THE FINAL':t<T.career?'LA DÉCIMA':'A NUMBER THAT KEPT GROWING';$('statEyebrow').textContent=label;const rec=clamp((t-T.record)/1.6);$('recordNumber').textContent=String(Math.round(rec*17)).padStart(2,'0');const dots=Math.round(clamp((t-T.record)/1.85)*17);['#mainGoalTiles i','#rightGoalDots i'].forEach(sel=>document.querySelectorAll(sel).forEach((d,i)=>d.classList.toggle('on',i<dots)));const pn=Math.round(clamp((t-T.record)/1.85)*11);document.querySelectorAll('#matchPitches i').forEach((d,i)=>d.classList.toggle('on',i<pn));$('rmScore').textContent=t<T.ramos?'0':t<T.bale?'1':t<T.marcelo?'2':t<T.penalty?'3':'4';$('atScore').textContent=t<T.final?'0':'1';document.querySelectorAll('.finalLine').forEach((el,i)=>el.classList.toggle('active',t>=[T.final,T.ramos,T.bale,T.marcelo,T.penalty][i]));}
-function setVisualArt(t){const modes=[['recordArt',T.record,T.schalke],['schalkeArt',T.schalke,T.bayern],['bayernArt',T.bayern,T.lisbon]];modes.forEach(([id,a,b])=>{const el=$(id),v=span(a,b,t,.42,.35);el.style.opacity=v;el.style.transform='translateX('+(60*(1-v))+'px) scale('+(0.97+.03*v)+')'});const p=span(T.penalty,T.decima,t,.22,.35);$('penaltyGraphic').style.opacity=p*.92;$('penaltyLabel').style.opacity=span(T.penalty,T.decima,t,.24,.4);{const kp=smooth(T.penalty+.55,T.penalty+1.25,t);$('penBall').setAttribute('transform','translate('+lerp(165,189,kp).toFixed(1)+' '+lerp(88,12,kp).toFixed(1)+') rotate('+(kp*720).toFixed(0)+') scale('+lerp(1.5,1.15,kp).toFixed(2)+')');$('penTrail').style.opacity=kp>0&&kp<1?.9:(kp>=1?.35:0);const rg=span(T.penalty+1.2,T.penalty+2.4,t,.05,.9);$('penRing').style.opacity=rg;$('penRing').setAttribute('r',String(4+rg*16))}const w=span(T.decima,T.end+.2,t,.3,.3);$('trophyOverlay').style.opacity=w*.88;$('trophyOverlay').querySelector('svg').style.transform='translateY('+(40*(1-w))+'px) scale('+(0.8+.2*w)+')';$('trophyWord').textContent='LA DÉCIMA';$('stageStamp').style.color=t>=T.lisbon?'rgba(247,223,169,.76)':'rgba(247,223,169,0)';$('endBridge').style.opacity=span(T.question+4,T.end+.1,t,.6,.1);}
-function playHit(kind='goal'){if(mute)return;try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}if(AC.state==='suspended')AC.resume();const now=AC.currentTime;const o=AC.createOscillator(),g=AC.createGain();o.type=kind==='title'?'triangle':'sine';o.frequency.setValueAtTime(kind==='title'?660:kind==='record'?110:74,now);o.frequency.exponentialRampToValueAtTime(kind==='title'?990:kind==='record'?55:32,now+.32);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(kind==='title'?.11:.12,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+.36);o.connect(g).connect(AC.destination);o.start(now);o.stop(now+.4)}catch(e){}}
-const HITS=[T.record,T.schalke,T.schalkeMid,T.lisbon,T.final,T.ramos,T.bale,T.baleCelebrate,T.marcelo,T.penalty,T.penaltyCelebrate,T.decima,T.career];
-function render(t){t=clamp(t,0,Number.isFinite(voice.duration)?voice.duration:T.end);const cur=currentShot(t),age=Math.max(0,t-cur.at),idx=shots.indexOf(cur),prev=shots[idx-1],q=out(cur.at,cur.at+.7,t),e=smooth(cur.at,cur.at+.5,t);Object.keys(cards).forEach(key=>{const card=cards[key];let alpha=0,tr='none';if(key===cur.key){alpha=idx?clamp(q*1.35):out(0,1.2,t);const zoom=1+Math.min(age,10)*.005;tr='translate3d('+((1-q)*250*cur.dir)+'px,'+((1-q)*25+Math.sin(age*.32)*1.7)+'px,0) rotate('+((1-q)*4*cur.dir)+'deg) scale('+((.91+.09*q)*zoom)+')';card.style.zIndex=2}else if(prev&&key===prev.key&&e<1){alpha=1-e;tr='translate3d('+(-e*220*cur.dir)+'px,0,0) scale('+(1-.08*e)+')';card.style.zIndex=1}card.style.opacity=alpha;card.style.transform=tr});const artStage=t>=T.record&&t<T.lisbon;Object.values(cards).forEach(c=>{c.style.filter=artStage?'brightness(.62) saturate(1.08)':'none'});const ph=PHOTO[cur.key];if(ph){$('credit').textContent=ph.credit+' · '+ph.caption}$('stage').style.background=t>=T.lisbon?'radial-gradient(ellipse at 43% 42%,#4a3a24 0,#0a0b11 48%,#030405 100%)':'radial-gradient(ellipse at 34% 45%,#202638 0,#090c13 48%,#030405 100%)';CUES.forEach(c=>{const a=span(c.a,c.b,t,.25,.25),en=clamp(a*1.9-.6);c.node.style.opacity=a;c.node.style.transform='translate(-50%,-50%) scale('+(1+.018*(1-a))+')';const ee=c.node.querySelector('.en');ee.style.opacity=en;ee.style.transform='translateY('+(1-en)*11+'px)'});updatePanels(t);setVisualArt(t);const shakeAt=[T.record,T.schalke,T.schalkeMid,T.lisbon,T.final,T.ramos,T.bale,T.baleCelebrate,T.marcelo,T.penalty,T.decima];let shake=0,flash=0;shakeAt.forEach(h=>{const d=t-h;if(d>=0&&d<.36){shake=Math.max(shake,(1-d/.36)*7);flash=Math.max(flash,(1-d/.36)*.18)}});$('photoCards').style.transform=shake?'translate('+(Math.sin(t*88)*shake).toFixed(2)+'px,'+(Math.cos(t*73)*shake).toFixed(2)+'px) scale(1.005)':'none';$('flash').style.opacity=flash;const wipe=span(T.lisbon,T.lisbon+1,t,.02,.02);$('wipe').style.opacity=wipe*.92;const dur=Number.isFinite(voice.duration)?voice.duration:T.end;$('timeline').style.width=(t/dur*100)+'%';$('timecode').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')+' / '+String(Math.floor(dur/60)).padStart(2,'0')+':'+String(Math.floor(dur%60)).padStart(2,'0')}
-function loop(){if(!playing)return;const t=voice.currentTime;render(t);HITS.forEach((h,i)=>{if(lastT<h&&t>=h&&t-h<.45)playHit(i===HITS.length-1?'title':i===0?'record':'goal')});lastT=t;if(!voice.paused&&!voice.ended)raf=requestAnimationFrame(loop)}
-function graph(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}return AC}
-function schedule(){if(!starting||startTimer||!ready||voice.readyState<2)return;startTimer=setTimeout(async()=>{startTimer=null;if(!starting)return;try{voice.currentTime=0;voice.volume=mute?0:1;lastT=0;playing=true;await voice.play();starting=false;cancelAnimationFrame(raf);loop()}catch(e){reset();$('status').textContent='المتصفح منع تشغيل الصوت — اضغط ابدأ مرة تانية'}} ,180)}
-function start(){if(playing||starting){reset();return}$('gate').classList.add('hide');starting=true;try{const c=graph();if(c&&c.state==='suspended')c.resume().then(()=>playHit('record')).catch(()=>{});else playHit('record')}catch(e){}schedule()}
-function reset(){starting=false;playing=false;clearTimeout(startTimer);clearTimeout(endedTimer);startTimer=null;cancelAnimationFrame(raf);voice.pause();try{voice.currentTime=0}catch(e){}lastT=0;render(0);$('gate').classList.remove('hide')}
-$('start').addEventListener('click',start);voice.addEventListener('canplay',()=>{if(!ready){ready=true;$('status').textContent='الصوت جاهز · الصور تتحمّل تلقائيًا';$('start').disabled=false}schedule()});voice.addEventListener('ended',()=>{playing=false;starting=false;cancelAnimationFrame(raf);render(voice.duration||T.end);endedTimer=setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'05'},'*')},1050)});
-const REMOTE_AUDIO='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene05/scene05.wav';voice.addEventListener('error',()=>{if(!remoteAudio){remoteAudio=true;voice.src=REMOTE_AUDIO;voice.load();return}$('status').textContent='تعذّر تحميل scene05.wav — تأكد أن الملف بجوار scene05.html.';$('start').disabled=true;reset()});
-addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_START')start();if(d.type==='CR7_MUTE'){mute=!!d.muted;voice.volume=mute?0:1}});
-addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(!e.repeat){$('gate').classList.contains('hide')?reset():start()}}else if(e.code==='KeyR'){e.preventDefault();reset()}else if(e.code==='KeyM'){mute=!mute;voice.volume=mute?0:1;if(window.parent!==window)window.parent.postMessage({type:'CR7_MUTE',muted:mute},'*')}else if(e.code==='KeyF'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(innerWidth-1920*k)/2+'px,'+(innerHeight-1080*k)/2+'px) scale('+k+')'}addEventListener('resize',fit);fit();addCueNodes();buildDots();render(0);
-const photoPromises=Object.keys(PHOTO).map(loadPhoto);Promise.race([Promise.all(photoPromises),new Promise(r=>setTimeout(r,16000))]).then(()=>{buildPhotos();render(playing?voice.currentTime:0)});Promise.all(photoPromises).then(()=>{buildPhotos();render(playing?voice.currentTime:0)});
-voice.src='scene05.wav';voice.load();
-</script>
-<script src="scene05-anim.js"></script>
+<script src="scene05-lib.js"></script>
+<script src="scene05-flags.js"></script>
 <script src="scene05-teams.js"></script>
+<script src="scene05-anim.js"></script>
 </body>
 </html>
