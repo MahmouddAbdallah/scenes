@@ -1,272 +1,126 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050608">
-  <title>CR7 — Champions League | Scene 03</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"
-    rel="stylesheet">
-  <style>
-    :root { --gold: #e6bd79; --pale: #f7dfa9; --ivory: #f4efe6 }
-    * { box-sizing: border-box; margin: 0; padding: 0 }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; color: var(--ivory); font-family: Cairo, Tahoma, sans-serif; user-select: none }
-    #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: #040609; direction: ltr }
-    #world, .fill { position: absolute; inset: 0 }
-    .bg { position: absolute; inset: -90px; background: center/cover no-repeat; filter: blur(46px) brightness(.34) saturate(1.15); opacity: 0 }
-    #shade { background: radial-gradient(ellipse at 38% 50%, transparent 35%, rgba(0, 0, 0, .62)), linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, .55) 76%) }
-    #mood { position: absolute; inset: 0; pointer-events: none }
-    #mood div { position: absolute; inset: 0; opacity: 0 }
-    /* photos: the frame takes the exact aspect ratio of each photo, so nothing is cropped or stretched */
-    .card { position: absolute; opacity: 0; box-shadow: 0 40px 100px rgba(0, 0, 0, .75), 0 0 0 1px rgba(247, 223, 169, .55); will-change: transform, opacity }
-    .card img { display: block; width: 100%; height: 100% }
-    .t { position: absolute; opacity: 0; white-space: nowrap; text-align: center; will-change: transform, opacity }
-    .ar { direction: rtl; font-weight: 900; line-height: 1.25; text-shadow: 0 4px 24px #000, 0 0 60px #000 }
-    .redText { color: #ed8c82 }
-    .en { display: block; direction: ltr; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: max(.36em, 26px); line-height: 1.2; margin-top: .14em; color: var(--pale); text-shadow: 0 3px 18px #000; opacity: 0; will-change: transform, opacity }
-    .redText .en { color: #ed8c82 }
-    .chip .en { color: #2a1c07; text-shadow: none; letter-spacing: .16em; margin-top: .04em }
-    .rare .en { font-size: max(.4em, 30px) }
-    .lbl .en { font-size: 26px; letter-spacing: .3em; margin-top: .05em }
-    .num { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; color: var(--pale); font-variant-numeric: lining-nums tabular-nums; line-height: 1; text-shadow: 0 10px 50px #000, 0 0 70px rgba(230, 189, 121, .4) }
-    .num .dash { font-size: .5em; color: rgba(247, 223, 169, .5); margin: 0 .25em }
-    .ghost { font: 700 330px/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .04em; color: transparent; -webkit-text-stroke: 2px rgba(247, 223, 169, .3); left: 0; top: 0 }
-    .chip { padding: 8px 30px 14px; background: linear-gradient(120deg, #f7dfa9, #c99a50); color: #120d05; font-weight: 900; direction: rtl; box-shadow: 0 18px 50px rgba(0, 0, 0, .65) }
-    .lbl { font-size: 30px; color: var(--ivory) }
-    .rl { font: 700 21px/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .12em; color: var(--pale) }
-    /* club badges: colour + name shield. Drop an official crest in assets/crests/ and it replaces the shield */
-    .club { width: 150px }
-    .club .shield { position: relative; width: 150px; height: 178px; margin: 0 auto; display: flex; align-items: center; justify-content: center; padding: 0 14px 20px; clip-path: polygon(0 0, 100% 0, 100% 56%, 93% 70%, 78% 85%, 50% 100%, 22% 85%, 7% 70%, 0 56%) }
-    .club .shield:before { content: ""; position: absolute; inset: 0; background: var(--rim) }
-    .club .shield:after { content: ""; position: absolute; inset: 6px; background: var(--bg); clip-path: polygon(0 0, 100% 0, 100% 56%, 93% 70%, 78% 85%, 50% 100%, 22% 85%, 7% 70%, 0 56%) }
-    .club .nm { position: relative; z-index: 1; font: 900 25px/1.15 Cairo, Tahoma, sans-serif; color: var(--fg); white-space: normal; text-align: center; direction: rtl }
-    .club .shield.crest { clip-path: none }
-    .club .shield.crest:before, .club .shield.crest:after, .club .shield.crest .nm { display: none }
-    .club .shield img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.7)) }
-    .club .en { font-size: 19px; letter-spacing: .16em; margin-top: 10px }
-    #cards { position: absolute; inset: 0; z-index: 1 }
-    #fx { position: absolute; inset: 0; pointer-events: none; z-index: 2 }
-    #texts { position: absolute; inset: 0; z-index: 3 }
-    #flash { background: #fff; opacity: 0; pointer-events: none }
-    #wipe { position: absolute; top: 0; left: 0; width: 360px; height: 1080px; z-index: 4; opacity: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(90deg, transparent, rgba(247, 223, 169, .2) 44%, rgba(255, 247, 222, .95) 50%, rgba(247, 223, 169, .2) 56%, transparent) }
-    #sweep { position: absolute; top: -50px; left: 0; width: 240px; height: 1180px; z-index: 4; opacity: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(90deg, transparent, rgba(255, 244, 214, .5), transparent) }
-    #timeline { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--gold); box-shadow: 0 0 14px var(--gold); z-index: 5 }
-    #credit { position: absolute; left: 24px; bottom: 14px; font: 600 10px/1.4 Cairo, Tahoma, sans-serif; color: rgba(240, 230, 211, .4); z-index: 5 }
-    #gate { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .78); z-index: 20; transition: opacity .5s, visibility .5s }
-    #gate.hide { opacity: 0; visibility: hidden }
-    #panel { text-align: center; direction: rtl; border: 1px solid rgba(230, 189, 121, .4); padding: 46px 70px; background: #0a0b0e }
-    #panel h1 { font-size: 34px; margin-bottom: 12px }
-    #status { color: #b7ad9c; font-size: 16px; margin-bottom: 24px }
-    #start { border: 1px solid var(--gold); background: #2d2113; color: var(--pale); padding: 12px 46px; font: 800 18px/1.6 Cairo, Tahoma, sans-serif; cursor: pointer }
-    #hint { margin-top: 18px; font-size: 12px; color: #7d766a; direction: ltr }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120b06">
+<title>CR7 — Champions League | Scene 03</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f1ebe0;--gold:#e5b66a;--gold2:#f3d9a4;--muted:#b9ab92;--serif:'Cormorant Garamond','Didot',Georgia,serif;--ar:Tahoma,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--cream);font-family:var(--ar);user-select:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse 68% 79% at 50% 58%,#2c1b0d 0,#120b06 55%,#000 100%)}
+.layer,.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+.shot{visibility:hidden}
+#leak{mix-blend-mode:screen;opacity:.85;z-index:60;background:radial-gradient(ellipse 47% 56% at 88% 8%,rgba(255,168,84,.30),transparent 70%),radial-gradient(ellipse 42% 65% at 4% 100%,rgba(70,150,170,.22),transparent 70%),radial-gradient(ellipse 47% 56% at 70% 100%,rgba(255,150,60,.14),transparent 70%)}
+#dust{z-index:65;mix-blend-mode:screen;opacity:.8}
+#vignette{z-index:70;opacity:.7;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 45%,rgba(0,0,0,.85) 100%)}
+#grain{z-index:82;mix-blend-mode:overlay;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#frameLine{z-index:75;left:46px;top:26px;width:1828px;height:1028px;border:1px solid rgba(236,200,140,.16)}
+#frameLine:before,#frameLine:after{content:"";position:absolute;width:76px;height:76px;border:0 solid rgba(236,200,140,.75)}
+#frameLine:before{left:-1px;top:-1px;border-width:2px 0 0 2px}
+#frameLine:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+#sweep{position:absolute;top:-60px;left:-420px;width:420px;height:1200px;z-index:95;mix-blend-mode:screen;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,236,190,.35) 40%,rgba(255,255,255,.95) 50%,rgba(255,236,190,.35) 60%,transparent)}
+#flash{z-index:100;background:#fff3dc;opacity:0}
+.t{position:absolute;white-space:nowrap;text-align:center;opacity:0}
+.kicker{font:500 28px/1 var(--serif);letter-spacing:.5em;padding-left:.5em;color:var(--gold);text-transform:uppercase}
+.ar{direction:rtl;font-family:var(--ar);line-height:1.35;color:var(--cream);text-shadow:0 5px 30px rgba(0,0,0,.9)}
+.num{font:400 300px/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums;text-shadow:0 10px 60px rgba(229,182,106,.35),0 6px 30px #000}
+.title{font:400 112px/1 var(--serif);letter-spacing:.08em;padding-left:.08em;text-shadow:0 6px 30px #000}
+.goldline{width:170px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card{position:absolute;opacity:0;border:1px solid rgba(222,190,131,.6);box-shadow:0 32px 100px rgba(0,0,0,.6)}
+.card img{display:block;width:100%;height:100%}
+.card span{position:absolute;left:0;bottom:-62px;white-space:nowrap;font:500 22px/1 var(--serif);letter-spacing:.36em;color:var(--gold)}
+svg.layer{overflow:visible}
+.num,.title,.gilt{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%),linear-gradient(180deg,#fffaf0 8%,#f7dc9c 34%,#c8923f 52%,#8f6126 62%,#e9c378 76%,#fff0c6 92%);background-size:280% 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.num{padding:.06em .08em}
+.ar.gilt{color:transparent;text-shadow:none;line-height:1.6;padding:0 20px}
+.card{padding:0;border:0;box-shadow:0 0 0 3px #f7dfa9,0 0 0 9px #6f4b1c,0 0 0 11px #e5b66a,0 0 0 24px #120b06,0 0 0 25px rgba(229,182,106,.65),0 50px 110px 24px rgba(0,0,0,.65),0 0 140px 20px rgba(229,182,106,.2)}
+.card i{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.card i:after{content:"";position:absolute;top:-20%;bottom:-20%;width:26%;left:var(--sheen,-60%);transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,240,205,.3),transparent)}
+.card b{position:absolute;width:54px;height:54px;border:0 solid #fff0c6}
+.card b:nth-of-type(1){left:-24px;top:-24px;border-width:4px 0 0 4px}
+.card b:nth-of-type(2){right:-24px;top:-24px;border-width:4px 4px 0 0}
+.card b:nth-of-type(3){left:-24px;bottom:-24px;border-width:0 0 4px 4px}
+.card b:nth-of-type(4){right:-24px;bottom:-24px;border-width:0 4px 4px 0}
+#gate{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.82);transition:opacity .5s,visibility .5s}
+#gate.hide{opacity:0;visibility:hidden}
+#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:46px 70px;background:#120b06}
+#panel h1{font-size:34px;font-weight:400;margin-bottom:12px}
+#status{color:var(--muted);font-size:16px;margin-bottom:24px}
+#start{border:1px solid var(--gold);background:#2c1b0d;color:var(--gold2);padding:12px 46px;font:18px/1.6 var(--ar);cursor:pointer}
+#hint{margin-top:18px;font-size:12px;color:#7d766a;direction:ltr}
+#credit{position:absolute;left:64px;bottom:34px;z-index:90;font:10px var(--ar);color:rgba(240,230,211,.35)}
+</style>
 </head>
-
 <body>
-  <div id="stage">
-    <div id="world">
-      <div id="bgs"></div>
-      <div id="shade" class="fill"></div>
-      <div id="mood"><div id="moodB" style="background:rgba(25,55,130,.5)"></div><div id="moodR" style="background:rgba(150,28,22,.45)"></div><div id="moodL" style="background:rgba(255,244,214,.3)"></div></div>
-      <div id="ghosts"></div>
-      <div id="cards"></div>
-      <svg id="fx" viewBox="0 0 1920 1080"></svg>
-      <div id="texts"></div>
-    </div>
-    <div id="flash" class="fill"></div>
-    <div id="wipe"></div><div id="sweep"></div>
-    <div id="timeline"></div>
-    <div id="credit">Photos: Aloba Øyvind Vik · Michael Steele / Getty Images · The National · Free-ers · Getty Images / United In Focus · The Independent · Dylan Chubb · funnydae · Tsutomu Takasu · EPA / Juan Carlos Hidalgo</div>
-    <div id="gate">
-      <div id="panel">
-        <h1>المشهد الثالث — موسكو… وبعدها روما</h1>
-        <div id="status">بنحمّل الصور…</div>
-        <button id="start">ابدأ المشهد الثالث</button>
-        <div id="hint">ENTER restart · R reset · M mute · F fullscreen</div>
-      </div>
-    </div>
-  </div>
-  <audio id="voice" preload="auto"></audio>
-  <script>
-    'use strict';
-    const $ = id => document.getElementById(id), stage = $('stage'), voice = $('voice');
-    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-    const lerp = (a, b, p) => a + (b - a) * p;
-    const smooth = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x) };
-    const out = (a, b, t) => 1 - Math.pow(1 - clamp((t - a) / (b - a)), 3);
-    const back = (a, b, t) => { const x = clamp((t - a) / (b - a)) - 1; return 1 + x * x * (2.7 * x + 1.7) };
-    const span = (a, b, t, i = .3, o = .3) => smooth(a, a + i, t) * (1 - smooth(b - o, b, t));
-    const slam = (a, t, from = 3, d = .22) => from - (from - 1) * out(a, a + d, t);
+<div id="stage">
+  <div id="world" class="layer"></div>
+  <div id="leak" class="layer"></div>
+  <canvas id="dust" class="layer" width="1920" height="1080"></canvas>
+  <div id="vignette" class="layer"></div>
+  <div id="grain" class="layer"></div>
+  <div id="frameLine" class="layer"></div>
+  <div id="flash" class="layer"></div>
+  <div id="sweep"></div>
+  <div id="credit">Photos: Aloba Øyvind Vik · Michael Steele / Getty Images · The National · Free-ers · Getty Images / United In Focus · The Independent · Dylan Chubb · funnydae · Tsutomu Takasu · EPA / Juan Carlos Hidalgo · Wikimedia Commons</div>
+  <div id="gate"><div id="panel">
+    <h1>المشهد الثالث — موسكو… وبعدها روما</h1>
+    <div id="status">بنحمّل الصور…</div>
+    <button id="start">ابدأ المشهد الثالث</button>
+    <div id="hint">ENTER restart · R reset · M mute · F fullscreen</div>
+  </div></div>
+</div>
+<audio id="voice" preload="auto"></audio>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), stage=$('stage'), voice=$('voice');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
+const out=(a,b,t)=>1-Math.pow(1-clamp((t-a)/(b-a)),3);
+const back=(a,b,t)=>{const x=clamp((t-a)/(b-a))-1;return 1+x*x*(2.7*x+1.7)};
 
-    /* ───────── narration timing (measured from scene03.wav, 63.84 s — the voice is the master clock) ───────── */
-    const T = {
-      mosc: .2, y2008: 1.4, nerves: 3.43, cr: 6.03, best: 7.5, top: 9.25, eight: 11.0,
-      final: 13.08, che: 14.1, fly: 16.35, goal: 17.25, hard: 18.53, pens: 20.83, penPhoto: 23.33, miss: 24.3,
-      moment: 26.03, win: 29.62, uni: 30.0, winK: 31.2, cupIn: 32.4, cupLand: 33.9,
-      year: 36.9, again: 38.18, inRome: 40.2, roma: 41.5, diff: 43.38,
-      barca: 45.48, two: 46.4, lost: 48.05, took: 49.4, pain: 50.9, fall: 51.0,
-      bigger: 52.75, dec: 56.73, leave: 60.3, muOut: 61.45, wipe: 61.9, rm: 62.55, stamp2: 63.2, end: 63.84
-    };
+/* narration timing (measured from scene03.wav, 63.84 s; each value checked against the pauses in the audio) */
+const T={mosc:.2,y2008:1.4,nerves:3.43,cr:6.03,best:7.5,top:9.25,eight:11.0,final:13.08,che:14.1,fly:16.35,goal:17.25,hard:18.53,pens:20.83,penPhoto:23.33,miss:24.3,moment:26.03,win:29.62,winK:31.2,cupIn:32.4,cupLand:33.9,year:36.9,again:38.18,inRome:40.2,roma:41.5,diff:43.38,barca:45.48,two:46.4,lost:48.05,took:49.4,pain:50.9,bigger:52.75,dec:56.73,leave:60.3,muOut:61.45,wipe:61.9,rm:62.55,stamp2:63.2,end:63.84};
 
-    /* ───────── photos (local file in assets/ wins, then the online source) ───────── */
+/* ───── photos (local file in assets/ wins, then the online source) ───── */
     const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
     const FFT = 'https://cdn.mos.cms.futurecdn.net/EPsRpDesGfgxjfMqiz7iFc.jpg';
     const PHOTOS = {
-      moscow: { srcs: ['assets/moscow-2008-final.jpg', '../scene02/assets/moscow-2008-final.jpg', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
-      stadium: { srcs: ['assets/s3-stadium.jpg', W + 'Luzjniki_stadion_-_moskva.JPG?width=1600', W + 'Man_utd_%281%29_v_CHELSEA_%281%29_-_C_L_Final_Moscow.jpg?width=1600'] },
-      celebration: { srcs: ['assets/s3-celebration.jpg', 'https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/3OWNYHDFPCJX52EWX6UK4P6M4U.jpg', FFT] },
-      header: { srcs: ['assets/s3-header.jpg', FFT, W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
-      penaltySetup: { srcs: ['assets/s3-penalty-setup.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
-      pens: { srcs: ['assets/s3-penalty-ronaldo.jpg', 'https://cdn1.unitedinfocus.com/uploads/14/2021/09/GettyImages-523984092.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600'] },
-      trophy: { srcs: ['assets/s3-trophy-2008.jpg', 'https://static.independent.co.uk/2022/05/21/06/47d7b873440443f5841ea99abcb879e4Y29udGVudHNlYXJjaGFwaSwxNjUzMTMyMzA5-2.5972236.jpg', W + 'Crowning_of_champs.JPG?width=1600'] },
-      romeAction: { srcs: ['assets/s3-rome-action.jpg', W + '2009_Champions_League_Final_Xavi_free_kick.jpg?width=1600', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
-      romeMedals: { srcs: ['assets/s3-rome-medals.jpg', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
-      romeDefeat: { srcs: ['assets/s3-rome-defeat.jpg', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
-      redKit: { srcs: ['assets/s3-red-kit.jpg', W + 'Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg?width=1400', U + '7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg', FFT] },
-      madrid: { srcs: ['assets/s3-madrid.jpg', 'https://www.aljazeera.net/wp-content/uploads/2013/06/8c4e3926-4efb-48f2-9969-f8512ec9f2f1.jpeg', 'https://pbs.twimg.com/media/GvKRUKGXYAA9CCA?format=jpg&name=large'] }
+      moscow: { tag: 'MOSCOW · LUZHNIKI · 21 MAY 2008', srcs: ['assets/moscow-2008-final.jpg', '../scene02/assets/moscow-2008-final.jpg', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
+      stadium: { tag: 'LUZHNIKI STADIUM · MOSCOW', srcs: ['assets/s3-stadium.jpg', W + 'Luzjniki_stadion_-_moskva.JPG?width=1600', W + 'Man_utd_%281%29_v_CHELSEA_%281%29_-_C_L_Final_Moscow.jpg?width=1600'] },
+      celebration: { tag: 'MANCHESTER UNITED · 2008', srcs: ['assets/s3-celebration.jpg', 'https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/3OWNYHDFPCJX52EWX6UK4P6M4U.jpg', FFT] },
+      header: { tag: 'THE HEADER · MOSCOW 2008', srcs: ['assets/s3-header.jpg', FFT, W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
+      penaltySetup: { tag: 'THE SHOOT-OUT · MOSCOW 2008', srcs: ['assets/s3-penalty-setup.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
+      pens: { tag: 'RONALDO · PENALTY · MOSCOW 2008', srcs: ['assets/s3-penalty-ronaldo.jpg', 'https://cdn1.unitedinfocus.com/uploads/14/2021/09/GettyImages-523984092.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600'] },
+      trophy: { tag: 'UNITED WIN THE CHAMPIONS LEAGUE · 2008', srcs: ['assets/s3-trophy-2008.jpg', 'https://static.independent.co.uk/2022/05/21/06/47d7b873440443f5841ea99abcb879e4Y29udGVudHNlYXJjaGFwaSwxNjUzMTMyMzA5-2.5972236.jpg', W + 'Crowning_of_champs.JPG?width=1600'] },
+      romeAction: { tag: 'ROME · STADIO OLIMPICO · 27 MAY 2009', srcs: ['assets/s3-rome-action.jpg', W + '2009_Champions_League_Final_Xavi_free_kick.jpg?width=1600', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
+      romeMedals: { tag: 'ROME · 2009 FINAL', srcs: ['assets/s3-rome-medals.jpg', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
+      romeDefeat: { tag: 'AFTER THE FINAL · ROME 2009', srcs: ['assets/s3-rome-defeat.jpg', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
+      redKit: { tag: 'MANCHESTER UNITED · NOVEMBER 2008', srcs: ['assets/s3-red-kit.jpg', W + 'Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg?width=1400', U + '7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg', FFT] },
+      madrid: { tag: 'REAL MADRID', srcs: ['assets/s3-madrid.jpg', 'https://www.aljazeera.net/wp-content/uploads/2013/06/8c4e3926-4efb-48f2-9969-f8512ec9f2f1.jpeg', 'https://pbs.twimg.com/media/GvKRUKGXYAA9CCA?format=jpg&name=large'] }
     };
-    /* [time, photo, entry direction, flags] */
-    const CUES = [[0, 'moscow', 1], [T.nerves, 'stadium', -1], [T.cr, 'celebration', 1], [T.final, 'header', -1], [T.hard, 'penaltySetup', 1, 'fast'], [T.penPhoto, 'pens', -1, 'fast'], [T.win, 'trophy', 1], [T.year, 'romeAction', -1], [T.barca, 'romeMedals', 1], [T.lost, 'romeDefeat', -1], [T.bigger, 'redKit', 1], [T.wipe, 'madrid', 0, 'wipe']];
-    const BOX = { cx: 660, cy: 548, w: 1120, h: 880 }, CX = BOX.cx, CY = BOX.cy, COL = 1575;
-    let shots = [], ready = false;
-    function loadPhoto(key) {
-      const p = PHOTOS[key];
-      return new Promise(res => {
-        let i = 0, done = false, timer = null; const img = new Image();
-        const fin = () => { if (done) return; done = true; clearTimeout(timer); res() };
-        const next = () => { if (done) return; clearTimeout(timer); if (i >= p.srcs.length) { fin(); return } img.src = p.srcs[i++]; timer = setTimeout(next, 9000) };
-        img.onload = () => { if (img.naturalWidth >= 200 && img.naturalHeight >= 120) { p.img = img; fin() } else next() };
-        img.onerror = next; next();
-      });
-    }
-    function buildPhotos() {
-      $('cards').innerHTML = ''; $('bgs').innerHTML = ''; shots = [];
-      CUES.forEach(([at, key, dir, flag]) => {
-        const p = PHOTOS[key]; if (!p.img) return;
-        const nw = p.img.naturalWidth, nh = p.img.naturalHeight, k = Math.min(BOX.w / nw, BOX.h / nh, 2.2), w = Math.round(nw * k), h = Math.round(nh * k), left = BOX.cx - w / 2;
-        const card = document.createElement('div'); card.className = 'card'; card.style.cssText = `width:${w}px;height:${h}px;left:${left}px;top:${BOX.cy - h / 2}px`;
-        const im = p.img.cloneNode(); im.alt = key; card.appendChild(im);
-        const bg = document.createElement('div'); bg.className = 'bg'; bg.style.backgroundImage = `url("${p.img.src}")`;
-        $('cards').appendChild(card); $('bgs').appendChild(bg);
-        shots.push({ at, dir, card, bg, w, h, left, fast: flag === 'fast', wipe: flag === 'wipe' });
-      });
-    }
-    function drawPhotos(t) {
-      let cur = -1; shots.forEach((s, i) => { if (t >= s.at) cur = i });
-      shots.forEach((s, i) => {
-        const isCur = i === cur, isPrev = i === cur - 1;
-        if (!isCur && !isPrev) { s.card.style.opacity = 0; s.bg.style.opacity = 0; s.card.style.clipPath = s.bg.style.clipPath = 'none'; return }
-        const now = shots[cur], e = out(now.at, now.at + (now.fast ? .38 : .65), t), age = t - s.at, zoom = 1 + Math.min(age, 9) * .02, dr = Math.min(age, 9) * (i % 2 ? -9 : 9);
-        if (now.wipe) {
-          const lx = wipeX(t), zs = 'scale(' + zoom + ')';
-          if (isCur) { s.card.style.opacity = 1; s.bg.style.opacity = 1; s.card.style.zIndex = 2; s.card.style.transform = zs; s.card.style.clipPath = `inset(0 ${clamp(s.left + s.w - lx, 0, s.w)}px 0 0)`; s.bg.style.clipPath = `inset(0 ${clamp(2010 - lx, 0, 2100)}px 0 0)` }
-          else { const f = 1 - smooth(T.wipe + .6, T.wipe + .8, t); s.card.style.opacity = f; s.bg.style.opacity = f; s.card.style.zIndex = 1; s.card.style.transform = zs; s.card.style.clipPath = s.bg.style.clipPath = 'none' }
-          return;
-        }
-        s.card.style.clipPath = s.bg.style.clipPath = 'none';
-        if (isCur) {
-          const q = cur ? e : 1;
-          s.card.style.opacity = clamp(q * 1.6); s.bg.style.opacity = q; s.card.style.zIndex = 2;
-          s.card.style.transform = `translate(${(1 - q) * 420 * s.dir + dr}px,${(1 - q) * 40 - dr * .35}px) rotate(${(1 - q) * 7 * s.dir + (cur % 2 ? .6 : -.6)}deg) scale(${(.88 + .12 * q) * zoom})`;
-        } else {
-          s.card.style.opacity = 1 - e; s.bg.style.opacity = 1; s.card.style.zIndex = 1;
-          s.card.style.transform = `translate(${-e * 300 * now.dir}px,0) rotate(${-e * 6 * now.dir}deg) scale(${zoom * (1 - .12 * e)})`;
-        }
-      });
-      return cur < 0 ? { w: BOX.w, h: BOX.h, age: 9 } : { w: shots[cur].w, h: shots[cur].h, age: t - shots[cur].at };
-    }
-    const wipeX = t => lerp(-120, 2040, smooth(T.wipe, T.wipe + .7, t));
+        function loadPhoto(key) { const p = PHOTOS[key]; return new Promise(res => { let i = 0; const img = new Image(); const next = () => { if (i >= p.srcs.length) { res(); return } img.src = p.srcs[i++] }; img.onload = () => { p.img = img; res() }; img.onerror = next; next() }) }
+    let ready=false;
 
-    /* ───────── animated text, badges & shapes ───────── */
-    const el = {};
-    function make(id, cls, html, parent = 'texts', style = '', en = '') { const d = document.createElement('div'); d.id = id; d.className = 't ' + cls; d.innerHTML = html + (en ? `<span class="en">${en}</span>` : ''); d.style.cssText = style; $(parent).appendChild(d); el[id] = d; return d }
-    function put(id, x, y, o, s = 1, r = 0) { const d = el[id]; const e = d.querySelector('.en'); if (e) { const q = clamp(o * 1.7 - .55); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 16}px)` } if (!d.classList.contains('club')) d.style.filter = o < .98 ? `blur(${((1 - clamp(o * 1.5)) * 9).toFixed(1)}px)` : 'none'; d.style.opacity = clamp(o); d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.transform = `translate(-50%,-50%) rotate(${r}deg) scale(${s})` }
-    function putClub(id, x, y, o, s = 1, r = 0, gray = 0, glow = 0) { put(id, x, y, o, s, r); el[id].style.filter = ((gray ? `grayscale(${gray}) brightness(${1 - .4 * gray}) ` : '') + (glow ? `drop-shadow(0 0 ${glow}px rgba(247,223,169,.95))` : '')) || 'none' }
-    const CLUBS = {
-      mu: { ar: 'مانشستر يونايتد', en: 'Man United', bg: 'linear-gradient(160deg,#e03a2f,#a3140f)', fg: '#fff', rim: '#f7dfa9', crest: 'assets/crests/manchester-united.png' },
-      che: { ar: 'تشيلسي', en: 'Chelsea', bg: 'linear-gradient(160deg,#2a5db0,#0b2e6b)', fg: '#fff', rim: '#f7dfa9', crest: 'assets/crests/chelsea.png' },
-      bar: { ar: 'برشلونة', en: 'Barcelona', bg: 'repeating-linear-gradient(90deg,#1c3f8f 0 22px,#9b1b3a 22px 44px)', fg: '#fff', rim: '#f7dfa9', crest: 'assets/crests/barcelona.png' },
-      rm: { ar: 'ريال مدريد', en: 'Real Madrid', bg: 'linear-gradient(160deg,#ffffff,#d9dbe0)', fg: '#10131a', rim: '#e6bd79', crest: 'assets/crests/real-madrid.png' },
-      rome: { ar: 'روما', en: 'AS Roma', bg: 'linear-gradient(160deg,#2b2f38,#12141a)', fg: '#f7dfa9', rim: '#f7dfa9', crest: 'assets/crests/roma.png' }
-    };
-    function makeClub(id, key) {
-      const c = CLUBS[key], d = make(id, 'club', `<div class="shield" style="--bg:${c.bg};--fg:${c.fg};--rim:${c.rim}"><b class="nm">${c.ar}</b></div>`, 'texts', '', c.en);
-      if (c.crest) { const im = new Image(); im.onload = () => { const s = d.querySelector('.shield'); s.classList.add('crest'); s.appendChild(im) }; im.src = c.crest }
-    }
-    [['muL', 'mu'], ['cheR', 'che'], ['barL', 'bar'], ['muR2', 'mu'], ['rome', 'rome'], ['muC', 'mu'], ['rmC', 'rm']].forEach(([i, k]) => makeClub(i, k));
+const NS='http://www.w3.org/2000/svg';
+const ADD=(p,tag,a={})=>{const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);p.appendChild(n);return n};
 
-    make('gh1', 'ghost', 'CRISTIANO', 'ghosts'); make('gh2', 'ghost', 'RONALDO', 'ghosts');
-    /* on the photo */
-    make('mosc', 'ar', 'موسكو', 'texts', 'font-size:150px;color:#f7dfa9', 'Moscow');
-    make('stamp', 'ar rare', '2008', 'texts', 'font-size:88px;border:6px solid #f7dfa9;padding:6px 34px 14px;color:#f7dfa9;background:rgba(5,6,8,.72)', 'The Moscow final');
-    make('nerves', 'ar', 'نهائي كله أعصاب', 'texts', 'font-size:84px', 'A final of pure nerves');
-    make('cr', 'ar', 'كريستيانو رونالدو', 'texts', 'font-size:96px;color:#f7dfa9', 'Cristiano Ronaldo');
-    make('best', 'chip', 'أفضل مواسمه', 'texts', 'font-size:62px', 'His best season');
-    make('top', 'chip', 'هدّاف البطولة', 'texts', 'font-size:58px', 'Top scorer');
-    make('fin', 'ar', 'النهائي', 'texts', 'font-size:100px', 'The final');
-    make('vsChe', 'ar', 'قدّام تشيلسي', 'texts', 'font-size:88px;color:#f7dfa9', 'Against Chelsea');
-    make('head', 'chip', 'برأسية قوية!', 'texts', 'font-size:72px', 'A powerful header');
-    make('goalW', 'ar', 'هدف!', 'texts', 'font-size:170px;color:#f7dfa9', 'Goal');
-    make('notEasy', 'ar redText', 'لكن النهاية ماكانتش سهلة', 'texts', 'font-size:66px', 'It was not going to be easy');
-    make('pensT', 'chip', 'ركلات الترجيح', 'texts', 'font-size:66px', 'Penalty shoot-out');
-    make('missT', 'ar redText', 'ضيّع ضربته!', 'texts', 'font-size:110px', 'Ronaldo misses');
-    make('moment', 'ar', 'للحظة… كل حاجة ممكن تضيع', 'texts', 'font-size:62px', 'For a moment, everything could slip away');
-    make('winT', 'ar', 'مانشستر يونايتد حسمها!', 'texts', 'font-size:76px;color:#f7dfa9', 'United win it');
-    make('first', 'chip', 'أول كأس دوري أبطال', 'texts', 'font-size:58px', 'His first Champions League trophy');
-    make('oneYear', 'ar', 'بعد سنة واحدة بس…', 'texts', 'font-size:84px', 'Just one year later');
-    make('again', 'ar', 'رجع للنهائي من جديد', 'texts', 'font-size:70px;color:#f7dfa9', 'Back in the final');
-    make('inRome', 'chip', 'المرة دي… في روما', 'texts', 'font-size:70px', 'This time, in Rome');
-    make('diff', 'ar', 'نهاية مختلفة تمامًا', 'texts', 'font-size:70px', 'A completely different ending');
-    make('barcaWon', 'ar', 'برشلونة كسب', 'texts', 'font-size:100px;color:#f7dfa9', 'Barcelona win');
-    make('lostT', 'ar redText', 'ورونالدو خسر النهائي', 'texts', 'font-size:66px', 'Ronaldo loses the final');
-    make('tookT', 'ar', 'أخد اللقب…', 'texts', 'font-size:100px;color:#f7dfa9', 'He took the title…');
-    make('tookP', 'ar redText', 'وأخد الوجع كمان', 'texts', 'font-size:100px', '…and the pain too');
-    make('bigger', 'ar', 'أكبر من مجرد خسارة', 'texts', 'font-size:70px', 'Bigger than one lost final');
-    make('decision', 'chip', 'قرار محدش كان متوقعه', 'texts', 'font-size:66px', 'A decision nobody expected');
-    make('leaves', 'ar redText', 'يسيب مانشستر يونايتد', 'texts', 'font-size:70px', 'Leaving Manchester United');
-    make('rmT', 'ar', 'ريال مدريد', 'texts', 'font-size:150px;color:#f7dfa9', 'Real Madrid');
-    make('stamp2', 'ar rare', '2009', 'texts', 'font-size:88px;border:6px solid #f7dfa9;padding:6px 34px 14px;color:#f7dfa9;background:rgba(5,6,8,.72)', 'The next chapter');
-    /* stats column */
-    make('ucl', 'chip', 'دوري أبطال أوروبا', 'texts', 'font-size:38px', 'UEFA Champions League');
-    make('pinL', 'ar lbl', 'موسكو', 'texts', '', 'Luzhniki Stadium');
-    make('colYear', 'num', '2008', 'texts', 'font-size:220px'); make('colYearL', 'ar lbl', 'نهائي موسكو', 'texts', '', 'The Moscow final');
-    make('seasonL', 'chip', 'موسم 2007/08', 'texts', 'font-size:40px', 'The 2007/08 season');
-    make('goals8', 'num', '0', 'texts', 'font-size:300px'); make('goals8L', 'ar lbl', 'أهداف', 'texts', '', 'Goals');
-    make('mEye', 'ar lbl', 'النهائي · 21.05.2008', 'texts', 'font-size:30px', 'Luzhniki Stadium · Moscow');
-    make('score', 'num', '', 'texts', 'font-size:92px');
-    make('sc1', 'ar lbl', 'رونالدو 26′', 'texts', 'font-size:28px;color:#f7dfa9', 'Ronaldo 26′');
-    make('sc2', 'ar lbl', 'بعد الوقت الإضافي', 'texts', 'font-size:28px', 'After extra time');
-    make('penH', 'chip', 'ركلات الترجيح', 'texts', 'font-size:34px', 'Penalty shoot-out');
-    make('rowU', 'rl', 'MAN UTD'); make('rowC', 'rl', 'CHELSEA');
-    make('penRes', 'num', '', 'texts', 'font-size:128px'); make('penResL', 'ar lbl', 'بركلات الترجيح', 'texts', 'font-size:30px', 'On penalties');
-    make('sumChip', 'chip', '<span style="direction:ltr;unicode-bidi:isolate">MAN UTD 1 – 1 CHELSEA</span>', 'texts', 'font-size:28px', 'After extra time · pens 6–5');
-    make('cupY', 'num', '2008', 'texts', 'font-size:84px'); make('cupL', 'ar', 'أول لقب أوروبي', 'texts', 'font-size:40px;color:#f7dfa9', 'First Champions League title');
-    make('yrOld', 'num', '2008', 'texts', 'font-size:220px'); make('yrNew', 'num', '2009', 'texts', 'font-size:220px');
-    make('yrL', 'ar lbl', 'بعد سنة واحدة', 'texts', '', 'One year later');
-    make('mEye2', 'ar lbl', 'نهائي روما · 27.05.2009', 'texts', 'font-size:30px', 'Stadio Olimpico · Rome');
-    make('score2', 'num', '', 'texts', 'font-size:92px');
-    make('lostStamp', 'ar rare', 'خسر', 'texts', 'font-size:44px;border:5px solid #ed8c82;padding:2px 22px 8px;color:#ed8c82;background:rgba(5,6,8,.75)', 'Lost');
-    make('qm', 'num', '?', 'texts', 'font-size:420px'); make('qmL', 'ar lbl', 'اللي جاي أكبر', 'texts', 'font-size:34px;color:#f7dfa9', 'What came next was bigger');
-    make('decC', 'chip', 'قرار', 'texts', 'font-size:56px', 'Decision');
-    make('rw', 'chip', 'من الأحمر… للأبيض', 'texts', 'font-size:46px', 'From red… to white');
-
-    const NS = 'http://www.w3.org/2000/svg';
-    function svg(tag, attrs) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); $('fx').appendChild(n); return n }
-    const ADD = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n };
-    const polar = (r, deg) => [r * Math.cos(deg * Math.PI / 180), r * Math.sin(deg * Math.PI / 180)];
-    const pts = a => a.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
-    const brackets = svg('path', { fill: 'none', stroke: '#f7dfa9', 'stroke-width': 6 });
-    const defs = svg('defs', {});
-    {
-      /* football + trophy: identical drawings to scene 01 */
+/* shared shapes */
+const polar=(r,deg)=>[r*Math.cos(deg*Math.PI/180),r*Math.sin(deg*Math.PI/180)];
+const pts=a=>a.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+{
+  const s=ADD($('stage'),'svg',{width:0,height:0,style:'position:absolute'}), defs=ADD(s,'defs');
+      /* football: white sphere, black centre pentagon, seams, and black patches around the edge */
       const grad = ADD(defs, 'radialGradient', { id: 'ballShade', cx: .5, cy: .5, r: .5 });
       [[0, '#ffffff'], [.62, '#f1f2f4'], [1, '#aab0b9']].forEach(([o, c]) => ADD(grad, 'stop', { offset: o, 'stop-color': c }));
       const clip = ADD(defs, 'clipPath', { id: 'ballClip' }); ADD(clip, 'circle', { r: 10 });
       const ball = ADD(defs, 'g', { id: 'ball' });
       ADD(ball, 'circle', { r: 10, fill: 'url(#ballShade)' });
-      const inner = ADD(ball, 'g', { 'clip-path': 'url(#ballClip)' }), ink = '#15171c';
+      const inner = ADD(ball, 'g', { 'clip-path': 'url(#ballClip)' });
+      const ink = '#15171c';
       ADD(inner, 'polygon', { points: pts([0, 1, 2, 3, 4].map(k => polar(3.7, -90 + 72 * k))), fill: ink, stroke: ink, 'stroke-width': .5, 'stroke-linejoin': 'round' });
       let seams = '';
       for (let k = 0; k < 5; k++) {
@@ -277,204 +131,668 @@
       }
       ADD(inner, 'path', { d: seams, fill: 'none', stroke: ink, 'stroke-width': .7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
       ADD(ball, 'circle', { r: 9.7, fill: 'none', stroke: '#2b2f37', 'stroke-width': .9 });
-      const gold = ADD(defs, 'linearGradient', { id: 'goldG', x1: 0, y1: 0, x2: 1, y2: 0 });
-      [[0, '#b8873a'], [.35, '#fff0bd'], [.6, '#e6bd79'], [1, '#a9782f']].forEach(([o, c]) => ADD(gold, 'stop', { offset: o, 'stop-color': c }));
-      const cup = ADD(defs, 'g', { id: 'cup' });
-      ADD(cup, 'path', { d: 'M-17-18C-33-18-33 2-13 4M17-18C33-18 33 2 13 4', fill: 'none', stroke: 'url(#goldG)', 'stroke-width': 5, 'stroke-linecap': 'round' });
-      ADD(cup, 'path', { d: 'M-18-32H18V-17C18-3 9 7 3 9V19H11L14 24H-14L-11 19H-3V9C-9 7-18-3-18-17Z', fill: 'url(#goldG)', stroke: '#6e4a14', 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
-      ADD(cup, 'rect', { x: -17, y: 24, width: 34, height: 7, rx: 1.5, fill: '#2a1c07', stroke: '#e6bd79', 'stroke-width': 1 });
-    }
-    const useOf = id => svg('use', { href: '#' + id });
-    const pinDot = svg('circle', { r: 16, fill: '#f7dfa9' });
-    const goalBalls = Array.from({ length: 8 }, () => useOf('ball'));
-    const flightLine = svg('path', { fill: 'none', stroke: '#f7dfa9', 'stroke-width': 5, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1 });
-    const flightBall = useOf('ball');
-    const FP = { a: [250, 820], c: [640, 110], b: [1090, 330] };
-    const bez = p => { const q = 1 - p; return [q * q * FP.a[0] + 2 * q * p * FP.c[0] + p * p * FP.b[0], q * q * FP.a[1] + 2 * q * p * FP.c[1] + p * p * FP.b[1]] };
-    flightLine.setAttribute('d', `M${FP.a} Q${FP.c} ${FP.b}`);
-    const missX = svg('g', {}); ADD(missX, 'circle', { r: 64, fill: 'rgba(10,6,6,.82)', stroke: '#c94e45', 'stroke-width': 5 }); ADD(missX, 'path', { d: 'M-30-30L30 30M30-30L-30 30', stroke: '#ed8c82', 'stroke-width': 12, 'stroke-linecap': 'round' });
-    /* penalty shoot-out, kick by kick: [side, scored, time]. Man Utd 6–5 Chelsea; Ronaldo's was United's 3rd kick (saved) */
-    const KICKS = [['U', 1, 21.9], ['C', 1, 22.25], ['U', 1, 22.6], ['C', 1, 22.95], ['U', 0, 24.3], ['C', 1, 26.2], ['U', 1, 26.65], ['C', 1, 27.1], ['U', 1, 27.55], ['C', 0, 28.0], ['U', 1, 28.45], ['C', 1, 28.9], ['U', 1, 29.35], ['C', 0, 31.2]];
-    const penEls = KICKS.map((k, i) => {
-      const idx = KICKS.filter((q, j) => j < i && q[0] === k[0]).length, g = svg('g', {});
-      const ring = ADD(g, 'circle', { r: 17, 'stroke-width': 2 }), ball = ADD(g, 'use', { href: '#ball', transform: 'scale(1.62)' });
-      const x = ADD(g, 'path', { d: 'M-9-9L9 9M9-9L-9 9', stroke: '#e0564a', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' });
-      return { k, idx, g, ring, ball, x };
-    });
-    const cupBig = useOf('cup'), cup2 = useOf('cup');
-    const sparks = Array.from({ length: 14 }, () => svg('circle', { r: 5, fill: '#f7dfa9' }));
 
-    const HITS = [
-      { t: T.y2008, x: COL, y: 430, a: 10, s: 1 }, { t: T.che, x: 1770, y: 330, a: 10, s: 1 }, { t: T.goal, x: CX, y: CY, a: 16, s: 1 },
-      { t: T.miss, x: 1000, y: 360, a: 14, s: 1 }, { t: T.winK, x: COL, y: 330, a: 16, s: 1 }, { t: T.cupLand, x: COL, y: 560, a: 12, s: 1 },
-      { t: T.roma, x: COL, y: 600, a: 12, s: 1 }, { t: T.two, x: 1380, y: 330, a: 14, s: 1 }, { t: T.fall, x: COL, y: 700, a: 8, s: 0 },
-      { t: T.bigger + .15, x: COL, y: 560, a: 0, s: 0 }, { t: T.dec, x: COL, y: 560, a: 0, s: 0 }, { t: T.leave + .2, x: COL, y: 520, a: 10, s: 1 },
-      { t: T.rm, x: COL, y: 520, a: 16, s: 1 }, { t: T.stamp2, x: CX + 300, y: 218, a: 12, s: 1 }
-    ];
-    const GH = [[T.cr, T.final, 'CRISTIANO', 'RONALDO'], [T.inRome, T.bigger, 'ROME', '2009'], [T.wipe + .5, T.end + 1, 'REAL', 'MADRID']];
-    const embers = Array.from({ length: 34 }, (_, i) => svg('circle', { r: 2 + (i % 3), fill: '#f7dfa9' }));
-    const parts = Array.from({ length: 70 }, (_, i) => svg('rect', { width: i % 3 ? 10 : 18, height: i % 3 ? 10 : 6, rx: 2 }));
-    const conf = Array.from({ length: 70 }, (_, i) => svg('rect', { width: 13, height: 8, rx: 1 }));
-    const rays = Array.from({ length: 26 }, () => svg('line', { stroke: '#fff3cf', 'stroke-linecap': 'round' }));
-    const trail = Array.from({ length: 7 }, () => useOf('ball'));
-    const palOf = t => t < T.year ? ['#f7dfa9', '#e03a2f', '#ffffff', '#e6bd79'] : t < T.leave ? ['#f7dfa9', '#2a5db0', '#c0284a', '#ffffff'] : ['#ffffff', '#f7dfa9', '#e6bd79', '#ffffff'];
-    /* no circles: drifting embers, spark bursts on every hit, light rays on the big ones, confetti when United win */
-    function fxLayer(t) {
-      embers.forEach((e, i) => { const y = 1080 - ((t * (26 + (i % 7) * 11) + i * 97) % 1200) + 60, x = (i * 131) % 1920 + Math.sin(t * .8 + i) * 34; e.setAttribute('cx', x.toFixed(1)); e.setAttribute('cy', y.toFixed(1)); e.style.opacity = .12 + .22 * (.5 + .5 * Math.sin(t * 1.6 + i * 2)) });
-      const pal = palOf(t), hit = HITS.filter(h => t >= h.t && h.a > 0).pop(), age = hit ? t - hit.t : 9;
-      parts.forEach((q, i) => { if (!hit || age > 1.7) { q.style.opacity = 0; return } const ang = i * 2.399 + (i % 5) * .1, sp = 260 + (i * 53) % 460, x = hit.x + Math.cos(ang) * sp * age, y = hit.y + Math.sin(ang) * sp * age + 520 * age * age; q.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(age * (i % 2 ? 520 : -520) + i * 40).toFixed(0)})`); q.setAttribute('fill', pal[i % 4]); q.style.opacity = 1 - smooth(.9, 1.7, age) });
-      rays.forEach((l, i) => { const k = hit ? age / .5 : 2; if (!hit || k >= 1 || hit.a < 10) { l.style.opacity = 0; return } const a = i * (Math.PI * 2 / 26) + .06, r0 = 90 + out(0, 1, k) * 520, r1 = r0 + 260 * (1 - k) * (.5 + (i % 3) * .4); l.setAttribute('x1', (hit.x + Math.cos(a) * r0).toFixed(1)); l.setAttribute('y1', (hit.y + Math.sin(a) * r0).toFixed(1)); l.setAttribute('x2', (hit.x + Math.cos(a) * r1).toFixed(1)); l.setAttribute('y2', (hit.y + Math.sin(a) * r1).toFixed(1)); l.setAttribute('stroke-width', (7 * (1 - k)).toFixed(1)); l.style.opacity = 1 - k });
-      const cc = ['#e03a2f', '#ffffff', '#f7dfa9', '#c99a50'];
-      conf.forEach((c, i) => { const s0 = (i < 35 ? T.winK : T.cupLand) + (i % 20) * .04, a = t - s0; if (a < 0 || a > 3.4) { c.style.opacity = 0; return } const x = 120 + (i * 271) % 1560 + Math.sin(a * 3 + i) * 40, y = -30 + a * (380 + (i % 5) * 80); c.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * (300 + (i * 47) % 300)).toFixed(0)})`); c.setAttribute('fill', cc[i % 4]); c.style.opacity = 1 - smooth(2.6, 3.4, a) });
-    }
-    let lastScore = '', lastScore2 = '';
 
-    function render(t) {
-      const fr = drawPhotos(t);
-      /* mood tint behind the photos (photos themselves keep their real colours) */
-      $('moodB').style.opacity = Math.max(span(T.hard, T.win, t, .7, .6), span(T.year, T.bigger, t, .8, .8)) * .55;
-      $('moodR').style.opacity = span(T.bigger, T.wipe + .6, t, 1, .6) * .5 + span(T.moment, T.win, t, .6, .3) * .18 * (1 + Math.sin(t * 7)) / 2;
-      $('moodL').style.opacity = smooth(T.wipe, T.wipe + .8, t);
-      /* giant names drifting behind the photo */
-      const g = GH.find(x => t >= x[0] && t < x[1]);
-      if (g) { el.gh1.textContent = g[2]; el.gh2.textContent = g[3]; const p = clamp((t - g[0]) / ((g[1] - g[0]) * 1.1)), o = span(g[0], g[1], t, .6, .5); put('gh1', lerp(1500, 500, p), 190, o); put('gh2', lerp(420, 1420, p), 900, o) } else { put('gh1', 0, 0, 0); put('gh2', 0, 0, 0) }
-      /* viewfinder brackets lock on after every cut */
-      { const bo = fr.age > .02 ? span(0, .75, fr.age, .12, .35) : 0, grow = 1 + (1 - back(0, .5, fr.age)) * .2, bw = fr.w / 2 * grow + 34, bh = fr.h / 2 * grow + 34;
-        brackets.setAttribute('d', [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => `M${CX + a * bw} ${CY + b * (bh - 90)}V${CY + b * bh}H${CX + a * (bw - 90)}`).join('')); brackets.style.opacity = bo }
+  /* finish layers on the ball: depth, warm bounce light, specular, gold rim */
+  const paint=(type,id,attrs,stops)=>{const g=ADD(defs,type,Object.assign({id},attrs));stops.forEach(([o,c,a=1])=>ADD(g,'stop',{offset:o,'stop-color':c,'stop-opacity':a}));return g};
+  paint('radialGradient','vol',{cx:.36,cy:.3,r:.75},[[.35,'#1a0c00',0],[.75,'#2a1500',.35],[1,'#0d0600',.82]]);
+  paint('radialGradient','spec',{},[[0,'#fff',1],[.4,'#fff6da',.55],[1,'#fff',0]]);
+  paint('radialGradient','bounce',{cx:.5,cy:1,r:.65},[[0,'#ffc66e',.75],[1,'#ffc66e',0]]);
+  const ballG=defs.querySelector('#ball');
+  ballG.querySelectorAll('polygon').forEach(n=>{n.setAttribute('fill','#171008');n.setAttribute('stroke','#d9a94f')});
+  ballG.querySelectorAll('path').forEach(n=>n.setAttribute('stroke','#8a6528'));
+  ADD(ballG,'circle',{r:10,fill:'url(#vol)'});ADD(ballG,'circle',{r:10,fill:'url(#bounce)'});
+  ADD(ballG,'ellipse',{cx:-3.6,cy:-4.2,rx:3.6,ry:2.4,fill:'url(#spec)',transform:'rotate(-35 -3.6 -4.2)'});
+  ADD(ballG,'circle',{r:9.9,fill:'none',stroke:'#f0cd85','stroke-width':.25});
 
-      put('ucl', COL, 75, smooth(0, .4, t));
-      /* ── hand-off from scene 02: Moscow photo, "Moscow", the 2008 stamp, the pin ── */
-      put('mosc', CX, 905, span(0, T.nerves, t, .05, .25), t < .2 ? 1 : back(T.mosc, T.mosc + .5, t));
-      put('stamp', CX + 300, 218, 1 - smooth(2.9, 3.4, t), 1 + .5 * (1 - out(T.y2008, T.y2008 + .3, t)), -9);
-      { const po = span(0, T.y2008 + .3, t, .05, .3); pinDot.setAttribute('cx', COL); pinDot.setAttribute('cy', 470); pinDot.setAttribute('r', 16 * (1 - smooth(T.y2008 - .15, T.y2008 + .1, t))); pinDot.style.opacity = po;
-        put('pinL', COL, 570, po) }
-      put('colYear', COL, 430, span(T.y2008, T.cr, t, .1, .4), slam(T.y2008, t, 2.6, .25)); put('colYearL', COL, 580, span(T.y2008 + .25, T.cr, t, .3, .3));
-      { const jt = 1 - smooth(5.0, 5.9, t); put('nerves', CX + Math.sin(t * 83) * 5 * jt, 915 + Math.cos(t * 61) * 4 * jt, span(T.nerves, T.cr - .1, t, .25, .25), back(T.nerves, T.nerves + .5, t)) }
+  /* polished metals: hard light/dark bands are what read as reflective */
+  const bands=[[0,'#3b2708'],[.08,'#b98a35'],[.17,'#fff3c4'],[.24,'#d9a84a'],[.38,'#7a5216'],[.52,'#e8bd62'],[.63,'#fffbe6'],[.70,'#f0c66c'],[.84,'#8a5c1a'],[.93,'#d7a950'],[1,'#3b2708']];
+  paint('linearGradient','goldG',{},bands);
+  paint('linearGradient','silverG',{},[[0,'#2f333a'],[.08,'#aab0ba'],[.17,'#ffffff'],[.25,'#c9ced6'],[.39,'#59606b'],[.52,'#d5dae2'],[.63,'#ffffff'],[.71,'#cfd4dc'],[.85,'#656c77'],[.93,'#c3c8d0'],[1,'#2f333a']]);
+  paint('linearGradient','shadeY',{x1:0,y1:0,x2:0,y2:1},[[0,'#fff',.28],[.3,'#fff',0],[.75,'#000',.15],[1,'#000',.5]]);
+  paint('linearGradient','onyx',{},[[0,'#050302'],[.22,'#4a3a26'],[.4,'#17100a'],[.8,'#2a2015'],[1,'#030201']]);
+  paint('linearGradient','rod',{gradientUnits:'userSpaceOnUse',x1:480,y1:340,x2:560,y2:420,spreadMethod:'reflect'},[[0,'#8a5c1a'],[.45,'#fff3c4'],[1,'#c4933c']]);
 
-      /* ── 2007/08: best season, 8 goals ── */
-      put('cr', CX, 915, span(T.cr, T.best, t, .25, .2), back(T.cr, T.cr + .55, t));
-      put('best', CX, 915, span(T.best, T.top, t, .25, .25), back(T.best, T.best + .5, t));
-      put('top', lerp(-500, 520, back(T.top, T.top + .5, t)), 915, span(T.top, T.final, t, .15, .3), 1, -3);
-      put('seasonL', COL, 250, span(T.cr + .3, T.final, t, .3, .35), back(T.cr + .3, T.cr + .8, t));
-      el.goals8.textContent = Math.round(8 * out(T.eight, T.eight + .9, t));
-      put('goals8', COL, 520, span(T.eight, T.final, t, .1, .35) , 2.4 - 1.4 * out(T.eight, T.eight + .3, t)); put('goals8L', COL, 700, span(T.eight + .3, T.final, t, .3, .3));
-      goalBalls.forEach((b, i) => { const a = T.eight + .1 + i * .09, p = out(a, a + .7, t), ang = i * 2.4, x = COL - 210 + i * 60, y = 800;
-        b.setAttribute('transform', `translate(${lerp(CX + Math.cos(ang) * 220, x, p).toFixed(1)} ${lerp(CY + Math.sin(ang) * 160, y, p).toFixed(1)}) rotate(${((1 - p) * 540 * (i % 2 ? 1 : -1)).toFixed(0)}) scale(${(1.9 * lerp(2.3, 1, p)).toFixed(2)})`);
-        b.style.opacity = smooth(a, a + .1, t) * (1 - smooth(T.final - .35, T.final, t)) });
+  /* the cup: silver body, gold collar and handles trim, engraved band, onyx plinth */
+  const cup=ADD(defs,'g',{id:'cup'});
+  const P=(d,a)=>ADD(cup,'path',Object.assign({d},a));
+  const handles='M-19-35C-37-52-52-33-43-15C-36-1-22 4-8 13M19-35C37-52 52-33 43-15C36-1 22 4 8 13';
+  [['#232830',8],['#8b929d',6.6],['#dfe3ea',3.6],['#ffffff',1]].forEach(([c,w])=>P(handles,{fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round'}));
+  const bowl='M-21-39C-21-16-17 1-6 10C-4 12-4 15-5 18C-5 21-7 23-10 25H10C7 23 5 21 5 18C4 15 4 12 6 10C17 1 21-16 21-39Z';
+  P(bowl,{fill:'url(#silverG)'});P(bowl,{fill:'url(#shadeY)'});
+  P('M-20.6-27C-8-23 8-23 20.6-27L20-20C8-16-8-16-20-20Z',{fill:'url(#goldG)',stroke:'#4a3009','stroke-width':.35});
+  P('M-18-23.4C-7-19.8 7-19.8 18-23.4',{fill:'none',stroke:'#4a3009','stroke-width':1.3,'stroke-dasharray':'.5 1.7'});
+  [-1,1].forEach(k=>{for(let i=0;i<7;i++){const x=k*(15-i*1.75),y=-11+i*2.15;ADD(cup,'ellipse',{cx:x,cy:y,rx:1.9,ry:.8,fill:'url(#goldG)',transform:`rotate(${k*(i%2?62:15)} ${x} ${y})`})}});
+  ADD(cup,'circle',{cx:0,cy:-5,r:5,fill:'url(#goldG)',stroke:'#4a3009','stroke-width':.5});
+  P('M0-8.6L1.1-6.1L3.8-5.9L1.7-4.1L2.4-1.5L0-3L-2.4-1.5L-1.7-4.1L-3.8-5.9L-1.1-6.1Z',{fill:'#fff6d8'});
+  ADD(cup,'ellipse',{cx:0,cy:-39,rx:22,ry:4,fill:'url(#goldG)'});
+  ADD(cup,'ellipse',{cx:0,cy:-39,rx:18.5,ry:2.6,fill:'#2b1c07'});
+  P('M-13-34C-13-18-10-4-5 4',{fill:'none',stroke:'#fff','stroke-width':1.6,opacity:.75,'stroke-linecap':'round'});
+  ADD(cup,'ellipse',{cx:0,cy:25,rx:12,ry:2.4,fill:'url(#goldG)'});
+  P('M-13 26H13L16 41H-16Z',{fill:'url(#onyx)'});
+  P('M-16 41H16V45H-16Z',{fill:'url(#goldG)'});P('M-13 26H13V28H-13Z',{fill:'url(#goldG)'});
+  ADD(cup,'rect',{x:-8,y:31,width:16,height:6.5,rx:1,fill:'url(#goldG)',stroke:'#3b2708','stroke-width':.3});
 
-      /* ── Man Utd vs Chelsea, Moscow ── */
-      const pv = span(T.final, T.cupIn, t, .35, .4), uni = span(T.uni, T.uni + 1, t, .1, .5), up = 1 + .16 * Math.sin(clamp((t - T.uni) / .8) * Math.PI) ;
-      put('fin', CX, 915, span(T.final, T.che, t, .2, .15), back(T.final, T.final + .5, t)); put('vsChe', CX, 915, span(T.che, T.fly, t, .2, .3), back(T.che, T.che + .45, t));
-      put('mEye', COL, 160, pv);
-      putClub('muL', lerp(1100, 1380, out(T.final, T.final + .6, t)), 330, pv * smooth(T.final, T.final + .2, t), .92 * up, 0, 0, uni * 26);
-      putClub('cheR', 1750, 330, pv * smooth(T.che, T.che + .08, t) * (1 - .55 * smooth(T.winK, T.winK + .4, t)), (.92 * (3 - 2 * out(T.che, T.che + .28, t))), 0, smooth(T.winK, T.winK + .4, t) * .9, 0);
-      const sa = t >= T.goal ? 1 : 0, sb = t >= T.hard + .15 ? 1 : 0, sk = sa + '_' + sb;
-      if (sk !== lastScore) { lastScore = sk; el.score.innerHTML = `${sa}<span class="dash">—</span>${sb}` }
-      put('score', COL, 325, pv * smooth(T.che + .15, T.che + .35, t), (1 + .45 * (1 - out(T.goal, T.goal + .3, t)) * (t >= T.goal ? 1 : 0)) + .35 * (1 - out(T.hard + .15, T.hard + .45, t)) * (t >= T.hard + .15 ? 1 : 0));
-      if (!el.score.innerHTML) el.score.innerHTML = '0<span class="dash">—</span>0';
-      put('sc1', COL, 490, span(T.goal + .2, T.hard, t, .25, .25) * pv, back(T.goal + .2, T.goal + .6, t)); put('sc2', COL, 490, span(T.hard + .3, T.cupIn, t, .3, .3) * pv);
-      put('penH', COL, 575, span(T.pens, T.cupIn, t, .35, .35), back(T.pens, T.pens + .5, t));
-      put('rowU', 1358, 665, span(T.pens, T.cupIn, t, .35, .35)); put('rowC', 1358, 735, span(T.pens, T.cupIn, t, .35, .35));
-      penEls.forEach(p => { const [side, ok, a] = p.k, rev = t >= a, q = rev ? clamp(back(a, a + .4, t), 0, 1.3) : 1, op = span(T.pens, T.cupIn, t, .4, .4);
-        p.g.setAttribute('transform', `translate(${1445 + p.idx * 55} ${side === 'U' ? 665 : 735}) scale(${q.toFixed(3)})`); p.g.style.opacity = op;
-        p.ball.style.opacity = rev && ok ? 1 : 0; p.x.style.opacity = rev && !ok ? 1 : 0;
-        p.ring.setAttribute('stroke', rev && !ok ? '#e0564a' : 'rgba(247,223,169,.5)'); p.ring.setAttribute('fill', rev && !ok ? 'rgba(224,86,74,.2)' : 'rgba(247,223,169,.1)') });
-      { const k = t >= T.winK ? '6<span class="dash">—</span>5' : ''; if (el.penRes._k !== k) { el.penRes._k = k; el.penRes.innerHTML = k } }
-      put('penRes', COL, 880, span(T.winK, T.cupIn, t, .08, .3), slam(T.winK, t, 2.6, .25)); put('penResL', COL, 975, span(T.winK + .3, T.cupIn, t, .3, .3));
-      /* header goal: the ball flies in, impact, GOAL */
-      { const fl = span(T.fly, T.goal + .25, t, .1, .25), p = smooth(T.fly, T.goal, t), b = bez(p);
-        flightLine.setAttribute('stroke-dashoffset', 1 - p); flightLine.style.opacity = fl * .7;
-        flightBall.setAttribute('transform', `translate(${b[0].toFixed(1)} ${b[1].toFixed(1)}) rotate(${(p * 1400).toFixed(0)}) scale(${(2.6 - p * .6).toFixed(2)})`); flightBall.style.opacity = fl;
-        trail.forEach((tb, k) => { const pp = Math.max(0, p - (k + 1) * .035), bb = bez(pp); tb.setAttribute('transform', `translate(${bb[0].toFixed(1)} ${bb[1].toFixed(1)}) rotate(${(pp * 1400).toFixed(0)}) scale(${((2.6 - pp * .6) * (1 - k * .1)).toFixed(2)})`); tb.style.opacity = p < 1 ? fl * (.55 - k * .07) : 0 });
-        }
-      put('head', CX, 915, span(T.fly - .1, T.hard, t, .2, .3), back(T.fly - .1, T.fly + .4, t));
-      put('goalW', CX, 300, span(T.goal, T.hard, t, .06, .3), slam(T.goal, t, 3, .24), -4);
-      put('notEasy', CX, 205, span(T.hard, T.pens, t, .3, .3), back(T.hard, T.hard + .5, t));
-      put('pensT', CX, 915, span(T.pens, T.penPhoto, t, .3, .2), back(T.pens, T.pens + .5, t));
-      put('missT', CX, 205, span(T.miss, T.moment, t, .06, .35), slam(T.miss, t, 3, .26), 3);
-      { const mx = span(T.miss, T.win, t, .12, .5); missX.setAttribute('transform', `translate(1000 360) scale(${slam(T.miss, t, 2.8, .3).toFixed(2)})`); missX.style.opacity = mx }
-      put('moment', CX + Math.sin(t * 60) * 2 * smooth(T.moment, T.win, t), 915, span(T.moment, T.win, t, .3, .2), 1 + .08 * smooth(T.moment, T.win - .3, t));
-      put('winT', CX, 205, span(T.win, T.cupIn, t, .2, .3), back(T.win + .35, T.win + .85, t));
+  /* a match: green enamel plaque in a gold bezel */
+  paint('linearGradient','turf',{x1:0,y1:0,x2:1,y2:1},[[0,'#2f7a4a'],[.5,'#123f26'],[1,'#0a2416']]);
+  paint('linearGradient','bezel',{x1:0,y1:0,x2:1,y2:1},[[0,'#fff3c4'],[.35,'#b98a35'],[.65,'#f5d88f'],[1,'#6b4512']]);
+  const pitch=ADD(defs,'g',{id:'pitch'});
+  ADD(pitch,'rect',{x:-11.6,y:-7.6,width:23.2,height:15.2,rx:2.2,fill:'url(#bezel)'});
+  ADD(pitch,'rect',{x:-10.4,y:-6.4,width:20.8,height:12.8,rx:1.4,fill:'url(#turf)'});
+  const lines={fill:'none',stroke:'#f7e4b0','stroke-width':.55};
+  ADD(pitch,'path',Object.assign({d:'M0-5.4V5.4M-9.4-5.4H9.4V5.4H-9.4ZM-9.4-2.8h3.2v5.6h-3.2M9.4-2.8h-3.2v5.6h3.2'},lines));
+  ADD(pitch,'circle',Object.assign({r:2.1},lines));
+  ADD(pitch,'path',{d:'M-10-6H3L-8 3H-10Z',fill:'#fff',opacity:.14});
+}
 
-      /* ── the cup lands: United's first European title ── */
-      put('sumChip', COL, 150, span(T.cupIn + .1, T.year, t, .3, .3), back(T.cupIn + .1, T.cupIn + .6, t));
-      { const cp = back(T.cupLand, T.cupLand + .7, t), co = smooth(T.cupLand - .6, T.cupLand - .45, t) * (1 - smooth(T.year + .1, T.year + .6, t));
-        cupBig.setAttribute('transform', `translate(${COL} ${lerp(-150, 560, cp).toFixed(1)}) rotate(${((1 - cp) * 25).toFixed(1)}) scale(6)`); cupBig.style.opacity = co;
-        sparks.forEach((s, i) => { const a = (t - T.cupLand) / 1.1, pp = clamp(a), ang = i * 25.7 * Math.PI / 180, r = 90 + pp * (160 + (i % 3) * 50); s.setAttribute('cx', COL + Math.cos(ang) * r); s.setAttribute('cy', 560 + Math.sin(ang) * r * .9); s.setAttribute('r', 6 * (1 - pp)); s.style.opacity = a > 0 && pp < 1 ? 1 - pp : 0 }) }
-      put('first', CX, 915, span(T.cupIn, T.year, t, .3, .3), back(T.cupIn, T.cupIn + .5, t));
-      put('cupY', COL, 830, span(T.cupLand + .3, T.year + .3, t, .25, .3), back(T.cupLand + .3, T.cupLand + .8, t)); put('cupL', COL, 925, span(T.cupLand + .6, T.year + .3, t, .3, .3));
+/* four-point glints, a pure function of time */
+function glints(s,spots,k=1){
+  const g=spots.map(([x,y,at])=>{const n=ADD(s.svg,'g');ADD(n,'circle',{r:14,fill:'url(#spec)'});ADD(n,'path',{d:'M0-34L3-3L34 0L3 3L0 34L-3 3L-34 0L-3-3Z',fill:'#fffaf0'});return {n,x,y,at}});
+  return t=>g.forEach(q=>{const a=t-q.at,u=a<0?0:(a%2.2)/.8,v=u>0&&u<1?Math.sin(u*Math.PI):0;q.n.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${(u*60).toFixed(1)}) scale(${(v*k).toFixed(3)})`)});
+}
+/* soft pool of light + contact shadow under an object */
+function pool(p,x,y,rx){return [ADD(p,'ellipse',{cx:x,cy:y,rx,ry:rx*.2,fill:'url(#bounce)',opacity:.55,transform:`rotate(180 ${x} ${y})`}),ADD(p,'ellipse',{cx:x,cy:y,rx:rx*.6,ry:rx*.07,fill:'#000',opacity:.6})]}
 
-      /* ── one year later → Rome ── */
-      put('oneYear', CX, 205, span(T.year, T.again, t, .25, .2), back(T.year, T.year + .5, t));
-      { const mv = smooth(T.roma - .3, T.roma + .3, t), yo = span(T.year, T.barca - .1, t, .3, .4), yy = lerp(430, 230, mv), ys = lerp(1, .62, mv);
-        put('yrOld', COL, 430 - 160 * smooth(T.year, T.year + .45, t), (1 - smooth(T.year, T.year + .4, t)) * (1 - smooth(T.year - 1, T.year, t) * 0) * smooth(T.cupIn, T.cupIn + .1, t), 1);
-        put('yrNew', COL, lerp(yy + 240, yy, out(T.year + .25, T.year + .75, t)), yo * smooth(T.year + .25, T.year + .45, t), ys);
-        put('yrL', COL, 580, span(T.year + .5, T.roma - .2, t, .3, .3)) }
-      put('again', CX, 915, span(T.again, T.inRome, t, .25, .2), back(T.again, T.again + .5, t));
-      put('inRome', CX, 205, span(T.inRome, T.diff, t, .25, .25), back(T.inRome, T.inRome + .5, t));
-      putClub('rome', COL, 610, span(T.roma, T.barca - .1, t, .12, .3), 1.55 * slam(T.roma, t, 2.4, .3), 0, 0, 14 * (1 - out(T.roma, T.roma + 1.2, t)));
-      put('diff', CX, 915, span(T.diff, T.barca, t, .3, .2), back(T.diff, T.diff + .5, t));
+/* ───── shot builder: every beat is its own full screen, like the Leo scenes ───── */
+const shots=[];
+function shot(a,b){const d=document.createElement('div');d.className='shot';$('world').appendChild(d);const s={a,b,d,items:[],draw:null,cards:[]};shots.push(s);
+  s.svg=ADD(d,'svg',{class:'layer',viewBox:'0 0 1920 1080'});return s}
+/* text that blurs in at time `at` */
+function text(s,at,cls,html,x,y,style=''){const d=document.createElement('div');d.className='t '+cls;d.innerHTML=html;d.style.cssText=`left:${x}px;top:${y}px;${style}`;s.d.appendChild(d);const it={d,at,until:99,rot:0,pop:false,metal:/\b(num|title|gilt)\b/.test(cls)};s.items.push(it);return it}
+const kicker=(s,at,en,y=96)=>text(s,at,'kicker',en,960,y);
+function photo(s,key,at,box,from=1){s.cards.push({key,at,box,from,el:null})}
+const use=(p,id)=>ADD(p,'use',{href:'#'+id});
+const place=(n,x,y,k=1,r=0,o=1)=>{n.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${k.toFixed(3)})`);n.style.opacity=o};
+const line=(p,d,w=3,extra={})=>ADD(p,'path',Object.assign({d,fill:'none',stroke:'#e5b66a','stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':1},extra));
+const reveal=(n,p)=>{n.setAttribute('stroke-dashoffset',1-p);n.style.opacity=p>0?1:0};
+function goalFrame(s){
+  const net=ADD(s.svg,'g',{opacity:.28,stroke:'#e5b66a','stroke-width':1.5,fill:'none'});
+  let d='';for(let x=610;x<=1310;x+=35)d+=`M${x} 420V760`;for(let y=420;y<=760;y+=34)d+=`M610 ${y}H1310`;
+  d+='M480 340L610 420M1440 340L1310 420M480 800L610 760M1440 800L1310 760';ADD(net,'path',{d});
+  const d3='M480 800V340H1440V800';
+  const layers=[line(s.svg,d3,24,{stroke:'#2a1a05'}),line(s.svg,d3,18,{stroke:'url(#rod)'}),line(s.svg,d3,4,{stroke:'#fffbe8',transform:'translate(-3 -4)'})];
+  return {net,posts:layers,ground:line(s.svg,'M380 800H1540',3)};
+}
 
-      /* ── Barcelona 2–0 Man Utd ── */
-      const pv2 = span(T.barca - .1, T.bigger, t, .3, .4), won = smooth(T.two, T.two + .4, t), lost = smooth(T.lost + .1, T.lost + .5, t);
-      put('mEye2', COL, 160, pv2);
-      putClub('barL', COL - 195, 330, pv2 * smooth(T.barca, T.barca + .1, t), .92 * slam(T.barca, t, 2.4, .26) * (1 + .1 * won), 0, 0, won * 22);
-      putClub('muR2', 1750, 330, pv2 * smooth(T.barca - .1, T.barca + .2, t), .92 * (1 - .12 * lost), 6 * lost, lost, 0);
-      { const k = t >= T.two ? '2' : '0'; if (k !== lastScore2) { lastScore2 = k; el.score2.innerHTML = `${k}<span class="dash">—</span>0` } }
-      put('score2', COL, 325, pv2 * smooth(T.barca + .15, T.barca + .35, t), 1 + .45 * (1 - out(T.two, T.two + .3, t)) * (t >= T.two ? 1 : 0));
-      put('lostStamp', 1750, 420, span(T.lost + .2, T.bigger, t, .06, .3) * pv2, slam(T.lost + .2, t, 3, .24), -12);
-      put('barcaWon', CX, 205, span(T.barca, T.lost, t, .2, .25), back(T.barca, T.barca + .5, t));
-      put('lostT', CX, 915, span(T.lost, T.took, t, .25, .2), back(T.lost, T.lost + .5, t));
-      put('tookT', CX, 205, span(T.took, T.pain, t, .25, .15), back(T.took, T.took + .5, t));
-      put('tookP', CX, 205, span(T.pain, T.bigger, t, .3, .3), back(T.pain, T.pain + .6, t));
-      { const f = smooth(T.fall, T.fall + .75, t), o = smooth(T.took, T.took + .3, t) * (1 - f);
-        cup2.setAttribute('transform', `translate(${COL + f * 120} ${650 + f * f * 520}) rotate(${f * 70}) scale(${3.8 * back(T.took, T.took + .5, t)})`); cup2.style.opacity = o }
+/* ═════════ scene02 ═════════ */
+const CREST={mu:'assets/crests/manchester-united.png',che:'assets/crests/chelsea.png',bar:'assets/crests/barcelona.png',roma:'assets/crests/roma.png',rm:'assets/crests/real-madrid.png'};
+const E=(p,tag,a,txt)=>{const n=ADD(p,tag,a);if(txt!=null)n.textContent=txt;return n};
+const G=(p,a={})=>ADD(p,'g',a);
+const tf=(n,s)=>n.setAttribute('transform',s);
+const around=(n,x,y,k,r=0,ky=k)=>tf(n,`translate(${x} ${y}) rotate(${r.toFixed(2)}) scale(${k.toFixed(3)} ${ky.toFixed(3)}) translate(${-x} ${-y})`);
+const SERIF="font-family:'Cormorant Garamond',Georgia,serif";
+{
+  const s=ADD($('stage'),'svg',{width:0,height:0,style:'position:absolute'}),defs=ADD(s,'defs');
+  const P=(type,id,attrs,stops)=>{const g=ADD(defs,type,Object.assign({id},attrs));stops.forEach(([o,c,a=1])=>ADD(g,'stop',{offset:o,'stop-color':c,'stop-opacity':a}))};
+  const V={x1:0,y1:0,x2:0,y2:1},D={x1:0,y1:0,x2:1,y2:1};
+  P('linearGradient','goldD',D,[[0,'#fff6d0'],[.22,'#e3b75c'],[.42,'#8a5e1c'],[.55,'#f6da92'],[.64,'#fffbe8'],[.78,'#c8963f'],[1,'#5c3c0e']]);
+  P('linearGradient','silverD',D,[[0,'#ffffff'],[.22,'#c3c9d2'],[.42,'#575e69'],[.55,'#dfe3e9'],[.64,'#ffffff'],[.78,'#9aa1ac'],[1,'#3a3f47']]);
+  P('linearGradient','cyl',V,[[0,'#000',.92],[.22,'#000',.35],[.42,'#fff',.1],[.5,'#fff',.16],[.6,'#000',.05],[.82,'#000',.45],[1,'#000',.94]]);
+  P('linearGradient','satin',D,[[0,'#7e0710'],[.18,'#d3202b'],[.3,'#f4535a'],[.42,'#b00d19'],[.62,'#e02a33'],[.76,'#8d0812'],[1,'#4c0207']]);
+  P('linearGradient','glass',{x1:0,y1:0,x2:1,y2:0},[[0,'#fff',.3],[.12,'#fff',.07],[.5,'#fff',.01],[.86,'#fff',.06],[1,'#fff',.24]]);
+  P('linearGradient','sand',V,[[0,'#fff0bd'],[1,'#b9832c']]);
+  P('linearGradient','velvet',V,[[0,'#5a0d12'],[1,'#1c0204']]);
+  P('linearGradient','landG',{gradientUnits:'userSpaceOnUse',x1:500,y1:0,x2:1500,y2:1100},[[0,'#6d4d1f'],[.25,'#b68b42'],[.42,'#59401b'],[.6,'#a47c37'],[.78,'#4c3615'],[1,'#7a5a26']]);
+  P('linearGradient','stripe',V,[[0,'#143f27'],[1,'#237045']]);
+  P('radialGradient','flare',{},[[0,'#fff',1],[.25,'#ffe7b0',.7],[1,'#ffe7b0',0]]);
+}
 
-      /* ── what came next ── */
-      put('bigger', CX, 915, span(T.bigger, T.dec, t, .3, .3), lerp(.8, 1.25, clamp((t - T.bigger) / 3.3)));
-      put('qm', COL, 560, span(T.bigger + .15, T.leave, t, .4, .3), (1 + .07 * Math.max(0, Math.sin((t - T.bigger) * 5))) * back(T.bigger + .15, T.bigger + .7, t));
-      put('qmL', COL, 830, span(T.bigger + .5, T.dec, t, .3, .3)); put('decC', COL, 830, span(T.dec, T.leave, t, .25, .25), back(T.dec, T.dec + .5, t));
-      put('decision', CX, 205, span(T.dec, T.leave, t, .3, .3), back(T.dec, T.dec + .55, t));
-      /* red → white */
-      { const lv = smooth(T.muOut, T.muOut + .5, t);
-        putClub('muC', COL + lv * 520, 520 + lv * lv * 380, span(T.leave, T.wipe, t, .12, .01) * (1 - lv), 1.6 * slam(T.leave + .1, t, 2.2, .3), lv * 40, 0, 0) }
-      put('leaves', CX, 915, span(T.leave, T.wipe, t, .25, .2), back(T.leave, T.leave + .5, t));
-      put('rw', COL, 800, span(T.leave + .5, T.end + 1, t, .3, .1), back(T.leave + .5, T.leave + 1, t));
-      $('wipe').style.opacity = span(T.wipe, T.wipe + .75, t, .05, .15) * .95; $('wipe').style.transform = `translateX(${(wipeX(t) - 180).toFixed(0)}px)`;
-      putClub('rmC', COL, 520, smooth(T.rm, T.rm + .1, t), 1.6 * slam(T.rm, t, 2.6, .3), 0, 0, 16 * (1 - out(T.rm, T.rm + 1.4, t)) + 4);
-      put('rmT', CX, 905, smooth(T.rm, T.rm + .1, t), slam(T.rm, t, 2.4, .3));
-      put('stamp2', CX + 300, 218, smooth(T.stamp2, T.stamp2 + .08, t), slam(T.stamp2, t, 3, .22), -9);
+/* ── premium building blocks ── */
+function medallion(p,x,y,r,metal='goldD'){const g=G(p);
+  E(g,'ellipse',{cx:x,cy:y+r*1.13,rx:r*.8,ry:r*.1,fill:'#000',opacity:.55});
+  E(g,'circle',{cx:x,cy:y+r*.045,r:r*1.02,fill:'#2a1a05'});
+  E(g,'circle',{cx:x,cy:y,r,fill:`url(#${metal})`});
+  E(g,'circle',{cx:x,cy:y,r:r*.9,fill:'none',stroke:'#3b2708','stroke-width':r*.016,'stroke-dasharray':`${r*.02} ${r*.035}`});
+  E(g,'circle',{cx:x,cy:y,r:r*.83,fill:'url(#onyx)',stroke:`url(#${metal})`,'stroke-width':r*.045});
+  E(g,'path',{d:`M${x-r*.7} ${y-r*.28}A${r*.76} ${r*.76} 0 0 1 ${x+r*.28} ${y-r*.7}`,fill:'none',stroke:'#fff','stroke-width':r*.025,opacity:.5,'stroke-linecap':'round'});
+  return g}
+function crest(p,key,x,y,r){const g=G(p);medallion(g,x,y,r);E(g,'circle',{cx:x,cy:y,r:r*.79,fill:'#f4ead6'});E(g,'image',{href:CREST[key],x:x-r*.48,y:y-r*.625,width:r*.96,height:r*1.25});return g}
+function plinth(p,x,y,w){const g=G(p);pool(g,x,y+86,w*.8);
+  E(g,'path',{d:`M${x-w/2} ${y}H${x+w/2}L${x+w/2+26} ${y+72}H${x-w/2-26}Z`,fill:'url(#onyx)'});
+  E(g,'rect',{x:x-w/2-8,y:y-12,width:w+16,height:16,rx:4,fill:'url(#goldG)'});
+  E(g,'rect',{x:x-w/2-36,y:y+70,width:w+72,height:18,rx:4,fill:'url(#goldG)'});
+  E(g,'rect',{x:x-w*.22,y:y+20,width:w*.44,height:32,rx:5,fill:'url(#goldG)',stroke:'#3b2708'});return g}
+function dome(p,x,base,w,h){const g=G(p),r=w/2,d=`M${x-r} ${base}V${base-h+r}A${r} ${r} 0 0 1 ${x+r} ${base-h+r}V${base}Z`;
+  E(g,'path',{d,fill:'url(#glass)',stroke:'#fff3d0','stroke-opacity':.45,'stroke-width':2});
+  E(g,'path',{d:`M${x-r+26} ${base-30}V${base-h+r}A${r-26} ${r-26} 0 0 1 ${x-20} ${base-h+28}`,fill:'none',stroke:'#fff','stroke-width':9,opacity:.28,'stroke-linecap':'round'});
+  E(g,'circle',{cx:x,cy:base-h-14,r:18,fill:'url(#goldD)'});return g}
+/* side-view football boot, ~300 wide, centred on 0,0 */
+function boot(p,metal='goldD'){const g=G(p);
+  [-112,-70,-26,62,104].forEach(x=>E(g,'path',{d:`M${x} 48h24l-5 25h-14z`,fill:'url(#silverD)',stroke:'#2a1a05'}));
+  E(g,'path',{d:'M-138-66C-112-80-84-78-66-62C-52-40-20-30 10-22C58-8 118-2 142 18C158 32 150 48 126 50H-122C-146 50-152 30-146 6C-142-20-146-44-138-66Z',fill:`url(#${metal})`,stroke:'#3b2708','stroke-width':3});
+  E(g,'path',{d:'M-146 32C-60 44 60 44 150 30C148 44 138 50 126 50H-122C-136 50-144 44-146 32Z',fill:'url(#onyx)'});
+  E(g,'path',{d:'M-136-64C-112-52-88-50-68-62',fill:'none',stroke:'#2a1a05','stroke-width':9,'stroke-linecap':'round'});
+  for(let i=0;i<5;i++)E(g,'path',{d:`M${-52+i*22} ${-44+i*6}l-4 22`,stroke:'#fffbe8','stroke-width':6,'stroke-linecap':'round'});
+  E(g,'path',{d:'M-118 12C-60 18 20 2 96 14M-112 28C-54 32 14 20 70 26',fill:'none',stroke:'#3b2708','stroke-width':3,opacity:.75});
+  E(g,'path',{d:'M-128-46C-130-14-132 6-128 20M92 8C112 12 128 18 134 26',fill:'none',stroke:'#fff','stroke-width':5,opacity:.65,'stroke-linecap':'round'});
+  return g}
+function wing(p,metal){const g=G(p);for(let i=0;i<5;i++)E(g,'path',{d:`M0 ${i*9}C${-40-i*2} ${-34+i*16} ${-110+i*10} ${-74+i*26} ${-178+i*26} ${-92+i*34}C${-140+i*22} ${-34+i*26} ${-80+i*10} ${-2+i*17} 0 ${22+i*8}Z`,fill:`url(#${metal})`,stroke:'#2a1a05','stroke-width':2});return g}
+/* digit drum: pos is continuous, e.g. 2.4 = between 2 and 3 */
+let uid=0;
+function drum(p,x,y,w,h,size){const id='dr'+(uid++),g=G(p),c=ADD(g,'clipPath',{id});E(c,'rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:14});
+  E(g,'rect',{x:x-w/2-16,y:y-h/2-16,width:w+32,height:h+32,rx:24,fill:'url(#goldD)'});
+  E(g,'rect',{x:x-w/2-5,y:y-h/2-5,width:w+10,height:h+10,rx:17,fill:'#120b05'});
+  const inner=G(g,{'clip-path':`url(#${id})`});E(inner,'rect',{x:x-w/2,y:y-h/2,width:w,height:h,fill:'#2c2012'});
+  const d=[0,1,2].map(()=>E(inner,'text',{x,'text-anchor':'middle','dominant-baseline':'central',fill:'url(#goldG)',style:`${SERIF};font-weight:600;font-size:${size}px;font-variant-numeric:lining-nums`}));
+  E(inner,'rect',{x:x-w/2,y:y-h/2,width:w,height:h,fill:'url(#cyl)'});
+  E(inner,'path',{d:`M${x-w/2} ${y}h${w}`,stroke:'#000','stroke-width':3,opacity:.5});
+  return (pos,fmt=v=>((v%10)+10)%10)=>{const b=Math.floor(pos),f=pos-b;d.forEach((n,i)=>{const k=i-1;n.textContent=fmt(b+k);n.setAttribute('y',(y+(k-f)*h*.86+size*.04).toFixed(1))})}}
+const rays=(p,x,y,r1,r2,n=36)=>{const g=G(p);for(let i=0;i<n;i++){const a=i*Math.PI*2/n,w=.022;E(g,'path',{d:`M${x+Math.cos(a-w)*r1} ${y+Math.sin(a-w)*r1}L${x+Math.cos(a)*(i%2?r2:r2*.8)} ${y+Math.sin(a)*(i%2?r2:r2*.8)}L${x+Math.cos(a+w)*r1} ${y+Math.sin(a+w)*r1}Z`,fill:'#e5b66a',opacity:.16})}return g};
+const shake=(n,t,at,amp)=>{const a=t-at;tf(n,a>0&&a<.5?`translate(${(Math.sin(a*70)*amp*(1-a/.5)).toFixed(1)} ${(Math.cos(a*55)*amp*(1-a/.5)).toFixed(1)})`:'')};
 
-      /* shock waves, camera shake, push-in and flash on every cut */
-      fxLayer(t);
-      let shake = 0; HITS.forEach(h => { const a = t - h.t; if (a > 0 && a < .4) shake = Math.max(shake, (1 - a / .4) * h.a) });
-      const push = 1 + .03 * smooth(T.moment, T.win - .1, t) * (1 - smooth(T.win - .1, T.win, t));
-      $('world').style.transform = shake || push > 1.0001 ? `translate(${Math.sin(t * 95) * shake}px,${Math.cos(t * 77) * shake}px) scale(${push * (shake ? 1.015 : 1)})` : 'none';
-      let fl = 0; CUES.slice(1).forEach(([at]) => { const a = t - at; if (a >= 0 && a < .35) fl = Math.max(fl, .2 * (1 - a / .35)) });
-      [[T.goal, .3], [T.winK, .3], [T.rm, .35]].forEach(([h, v]) => { const a = t - h; if (a >= 0 && a < .35) fl = Math.max(fl, v * (1 - a / .35)) });
-      $('flash').style.opacity = fl; { let sw = -1; CUES.slice(1).forEach(([at]) => { if (t >= at && t < at + .8) sw = (t - at) / .8 }); $('sweep').style.opacity = sw >= 0 ? (1 - sw) * .9 : 0; $('sweep').style.transform = `translateX(${lerp(-400, 1500, sw < 0 ? 0 : sw).toFixed(0)}px) skewX(-18deg)` } $('timeline').style.width = clamp(t / T.end) * 100 + '%';
-    }
+/* perspective pitch: X across -52.5..52.5 m, Z depth 0..68 m */
+const PR=(X,Z)=>{const k=1500/(Z+90);return [960+X*k,-462+83.5*k,k]};
+function pitch3d(p){const g=G(p),q=a=>'M'+a.map(([x,z])=>PR(x,z).slice(0,2).map(v=>v.toFixed(1)).join(' ')).join('L');
+  const edge=(m)=>q([[-52.5-m,-m],[52.5+m,-m],[52.5+m,68+m],[-52.5-m,68+m]])+'Z';
+  E(g,'path',{d:edge(4),fill:'#000',opacity:.5,transform:'translate(0 34)'});
+  E(g,'path',{d:edge(3.2),fill:'url(#onyx)',transform:'translate(0 16)'});
+  E(g,'path',{d:edge(3.2),fill:'url(#goldD)'});E(g,'path',{d:edge(2),fill:'#0d2c1b'});
+  for(let i=0;i<10;i++){const x=-52.5+i*10.5;E(g,'path',{d:q([[x,0],[x+10.5,0],[x+10.5,68],[x,68]])+'Z',fill:i%2?'#1b5a37':'url(#stripe)'})}
+  const L={fill:'none',stroke:'#f4dca0','stroke-width':3,'stroke-linejoin':'round'};
+  const circle=[...Array(49)].map((_,i)=>[9.15*Math.cos(i*Math.PI/24),34+9.15*Math.sin(i*Math.PI/24)]);
+  E(g,'path',Object.assign({d:edge(0)+q([[0,0],[0,68]])+q(circle)+[-1,1].map(s=>q([[52.5*s,13.8],[36*s,13.8],[36*s,54.2],[52.5*s,54.2]])+q([[52.5*s,24.8],[47*s,24.8],[47*s,43.2],[52.5*s,43.2]])).join('')},L));
+  [-1,1].forEach(s=>{const a=PR(52.5*s,30.3),b=PR(52.5*s,37.7),h=k=>2.9*k,d=`M${a[0]} ${a[1]}v${-h(a[2])}L${b[0]} ${b[1]-h(b[2])}v${h(b[2])}`;
+    E(g,'path',{d,fill:'none',stroke:'#6b4512','stroke-width':11,'stroke-linejoin':'round'});E(g,'path',{d,fill:'none',stroke:'#ffeab4','stroke-width':5,'stroke-linejoin':'round'})});
+  return g}
+/* a polished player piece (chess-like), drawn around its foot point */
+function pawn(p,metal,label){const g=G(p);
+  E(g,'ellipse',{cx:6,cy:2,rx:40,ry:11,fill:'#000',opacity:.55});
+  E(g,'ellipse',{cx:0,cy:-6,rx:32,ry:10,fill:`url(#${metal})`,stroke:'#1d1305'});
+  E(g,'path',{d:'M-27-10C-12-34-13-58-11-72H11C13-58 12-34 27-10C14-2-14-2-27-10Z',fill:`url(#${metal})`,stroke:'#1d1305'});
+  E(g,'ellipse',{cx:0,cy:-72,rx:19,ry:6,fill:`url(#${metal})`,stroke:'#1d1305'});
+  E(g,'circle',{cx:0,cy:-94,r:21,fill:`url(#${metal})`,stroke:'#1d1305'});E(g,'circle',{cx:-7,cy:-102,r:7,fill:'url(#spec)'});
+  if(label)E(g,'text',{x:0,y:-26,'text-anchor':'middle',fill:'#2a1700',style:`${SERIF};font-weight:700;font-size:34px`},label);
+  return g}
 
+/* ── scene 03 extra materials ── */
+{
+  const s=ADD($('stage'),'svg',{width:0,height:0,style:'position:absolute'}),defs=ADD(s,'defs');
+  const P=(type,id,attrs,stops)=>{const g=ADD(defs,type,Object.assign({id},attrs));stops.forEach(([o,c,a=1])=>ADD(g,'stop',{offset:o,'stop-color':c,'stop-opacity':a}))};
+  P('linearGradient','pearl',{x1:0,y1:0,x2:1,y2:1},[[0,'#ffffff'],[.25,'#e8e4dc'],[.45,'#9d988f'],[.58,'#f6f2ea'],[.7,'#ffffff'],[.85,'#bdb7ac'],[1,'#6c675f']]);
+  P('radialGradient','alarm',{cx:.5,cy:.5,r:.75},[[.45,'#7a0710',0],[1,'#a50d18',.9]]);
+  P('radialGradient','cold',{cx:.5,cy:.45,r:.8},[[0,'#6fb3d6',.55],[1,'#10304a',0]]);
+  P('linearGradient','beam',{x1:0,y1:0,x2:0,y2:1},[[0,'#ffe9b8',.5],[1,'#ffe9b8',0]]);
+}
+
+/* ═════════ scene03 helpers ═════════ */
+const span=(a,b,t,i=.3,o=.3)=>smooth(a,a+i,t)*(1-smooth(b-o,b,t));
+const LB={cx:520,cy:520,w:800,h:690};       /* photo box on the left */
+const RX=1400;                               /* centre of the right-hand drawing */
+function goal(p,x0,y0,x1,y1){
+  const w=x1-x0,h=y1-y0,net=G(p,{opacity:.3,stroke:'#e5b66a','stroke-width':1.5,fill:'none'});
+  let d='';for(let i=1;i<20;i++)d+=`M${x0+w*i/20} ${y0}V${y1}`;for(let i=1;i<10;i++)d+=`M${x0} ${y0+h*i/10}H${x1}`;E(net,'path',{d});
+  const d3=`M${x0} ${y1}V${y0}H${x1}V${y1}`;
+  const posts=[line(p,d3,24,{stroke:'#2a1a05'}),line(p,d3,18,{stroke:'url(#rod)'}),line(p,d3,4,{stroke:'#fffbe8',transform:'translate(-3 -4)'})];
+  return {net,posts,ground:line(p,`M${x0-120} ${y1}H${x1+120}`,3)};
+}
+function glove(p){const g=G(p),M={fill:'url(#silverD)',stroke:'#2a1a05','stroke-width':3};
+  E(g,'ellipse',{cx:6,cy:98,rx:70,ry:12,fill:'#000',opacity:.5});
+  [[-36,-6,22,92],[-12,-6,22,108],[12,-6,22,100],[36,-6,20,82]].forEach(([x,y,w,h])=>{E(g,'rect',Object.assign({x:x-w/2,y:y-h,width:w,height:h+30,rx:11},M))});
+  E(g,'rect',Object.assign({x:-58,y:-8,width:116,height:84,rx:28},M));
+  E(g,'rect',Object.assign({x:-72,y:6,width:30,height:70,rx:15,transform:'rotate(28 -57 40)'},M));
+  [-36,-12,12,36].forEach((x,i)=>E(g,'path',{d:`M${x-5} ${-60+i*4}V${-24}`,stroke:'#fff',opacity:.55,'stroke-width':4,'stroke-linecap':'round'}));
+  E(g,'rect',{x:-50,y:60,width:100,height:34,rx:8,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3});
+  E(g,'path',{d:'M-44 70H44',stroke:'#fff7d6',opacity:.6,'stroke-width':2});
+  return g}
+function flare(p,r=60){const n=G(p);E(n,'circle',{r,fill:'url(#flare)'});E(n,'path',{d:'M0-90L6-6L90 0L6 6L0 90L-6 6L-90 0L-6-6Z',fill:'#fff6d8'});return n}
+function burst(p,n,col='#ffe2a8'){const a=Array.from({length:n},(_,i)=>E(p,'circle',{r:4+(i%3)*2,fill:col}));
+  return (x,y,at,t,R=260,dur=.9)=>{const k=(t-at)/dur;a.forEach((c,i)=>{if(k<0||k>1){c.style.opacity=0;return}const ang=i*2.399,r=R*out(0,1,k)*(.5+(i%4)*.18);c.setAttribute('cx',(x+Math.cos(ang)*r).toFixed(1));c.setAttribute('cy',(y+Math.sin(ang)*r*.8+90*k*k).toFixed(1));c.style.opacity=1-k})}}
+function confetti(p,n,start,cols){const a=Array.from({length:n},(_,i)=>E(p,'rect',{width:i%3?12:20,height:i%3?9:6,rx:2,fill:cols[i%cols.length]}));
+  return t=>a.forEach((c,i)=>{const k=t-(start+(i%20)*.03);if(k<0||k>3.2){c.style.opacity=0;return}const x=100+(i*271)%1720+Math.sin(k*3+i)*36,y=-30+k*(430+(i%5)*70);c.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(k*(260+(i*47)%300)).toFixed(0)})`);c.style.opacity=1-smooth(2.4,3.2,k)})}
+/* red enamel plate with a gold bezel */
+function enamel(p,x,y,w,h,label,size=84,fillId='satin'){const g=G(p);
+  E(g,'rect',{x:x-w/2+8,y:y-h/2+14,width:w,height:h,rx:22,fill:'#000',opacity:.55});
+  E(g,'rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:22,fill:'url(#goldD)'});
+  E(g,'rect',{x:x-w/2+12,y:y-h/2+12,width:w-24,height:h-24,rx:14,fill:`url(#${fillId})`,stroke:'#3b2708','stroke-width':2});
+  E(g,'path',{d:`M${x-w/2+26} ${y-h/2+26}H${x+w/2-60}`,stroke:'#fff',opacity:.35,'stroke-width':4,'stroke-linecap':'round'});
+  if(label)E(g,'text',{x,y:y+size*.34,'text-anchor':'middle',fill:'#fff3dc',stroke:'#3d0105','stroke-width':3,'paint-order':'stroke',style:`${SERIF};font-weight:700;font-size:${size}px;letter-spacing:8px`},label);
+  return g}
+/* the 14 kicks of the 2008 shoot-out, in order (Man United start). 1 = scored, 0 = missed / saved */
+const KICKS=[['U',1],['C',1],['U',1],['C',1],['U',0],['C',1],['U',1],['C',1],['U',1],['C',0],['U',1],['C',1],['U',1],['C',0]];
+
+/* ───── 1 · the last frame of scene 02, then Moscow / 2008 ───── */
+{ const s=shot(0,T.nerves);s.z0=1.7;
+  photo(s,'moscow',-6,{cx:960,cy:430,w:1320,h:610});
+  kicker(s,-2,'Champions League final',70);
+  text(s,T.mosc,'ar gilt','موسكو',650,925,'font-size:120px');
+  const y=text(s,-6,'num','2008',960,925,'font-size:190px');y.pop=true;
+  const gl=glints(s,[[680,900,.4],[1250,960,.8]]);
+  s.draw=t=>{gl(t);const m=out(T.mosc,T.mosc+.6,t),b=t>=T.y2008?Math.max(0,1-(t-T.y2008)/.55):0;
+    y.d.style.left=lerp(960,1240,m)+'px';y.k=lerp(1,.8,m)*(1+.16*b)};
+}
+
+/* ───── 2 · a final of pure nerves: a gold heart monitor ───── */
+{ const s=shot(T.nerves,T.cr);
+  photo(s,'stadium',T.nerves,LB,-1);
+  kicker(s,T.nerves+.1,'A final of pure nerves');
+  const mon=G(s.svg);pool(mon,RX,800,380);
+  E(mon,'rect',{x:1000,y:300,width:800,height:420,rx:34,fill:'url(#onyx)',stroke:'url(#goldD)','stroke-width':12});
+  E(mon,'rect',{x:1020,y:320,width:760,height:380,rx:22,fill:'none',stroke:'#e5b66a',opacity:.4});
+  [[1017,317],[1783,317],[1017,703],[1783,703]].forEach(([x,y])=>E(mon,'circle',{cx:x,cy:y,r:9,fill:'url(#goldD)'}));
+  const cp=ADD(mon,'clipPath',{id:'ecgClip'});E(cp,'rect',{x:1032,y:332,width:736,height:356,rx:14});
+  const inner=G(mon,{'clip-path':'url(#ecgClip)'});E(inner,'rect',{x:1032,y:332,width:736,height:356,fill:'#1a1209'});
+  let gd='';for(let x=1032;x<1768;x+=46)gd+=`M${x} 332V688`;for(let y=332;y<688;y+=46)gd+=`M1032 ${y}H1768`;
+  E(inner,'path',{d:gd,stroke:'#e5b66a','stroke-width':1,opacity:.16});
+  const glow=E(inner,'path',{fill:'none',stroke:'#e5b66a','stroke-width':16,opacity:.28,'stroke-linejoin':'round','stroke-linecap':'round'});
+  const tr=E(inner,'path',{fill:'none',stroke:'#fff3c4','stroke-width':5,'stroke-linejoin':'round','stroke-linecap':'round'});
+  const head=E(inner,'circle',{r:10,fill:'#fffbe8'});
+  const heart=G(s.svg);pool(s.svg,RX,975,170);
+  E(heart,'path',{d:'M0 24C-38-8-34-40-9-40C-3-40 0-35 0-30C0-35 3-40 9-40C34-40 38-8 0 24Z',fill:'url(#goldD)',stroke:'#3b2708','stroke-width':1.6});
+  E(heart,'path',{d:'M-22-30C-30-26-31-16-26-8',fill:'none',stroke:'#fff',opacity:.7,'stroke-width':2.6,'stroke-linecap':'round'});
+  const BP=[[0,0],[.10,0],[.14,-.1],[.18,0],[.26,0],[.29,.18],[.33,-1],[.38,.5],[.42,0],[.55,0],[.62,-.22],[.70,0],[1,0]];
+  const bw=u=>{u-=Math.floor(u);for(let i=1;i<BP.length;i++)if(u<=BP[i][0]){const a=BP[i-1],b=BP[i],f=(u-a[0])/(b[0]-a[0]||1);return a[1]+(b[1]-a[1])*f}return 0};
+  const gl=glints(s,[[1000,300,T.nerves+.5],[1800,720,T.nerves+1]]);
+  s.draw=t=>{gl(t);const k=clamp((t-T.nerves)/(T.cr-T.nerves)),per=lerp(330,190,k),A=lerp(120,150,k);let d='',yy=0;
+    for(let i=0;i<=92;i++){const x=1032+i*8,u=(x-1032)/per-(t-T.nerves)*lerp(1.3,2.4,k),jit=k>.7?Math.sin(t*90+i*1.7)*3*(k-.7)/.3:0;yy=510+bw(u)*A+jit;d+=(i?'L':'M')+x+' '+yy.toFixed(1)}
+    glow.setAttribute('d',d);tr.setAttribute('d',d);head.setAttribute('cx',1768);head.setAttribute('cy',yy.toFixed(1));
+    const beat=Math.pow(Math.max(0,Math.sin((t-T.nerves)*lerp(8,15,k))),6);place(heart,RX,890,3.1*(1+.12*beat+.06*k),0,smooth(T.nerves+.3,T.nerves+.7,t))};
+}
+
+/* ───── 3 · Cristiano Ronaldo: his best season (42 goals in all competitions) ───── */
+{ const s=shot(T.cr,T.top);
+  photo(s,'celebration',T.cr-.1,{cx:520,cy:500,w:780,h:640},-1);
+  text(s,T.cr+.2,'title','CRISTIANO RONALDO',520,968,'font-size:68px');
+  kicker(s,T.best,'The 2007/08 season');
+  const ringG=G(s.svg),dots=Array.from({length:42},(_,i)=>{const a=-Math.PI/2+i*Math.PI*2/42;return E(ringG,'circle',{cx:RX+Math.cos(a)*300,cy:490+Math.sin(a)*300,r:8,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':1.5})});
+  const m=G(s.svg);pool(m,RX,820,330);medallion(m,RX,490,260);
+  const n=text(s,T.best+.2,'num','0',RX,484,'font-size:290px');
+  text(s,T.best+.5,'ar gilt','هدف',RX,860,'font-size:64px');
+  text(s,T.best+.7,'kicker','All competitions',RX,940,'font-size:24px;letter-spacing:.3em');
+  const gl=glints(s,[[1180,290,T.best+.6],[1620,720,T.best+1]]);
+  s.draw=t=>{gl(t);const p=out(T.best+.25,T.best+1.25,t),c=Math.round(42*p);n.d.textContent=c;
+    dots.forEach((d,i)=>{const on=i<c;d.style.opacity=on?1:.18});
+    const mp=back(T.best-.1,T.best+.4,t);around(m,RX,490,clamp(mp,.001,1.15));m.style.opacity=clamp(mp*2);
+    ringG.style.opacity=clamp(mp*2)};
+}
+
+/* ───── 4 · top scorer: laurel, medal, eight gold balls on a rack ───── */
+{ const s=shot(T.top,T.final);
+  kicker(s,T.top+.1,'Champions League · top scorer');
+  const r=rays(s.svg,960,440,260,640,36);pool(s.svg,960,870,720);
+  const wr=G(s.svg),leaves=[];
+  for(const k of[-1,1])for(let i=0;i<15;i++){const th=(70-i*9.6)*Math.PI/180,R=335,x=960+k*Math.cos(th)*R,y=440+Math.sin(th)*R,tang=Math.atan2(-Math.cos(th),Math.sin(th)*k)*180/Math.PI,g=G(wr);
+    [-1,1].forEach(q=>E(g,'path',{d:'M0 0C14-22 46-22 62 0C46 22 14 22 0 0Z',fill:'url(#goldD)',stroke:'#3b2708','stroke-width':1.6,transform:`rotate(${q*34}) `}));
+    leaves.push({g,x,y,a:tang,i,k})}
+  const m=medallion(s.svg,960,440,235);
+  const n=text(s,T.eight,'num','8',960,432,'font-size:380px');n.pop=true;
+  const slots=G(s.svg);E(slots,'rect',{x:350,y:864,width:1220,height:26,rx:13,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':2});
+  const balls=Array.from({length:8},(_,i)=>{const sx=455+i*144;E(slots,'ellipse',{cx:sx,cy:860,rx:46,ry:11,fill:'#1a1006',stroke:'#e5b66a','stroke-width':2});return {b:use(s.svg,'ball'),sx,a:T.eight+.1+i*.1}});
+  text(s,T.eight+1,'kicker','Goals',960,975,'font-size:28px;letter-spacing:.5em');
+  const gl=glints(s,[[700,260,T.top+.8],[1240,300,T.eight+.2],[1500,840,T.eight+1]]);
+  s.draw=t=>{gl(t);around(r,960,440,1,t*8);
+    leaves.forEach(L=>{const a=T.top+.15+L.i*.045,p=back(a,a+.4,t);tf(L.g,`translate(${L.x.toFixed(1)} ${L.y.toFixed(1)}) rotate(${L.a.toFixed(1)}) scale(${(clamp(p,.001,1.1)*(1+.03*Math.sin(t*2+L.i))).toFixed(3)})`);L.g.style.opacity=clamp(p*2)});
+    around(m,960,440,clamp(back(T.top,T.top+.5,t),.001,1.1));m.style.opacity=clamp(back(T.top,T.top+.5,t)*2);
+    balls.forEach(q=>{const p=out(q.a,q.a+.65,t);place(q.b,lerp(960,q.sx,p),lerp(440,826,p)-Math.sin(p*Math.PI)*170,lerp(7,4.3,p),(1-p)*540,t>=q.a?1:0)})};
+}
+
+/* ───── 5 · the final: Manchester United v Chelsea, on gold plinths ───── */
+{ const s=shot(T.final,T.fly);
+  kicker(s,T.final+.1,'The first all-English final');
+  rays(s.svg,960,500,260,700);
+  const A=G(s.svg),B=G(s.svg);plinth(A,500,730,340);plinth(B,1420,730,340);
+  const mu=crest(s.svg,'mu',500,520,200),ch=crest(s.svg,'che',1420,520,200);
+  text(s,T.final+.4,'kicker','Manchester United',500,880,'font-size:26px;letter-spacing:.3em');
+  text(s,T.che+.35,'kicker','Chelsea',1420,880,'font-size:26px;letter-spacing:.3em');
+  const vs=text(s,T.che+.2,'num','VS',960,505,'font-size:190px');vs.pop=true;
+  text(s,T.che+.7,'kicker','21 May 2008 · Moscow',960,975,'font-size:28px;letter-spacing:.3em');
+  const gl=glints(s,[[360,380,T.final+.7],[1520,360,T.che+.7],[960,330,T.che+.5]]);
+  s.draw=t=>{gl(t);const a=back(T.final-.1,T.final+.5,t),b=back(T.che-.1,T.che+.5,t);
+    A.style.opacity=B.style.opacity=1;
+    around(mu,500,520,clamp(a,.001,1.15)*(1+.012*Math.sin(t*2)));mu.style.opacity=clamp(a*2);
+    around(ch,1420,520,clamp(b,.001,1.15)*(1+.012*Math.sin(t*2+1)));ch.style.opacity=clamp(b*2);
+    A.style.opacity=clamp(a*2);B.style.opacity=clamp(b*2)};
+}
+
+/* ───── 6 · the header: ball into the corner, 26′ ───── */
+{ const s=shot(T.fly,T.hard);
+  photo(s,'header',T.fly-.1,LB,-1);
+  kicker(s,T.fly+.1,'The header');
+  const all=G(s.svg),g=goal(all,1040,300,1780,700);
+  const ball=use(s.svg,'ball'),trl=Array.from({length:5},()=>use(s.svg,'ball')),fl=flare(s.svg,70),bs=burst(s.svg,18);
+  const n=text(s,T.goal,'num','26′',RX+20,865,'font-size:220px');n.pop=true;
+  const gl=glints(s,[[1040,300,T.goal],[1780,300,T.goal+.3]]);
+  const A=[1090,930],C=[1150,300],B=[1600,430],bez=p=>{const q=1-p;return[q*q*A[0]+2*q*p*C[0]+p*p*B[0],q*q*A[1]+2*q*p*C[1]+p*p*B[1]]};
+  s.draw=t=>{gl(t);const rv=out(T.fly,T.fly+.35,t);g.posts.forEach(x=>reveal(x,rv));reveal(g.ground,rv);g.net.style.opacity=.3*rv;
+    const p=smooth(T.fly+.05,T.goal,t),b=bez(p),live=t<T.goal+.35?1:0;
+    place(ball,b[0],b[1],lerp(8,3.6,p),p*1300,t>=T.fly&&t<T.goal+.3?1:0);
+    trl.forEach((q,k)=>{const pp=Math.max(0,p-(k+1)*.04),bb=bez(pp);place(q,bb[0],bb[1],lerp(8,3.6,pp)*(1-k*.1),pp*1300,p>0&&p<1?.5-k*.09:0)});
+    const a=t-T.goal,v=a>0&&a<.5?1-a/.5:0;place(fl,B[0],B[1],.5+(1-v)*1.4,a*200,v);bs(B[0],B[1],T.goal,t,300,.9);
+    shake(all,t,T.goal,14);
+    /* the net bulges when the ball lands */
+    g.net.setAttribute('transform',a>0&&a<.6?`translate(${(Math.sin(a*40)*8*(1-a/.6)).toFixed(1)} 0)`:'')};
+}
+
+/* ───── 7 · 1–1: a gold chronograph runs to 120 minutes ───── */
+{ const s=shot(T.hard,T.pens);
+  kicker(s,T.hard+.1,'After extra time');
+  const CX=640,CY=545,R=300,a0=T.hard+.2,a1=T.pens-.5,mins=t=>120*smooth(a0,a1,t);
+  const hit=m=>{for(let t=a0;t<=a1;t+=.005)if(mins(t)>=m)return t;return a1};
+  const t26=hit(26),t45=hit(45);
+  pool(s.svg,CX,CY+R*1.1,R*1.1);
+  E(s.svg,'rect',{x:CX-30,y:CY-R-62,width:60,height:56,rx:12,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3});
+  E(s.svg,'rect',{x:CX-52,y:CY-R-84,width:104,height:30,rx:12,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3});
+  E(s.svg,'circle',{cx:CX,cy:CY+8,r:R+12,fill:'#000',opacity:.5});
+  E(s.svg,'circle',{cx:CX,cy:CY,r:R,fill:'url(#goldD)'});
+  E(s.svg,'circle',{cx:CX,cy:CY,r:R*.93,fill:'#2a1a05'});
+  E(s.svg,'circle',{cx:CX,cy:CY,r:R*.89,fill:'url(#onyx)',stroke:'url(#goldD)','stroke-width':5});
+  const tk=G(s.svg);
+  for(let m=0;m<120;m+=5){const a=(m/120)*Math.PI*2-Math.PI/2,big=m%30===0,mid=m%10===0,r1=R*.85,r2=R*(big?.7:mid?.75:.79);
+    E(tk,'path',{d:`M${CX+Math.cos(a)*r1} ${CY+Math.sin(a)*r1}L${CX+Math.cos(a)*r2} ${CY+Math.sin(a)*r2}`,stroke:big?'#fff3c4':'#e5b66a','stroke-width':big?7:mid?4:2.4,'stroke-linecap':'round'})}
+  [[0,'120'],[30,'30'],[60,'60'],[90,'90']].forEach(([m,l])=>{const a=(m/120)*Math.PI*2-Math.PI/2;E(tk,'text',{x:CX+Math.cos(a)*R*.56,y:CY+Math.sin(a)*R*.56+16,'text-anchor':'middle',fill:'url(#goldG)',style:`${SERIF};font-weight:700;font-size:46px`},l)});
+  const mk=[26,45].map(m=>{const a=(m/120)*Math.PI*2-Math.PI/2,g=G(s.svg);E(g,'circle',{cx:CX+Math.cos(a)*R*.85,cy:CY+Math.sin(a)*R*.85,r:17,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':2.5});E(g,'circle',{cx:CX+Math.cos(a)*R*.85,cy:CY+Math.sin(a)*R*.85,r:6,fill:'#2a1a05'});return g});
+  const hand=G(s.svg);E(hand,'path',{d:`M${CX-6} ${CY}L${CX} ${CY-R*.8}L${CX+6} ${CY}Z`,fill:'url(#goldG)',stroke:'#3b2708','stroke-width':1.5});E(hand,'path',{d:`M${CX} ${CY}V${CY+R*.16}`,stroke:'#e5b66a','stroke-width':8,'stroke-linecap':'round'});
+  E(s.svg,'circle',{cx:CX,cy:CY,r:20,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3});E(s.svg,'circle',{cx:CX,cy:CY,r:7,fill:'#2a1a05'});
+  E(s.svg,'path',{d:`M${CX-R*.8} ${CY-R*.46}A${R*.9} ${R*.9} 0 0 1 ${CX-R*.1} ${CY-R*.88}`,fill:'none',stroke:'#fff',opacity:.28,'stroke-width':9,'stroke-linecap':'round'});
+  /* right-hand panel: score + the two goals + extra time */
+  const sc=text(s,T.hard+.3,'num','0 – 0',1450,300,'font-size:190px');
+  const rows=[[26,'RONALDO',515,t26],[45,'LAMPARD',650,t45],[120,'EXTRA TIME',785,hit(90)]].map(([m,nm,y,at])=>{
+    const g=G(s.svg);pool(g,1450,y+66,260);E(g,'rect',{x:1150,y:y-52,width:600,height:104,rx:20,fill:'url(#onyx)',stroke:'url(#goldD)','stroke-width':7});
+    text(s,at,'num',m+'′',1270,y-3,'font-size:84px');text(s,at+.05,'kicker',nm,1560,y,'font-size:28px;letter-spacing:.3em');return {g,at}});
+  const gl=glints(s,[[360,300,T.hard+.4],[980,780,T.hard+1]]);
+  s.draw=t=>{gl(t);const m=mins(t),k=(t>=a1?1:0);
+    tf(hand,`rotate(${(m/120*360).toFixed(2)} ${CX} ${CY})`);
+    mk.forEach((g,i)=>{const at=i?t45:t26;g.style.opacity=t>=at?1:.45;around(g,CX+Math.cos(((i?45:26)/120)*Math.PI*2-Math.PI/2)*R*.85,CY+Math.sin(((i?45:26)/120)*Math.PI*2-Math.PI/2)*R*.85,t>=at&&t<at+.4?1+.5*(1-(t-at)/.4):1)});
+    sc.d.textContent=`${t>=t26?1:0} – ${t>=t45?1:0}`;sc.k=1+.18*Math.max(0,1-Math.min(Math.abs(t-t26),Math.abs(t-t45))/.35)*((t>=t26&&t<t26+.35)||(t>=t45&&t<t45+.35)?1:0);
+    rows.forEach(r=>{r.g.style.opacity=smooth(r.at-.05,r.at+.25,t)});
+    tk.style.opacity=1};
+}
+
+/* ───── 8 · penalty shoot-out: the spot, the ball, the goal ───── */
+{ const s=shot(T.pens,T.penPhoto);
+  photo(s,'penaltySetup',T.pens,LB,1);
+  kicker(s,T.pens+.1,'Penalty shoot-out');
+  const all=G(s.svg),g=goal(all,1040,300,1780,640);
+  pool(s.svg,1410,910,260);
+  const spot=G(s.svg);E(spot,'ellipse',{cx:1410,cy:905,rx:74,ry:20,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3});E(spot,'ellipse',{cx:1410,cy:901,rx:46,ry:11,fill:'#fff6d8',opacity:.7});
+  const rg=[0,1].map(()=>E(s.svg,'ellipse',{cx:1410,cy:905,fill:'none',stroke:'#ffe2a8'}));
+  const ball=use(s.svg,'ball');
+  const gl=glints(s,[[1040,300,T.pens+.7],[1780,640,T.pens+1.2],[1480,830,T.pens+1.6]]);
+  s.draw=t=>{gl(t);const rv=out(T.pens,T.pens+.5,t);g.posts.forEach(x=>reveal(x,rv));reveal(g.ground,rv);g.net.style.opacity=.3*rv;
+    const pp=back(T.pens+.2,T.pens+.8,t);place(ball,1410,832-Math.abs(Math.sin((t-T.pens)*3))*10,clamp(pp,.001,1.1)*6.6,t*60,clamp(pp*2));spot.style.opacity=clamp(pp*2);
+    rg.forEach((e,i)=>{const a=t-T.pens-.6-i*.5,v=(Math.max(0,a)%1.4)/1.4;e.setAttribute('rx',70+v*170);e.setAttribute('ry',(70+v*170)*.27);e.setAttribute('stroke-width',6*(1-v));e.style.opacity=a>0?1-v:0})};
+}
+
+/* ───── 9 · Ronaldo's kick is saved ───── */
+{ const s=shot(T.penPhoto,T.moment);
+  photo(s,'pens',T.penPhoto,LB,-1);
+  kicker(s,T.miss,'Saved');
+  const all=G(s.svg),g=goal(all,1040,300,1780,640);pool(s.svg,1410,910,260);
+  const spot=G(s.svg);E(spot,'ellipse',{cx:1410,cy:905,rx:74,ry:20,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3});
+  const gv=G(s.svg),gl_=glove(gv);
+  const ball=use(s.svg,'ball'),fl=flare(s.svg,80),bs=burst(s.svg,22);
+  const x=enamel(s.svg,RX,805,360,130,'MISSED',64);
+  const gl=glints(s,[[1040,300,T.penPhoto+.6]]);
+  const k0=T.miss-.55;
+  s.draw=t=>{gl(t);const rv=out(T.penPhoto,T.penPhoto+.35,t);g.posts.forEach(q=>reveal(q,1));reveal(g.ground,1);g.net.style.opacity=.3;
+    const p=clamp((t-k0)/.55),r=out(T.miss,T.miss+.8,t);
+    let bx,by,bk,bo,br;
+    if(t<k0){bx=1410;by=832-Math.abs(Math.sin(t*3))*9;bk=6.6;bo=smooth(T.penPhoto+.1,T.penPhoto+.4,t);br=t*40}
+    else if(t<T.miss){bx=lerp(1410,1130,p);by=lerp(832,470,p)-Math.sin(p*Math.PI)*70;bk=lerp(6.6,3.6,p);bo=1;br=t*900}
+    else{bx=lerp(1130,1670,r);by=lerp(470,230,r)-Math.sin(r*Math.PI)*90;bk=lerp(3.6,3,r);bo=1-smooth(T.miss+1.1,T.miss+1.5,t);br=t*900}
+    place(ball,bx,by,bk,br,bo);
+    /* the glove dives from the right, meets the ball, and stays up */
+    const dv=out(k0-.1,T.miss,t);place(gv,lerp(1500,1135,dv),lerp(640,440,dv)-Math.sin(dv*Math.PI)*30,1.25,lerp(40,-35,dv),smooth(k0-.25,k0,t));
+    const a=t-T.miss,v=a>0&&a<.5?1-a/.5:0;place(fl,1135,455,.5+(1-v)*1.6,a*160,v);bs(1135,455,T.miss,t,280,.9);
+    shake(all,t,T.miss,16);
+    const ex=smooth(T.miss+.05,T.miss+.12,t);x.style.opacity=ex;around(x,RX,805,lerp(2.4,1,out(T.miss+.05,T.miss+.35,t)),-5)};
+}
+
+/* ───── 10 · sudden death: all fourteen kicks on a gold board ───── */
+{ const s=shot(T.moment,T.win);
+  kicker(s,T.moment+.1,'Everything on the line');
+  const al=E(s.svg,'rect',{width:1920,height:1080,fill:'url(#alarm)'});
+  pool(s.svg,960,865,780);
+  E(s.svg,'rect',{x:205,y:268,width:1520,height:540,rx:40,fill:'url(#onyx)',stroke:'url(#goldD)','stroke-width':14});
+  E(s.svg,'rect',{x:230,y:293,width:1470,height:490,rx:26,fill:'none',stroke:'#e5b66a',opacity:.4});
+  [[222,285],[1708,285],[222,791],[1708,791]].forEach(([x,y])=>E(s.svg,'circle',{cx:x,cy:y,r:10,fill:'url(#goldD)'}));
+  crest(s.svg,'mu',350,425,86);crest(s.svg,'che',350,650,86);
+  const slot=(side,i)=>{const x=590+i*160,y=side==='U'?425:650,g=G(s.svg);
+    E(g,'circle',{cx:x,cy:y,r:58,fill:'#120b05',stroke:'url(#goldD)','stroke-width':9});E(g,'circle',{cx:x,cy:y,r:46,fill:'none',stroke:'#e5b66a',opacity:.3,'stroke-width':2});
+    const ok=G(g),no=G(g);const b=use(ok,'ball');place(b,x,y,4.5);
+    E(no,'circle',{cx:x,cy:y,r:46,fill:'url(#satin)',stroke:'#3d0105','stroke-width':3});E(no,'path',{d:`M${x-22} ${y-22}L${x+22} ${y+22}M${x+22} ${y-22}L${x-22} ${y+22}`,stroke:'#fff3dc','stroke-width':11,'stroke-linecap':'round'});
+    ok.style.opacity=no.style.opacity=0;return {g,ok,no,x,y}};
+  const cnt={U:0,C:0},slots=KICKS.map(([side,res],n)=>{const i=cnt[side]++;return Object.assign(slot(side,i),{side,res,at:T.moment+.2+n*.25})});
+  const tally=text(s,T.moment+.3,'num','0 – 0',960,930,'font-size:140px');
+  const gl=glints(s,[[205,268,T.moment+.6],[1725,808,T.moment+1.4]]);
+  s.draw=t=>{gl(t);let u=0,c=0;
+    slots.forEach(q=>{const on=t>=q.at;if(on&&q.res)q.side==='U'?u++:c++;const p=back(q.at,q.at+.35,t);
+      q.ok.style.opacity=on&&q.res?1:0;q.no.style.opacity=on&&!q.res?1:0;if(on)around(q.g,q.x,q.y,clamp(p,.6,1.25));
+      if(on&&!q.res)shake(q.no,t,q.at,10)});
+    /* the next kick waits: a pulsing ring on the empty slot */
+    tally.d.textContent=`${u} – ${c}`;
+    const last=slots.filter(q=>t>=q.at).length;tally.k=1+.1*Math.max(0,1-(t-(slots[last-1]?slots[last-1].at:0))/.3);
+    al.style.opacity=.14+.12*Math.pow(Math.max(0,Math.sin(t*5.5)),4)};
+}
+
+/* ───── 11 · the last kick: saved, 6–5, United win ───── */
+{ const s=shot(T.win,T.cupIn);
+  photo(s,'trophy',T.win,LB,1);
+  kicker(s,T.win+.1,'The last kick');
+  const all=G(s.svg),g=goal(all,1040,300,1780,640);pool(s.svg,1410,910,260);
+  const spot=G(s.svg);E(spot,'ellipse',{cx:1410,cy:905,rx:74,ry:20,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3});
+  const gv=G(s.svg);glove(gv);const ball=use(s.svg,'ball'),fl=flare(s.svg,90),bs=burst(s.svg,26),cf=confetti(s.svg,60,T.winK,['#d3202b','#ffffff','#e5b66a','#fff0c6']);
+  const n=text(s,T.winK,'num','6 – 5',RX+10,860,'font-size:180px');n.pop=true;
+  const gl=glints(s,[[1040,300,T.win+.8],[1780,300,T.winK+.3]]);
+  const k0=T.winK-.5;
+  s.draw=t=>{gl(t);spot.style.opacity=1-smooth(T.winK,T.winK+.2,t);g.posts.forEach(q=>reveal(q,1));reveal(g.ground,1);g.net.style.opacity=.3;
+    const p=clamp((t-k0)/.5);let bx,by,bk;
+    if(t<k0){bx=1410;by=832;bk=6.6}else if(t<T.winK){bx=lerp(1410,1560,p);by=lerp(832,470,p)-Math.sin(p*Math.PI)*60;bk=lerp(6.6,3.7,p)}else{bx=1560;by=470+(t-T.winK)*30;bk=3.7}
+    place(ball,bx,by+(t<k0?-Math.abs(Math.sin(t*3))*9:0),bk,t<k0?t*40:t*700,smooth(T.win+.1,T.win+.4,t)*(t<T.winK+.7?1:1-smooth(T.winK+.7,T.winK+1.1,t)));
+    const dv=out(k0-.05,T.winK,t);place(gv,lerp(1700,1560,dv),lerp(600,450,dv),1.25,lerp(30,-8,dv),smooth(k0-.3,k0,t));
+    const a=t-T.winK,v=a>0&&a<.5?1-a/.5:0;place(fl,1560,455,.5+(1-v)*1.8,a*160,v);bs(1560,455,T.winK,t,420,1);cf(t);
+    shake(all,t,T.winK,16)};
+}
+
+/* ───── 12 · the first Champions League trophy lands ───── */
+{ const s=shot(T.cupIn,T.year);
+  kicker(s,T.cupIn+.1,'His first Champions League trophy');
+  const r=rays(s.svg,960,520,260,760,40);pool(s.svg,960,830,520);
+  const cg=G(s.svg),cup=use(cg,'cup'),bs=burst(s.svg,30),cf=confetti(s.svg,70,T.cupLand,['#d3202b','#ffffff','#e5b66a','#fff0c6']);
+  const y=text(s,T.cupLand+.3,'num','2008',960,935,'font-size:108px');y.pop=true;
+  text(s,T.cupLand+.9,'kicker','Manchester United · third European Cup',960,1005,'font-size:24px;letter-spacing:.3em');
+  const gl=glints(s,[[700,300,T.cupLand+.3],[1230,330,T.cupLand+.6],[960,260,T.cupLand+1]]);
+  s.draw=t=>{gl(t);around(r,960,520,1,t*7);r.style.opacity=.3+.7*smooth(T.cupLand-.2,T.cupLand+.3,t);
+    const f=clamp((t-(T.cupLand-.75))/.75),e=f*f,yy=lerp(-520,520,e),bounce=t>T.cupLand?Math.max(0,.5-(t-T.cupLand))*Math.abs(Math.sin((t-T.cupLand)*14))*34:0;
+    place(cup,960,yy-bounce,6.4,lerp(-14,0,e),smooth(T.cupLand-.9,T.cupLand-.7,t));
+    bs(960,760,T.cupLand,t,520,1.2);shake(cg,t,T.cupLand,16);cf(t)};
+}
+
+/* ───── 13 · one year later: 2008 rolls into 2009 ───── */
+{ const s=shot(T.year,T.inRome);
+  photo(s,'romeAction',T.year,{cx:520,cy:520,w:800,h:640},-1);
+  kicker(s,T.year+.1,'One year later');
+  rays(s.svg,RX,470,220,520,28);pool(s.svg,RX,760,420);
+  const yr=drum(s.svg,RX,470,600,320,200);
+  text(s,T.again,'kicker','Back in the final',RX,830,'font-size:30px;letter-spacing:.3em');
+  const gl=glints(s,[[1110,300,T.year+.6],[1700,640,T.again]]);
+  s.draw=t=>{gl(t);const k=smooth(T.year+.25,T.year+1.05,t);yr(k,v=>String(2008+v))};
+}
+
+/* ───── 14 · Rome: a gold Colosseum and the Roma crest ───── */
+{ const s=shot(T.inRome,T.barca);
+  kicker(s,T.inRome+.1,'Rome · Stadio Olimpico');
+  pool(s.svg,650,880,560);
+  const X0=150,X1=1150,W=X1-X0,base=830,tiers=[{y:base-180,h:180},{y:base-350,h:170},{y:base-490,h:140}],cg=G(s.svg),T_=[];
+  tiers.forEach((tr,ti)=>{const g=G(cg);
+    E(g,'rect',{x:X0,y:tr.y,width:W,height:tr.h,fill:'url(#landG)',stroke:'#f7dc9c','stroke-width':2});
+    E(g,'rect',{x:X0,y:tr.y,width:W,height:tr.h,fill:'url(#shadeY)'});
+    const n=16,aw=W/n*.56;
+    for(let i=0;i<n;i++){const ax=X0+(i+.5)*W/n;
+      if(ti<2)E(g,'path',{d:`M${ax-aw/2} ${tr.y+tr.h-10}V${tr.y+tr.h*.4}A${aw/2} ${aw/2} 0 0 1 ${ax+aw/2} ${tr.y+tr.h*.4}V${tr.y+tr.h-10}Z`,fill:'#0b0703',stroke:'#f3d9a4','stroke-width':2.4});
+      else E(g,'rect',{x:ax-aw*.28,y:tr.y+tr.h*.3,width:aw*.56,height:tr.h*.4,rx:3,fill:'#0b0703',stroke:'#f3d9a4','stroke-width':2});
+      E(g,'path',{d:`M${ax+W/n/2} ${tr.y+8}V${tr.y+tr.h-6}`,stroke:'#fff3c4',opacity:.35,'stroke-width':3})}
+    E(g,'rect',{x:X0-10,y:tr.y-9,width:W+20,height:14,rx:5,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':2});
+    T_.push({g,y:tr.y+tr.h,ti})});
+  const plateG=G(s.svg);plinth(plateG,1460,740,340);const rome=crest(s.svg,'roma',1460,530,205);
+  const date=text(s,T.diff+.2,'num','27 · 05 · 2009',1460,930,'font-size:78px');
+  const cold=E(s.svg,'rect',{width:1920,height:1080,fill:'url(#cold)'});cold.style.mixBlendMode='screen';
+  const gl=glints(s,[[250,400,T.inRome+1],[1340,360,T.roma+.5],[1100,520,T.diff+.2]]);
+  s.draw=t=>{gl(t);
+    T_.forEach(q=>{const a=T.inRome+.1+q.ti*.4,p=back(a,a+.7,t);tf(q.g,`translate(0 ${q.y}) scale(1 ${clamp(p,.001,1.05).toFixed(3)}) translate(0 ${-q.y})`);q.g.style.opacity=clamp(p*2)});
+    const m=back(T.roma-.15,T.roma+.45,t);around(rome,1460,530,clamp(m,.001,1.2));rome.style.opacity=clamp(m*2);plateG.style.opacity=clamp(m*2);
+    cold.style.opacity=smooth(T.diff-.15,T.diff+.6,t)*.7};
+}
+
+/* ───── 15 · Barcelona 2–0: crest, score drums, scorers ───── */
+{ const s=shot(T.barca,T.lost);
+  photo(s,'romeMedals',T.barca,{cx:520,cy:520,w:800,h:640},1);
+  kicker(s,T.barca+.1,'Rome · 27 May 2009');
+  rays(s.svg,RX,400,200,520,28);
+  const bar=crest(s.svg,'bar',RX,400,175);
+  const d1=drum(s.svg,RX-110,760,150,210,150),d2=drum(s.svg,RX+110,760,150,210,150);
+  E(s.svg,'rect',{x:RX-24,y:752,width:48,height:10,rx:5,fill:'url(#goldD)'});
+  text(s,T.two+.5,'kicker','Eto’o 10′',RX-130,915,'font-size:26px;letter-spacing:.25em');
+  text(s,T.two+.8,'kicker','Messi 70′',RX+130,915,'font-size:26px;letter-spacing:.25em');
+  const gl=glints(s,[[1230,260,T.barca+.7],[1580,520,T.two+.3]]);
+  s.draw=t=>{gl(t);const a=back(T.barca-.1,T.barca+.5,t);around(bar,RX,400,clamp(a,.001,1.15));bar.style.opacity=clamp(a*2);
+    d1(2*out(T.two,T.two+.6,t));d2(0)};
+}
+
+/* ───── 16 · lost the final… the cup falls ───── */
+{ const s=shot(T.lost,T.bigger);
+  photo(s,'romeDefeat',T.lost,LB,-1);
+  kicker(s,T.lost+.1,'Runner-up').until=T.took-.1;
+  kicker(s,T.took,'The 2008 title').until=T.pain-.1;
+  kicker(s,T.pain,'And the pain');
+  pool(s.svg,RX,810,300);
+  const pl=G(s.svg);plinth(pl,RX,720,400);
+  const crack=line(s.svg,'M1384 722L1404 748L1388 772L1414 794L1402 808',5,{stroke:'#120804'});const crackH=line(s.svg,'M1387 721L1407 747L1391 771L1417 793L1405 807',2,{stroke:'#f7dfa9'});
+  const cupG=G(s.svg),cup=use(cupG,'cup'),stamp=enamel(s.svg,RX,520,420,150,'LOST',96);
+  const red=E(s.svg,'rect',{width:1920,height:1080,fill:'url(#alarm)'});
+  const gl=glints(s,[[1230,330,T.took+.4],[1560,300,T.took+.7]]),bs=burst(s.svg,20,'#ffb3a0');
+  s.draw=t=>{gl(t);
+    const sp=span(T.lost,T.took,t,.06,.3);stamp.style.opacity=sp;around(stamp,RX,520,lerp(2.6,1,out(T.lost,T.lost+.3,t)),-8);
+    const up=back(T.took,T.took+.7,t),f=smooth(T.pain,T.pain+.85,t);
+    place(cup,RX+f*f*260,478-f*f*(-0)+f*f*760,5.2*clamp(up,.001,1.1),f*95,clamp(up*2)*(1-smooth(T.pain+.75,T.pain+.85,t)));
+    reveal(crack,out(T.pain+.1,T.pain+.5,t));reveal(crackH,out(T.pain+.1,T.pain+.5,t));
+    const a=t-T.pain;red.style.opacity=a>0&&a<.7?.4*(1-a/.7):0;shake(cupG,t,T.pain,0);shake(pl,t,T.pain+.05,14);bs(RX,720,T.pain+.05,t,260,.8)};
+}
+
+/* ───── 17 · bigger than one lost final: a gold question mark ───── */
+{ const s=shot(T.bigger,T.dec);
+  photo(s,'redKit',T.bigger,LB,1);
+  kicker(s,T.bigger+.1,'Bigger than one final');
+  const r=rays(s.svg,RX,500,260,640,32);
+  const orbit=[0,1].map(()=>E(s.svg,'ellipse',{cx:RX,cy:500,rx:350,ry:116,fill:'none',stroke:'url(#goldD)','stroke-width':8,'stroke-dasharray':'210 90'}));
+  const m=G(s.svg);pool(m,RX,835,330);medallion(m,RX,500,255);
+  const q=text(s,T.bigger+.3,'num','?',RX,492,'font-size:410px');q.pop=true;
+  const sat=use(s.svg,'ball');
+  const gl=glints(s,[[1180,260,T.bigger+.8],[1640,730,T.bigger+1.4],[1560,300,T.bigger+2.2]]);
+  s.draw=t=>{gl(t);around(r,RX,500,1,t*9);
+    const a=back(T.bigger+.1,T.bigger+.7,t);around(m,RX,500,clamp(a,.001,1.15)*(1+.03*Math.max(0,Math.sin((t-T.bigger)*3))));m.style.opacity=clamp(a*2);
+    orbit.forEach((o,i)=>{o.setAttribute('transform',`rotate(${i?-24:24} ${RX} 500)`);o.setAttribute('stroke-dashoffset',((i?1:-1)*t*300).toFixed(0));o.style.opacity=smooth(T.bigger+.5,T.bigger+1,t)});
+    const u=t*3;place(sat,RX+Math.cos(u)*360,500+Math.sin(u)*120,2.6,t*400,smooth(T.bigger+.6,T.bigger+1,t))};
+}
+
+/* ───── 18 · the decision: a gold signpost at the crossroads ───── */
+{ const s=shot(T.dec,T.leave);
+  kicker(s,T.dec+.1,'The decision');
+  const beam=E(s.svg,'path',{d:'M900 0H1020L1360 900H560Z',fill:'url(#beam)'});
+  pool(s.svg,960,925,440);
+  const sway=G(s.svg),post=G(sway);plinth(post,960,850,320);
+  E(post,'rect',{x:936,y:290,width:48,height:566,rx:12,fill:'url(#goldG)',stroke:'#3b2708','stroke-width':3});
+  E(post,'circle',{cx:960,cy:274,r:30,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3});
+  const arm=(dir,y,w,h,fill,label,size,col)=>{const g=G(sway),tip=960+dir*w,att=960-dir*34,k=h*.5,
+      P=(inset)=>[[tip-dir*inset,y],[tip-dir*(k-inset*.2),y-h/2+inset],[att,y-h/2+inset],[att,y+h/2-inset],[tip-dir*(k-inset*.2),y+h/2-inset]].map(p=>p.join(',')).join(' ');
+    E(g,'polygon',{points:P(0),fill:'#000',opacity:.5,transform:'translate(8 14)'});
+    E(g,'polygon',{points:P(0),fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3,'stroke-linejoin':'round'});
+    E(g,'polygon',{points:P(13),fill:`url(#${fill})`,stroke:'#3b2708','stroke-width':2,'stroke-linejoin':'round'});
+    const tx=(tip-dir*k+att)/2;const t_=E(g,'text',{x:tx,y:y+size*.33,'text-anchor':'middle',fill:col,style:`${SERIF};font-weight:700;font-size:${size}px;letter-spacing:5px`},label);
+    [att].forEach(x=>E(g,'circle',{cx:x+dir*14,cy:y,r:8,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':2}));return {g,t_,dir}};
+  const L1=arm(-1,470,500,150,'satin','MANCHESTER',46,'#fff3dc'),R1=arm(1,660,500,150,'pearl','?',120,'#2a1a05');
+  const gl=glints(s,[[620,440,T.dec+1],[1300,640,T.dec+1.6]]);
+  s.draw=t=>{gl(t);beam.setAttribute('transform',`rotate(${(Math.sin(t*1.3)*7).toFixed(2)} 960 0)`);beam.style.opacity=.7+.3*Math.sin(t*2.2);
+    tf(sway,`rotate(${(Math.sin(t*1.6)*.9).toFixed(2)} 960 850)`);
+    const a=back(T.dec+.1,T.dec+.7,t),b=back(T.dec+.7,T.dec+1.3,t);
+    tf(L1.g,`translate(${((1-clamp(a,0,1.1))*-420).toFixed(1)} 0)`);L1.g.style.opacity=clamp(a*2);
+    tf(R1.g,`translate(${((1-clamp(b,0,1.1))*420).toFixed(1)} 0)`);R1.g.style.opacity=clamp(b*2);
+    const fl=t>T.leave-.9?(Math.sin(t*60)>0?1:.35):1;R1.t_.style.opacity=fl};
+}
+
+/* ───── 19 · leaving Manchester United: the red crest comes off ───── */
+{ const s=shot(T.leave,T.rm);
+  kicker(s,T.leave+.1,'Manchester United · 2003 – 2009');
+  const red=E(s.svg,'rect',{width:1920,height:1080,fill:'url(#alarm)'});
+  rays(s.svg,960,500,260,720);
+  const plate=G(s.svg);plinth(plate,960,740,400);
+  const mu=crest(s.svg,'mu',960,500,235);
+  const gl=glints(s,[[760,300,T.leave+.5],[1180,320,T.leave+.9]]);
+  s.draw=t=>{gl(t);const a=back(T.leave-.05,T.leave+.5,t),lv=smooth(T.muOut,T.muOut+.65,t);
+    tf(mu,`translate(${(lv*820).toFixed(1)} ${(lv*lv*640).toFixed(1)}) translate(960 500) rotate(${(lv*42).toFixed(1)}) scale(${clamp(a,.001,1.15).toFixed(3)}) translate(-960 -500)`);mu.style.opacity=clamp(a*2)*(1-smooth(T.muOut+.45,T.muOut+.65,t));
+    plate.style.opacity=clamp(a*2);red.style.opacity=(.3+.1*Math.sin(t*4))*smooth(T.leave,T.leave+.5,t)*(1-smooth(T.wipe,T.wipe+.5,t))};
+}
+
+/* ───── 20 · Real Madrid, 2009 (held for the next scene) ───── */
+{ const s=shot(T.rm,T.end+99);
+  photo(s,'madrid',T.rm-.05,{cx:520,cy:500,w:800,h:660},-1);
+  kicker(s,T.rm+.15,'The next chapter');
+  rays(s.svg,RX,470,230,640,32);
+  const plate=G(s.svg);plinth(plate,RX,705,380);
+  const rm=crest(s.svg,'rm',RX,475,208);
+  text(s,T.rm+.35,'title','REAL MADRID',RX,868,'font-size:64px');
+  const y=text(s,T.stamp2,'num','2009',RX,980,'font-size:116px');y.pop=true;
+  const gl=glints(s,[[1230,290,T.rm+.4],[1580,520,T.rm+.7],[1180,830,T.stamp2+.2]]);
+  s.draw=t=>{gl(t);const a=back(T.rm-.05,T.rm+.5,t);around(rm,RX,475,clamp(a,.001,1.15)*(1+.01*Math.sin(t*2)));rm.style.opacity=clamp(a*2);plate.style.opacity=clamp(a*2)};
+}
+
+/* ───── photos keep their own aspect ratio ───── */
+function buildPhotos(){
+  shots.forEach(s=>s.cards.forEach(c=>{
+    if(c.el){c.el.remove();c.el=null}
+    const p=PHOTOS[c.key];if(!p.img)return;
+    const nw=p.img.naturalWidth,nh=p.img.naturalHeight,k=Math.min(c.box.w/nw,c.box.h/nh,2.2),w=Math.round(nw*k),h=Math.round(nh*k);
+    const d=document.createElement('div');d.className='card';d.style.cssText=`width:${w}px;height:${h}px;left:${c.box.cx-w/2}px;top:${c.box.cy-h/2}px`;
+    d.appendChild(p.img.cloneNode());d.insertAdjacentHTML('beforeend','<i></i><b></b><b></b><b></b><b></b>');const tag=document.createElement('span');tag.textContent=p.tag;d.appendChild(tag);
+    s.d.insertBefore(d,s.svg);c.el=d}));
+}
+
+/* warm dust, a pure function of time */
+const dust=$('dust').getContext('2d');
+const motes=Array.from({length:110},(_,i)=>{const r=k=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};return{x:r(1)*1920,y:r(2)*1080,r:1+r(3)*r(3)*6,v:8+r(4)*26,f:r(5)*6.28}});
+function drawDust(t){dust.clearRect(0,0,1920,1080);motes.forEach(m=>{const y=((m.y-m.v*t)%1100+1100)%1100,x=m.x+Math.sin(t*.4+m.f)*30;dust.fillStyle=`rgba(255,214,150,${(.12+.2*(.5+.5*Math.sin(t*1.3+m.f))).toFixed(3)})`;dust.beginPath();dust.arc(x,y,m.r,0,6.29);dust.fill()})}
+
+function render(t){
+  shots.forEach(s=>{
+    const o=(s.a?smooth(s.a-.02,s.a+.22,t):1)*(1-smooth(s.b-.22,s.b-.02,t));
+    s.d.style.visibility=o>0?'visible':'hidden';s.d.style.opacity=o;if(!o)return;
+    s.d.style.transform=`scale(${(1+clamp(t-s.a+(s.z0||0),0,9)*.004).toFixed(4)})`;
+    s.cards.forEach(c=>{if(!c.el)return;const p=out(c.at,c.at+1.3,t);c.el.style.opacity=clamp(p*2);
+      c.el.style.clipPath=p<.999?(c.from>0?`inset(-60px ${(1-p)*100}% -90px -60px)`:`inset(-60px -60px -90px ${(1-p)*100}%)`):'none';
+      c.el.style.setProperty('--sheen',(-60+smooth(c.at+1,c.at+2.6,t)*200)+'%');
+      c.el.style.transform=`translateX(${((1-p)*-60*c.from).toFixed(1)}px)`});
+    s.items.forEach(it=>{const p=smooth(it.at,it.at+(it.pop?.3:.7),t),v=p*(1-smooth(it.until-.2,it.until,t));
+      it.d.style.opacity=v;const metal=it.metal;
+      it.d.style.filter=(metal?'drop-shadow(0 3px 0 #4a3011) drop-shadow(0 14px 22px rgba(0,0,0,.75)) drop-shadow(0 0 34px rgba(229,182,106,.3)) ':'')+(p<1?`blur(${((1-p)*12).toFixed(1)}px)`:'');
+      if(metal)it.d.style.backgroundPosition=`${(140-((Math.max(0,t-it.at)+2.4)%3.4)/1.5*180).toFixed(1)}% 0,0 0`;
+      const sc=(it.pop?lerp(1.6,1,out(it.at,it.at+.4,t)):1)*(it.k||1);
+      it.d.style.transform=`translate(-50%,-50%) translateY(${((1-p)*22).toFixed(1)}px) rotate(${it.rot}deg) scale(${sc.toFixed(3)})`});
+    if(s.draw)s.draw(t);
+  });
+  let fl=0;[T.y2008,T.goal,T.winK,T.cupLand,T.two,T.pain,T.rm].forEach(at=>{const a=t-at;if(a>=0&&a<.6)fl=.22*(1-a/.6)});$('flash').style.opacity=fl;{const p=smooth(T.wipe,T.wipe+.75,t);$('sweep').style.opacity=p>0&&p<1?1:0;$('sweep').style.left=lerp(-420,1920,p)+'px'}
+  drawDust(t);
+}
+const USED=[...new Set(shots.flatMap(s=>s.cards.map(c=>c.key)))];
     /* ───────── playback (narration file is the master clock) ───────── */
-    let AC = null, playing = false, starting = false, mute = false, raf = 0, startTimer = null, remoteAudio = false, lastT = 0;
+    let AC = null, playing = false, starting = false, mute = false, raf = 0, lastT = 0, startTimer = null, remoteAudio = false;
     const REMOTE_AUDIO = 'https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene03/scene03.wav';
-    const THUMPS = [T.y2008, T.goal, T.miss, T.winK, T.cupLand, T.roma, T.two, T.rm, T.stamp2];
+    /* sound effects: unchanged from the previous version */
     function graph() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C() } return AC }
     function tone(a, b, d, g, at = 0, type = 'sine') { if (mute || !AC) return; const t = AC.currentTime + at, o = AC.createOscillator(), v = AC.createGain(); o.type = type; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(Math.max(1, b), t + d); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .025); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(AC.destination); o.start(t); o.stop(t + d + .05) }
     function impact() { if (mute || !AC) return; tone(74, 31, .28, .24, 0, 'sine'); tone(148, 63, .18, .07, 0, 'triangle') }
+    const THUMPS = [T.y2008, T.goal, T.miss, T.winK, T.cupLand, T.roma, T.two, T.pain, T.rm, T.stamp2];
     function frame(t) { render(t); if (playing) { THUMPS.forEach(h => { if (lastT < h && t >= h && t - h < .5) impact() }); lastT = t } }
     function loop() { if (!playing) return; frame(voice.currentTime); if (!voice.paused && !voice.ended) raf = requestAnimationFrame(loop) }
     function schedule() {
       if (!starting || startTimer || !ready || voice.readyState < 2) return;
       startTimer = setTimeout(async () => {
         startTimer = null; if (!starting) return;
-        try { voice.currentTime = 0; voice.volume = mute ? 0 : 1; lastT = 0; playing = true; await voice.play(); starting = false; cancelAnimationFrame(raf); loop() }
+        try { lastT = 0; voice.currentTime = 0; voice.volume = mute ? 0 : 1; playing = true; await voice.play(); starting = false; cancelAnimationFrame(raf); loop() }
         catch (e) { reset(); $('status').textContent = 'المتصفح منع الصوت — اضغط ابدأ تاني' }
       }, 500);
     }
     function start() {
       if (playing || starting) { reset(); return }
-      $('gate').classList.add('hide'); starting = true;
+      $('gate').classList.add('hide'); lastT = 0; starting = true;
       try { const c = graph(); if (c && c.state === 'suspended') c.resume().then(impact).catch(() => { }); else impact() } catch (e) { }
       schedule();
     }
@@ -490,15 +808,14 @@
       else if (e.code === 'KeyM') { mute = !mute; voice.volume = mute ? 0 : 1; if (window.parent !== window) window.parent.postMessage({ type: 'CR7_MUTE', muted: mute }, '*') }
       else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { })
     });
-    function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})` }
-    addEventListener('resize', fit); fit(); render(0);
-    const whenLoaded = Promise.all(Object.keys(PHOTOS).map(loadPhoto));
-    const count = () => Object.values(PHOTOS).filter(p => p.img).length + ' من ' + Object.keys(PHOTOS).length;
-    Promise.race([whenLoaded, new Promise(r => setTimeout(r, 12000))]).then(() => { ready = true; buildPhotos(); render(playing ? voice.currentTime : 0); $('status').textContent = 'الصور الجاهزة: ' + count(); schedule() });
-    whenLoaded.then(() => { if (!playing && !starting) { buildPhotos(); render(0); $('status').textContent = 'الصور الجاهزة: ' + count() } });
-    voice.src = 'scene03.wav'; voice.load();
-  </script>
-  <script src="scene03-fx.js"></script>
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();render(0);
+const whenLoaded=Promise.all(Object.keys(PHOTOS).filter(k=>USED.includes(k)).map(loadPhoto));
+const countText=()=>{const n=USED.filter(k=>PHOTOS[k].img).length;return n===USED.length?'كل الصور جاهزة':`اتحمّل ${n} من ${USED.length} صور — راجع الإنترنت`};
+/* never block the start button forever on a slow photo */
+Promise.race([whenLoaded,new Promise(r=>setTimeout(r,12000))]).then(()=>{ready=true;buildPhotos();render(playing?voice.currentTime:0);$('status').textContent=countText();schedule()});
+whenLoaded.then(()=>{buildPhotos();render(playing?voice.currentTime:0);if(!playing&&!starting)$('status').textContent=countText()});
+voice.src='scene03.wav';voice.load();
+</script>
 </body>
-
 </html>
