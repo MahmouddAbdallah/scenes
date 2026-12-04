@@ -6,13 +6,21 @@
 <meta name="theme-color" content="#120b06">
 <title>CR7 — Champions League | Scene 06 — Milano to Cardiff</title>
 <style>
-@font-face{font-family:'Cormorant Garamond';font-weight:400;font-display:swap;src:url('../scene05/assets/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url('../scene05/assets/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url('../scene05/assets/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:swap;src:url('../scene05/assets/fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2')}
-@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url('../scene05/assets/fonts/cairo-arabic-700-normal.woff2') format('woff2')}
-@font-face{font-family:'Cairo';font-weight:900;font-display:swap;src:url('../scene05/assets/fonts/cairo-arabic-900-normal.woff2') format('woff2')}
-:root{--cream:#f1ebe0;--gold:#e5b66a;--gold2:#f3d9a4;--muted:#b9ab92;--serif:'Cormorant Garamond','Didot',Georgia,serif;--ar:'Cairo',Tahoma,'Segoe UI',sans-serif}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:block;src:url(assets/fonts/cormorant-garamond-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
+@font-face{font-family:'Cairo';font-weight:700;font-display:block;src:url(assets/fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-weight:700;font-display:block;src:url(assets/fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Cairo';font-weight:800;font-display:block;src:url(assets/fonts/cairo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-weight:800;font-display:block;src:url(assets/fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Cairo';font-weight:900;font-display:block;src:url(assets/fonts/cairo-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-weight:900;font-display:block;src:url(assets/fonts/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+:root{--cream:#f1ebe0;--gold:#e5b66a;--gold2:#f3d9a4;--muted:#b9ab92;--serif:'Cormorant Garamond','Didot',Georgia,serif;--ar:Tahoma,'Segoe UI',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--cream);font-family:var(--ar);user-select:none}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse 68% 79% at 50% 58%,#2c1b0d 0,#120b06 55%,#000 100%)}
@@ -31,15 +39,17 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--cre
 .t{position:absolute;white-space:nowrap;text-align:center;opacity:0}
 .kicker{font:500 28px/1 var(--serif);letter-spacing:.5em;padding-left:.5em;color:var(--gold);text-transform:uppercase}
 .ar{direction:rtl;font-family:var(--ar);line-height:1.35;color:var(--cream);text-shadow:0 5px 30px rgba(0,0,0,.9)}
-.num{font:400 300px/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.num{font:400 300px/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums;text-shadow:0 10px 60px rgba(229,182,106,.35),0 6px 30px #000}
 .title{font:400 112px/1 var(--serif);letter-spacing:.08em;padding-left:.08em;text-shadow:0 6px 30px #000}
+.goldline{width:170px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card{position:absolute;opacity:0;border:1px solid rgba(222,190,131,.6);box-shadow:0 32px 100px rgba(0,0,0,.6)}
+.card img{display:block;width:100%;height:100%}
+.card span{position:absolute;left:0;bottom:-62px;white-space:nowrap;font:500 22px/1 var(--serif);letter-spacing:.36em;color:var(--gold)}
 svg.layer{overflow:visible}
 .num,.title,.gilt{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%),linear-gradient(180deg,#fffaf0 8%,#f7dc9c 34%,#c8923f 52%,#8f6126 62%,#e9c378 76%,#fff0c6 92%);background-size:280% 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .num{padding:.06em .08em}
 .ar.gilt{color:transparent;text-shadow:none;line-height:1.6;padding:0 20px}
-.card{position:absolute;opacity:0;padding:0;border:0;background:#100b07;box-shadow:0 0 0 3px #f7dfa9,0 0 0 9px #6f4b1c,0 0 0 11px #e5b66a,0 0 0 24px #120b06,0 0 0 25px rgba(229,182,106,.65),0 50px 110px 24px rgba(0,0,0,.65),0 0 140px 20px rgba(229,182,106,.2)}
-.card img{display:block;width:100%;height:100%;object-fit:contain}
-.card span{position:absolute;left:0;bottom:-62px;white-space:nowrap;font:500 18px/1 var(--serif);letter-spacing:.26em;color:var(--gold)}
+.card{padding:0;border:0;box-shadow:0 0 0 3px #f7dfa9,0 0 0 9px #6f4b1c,0 0 0 11px #e5b66a,0 0 0 24px #120b06,0 0 0 25px rgba(229,182,106,.65),0 50px 110px 24px rgba(0,0,0,.65),0 0 140px 20px rgba(229,182,106,.2)}
 .card i{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .card i:after{content:"";position:absolute;top:-20%;bottom:-20%;width:26%;left:var(--sheen,-60%);transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,240,205,.3),transparent)}
 .card b{position:absolute;width:54px;height:54px;border:0 solid #fff0c6}
@@ -47,17 +57,19 @@ svg.layer{overflow:visible}
 .card b:nth-of-type(2){right:-24px;top:-24px;border-width:4px 4px 0 0}
 .card b:nth-of-type(3){left:-24px;bottom:-24px;border-width:0 0 4px 4px}
 .card b:nth-of-type(4){right:-24px;bottom:-24px;border-width:0 4px 4px 0}
-.card.empty{display:flex;align-items:center;justify-content:center;background:#1a1007;font:600 30px var(--serif);letter-spacing:.2em;color:var(--gold)}
-#gate{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.84);transition:opacity .5s,visibility .5s}
+#gate{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.82);transition:opacity .5s,visibility .5s}
 #gate.hide{opacity:0;visibility:hidden}
-#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:46px 70px;background:#120b06;box-shadow:0 30px 100px #000}
-#panel h1{font-size:34px;font-weight:700;margin-bottom:12px}
+#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:46px 70px;background:#120b06}
+#panel h1{font-size:34px;font-weight:400;margin-bottom:12px}
 #status{color:var(--muted);font-size:16px;margin-bottom:24px}
-#start{border:1px solid var(--gold);background:#2c1b0d;color:var(--gold2);padding:12px 46px;font:700 18px/1.6 var(--ar);cursor:pointer}
+#start{border:1px solid var(--gold);background:#2c1b0d;color:var(--gold2);padding:12px 46px;font:18px/1.6 var(--ar);cursor:pointer}
 #hint{margin-top:18px;font-size:12px;color:#7d766a;direction:ltr}
-#credit{position:absolute;left:64px;bottom:34px;z-index:90;font:10px var(--ar);color:rgba(240,230,211,.48);max-width:1200px;direction:ltr}
-#progress{position:absolute;left:64px;right:64px;bottom:18px;height:2px;background:rgba(229,182,106,.12);z-index:91}
-#progress b{display:block;width:0;height:100%;background:linear-gradient(90deg,#956323,#f3d9a4)}
+#credit{position:absolute;left:64px;bottom:34px;z-index:90;font:10px var(--ar);color:rgba(240,230,211,.35)}
+</style>
+<style>.flag{position:absolute;pointer-events:none;filter:drop-shadow(0 16px 18px rgba(0,0,0,.65))}.card span{font-size:18px;letter-spacing:.26em}</style>
+<style>
+.name{font:600 34px/1.1 var(--serif);letter-spacing:.2em;padding-left:.2em;color:var(--cream);text-shadow:0 4px 20px #000}
+.card.empty{background:#120b06;overflow:hidden}
 </style>
 </head>
 <body>
@@ -71,16 +83,18 @@ svg.layer{overflow:visible}
   <div id="flash" class="layer"></div>
   <div id="sweep"></div>
   <div id="credit"></div>
-  <div id="progress"><b></b></div>
   <div id="gate"><div id="panel">
-    <h1>المشهد السادس — ميلانو إلى كارديف | 2016–2017</h1>
+    <h1>المشهد السادس — ميلانو وكارديف 2016 – 17</h1>
     <div id="status">بنحمّل الصور والصوت…</div>
     <button id="start">ابدأ المشهد السادس</button>
     <div id="hint">ENTER play / restart · R reset · M mute · F fullscreen</div>
   </div></div>
 </div>
 <audio id="voice" preload="auto"></audio>
-<script src="../scene05/scene05-lib.js"></script>
+<script src="assets/photos/credits.js" onerror="void 0"></script>
+<script src="scene06-lib.js"></script>
+<script src="scene06-flags.js"></script>
+<script src="scene06-teams.js"></script>
 <script src="scene06-anim.js"></script>
 </body>
 </html>
