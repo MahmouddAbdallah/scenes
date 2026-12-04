@@ -1,6 +1,6 @@
 # Scene 04 — Image credits and reuse notes
 
-The HTML uses the following match-specific photographs. Run `python download_scene04_images.py` in this folder to save local copies in `assets/`; the HTML checks those local files first and falls back to the source URLs.
+The HTML uses the following match-specific photographs. Run `python download_scene04_images.py` in this folder to save local copies in `assets/`; the scene checks those local files first and falls back to the source URLs.
 
 | Local file | What it shows | Credit / source |
 |---|---|---|
@@ -23,3 +23,8 @@ The HTML uses the following match-specific photographs. Run `python download_sce
 - https://www.theguardian.com/football/gallery/2013/apr/24/champions-league-borussia-dortmund
 
 **Rights:** Wikimedia images are under their file-page licenses; comply with the attribution and ShareAlike conditions. Guardian images are editorial photographs with rights held by their respective photographers/agencies; the source page is credited for reference, but this package does not grant a reuse license. Obtain the required permission before public release, as planned.
+
+
+## Flags
+
+Flag artwork from the `flag-icons` library (MIT License, © Panayiotis Lipiridis), embedded in `scene04-flags.js`.
