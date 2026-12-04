@@ -83,14 +83,14 @@ const back=(a,b,t)=>{const x=clamp((t-a)/(b-a))-1;return 1+x*x*(2.7*x+1.7)};
 /* narration timing (measured from scene02.wav) */
 const T={bigZero:1.25,longer:2.78,y2003:7.94,cr:9.46,ucl:11.2,mu:12.52,then:14.84,strike1:16.6,winger:18.24,fast:19.45,skills:20.35,dribble:21.76,notMain:24.58,miss:25.5,strangest:27.9,late:31.06,n27:32.95,imagine:34.7,n26:35.8,stillZero:37.2,firstGoal:39.2,land:39.8,coming:41.55,gifted:43.92,strike2:45.55,finisher:46.02,moscowIntro:48.16,inMoscow:50.46,y2008:51.48,end:53.18};
 
-/* ───── photos (local file in assets/ wins, then the online source) ───── */
+/* ───── photos (local file in ../assets/photos/ wins, then the online source) ───── */
     const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
     const PHOTOS = {
-      young: { tag: 'THE BEGINNING', srcs: ['assets/young-ronaldo.jpg', '../scene01/assets/young-ronaldo.jpg', U + '3/3c/Cristiano_Ronaldo.jpg', W + 'Cristiano_Ronaldo.jpg?width=1600'] },
-      action: { tag: 'MANCHESTER UNITED · 29 APR 2006', srcs: ['assets/ronaldo-united-action.jpg', 'assets/3.jpg', '../scene01/assets/3.jpg', W + 'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600', U + '0/00/Ronaldo_-_Manchester_United_vs_Chelsea.jpg'] },
-      portrait: { tag: 'THE YOUNG WINGER · ARCHIVE', srcs: ['assets/ronaldo-young-portrait.jpg', 'assets/C_ronaldo_cropped.png', W + 'C_ronaldo_cropped.png?width=1000'] },
-      celtic: { tag: 'MANCHESTER UNITED · 2008', srcs: ['assets/ronaldo-celtic-2008.jpg', W + 'Cristiano_Ronaldo_-_Celtic_2008.jpg?width=1400'] },
-      moscow: { tag: 'MOSCOW · LUZHNIKI · 21 MAY 2008', srcs: ['assets/moscow-2008-final.jpg', W + '2008_Champions_League_final_second_half.jpg?width=1600'] }
+      young: { tag: 'THE BEGINNING', srcs: ['../assets/photos/young-ronaldo.jpg', U + '3/3c/Cristiano_Ronaldo.jpg', W + 'Cristiano_Ronaldo.jpg?width=1600'] },
+      action: { tag: 'MANCHESTER UNITED · 29 APR 2006', srcs: ['../assets/photos/ronaldo-united-action.jpg', W + 'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600', U + '0/00/Ronaldo_-_Manchester_United_vs_Chelsea.jpg'] },
+      portrait: { tag: 'THE YOUNG WINGER · ARCHIVE', srcs: ['../assets/photos/ronaldo-young-portrait.jpg', '../assets/photos/C_ronaldo_cropped.png', W + 'C_ronaldo_cropped.png?width=1000'] },
+      celtic: { tag: 'MANCHESTER UNITED · 2008', srcs: ['../assets/photos/ronaldo-celtic-2008.jpg', W + 'Cristiano_Ronaldo_-_Celtic_2008.jpg?width=1400'] },
+      moscow: { tag: 'MOSCOW · LUZHNIKI · 21 MAY 2008', srcs: ['../assets/photos/moscow-2008-final.jpg', W + '2008_Champions_League_final_second_half.jpg?width=1600'] }
     };
         function loadPhoto(key) { const p = PHOTOS[key]; return new Promise(res => { let i = 0; const img = new Image(); const next = () => { if (i >= p.srcs.length) { res(); return } img.src = p.srcs[i++] }; img.onload = () => { p.img = img; res() }; img.onerror = next; next() }) }
     let ready=false;

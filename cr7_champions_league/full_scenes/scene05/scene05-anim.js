@@ -9,10 +9,10 @@ const slide=(n,at,t,dx,dy=0)=>{const p=back(at,at+.55,t);tf(n,`translate(${((1-p
 const label=(s,at,txt,x,y,size=30)=>text(s,at,'kicker',txt,x,y,`font-size:${size}px;letter-spacing:.34em`);
 const bump=(t,at,d=.3)=>Math.max(0,1-Math.abs(t-at)/d);
 
-/* ───── الصور: الملف المحلي في assets/photos/ الأول، وبعدين المصدر الأصلي ───── */
+/* ───── الصور: الملف المحلي في ../assets/photos/ الأول، وبعدين المصدر الأصلي ───── */
 const AH='https://english.ahram.org.eg/Media/News/',GU='https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/',GQ='?crop=none&dpr=1&s=none&width=375';
 const RT='https://img.rtve.es/i/?crop=yes&',RT2='https://img2.rtve.es/i/?crop=yes&';
-const P=(file,tag,credit,...urls)=>({tag,credit,srcs:['assets/photos/'+file,...urls]});
+const P=(file,tag,credit,...urls)=>({tag,credit,srcs:['../assets/photos/'+file,...urls]});
 const PHOTOS={
   schalkeAction:P('schalke-first-leg-ronaldo.jpg','GELSENKIRCHEN · 26 FEBRUARY 2014','Reuters · via Ahram Online',AH+'2014/2/27/2014-635290989746742070-674.jpg'),
   schalkeCelebrate:P('schalke-second-leg-celebration.jpg','RONALDO & BALE · BERNABÉU','AP · via Ahram Online',AH+'2014/3/19/2014-635308279399421415-942.jpg'),

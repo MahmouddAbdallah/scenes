@@ -85,22 +85,22 @@ const back=(a,b,t)=>{const x=clamp((t-a)/(b-a))-1;return 1+x*x*(2.7*x+1.7)};
 /* narration timing (measured from scene03.wav, 63.84 s; each value checked against the pauses in the audio) */
 const T={mosc:.2,y2008:1.4,nerves:3.43,cr:6.03,best:7.5,top:9.25,eight:11.0,final:13.08,che:14.1,fly:16.35,goal:17.25,hard:18.53,pens:20.83,penPhoto:23.33,miss:24.3,moment:26.03,win:29.62,winK:31.2,cupIn:32.4,cupLand:33.9,year:36.9,again:38.18,inRome:40.2,roma:41.5,diff:43.38,barca:45.48,two:46.4,lost:48.05,took:49.4,pain:50.9,bigger:52.75,dec:56.73,leave:60.3,muOut:61.45,wipe:61.9,rm:62.55,stamp2:63.2,end:63.84};
 
-/* ───── photos (local file in assets/ wins, then the online source) ───── */
+/* ───── photos (local file in ../assets/photos/ wins, then the online source) ───── */
     const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
     const FFT = 'https://cdn.mos.cms.futurecdn.net/EPsRpDesGfgxjfMqiz7iFc.jpg';
     const PHOTOS = {
-      moscow: { tag: 'MOSCOW · LUZHNIKI · 21 MAY 2008', srcs: ['assets/moscow-2008-final.jpg', '../scene02/assets/moscow-2008-final.jpg', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
-      stadium: { tag: 'LUZHNIKI STADIUM · MOSCOW', srcs: ['assets/s3-stadium.jpg', W + 'Luzjniki_stadion_-_moskva.JPG?width=1600', W + 'Man_utd_%281%29_v_CHELSEA_%281%29_-_C_L_Final_Moscow.jpg?width=1600'] },
-      celebration: { tag: 'MANCHESTER UNITED · 2008', srcs: ['assets/s3-celebration.jpg', 'https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/3OWNYHDFPCJX52EWX6UK4P6M4U.jpg', FFT] },
-      header: { tag: 'THE HEADER · MOSCOW 2008', srcs: ['assets/s3-header.jpg', FFT, W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
-      penaltySetup: { tag: 'THE SHOOT-OUT · MOSCOW 2008', srcs: ['assets/s3-penalty-setup.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
-      pens: { tag: 'RONALDO · PENALTY · MOSCOW 2008', srcs: ['assets/s3-penalty-ronaldo.jpg', 'https://cdn1.unitedinfocus.com/uploads/14/2021/09/GettyImages-523984092.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600'] },
-      trophy: { tag: 'UNITED WIN THE CHAMPIONS LEAGUE · 2008', srcs: ['assets/s3-trophy-2008.jpg', 'https://static.independent.co.uk/2022/05/21/06/47d7b873440443f5841ea99abcb879e4Y29udGVudHNlYXJjaGFwaSwxNjUzMTMyMzA5-2.5972236.jpg', W + 'Crowning_of_champs.JPG?width=1600'] },
-      romeAction: { tag: 'ROME · STADIO OLIMPICO · 27 MAY 2009', srcs: ['assets/s3-rome-action.jpg', W + '2009_Champions_League_Final_Xavi_free_kick.jpg?width=1600', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
-      romeMedals: { tag: 'ROME · 2009 FINAL', srcs: ['assets/s3-rome-medals.jpg', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
-      romeDefeat: { tag: 'AFTER THE FINAL · ROME 2009', srcs: ['assets/s3-rome-defeat.jpg', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
-      redKit: { tag: 'MANCHESTER UNITED · NOVEMBER 2008', srcs: ['assets/s3-red-kit.jpg', W + 'Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg?width=1400', U + '7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg', FFT] },
-      madrid: { tag: 'REAL MADRID', srcs: ['assets/s3-madrid.jpg', 'https://www.aljazeera.net/wp-content/uploads/2013/06/8c4e3926-4efb-48f2-9969-f8512ec9f2f1.jpeg', 'https://pbs.twimg.com/media/GvKRUKGXYAA9CCA?format=jpg&name=large'] }
+      moscow: { tag: 'MOSCOW · LUZHNIKI · 21 MAY 2008', srcs: ['../assets/photos/moscow-2008-final.jpg', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
+      stadium: { tag: 'LUZHNIKI STADIUM · MOSCOW', srcs: ['../assets/photos/s3-stadium.jpg', W + 'Luzjniki_stadion_-_moskva.JPG?width=1600', W + 'Man_utd_%281%29_v_CHELSEA_%281%29_-_C_L_Final_Moscow.jpg?width=1600'] },
+      celebration: { tag: 'MANCHESTER UNITED · 2008', srcs: ['../assets/photos/s3-celebration.jpg', 'https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/3OWNYHDFPCJX52EWX6UK4P6M4U.jpg', FFT] },
+      header: { tag: 'THE HEADER · MOSCOW 2008', srcs: ['../assets/photos/s3-header.jpg', FFT, W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
+      penaltySetup: { tag: 'THE SHOOT-OUT · MOSCOW 2008', srcs: ['../assets/photos/s3-penalty-setup.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600', W + '2008_Champions_League_final_second_half.jpg?width=1600'] },
+      pens: { tag: 'RONALDO · PENALTY · MOSCOW 2008', srcs: ['../assets/photos/s3-penalty-ronaldo.jpg', 'https://cdn1.unitedinfocus.com/uploads/14/2021/09/GettyImages-523984092.jpg', W + '2008_Champions_League_final_penalties_preparation.jpg?width=1600'] },
+      trophy: { tag: 'UNITED WIN THE CHAMPIONS LEAGUE · 2008', srcs: ['../assets/photos/s3-trophy-2008.jpg', 'https://static.independent.co.uk/2022/05/21/06/47d7b873440443f5841ea99abcb879e4Y29udGVudHNlYXJjaGFwaSwxNjUzMTMyMzA5-2.5972236.jpg', W + 'Crowning_of_champs.JPG?width=1600'] },
+      romeAction: { tag: 'ROME · STADIO OLIMPICO · 27 MAY 2009', srcs: ['../assets/photos/s3-rome-action.jpg', W + '2009_Champions_League_Final_Xavi_free_kick.jpg?width=1600', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
+      romeMedals: { tag: 'ROME · 2009 FINAL', srcs: ['../assets/photos/s3-rome-medals.jpg', W + '002_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
+      romeDefeat: { tag: 'AFTER THE FINAL · ROME 2009', srcs: ['../assets/photos/s3-rome-defeat.jpg', W + '003_men_at_work_UEFA_2009%2C_Rome.jpg?width=1600'] },
+      redKit: { tag: 'MANCHESTER UNITED · NOVEMBER 2008', srcs: ['../assets/photos/ronaldo-united-nov-2008.jpg', W + 'Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg?width=1400', U + '7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg', FFT] },
+      madrid: { tag: 'REAL MADRID', srcs: ['../assets/photos/s3-madrid.jpg', 'https://www.aljazeera.net/wp-content/uploads/2013/06/8c4e3926-4efb-48f2-9969-f8512ec9f2f1.jpeg', 'https://pbs.twimg.com/media/GvKRUKGXYAA9CCA?format=jpg&name=large'] }
     };
         function loadPhoto(key) { const p = PHOTOS[key]; return new Promise(res => { let i = 0; const img = new Image(); const next = () => { if (i >= p.srcs.length) { res(); return } img.src = p.srcs[i++] }; img.onload = () => { p.img = img; res() }; img.onerror = next; next() }) }
     let ready=false;
@@ -215,7 +215,7 @@ function goalFrame(s){
 }
 
 /* ═════════ scene02 ═════════ */
-const CREST={mu:'assets/crests/manchester-united.png',che:'assets/crests/chelsea.png',bar:'assets/crests/barcelona.png',roma:'assets/crests/roma.png',rm:'assets/crests/real-madrid.png'};
+const CREST={mu:'../assets/crests/manchester-united.png',che:'../assets/crests/chelsea.png',bar:'../assets/crests/barcelona.png',roma:'../assets/crests/roma.png',rm:'../assets/crests/real-madrid.png'};
 const E=(p,tag,a,txt)=>{const n=ADD(p,tag,a);if(txt!=null)n.textContent=txt;return n};
 const G=(p,a={})=>ADD(p,'g',a);
 const tf=(n,s)=>n.setAttribute('transform',s);

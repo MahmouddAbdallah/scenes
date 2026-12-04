@@ -83,17 +83,17 @@ const back=(a,b,t)=>{const x=clamp((t-a)/(b-a))-1;return 1+x*x*(2.7*x+1.7)};
 /* narration timing (measured from scene01.wav) */
 const T={look:0,goals:1.70,with:4.01,matches:5.17,reached:8.61,top:10.89,rare:14.0,cups:17.30,name:21.0,but:25.30,notFirst:27.40,peak:29.49,backTo:31.73,preGoals:33.64,preCups:35.12,rewind:37.12,zero:38.82,story:39.26,end:41.42};
 
-    /* ───────── photos (local file in assets/ wins, then the online source) ───────── */
+    /* ───────── photos (local file in ../assets/photos/ wins, then the online source) ───────── */
     const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
     const PHOTOS = {
-      hero: { tag: '30 SEPT 2009 · v MARSEILLE', srcs: ['assets/1.jpg', U + '3/33/Gol_de_Cristiano_Ronaldo_%283970342814%29.jpg'] },
-      angle: { tag: 'REAL MADRID · 2009', srcs: ['assets/2.jpg', 'https://live.staticflickr.com/3453/3969571223_59dfe8926a_o.jpg', W + 'Christiano_Ronaldo_y_gol.jpg?width=1600'] },
-      mu06: { tag: 'MANCHESTER UNITED · 2006', srcs: ['assets/3.jpg', W + 'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600', U + '0/00/Ronaldo_-_Manchester_United_vs_Chelsea.jpg'] },
-      mu08: { tag: 'MANCHESTER UNITED · 2008', srcs: ['assets/4.jpg', W + 'Cristiano_Ronaldo_of_Manchester_United,_November_5,_2008.jpg?width=1400', U + '7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg'] },
-      rm15: { tag: 'REAL MADRID · 2015', srcs: ['assets/5.jpg', W + 'Cristiano_Ronaldo_(35480124482).jpg?width=1600', U + '5/52/Cristiano_Ronaldo_%2835480124482%29.jpg'] },
-      rm16: { tag: 'REAL MADRID · 2016', srcs: ['assets/6.jpg', W + 'Cristiano_RonaldoEn_el_Real_Madrid.JPG?width=1400', U + '1/14/Cristiano_RonaldoEn_el_Real_Madrid.JPG'] },
-      y18: { tag: '2018', srcs: ['assets/7.jpg', W + 'Ronaldo_in_2018.jpg?width=1400', U + '2/2e/Ronaldo_in_2018.jpg'] },
-      young: { tag: 'THE BEGINNING', srcs: ['assets/young-ronaldo.jpg', U + '3/3c/Cristiano_Ronaldo.jpg'] }
+      hero: { tag: '30 SEPT 2009 · v MARSEILLE', srcs: ['../assets/photos/ronaldo-marseille-2009-goal.jpg', U + '3/33/Gol_de_Cristiano_Ronaldo_%283970342814%29.jpg'] },
+      angle: { tag: 'REAL MADRID · 2009', srcs: ['../assets/photos/ronaldo-madrid-2009-angle.jpg', 'https://live.staticflickr.com/3453/3969571223_59dfe8926a_o.jpg', W + 'Christiano_Ronaldo_y_gol.jpg?width=1600'] },
+      mu06: { tag: 'MANCHESTER UNITED · 2006', srcs: ['../assets/photos/ronaldo-united-action.jpg', W + 'Ronaldo_-_Manchester_United_vs_Chelsea.jpg?width=1600', U + '0/00/Ronaldo_-_Manchester_United_vs_Chelsea.jpg'] },
+      mu08: { tag: 'MANCHESTER UNITED · 2008', srcs: ['../assets/photos/ronaldo-united-nov-2008.jpg', W + 'Cristiano_Ronaldo_of_Manchester_United,_November_5,_2008.jpg?width=1400', U + '7/71/Cristiano_Ronaldo_of_Manchester_United%2C_November_5%2C_2008.jpg'] },
+      rm15: { tag: 'REAL MADRID · 2015', srcs: ['../assets/photos/ronaldo-madrid-2015.jpg', W + 'Cristiano_Ronaldo_(35480124482).jpg?width=1600', U + '5/52/Cristiano_Ronaldo_%2835480124482%29.jpg'] },
+      rm16: { tag: 'REAL MADRID · 2016', srcs: ['../assets/photos/ronaldo-madrid-2016.jpg', W + 'Cristiano_RonaldoEn_el_Real_Madrid.JPG?width=1400', U + '1/14/Cristiano_RonaldoEn_el_Real_Madrid.JPG'] },
+      y18: { tag: '2018', srcs: ['../assets/photos/ronaldo-2018.jpg', W + 'Ronaldo_in_2018.jpg?width=1400', U + '2/2e/Ronaldo_in_2018.jpg'] },
+      young: { tag: 'THE BEGINNING', srcs: ['../assets/photos/young-ronaldo.jpg', U + '3/3c/Cristiano_Ronaldo.jpg'] }
     };
     function loadPhoto(key) { const p = PHOTOS[key]; return new Promise(res => { let i = 0; const img = new Image(); const next = () => { if (i >= p.srcs.length) { res(); return } img.src = p.srcs[i++] }; img.onload = () => { p.img = img; res() }; img.onerror = next; next() }) }
 let ready=false;

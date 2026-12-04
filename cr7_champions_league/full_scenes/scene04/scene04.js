@@ -3,14 +3,14 @@
 /* متقاسة من وقفات scene04.wav (62.69 ث) */
 const T={start:0,madrid:2.08,hard:5.26,lyon:8.76,result:10.8,hardest:13.08,semis:16.70,s2:18.36,s3:19.82,barca:23.34,bayern:24.80,pens:26.7,dortmund:28.40,exits:30.74,letdown:32.02,strange:34.70,scoring:35.72,top:38.58,twelve:41.1,fifty:43.55,awe:45.92,r2:47.12,r3:48.46,three:50.70,dream:52.98,next:55.26,diff:56.78,lisbon:58.12,smash:60.55,wall:60.9,end:62.69};
 
-/* ───── الصور: الملف المحلي في assets/ الأول، وبعدين المصدر الأصلي ───── */
+/* ───── الصور: الملف المحلي في ../assets/photos/ الأول، وبعدين المصدر الأصلي ───── */
 const GU='https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/',Q='?crop=none&dpr=1&s=none&width=';
 const FP='https://commons.wikimedia.org/wiki/Special:FilePath/';
-const gu=(f,path)=>['assets/'+f,GU+path+Q+'1600',GU+path+Q+'900'];
+const gu=(f,path)=>['../assets/photos/'+f,GU+path+Q+'1600',GU+path+Q+'900'];
 const PHOTOS={
-  arrival:{tag:'REAL MADRID · 2010',srcs:['assets/arrival.jpg','https://upload.wikimedia.org/wikipedia/commons/6/61/Cristiano_Ronaldo%2C_2010.jpg',FP+'Cristiano_Ronaldo%2C_2010.jpg?width=1600']},
-  lyon:{tag:'REAL MADRID – LYON · 10 MARCH 2010',srcs:['assets/lyon.jpg',FP+'Toulalan_Ronaldo_Cissokho_Madrid-Lyon_20100310_231217.jpg?width=1600']},
-  lyonClose:{tag:'MADRID · 10 MARCH 2010',srcs:['assets/lyon_close.jpg',FP+'Madrid-Lyon_20100310_231640_%284424118305%29.jpg?width=1600']},
+  arrival:{tag:'REAL MADRID · 2010',srcs:['../assets/photos/arrival.jpg','https://upload.wikimedia.org/wikipedia/commons/6/61/Cristiano_Ronaldo%2C_2010.jpg',FP+'Cristiano_Ronaldo%2C_2010.jpg?width=1600']},
+  lyon:{tag:'REAL MADRID – LYON · 10 MARCH 2010',srcs:['../assets/photos/lyon.jpg',FP+'Toulalan_Ronaldo_Cissokho_Madrid-Lyon_20100310_231217.jpg?width=1600']},
+  lyonClose:{tag:'MADRID · 10 MARCH 2010',srcs:['../assets/photos/lyon_close.jpg',FP+'Madrid-Lyon_20100310_231640_%284424118305%29.jpg?width=1600']},
   barca:{tag:'SEMI-FINAL · 27 APRIL 2011',srcs:gu('barcelona.jpg','2011/4/27/1303931643978/sport-007.jpg')},
   bayern:{tag:'NEUER SAVES · 25 APRIL 2012',srcs:gu('bayern_penalty.jpg','2012/4/26/1335433153082/Manuel-Neuer-002.jpg')},
   bayernAfter:{tag:'THE SHOOT-OUT · 2012',srcs:gu('bayern_after.jpg','2012/4/26/1335433149656/Real-Madrid-CF-v-Bayern-M-001.jpg')},
@@ -27,7 +27,7 @@ function club(s,key,x,y,r){
   E(g,'circle',{cx:x,cy:y,r:r*.79,fill:'#f4ead6'});
   const name=G(g),fs=l=>Math.min(r*.3,r*1.9/l.length);
   [[a,-.08],[b,.26]].forEach(([l,dy])=>E(name,'text',{x,y:y+r*dy,'text-anchor':'middle',fill:'#3b2708',style:`${SERIF};font-weight:700;font-size:${fs(l).toFixed(0)}px;letter-spacing:1px`},l));
-  const im=new Image(),src=`assets/crests/${file}.png`;
+  const im=new Image(),src=`../assets/crests/${file}.png`;
   im.onload=()=>{const k=Math.min(r*1.08/im.naturalWidth,r*1.24/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;name.remove();E(g,'image',{href:src,x:x-w/2,y:y-h/2,width:w,height:h})};
   im.src=src;return g;
 }

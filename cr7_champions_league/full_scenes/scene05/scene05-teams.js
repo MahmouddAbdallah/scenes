@@ -1,7 +1,7 @@
 /* scene05-teams.js — شعارات الأندية + كروت النتايج والهدافين
-   ريال مدريد: assets/crests/real-madrid.png زي ما هو.
+   ريال مدريد: ../assets/crests/real-madrid.png زي ما هو.
    شالكه وبايرن وأتلتيكو: نفس رموز SVG اللي كانت في النسخة السابقة من غير أي تغيير.
-   لو حطيت schalke-04.png · bayern-munich.png · atletico-madrid.png في assets/crests/ بيحلّوا محلها لوحدهم. */
+   لو حطيت schalke-04.png · bayern-munich.png · atletico-madrid.png في ../assets/crests/ بيحلّوا محلها لوحدهم. */
 'use strict';
 (function(){
 var SH='M4 4H146V100Q146 152 75 174Q4 152 4 100Z';
@@ -30,7 +30,7 @@ function club(p,key,x,y,r){
   const [file,sym]=CRESTS[key],g=G(p);medallion(g,x,y,r);E(g,'circle',{cx:x,cy:y,r:r*.79,fill:'#f4ead6'});
   const h=r*1.2,w=h*150/178;
   const tmp=key==='rm'?null:E(g,'use',{href:'#'+sym,x:x-w/2,y:y-h/2,width:w,height:h});
-  const im=new Image(),src=`assets/crests/${file}.png`;
+  const im=new Image(),src=`../assets/crests/${file}.png`;
   im.onload=()=>{const k=Math.min(r*1.08/im.naturalWidth,r*1.24/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k;if(tmp)tmp.remove();E(g,'image',{href:src,x:x-iw/2,y:y-ih/2,width:iw,height:ih})};
   im.src=src;return g;
 }

@@ -478,7 +478,7 @@
   <!-- ④ الفوتر: المصادر وملاحظات الحقوق -->
   <footer class="wrap">أرقام العدّاد (0، 15، 50، 67، 105، 120، 140) من إحصاءات UEFA الرسمية. الصور من Wikimedia Commons
     بتراخيص Creative Commons، واسم صاحب الصورة ورخصتها مكتوبين على كل صورة. وده مش بديل لصور الأحداث نفسها: لو هتنشر على
-    يوتيوب، حط صورك المرخّصة في assets/1.jpg لحد 8.jpg وهتظهر بدل الصور دي. تفاصيل كل ماتش (التواريخ والنتايج) راجعها من
+    يوتيوب، حط صورك المرخّصة في full_scenes/assets/photos/ بالأسماء المكتوبة في خانة «اعرض» بتاعة كل مشهد وهتظهر بدل الصور دي. تفاصيل كل ماتش (التواريخ والنتايج) راجعها من
     مصدر قبل التسجيل.</footer>
   <script>
     /* ===== أ) بيانات المشاهد (دي اللي تعدّل فيها النص) =====
@@ -583,8 +583,10 @@
       { f: "Real_Madrid_celebration_after_winning_the_2018_UEFA_Champions_League_Final_DSC_0164_(41501714885).jpg", d: "احتفال ريال مدريد بعد نهائي 2018", c: "Fotografías Archimadrid.es · CC BY-SA 2.0 · Wikimedia Commons", p: "center 35%" },
       { f: "Cristiano_Ronaldo_after_2018_UEFA_Champions_League_Final.jpg", d: "بعد نهائي 2018", c: "Archimadrid.es (قص) · CC BY-SA 2.0 · Wikimedia Commons", p: "center 12%" }
     ];
-    // ج) تحميل الصورة: بيجرّب assets/رقم المشهد.jpg الأول، ولو مش موجودة بيجيب صورة Commons
-    function ld(im) { const i = +im.dataset.i, m = IM[i], cap = im.parentNode.querySelector(".cap"), l = [`./assets/${i + 1}.jpg`, `https://commons.wikimedia.org/wiki/Special:FilePath/${m.f}?width=1600`]; let k = 0; im.style.objectPosition = m.p; im.onerror = () => { if (++k < l.length) im.src = l[k]; else im.remove() }; im.onload = () => { cap.textContent = k ? `${m.d} · ${m.c}` : "" }; im.src = l[0] }
+    // أسماء الملفات المحلية بنفس ترتيب IM
+    const LOCAL = ["ronaldo-marseille-2009-goal.jpg", "young-ronaldo.jpg", "ronaldo-united-action.jpg", "ronaldo-marseille-2009-jump.jpg", "ronaldo-madrid-2015.jpg", "ronaldo-madrid-2015-second.jpg", "madrid-2018-final-celebration.jpg", "ronaldo-2018-after-final.jpg"];
+    // ج) تحميل الصورة: بيجرّب full_scenes/assets/photos/ الأول، ولو مش موجودة بيجيب صورة Commons
+    function ld(im) { const i = +im.dataset.i, m = IM[i], cap = im.parentNode.querySelector(".cap"), l = [`./full_scenes/assets/photos/${LOCAL[i]}`, `https://commons.wikimedia.org/wiki/Special:FilePath/${m.f}?width=1600`]; let k = 0; im.style.objectPosition = m.p; im.onerror = () => { if (++k < l.length) im.src = l[k]; else im.remove() }; im.onload = () => { cap.textContent = k ? `${m.d} · ${m.c}` : "" }; im.src = l[0] }
     // د) رسم المشاهد: بياخد كل مشهد من S وصورته من IM ويطلّع الكارت، وبين كل مشهدين سطر الربط
     $("list").innerHTML = S.map((s, i) => `<section class="scene" id="s${i + 1}" data-e="${s.e}" data-i="${i}">
 <div class="top"><span class="badge">مشهد ${i + 1} من ${S.length}</span><span class="tag">${{ curious: "فضول", pain: "وجع", glory: "انتصار" }[s.e]}</span><span class="yr">${s.y}</span></div>
@@ -595,7 +597,7 @@
 <span class="lab">${i ? "البداية (بتجاوب على المشهد اللي قبله)" : "الافتتاح"}</span><p class="hook">${s.hook}</p>
 <span class="lab">الحكاية</span><p class="body">${s.body}</p>
 <span class="lab">${i < S.length - 1 ? "النهاية (سؤال بيودّي للمشهد الجاي)" : "الختام"}</span><p class="out">${s.out}</p></div>
-<div class="box"><h3><i>٢</i> اعرض (اللي يظهر على الشاشة)</h3><p>${s.vis}</p><p class="sm">الصورة المعروضة: ${IM[i].d}. حط صورتك في assets/${i + 1}.jpg وهتظهر الأول. كلمات بحث: ${s.img}</p></div>
+<div class="box"><h3><i>٢</i> اعرض (اللي يظهر على الشاشة)</h3><p>${s.vis}</p><p class="sm">الصورة المعروضة: ${IM[i].d}. حط صورتك في full_scenes/assets/photos/${LOCAL[i]} وهتظهر الأول. كلمات بحث: ${s.img}</p></div>
 <div class="box"><h3><i>٣</i> اعمل (المونتاج والصوت)</h3><p>${s.edit}</p></div>
 </div></div>
 ${i < S.length - 1 ? `<div class="cut"><b>٤ انتقل للمشهد الجاي:</b> ${s.cut}</div>` : ""}</section>`).join("");

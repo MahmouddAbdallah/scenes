@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Download the Scene 05 archival photos into assets/photos/.
-Run from this folder: python download_scene05_photos.py
+Run from full_scenes: python download_scene05_photos.py
 The HTML already prefers these local copies and falls back to source URLs.
 """
 from pathlib import Path

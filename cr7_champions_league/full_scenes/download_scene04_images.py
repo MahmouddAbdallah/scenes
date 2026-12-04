@@ -1,8 +1,8 @@
-"""بينزّل صور المشهد الرابع في assets/ (شغّله من جوّه فولدر scene04)."""
+"""بينزّل صور المشهد الرابع في assets/photos/ (مكانه في full_scenes)."""
 import re, pathlib, urllib.request
 
 here = pathlib.Path(__file__).resolve().parent
-js = (here / "scene04.js").read_text(encoding="utf-8")
+js = (here / "scene04" / "scene04.js").read_text(encoding="utf-8")
 GU = "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/"
 Q = "?crop=none&dpr=1&s=none&width=1600"
 FP = "https://commons.wikimedia.org/wiki/Special:FilePath/"
@@ -14,9 +14,9 @@ photos = {
 for name, path in re.findall(r"gu\('([^']+)','([^']+)'\)", js):
     photos[name] = GU + path + Q
 
-(here / "assets").mkdir(exist_ok=True)
+(here / "assets" / "photos").mkdir(parents=True, exist_ok=True)
 for name, url in photos.items():
-    target = here / "assets" / name
+    target = here / "assets" / "photos" / name
     if target.exists():
         print("موجودة:", name)
         continue
