@@ -20,7 +20,8 @@
 html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--cream);font-family:var(--ar);user-select:none}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse 90% 52% at 50% 46%,#2c1b0d 0,#120b06 58%,#000 100%)}
 .layer,.shot{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
-.shot{visibility:hidden}
+/* نقطة الأصل = مركز المحتوى القديم (470,860)؛ الـ render بيزحزح ويصغّر حوالين النقطة دي فالمحتوى يتمركز على x=540 */
+.shot{visibility:hidden;transform-origin:470px 860px}
 #leak{mix-blend-mode:screen;opacity:.85;z-index:60;background:radial-gradient(ellipse 80% 30% at 90% 4%,rgba(255,168,84,.30),transparent 70%),radial-gradient(ellipse 80% 34% at 0% 100%,rgba(70,150,170,.22),transparent 70%),radial-gradient(ellipse 80% 28% at 75% 100%,rgba(255,150,60,.14),transparent 70%)}
 #dust{z-index:65;mix-blend-mode:screen;opacity:.8}
 #vignette{z-index:70;opacity:.7;background:radial-gradient(ellipse 85% 62% at 50% 46%,transparent 45%,rgba(0,0,0,.85) 100%)}
@@ -41,7 +42,7 @@ svg.layer{overflow:visible}
 .credit{position:absolute;transform:translate(-50%,-50%);width:900px;text-align:center;direction:ltr;font:24px/1.3 var(--ar);color:rgba(240,230,211,.66);text-shadow:0 2px 10px #000;opacity:0}
 #gate{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.82);transition:opacity .5s,visibility .5s}
 #gate.hide{opacity:0;visibility:hidden}
-#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:60px 56px;background:#120b06;width:860px}
+#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:60px 56px;background:#120b06;width:800px}
 #panel h1{font-size:44px;line-height:1.5;font-weight:400;margin-bottom:18px}
 #status{color:var(--muted);font-size:26px;margin-bottom:34px}
 #start{border:1px solid var(--gold);background:#2c1b0d;color:var(--gold2);padding:18px 64px;font:30px/1.6 var(--ar);cursor:pointer}
@@ -94,9 +95,11 @@ body.safe #safe{display:block}
 <script>
 /* SCENE 06 — SHORTS 1080×1920 · الصوت (scene06.wav) هو الساعة الرئيسية، من غير أي تعديل.
    الخامات (ذهب، رخام، كاسات، كورة، ميداليات) من scene06-lib.js، الشعارات من scene06-teams.js، الصور من photos.js.
-   المساحة الآمنة: محتوى مهم جوّه x 0–940 و y 180–1540 (مركز الأفقي = 470). */
+   التمركز (إصلاح "رايح شمال"): المحتوى مرسوم في مساحة 0–940 ومركزها x=470، فبيتزحزح +70 ويتصغّر ×0.88 حوالين (470,860)
+   فيبقى مركزه x=540 بالظبط (مركز الشاشة) وعرضه 140–940 يمين وشمال بالتساوي، جوّه المساحة الآمنة (يمين 140، فوق 180، تحت 380). */
 'use strict';
 const W=1080,H=1920,CX=470,PW=856;
+const SHIFT=70,K=.88; /* 470+70 = 540 مركز الشاشة · 0.88 عشان أوسع عنصر (برواز الصورة 908) يبقى 800 */
 if(/[?&]safe\b/.test(location.search))document.body.classList.add('safe');
 /* بدايات الجمل متقاسة من وقفات scene06.wav (64.70 ث) — نفس توقيتات النسخة العرضية */
 const T={start:0,question:1.22,may:5.42,milano:7.32,rematch:8.32,second:11.50,shootout:14.38,eyes:16.66,chance:19.46,decisive:23.68,eleventh:25.70,notDone:29.32,oneYear:31.35,cardiff:32.36,challenge:34.26,juve:35.90,notOne:38.00,two:40.28,goal2:42.68,only:44.58,threeFinals:46.68,back:50.68,history:52.30,different:55.06,thisTime:58.02,rivals:58.96,applause:61.45,end:64.70};
@@ -144,7 +147,7 @@ function plateV(s,cy,at,txt,w,size=76){
   const n=text(s,at+.12,'title',txt,CX,cy+2,`font-size:${size}px`);n.pop=true;
   return {g,n,at};
 }
-/* شاشة صورة كاملة طولية: ختم كبير فوق، الصورة بعرض 900، لوحة تحتها، وسطر الحقوق */
+/* شاشة صورة كاملة طولية: ختم كبير فوق، الصورة بعرض 856، لوحة تحتها، وسطر الحقوق */
 function heroV(o){
   const s=vshot(o.a,o.b),bk=backSvg(s),SR=o.seal.r||190,p=PHOTOS[o.key];
   const ph=geoV(o.key,0).h,total=2*SR+14+ph+172;
@@ -171,9 +174,9 @@ function scCups(){ const s=vshot(0,T.may);
   const k=1.62,xs=Array.from({length:5},(_,i)=>CX+(i-2)*176),cups=[];
   [640,980].forEach((top,ri)=>{
     const cy=top-45*k;
-    E(s.svg,'rect',{x:12,y:top,width:916,height:96,rx:12,fill:'url(#onyx)'});
-    E(s.svg,'rect',{x:12,y:top,width:916,height:96,rx:12,fill:'url(#shadeY)'});
-    E(s.svg,'rect',{x:2,y:top-9,width:936,height:15,rx:7,fill:'url(#goldG)'});
+    E(s.svg,'rect',{x:30,y:top,width:880,height:96,rx:12,fill:'url(#onyx)'});
+    E(s.svg,'rect',{x:30,y:top,width:880,height:96,rx:12,fill:'url(#shadeY)'});
+    E(s.svg,'rect',{x:20,y:top-9,width:900,height:15,rx:7,fill:'url(#goldG)'});
     pool(s.svg,CX,top+12,470);
     const m=ADD(s.svg,'mask',{id:'rfm'+ri,maskUnits:'userSpaceOnUse',x:0,y:top,width:W,height:100}),lg=ADD(s.svg,'linearGradient',{id:'rfg'+ri,x1:0,y1:0,x2:0,y2:1});
     ADD(lg,'stop',{offset:0,'stop-color':'#fff','stop-opacity':.55});ADD(lg,'stop',{offset:1,'stop-color':'#fff','stop-opacity':0});
@@ -422,7 +425,8 @@ function render(t){
     s.d.style.visibility=o>0?'visible':'hidden';s.d.style.opacity=o;if(!o)return;
     const dir=i%2?1:-1,inP=s.a?out(s.a,s.a+.4,t):1,outP=smooth(s.b-.2,s.b,t);
     const hook=s.zoom?lerp(.1,0,out(0,1.4,t)):0;
-    s.d.style.transform=`translateY(${(dir*((1-inP)*90-outP*90)).toFixed(1)}px) scale(${(1+hook+clamp(t-s.a,0,9)*.0025-outP*.025).toFixed(4)})`;
+    /* translate(SHIFT) + scale(K) حوالين (470,860) = تمركز المحتوى على x=540 جوّه المساحة الآمنة */
+    s.d.style.transform=`translate(${SHIFT}px,${(dir*((1-inP)*90-outP*90)).toFixed(1)}px) scale(${(K*(1+hook+clamp(t-s.a,0,9)*.0025-outP*.025)).toFixed(4)})`;
     s.cards.forEach(c=>{const p=out(c.at,c.at+.7,t),gone=c.until?smooth(c.until-.2,c.until,t):0,e=ENTER[c.enter](p),drift=1+clamp(t-c.at-.7,0,9)*.0035;
       c.el.style.opacity=clamp(p*2)*(1-gone);
       c.el.style.clipPath=e.clip;c.el.style.webkitMaskImage=c.el.style.maskImage=e.mask||'none';

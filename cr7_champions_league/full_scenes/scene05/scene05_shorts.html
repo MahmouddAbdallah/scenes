@@ -108,7 +108,11 @@ const SERIF="font-family:'Cormorant Garamond',Georgia,serif";
 const NUM=`${SERIF};font-variant-numeric:lining-nums tabular-nums`;
 const polar=(r,deg)=>[r*Math.cos(deg*Math.PI/180),r*Math.sin(deg*Math.PI/180)];
 const pts=a=>a.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
-const SX=500;   /* مركز المساحة الآمنة أفقيًا (60..940) */
+const SX=500;   /* الإحداثيات اللي المشاهد مرسومة عليها (مركزها 500) */
+/* تظبيط المركز: المحتوى كان مرسوم حوالين x=500 فكان رايح شمال 40px عن مركز الشاشة (540).
+   بنزقّه لمركز الشاشة الحقيقي ونصغّره شوية (FIT) عشان أعرض عنصر (880px) يفضل جوه المساحة الآمنة 140..940. */
+const CX=540,CY0=960,SHIFT=CX-SX,FIT=0.91;
+const BLEED=`translate(${CX} ${CY0}) scale(${(1.12/FIT).toFixed(4)}) translate(${-(CX+SHIFT)} ${-CY0})`;   /* للطبقات اللي لازم تغطي الشاشة كلها */
 
 /* ───── الخامات: كورة، معادن، كاس، ميدالية (نفس نظام النسخة العرضية) ───── */
 {
@@ -442,7 +446,7 @@ legShot(T.schalke2,T.only,{photo:'schalkeSecond',dir:1,box:PH(490,420),kicker:'R
 /* ═════ 8 · ماتش واحد بس من غير هدف ═════ */
 { const s=shot(T.only,T.bayern1);const a=T.only;
   kick(s,a+.05,'Eleven matches · only one without a goal');
-  const al=E(s.svg,'rect',{width:1080,height:1920,fill:'url(#alarm)'});
+  const al=E(s.svg,'rect',{width:1080,height:1920,fill:'url(#alarm)',transform:BLEED});
   const data=[[3,'GALATASARAY'],[2,'COPENHAGEN'],[2,'JUVENTUS'],[1,'JUVENTUS'],[1,'COPENHAGEN'],[2,'SCHALKE'],[2,'SCHALKE'],[1,'DORTMUND'],[0,'BAYERN'],[2,'BAYERN'],[1,'ATLÉTICO']];
   const coins=data.map(([v,name],i)=>{const r=Math.floor(i/3),c=i%3,x=r<3?[210,500,790][c]:[355,645][c],y=[410,730,1050,1370][r],g=G(s.svg);
     medallion(g,x,y,100,v?'goldD':'silverD');
@@ -491,7 +495,7 @@ legShot(T.bayern1,T.bayern2,{photo:'bayernNoGoal',dir:-1,box:PH(550,540),kicker:
 /* ═════ 13 · الوقت بيجري ═════ */
 { const s=shot(T.behind,T.ramos);const a=T.behind;const CY=800;
   kick(s,a+.05,'One goal behind');
-  const al=E(s.svg,'rect',{width:1080,height:1920,fill:'url(#alarm)'});
+  const al=E(s.svg,'rect',{width:1080,height:1920,fill:'url(#alarm)',transform:BLEED});
   const w=G(s.svg);E(w,'rect',{x:SX-35,y:CY-400,width:70,height:70,rx:14,fill:'url(#goldD)',stroke:'#3b2708','stroke-width':3});
   medallion(w,SX,CY,340);
   for(let i=0;i<60;i++){const q=i*Math.PI/30,r1=i%5?258:244;E(w,'path',{d:`M${SX+Math.sin(q)*r1} ${CY-Math.cos(q)*r1}L${SX+Math.sin(q)*272} ${CY-Math.cos(q)*272}`,stroke:'url(#goldG)','stroke-width':i%5?3:7})}
@@ -645,7 +649,7 @@ function render(t){
     const o=(s.a?smooth(s.a-.02,s.a+.16,t):1)*(1-smooth(s.b-.16,s.b-.02,t));
     s.d.style.visibility=o>0?'visible':'hidden';s.d.style.opacity=o;if(!o)return;
     const dir=i%2?1:-1,inP=s.a?out(s.a,s.a+.4,t):1,outP=smooth(s.b-.2,s.b,t);
-    s.d.style.transform=`translateX(${(dir*((1-inP)*80-outP*80)).toFixed(1)}px) scale(${(1+clamp(t-s.a,0,9)*.003-outP*.025).toFixed(4)})`;
+    s.d.style.transform=`translateX(${SHIFT}px) scale(${FIT}) translateX(${(dir*((1-inP)*80-outP*80)).toFixed(1)}px) scale(${(1+clamp(t-s.a,0,9)*.003-outP*.025).toFixed(4)})`;
     s.cards.forEach(c=>{if(!c.el)return;const p=out(c.at,c.at+.6,t),gone=c.until?smooth(c.until-.2,c.until,t):0;
       c.el.style.opacity=clamp(p*2)*(1-gone);
       c.el.style.clipPath=p<.999?(c.from>0?`inset(-60px ${(1-p)*100}% -90px -60px)`:`inset(-60px -60px -90px ${(1-p)*100}%)`):'none';

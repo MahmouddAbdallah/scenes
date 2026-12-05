@@ -17,15 +17,17 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--cream);font-family:var(--ar);user-select:none}
 /* 1080×1920 stage, scaled to fit the window */
-#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse 80% 62% at 46% 50%,#2c1b0d 0,#120b06 55%,#000 100%)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse 80% 62% at 50% 50%,#2c1b0d 0,#120b06 55%,#000 100%)}
 .layer,.shot{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
 .shot{visibility:hidden}
+/* composition was authored around x=500 (live area 60→940). Recentre it on the real centre x=540: scale 800/880 about (500,860), then +40px → live area becomes 140→940, equal 140px margins both sides */
+#world{transform-origin:500px 860px;transform:translate(40px,0) scale(.90909)}
 #leak{mix-blend-mode:screen;opacity:.85;z-index:60;background:radial-gradient(ellipse 70% 30% at 92% 4%,rgba(255,168,84,.30),transparent 70%),radial-gradient(ellipse 60% 34% at 0% 100%,rgba(70,150,170,.22),transparent 70%),radial-gradient(ellipse 66% 26% at 80% 100%,rgba(255,150,60,.16),transparent 70%)}
 #dust{z-index:65;mix-blend-mode:screen;opacity:.8}
 #vignette{z-index:70;opacity:.75;background:radial-gradient(ellipse 80% 66% at 50% 50%,transparent 42%,rgba(0,0,0,.88) 100%)}
 #grain{z-index:82;mix-blend-mode:overlay;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* decorative frame sits on the safe-zone edge: x 40→940, y 196→1524 */
-#frameLine{z-index:75;left:40px;top:196px;width:900px;height:1328px;border:1px solid rgba(236,200,140,.16)}
+/* decorative frame on the live-area edge: x 140→940 (centre 540), y 196→1524 */
+#frameLine{z-index:75;left:140px;top:196px;width:800px;height:1328px;border:1px solid rgba(236,200,140,.16)}
 #frameLine:before,#frameLine:after{content:"";position:absolute;width:76px;height:76px;border:0 solid rgba(236,200,140,.75)}
 #frameLine:before{left:-1px;top:-1px;border-width:2px 0 0 2px}
 #frameLine:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
@@ -57,13 +59,13 @@ body.showsafe #safe{display:block}
 .card b:nth-of-type(4){right:-24px;bottom:-24px;border-width:0 4px 4px 0}
 #gate{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.82);transition:opacity .5s,visibility .5s}
 #gate.hide{opacity:0;visibility:hidden}
-#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:56px 60px;background:#120b06;width:800px;margin-right:140px}
+#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:56px 60px;background:#120b06;width:800px}
 #panel h1{font-size:44px;font-weight:800;margin-bottom:14px;line-height:1.5}
 #panel h2{font:500 26px/1 var(--serif);letter-spacing:.4em;color:var(--gold);margin-bottom:26px;direction:ltr}
 #status{color:var(--muted);font-size:24px;margin-bottom:30px}
 #start{border:1px solid var(--gold);background:#2c1b0d;color:var(--gold2);padding:16px 64px;font:800 28px/1.6 var(--ar);cursor:pointer}
 #hint{margin-top:26px;font-size:18px;color:#7d766a;direction:ltr}
-#credit{position:absolute;left:60px;width:880px;top:1494px;z-index:90;text-align:center;font:17px/1.4 var(--serif);letter-spacing:.04em;color:rgba(240,230,211,.42)}
+#credit{position:absolute;left:140px;width:800px;top:1498px;z-index:90;text-align:center;font:15px/1.4 var(--serif);letter-spacing:.02em;color:rgba(240,230,211,.42)}
 </style>
 </head>
 <body>

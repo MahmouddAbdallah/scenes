@@ -55,7 +55,7 @@ body.safe #safe{display:block}
 svg.layer{overflow:visible}
 #gate{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.82);transition:opacity .5s,visibility .5s}
 #gate.hide{opacity:0;visibility:hidden}
-#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:56px 60px;background:#120b06;width:820px;margin-right:140px}
+#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:56px 60px;background:#120b06;width:820px}
 #panel h1{font-size:44px;line-height:1.5;font-weight:700;margin-bottom:16px}
 #status{color:var(--muted);font-size:26px;margin-bottom:34px}
 #start{border:1px solid var(--gold);background:#2c1b0d;color:var(--gold2);padding:16px 64px;font:700 30px/1.6 var(--ar);cursor:pointer}
@@ -90,7 +90,8 @@ svg.layer{overflow:visible}
 'use strict';
 /* متقاسة من وقفات scene04.wav (62.69 ث) — نفس توقيتات النسخة العرضية */
 const T={start:0,madrid:2.08,hard:5.26,lyon:8.76,result:10.8,hardest:13.08,semis:16.70,s2:18.36,s3:19.82,barca:23.34,bayern:24.80,pens:26.7,dortmund:28.40,exits:30.74,letdown:32.02,strange:34.70,scoring:35.72,top:38.58,twelve:41.1,fifty:43.55,awe:45.92,r2:47.12,r3:48.46,three:50.70,dream:52.98,next:55.26,diff:56.78,lisbon:58.12,smash:60.55,wall:60.9,end:62.69};
-const W=1080,H=1920,CX=470;               /* CX = منتصف المساحة الآمنة أفقياً (0–940) */
+const W=1080,H=1920,CX=470;               /* CX = مركز تصميم المحتوى (قديم). المحتوى كله بيتزحزح لنص الشاشة بـ SHIFT في render() */
+const SHIFT=540-CX, FIT=.94;             /* SHIFT=70px يمين → المحتوى متمركز على x=540 بالظبط · FIT=.94 → عرضه 140→940 بهامش متساوي */
 
 /* ───── الصور: الملف المحلي في ../assets/photos/ الأول، وبعدين المصدر الأصلي (نفس مصادر النسخة العرضية) ───── */
 const GU='https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/',Q='?crop=none&dpr=1&s=none&width=';
@@ -134,7 +135,7 @@ const kick=(s,at,txt)=>text(s,at,'kicker',txt,CX,252);
 const label=(s,at,txt,x,y,size=30)=>text(s,at,'kicker',txt,x,y,`font-size:${size}px;letter-spacing:.3em`);
 const PB=(cy,h)=>({cx:CX,cy,w:840,h});                 /* صندوق الصورة: داخل المساحة الآمنة */
 function confettiP(p,n,start,cols){const a=Array.from({length:n},(_,i)=>E(p,'rect',{width:i%3?14:22,height:i%3?10:7,rx:2,fill:cols[i%cols.length]}));
-  return t=>a.forEach((c,i)=>{const k=t-(start+(i%20)*.03);if(k<0||k>3.4){c.style.opacity=0;return}const x=40+(i*211)%1000+Math.sin(k*3+i)*36,y=-30+k*(560+(i%5)*80);c.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(k*(260+(i*47)%300)).toFixed(0)})`);c.style.opacity=1-smooth(2.6,3.4,k)})}
+  return t=>a.forEach((c,i)=>{const k=t-(start+(i%20)*.03);if(k<0||k>3.4){c.style.opacity=0;return}const x=-120+(i*211)%1320+Math.sin(k*3+i)*36,y=-30+k*(560+(i%5)*80);c.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(k*(260+(i*47)%300)).toFixed(0)})`);c.style.opacity=1-smooth(2.6,3.4,k)})}
 
 /* ───── الحيطة: طوب دهب مجسّم ───── */
 let wallN=0;
@@ -236,7 +237,7 @@ const build=(w,rows,at,t,step=.17)=>w.list.forEach(b=>{const a=at+(rows-1-b.r)*s
   photo(s,'lyonClose',a,PB(690,700),1);
   kick(s,a+.1,'The hardest<br>years begin');
   const hp=has('lyonClose'),np=lacks('lyonClose');
-  const al=E(s.svg,'rect',{width:W,height:H,fill:'url(#alarm)'});
+  const al=E(s.svg,'rect',{x:-300,y:-300,width:W+600,height:H+600,fill:'url(#alarm)'});
   const rowP=['2011','2012','2013'].map((y,i)=>{const x=205+i*265,g=G(s.svg);enamel(g,x,1320,250,130,y,78,'onyx');return {g,at:a+1.5+i*.35}});
   const rowN=['2011','2012','2013'].map((y,i)=>{const g=G(s.svg);enamel(g,CX,650+i*270,560,190,y,120,'onyx');return {g,at:a+1.2+i*.4}});
   when(s,hp,...rowP.map(q=>q.g));when(s,np,...rowN.map(q=>q.g));
@@ -300,7 +301,7 @@ semi(T.dortmund,T.exits,{photo:'dortmund',dir:-1,kicker:'2013 · Borussia Dortmu
 /* ═════ كل مرة خروج ═════ */
 { const s=sh(T.exits,T.letdown);const a=T.exits;
   kick(s,a,'Every single time');
-  const al=E(s.svg,'rect',{width:W,height:H,fill:'url(#alarm)'});
+  const al=E(s.svg,'rect',{x:-300,y:-300,width:W+600,height:H+600,fill:'url(#alarm)'});
   const cards3=[['2011','bar'],['2012','bay'],['2013','bvb']].map(([y,k],i)=>{const x0=70,y0=410+i*360,g=G(s.svg);
     E(g,'rect',{x:x0+10,y:y0+16,width:800,height:300,rx:36,fill:'#000',opacity:.55});
     E(g,'rect',{x:x0,y:y0,width:800,height:300,rx:36,fill:'url(#goldD)'});E(g,'rect',{x:x0+16,y:y0+16,width:768,height:268,rx:26,fill:'url(#onyx)',stroke:'#3b2708','stroke-width':3});
@@ -319,7 +320,7 @@ semi(T.dortmund,T.exits,{photo:'dortmund',dir:-1,kicker:'2013 · Borussia Dortmu
   for(let i=0;i<6;i++){const w=860-i*130,y=1330-i*96,g=G(stairs);E(g,'rect',{x:CX-w/2,y,width:w,height:96,fill:'url(#onyx)'});E(g,'rect',{x:CX-w/2-12,y:y-12,width:w+24,height:18,rx:7,fill:'url(#goldD)',stroke:'#3b2708'})}
   const cg=G(s.svg),cup=use(cg,'cup');
   const ball=use(s.svg,'ball');
-  const cold=E(s.svg,'rect',{width:W,height:H,fill:'url(#cold)'});cold.style.mixBlendMode='screen';
+  const cold=E(s.svg,'rect',{x:-300,y:-300,width:W+600,height:H+600,fill:'url(#cold)'});cold.style.mixBlendMode='screen';
   const gl=glints(s,[[610,480,a+.4]]);
   s.draw=t=>{gl(t);const k=smooth(a+.4,a+2.3,t);around(r,CX,640,1,t*4);r.style.opacity=1-.8*k;
     place(cup,CX,lerp(610,525,k),lerp(5.4,3,k),0,1-.45*k);
@@ -521,7 +522,7 @@ function render(t){
     s.d.style.visibility=o>0?'visible':'hidden';s.d.style.opacity=o;if(!o)return;
     /* كل شاشة بتدخل من فوق/تحت وبتخرج للناحية التانية */
     const dir=i%2?1:-1,inP=s.a?out(s.a,s.a+.45,t):1,outP=smooth(s.b-.24,s.b,t);
-    s.d.style.transform=`translateY(${(dir*((1-inP)*60-outP*60)).toFixed(1)}px) scale(${(1+clamp(t-s.a,0,9)*.005-outP*.03).toFixed(4)})`;
+    s.d.style.transform=`translateY(${(dir*((1-inP)*60-outP*60)).toFixed(1)}px) scale(${((1+clamp(t-s.a,0,9)*.005-outP*.03)*FIT).toFixed(4)}) translateX(${SHIFT}px)`;
     s.vars.forEach(v=>{const on=v.fn();v.els.forEach(e=>{e.style.display=on?'':'none'})});
     s.cards.forEach(c=>{if(!c.el)return;const p=out(c.at,c.at+.8,t);c.el.style.opacity=clamp(p*2);
       c.el.style.clipPath=p<.999?(c.from>0?`inset(-60px ${(1-p)*100}% -140px -60px)`:`inset(-60px -60px -140px ${(1-p)*100}%)`):'none';

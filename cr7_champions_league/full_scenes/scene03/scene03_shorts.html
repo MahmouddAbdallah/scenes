@@ -25,7 +25,10 @@
 html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--cream);font-family:var(--ar);user-select:none}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse 80% 60% at 50% 45%,#2c1b0d 0,#120b06 58%,#000 100%)}
 .layer,.shot{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
-.shot{visibility:hidden}
+.shot{visibility:hidden;transform-origin:470px 50%}
+/* the layout is drawn around x=470, so shift it by 70px to sit on the true centre (540) */
+#world{left:70px}
+.shot>svg{overflow:visible}
 #leak{mix-blend-mode:screen;opacity:.85;z-index:60;background:radial-gradient(ellipse 60% 30% at 90% 6%,rgba(255,168,84,.30),transparent 70%),radial-gradient(ellipse 60% 30% at 0% 80%,rgba(70,150,170,.2),transparent 70%),radial-gradient(ellipse 60% 25% at 60% 100%,rgba(255,150,60,.14),transparent 70%)}
 #dust{z-index:65;mix-blend-mode:screen;opacity:.8}
 #vignette{z-index:70;opacity:.7;background:radial-gradient(ellipse 80% 70% at 50% 48%,transparent 45%,rgba(0,0,0,.85) 100%)}
@@ -59,7 +62,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--cre
 #status{color:var(--muted);font-size:26px;margin-bottom:34px}
 #start{border:1px solid var(--gold);background:#2c1b0d;color:var(--gold2);padding:18px 64px;font:700 32px/1.6 var(--ar);cursor:pointer}
 #hint{margin-top:26px;font-size:22px;color:#7d766a;direction:ltr}
-#credit{position:absolute;left:44px;bottom:30px;width:880px;z-index:90;font:14px/1.5 var(--ar);color:rgba(240,230,211,.35);direction:ltr}
+#credit{position:absolute;left:100px;bottom:30px;width:880px;z-index:90;font:14px/1.5 var(--ar);color:rgba(240,230,211,.35);direction:ltr}
 </style>
 </head>
 <body>
@@ -297,8 +300,8 @@ function enamel(p,x,y,w,h,label,size=84,fillId='satin'){const g=G(p);
   return g}
 /* the 14 kicks of the 2008 shoot-out, in order (Man United start). 1 = scored, 0 = missed / saved */
 const KICKS=[['U',1],['C',1],['U',1],['C',1],['U',0],['C',1],['U',1],['C',1],['U',1],['C',0],['U',1],['C',1],['U',1],['C',0]];
-/* ═════════ vertical layout: 1080×1920 · safe area x 0–940, y 180–1540 ═════════ */
-const CX=470;                                            /* centre of the safe area */
+/* ═════════ vertical layout: 1080×1920 · centred on screen (design x 470 + 70px shift) · safe area y 180–1540 ═════════ */
+const CX=470;                                            /* design centre; #world shifts it to screen centre */
 const PB={cx:CX,cy:630,w:820,h:520};                     /* photo box (each photo keeps its own aspect) */
 const shots=[];
 function shot(a,b){const d=document.createElement('div');d.className='shot';$('world').appendChild(d);const s={a,b,d,items:[],draw:null,cards:[]};shots.push(s);
@@ -484,7 +487,7 @@ const stats=(g)=>{g.posts.forEach(q=>reveal(q,1));reveal(g.ground,1);g.net.style
 /* ───── 10 · sudden death: all fourteen kicks on a gold board ───── */
 { const s=shot(T.moment,T.win);
   K(s,T.moment+.1,'Everything on the line','كله على المحك');
-  const al=E(s.svg,'rect',{width:1080,height:1920,fill:'url(#alarm)'});
+  const al=E(s.svg,'rect',{x:-140,width:1220,height:1920,fill:'url(#alarm)'});
   pool(s.svg,CX,1180,640);
   E(s.svg,'rect',{x:50,y:380,width:840,height:740,rx:40,fill:'url(#onyx)',stroke:'url(#goldD)','stroke-width':14});
   E(s.svg,'rect',{x:74,y:404,width:792,height:692,rx:26,fill:'none',stroke:'#e5b66a',opacity:.4});
@@ -561,7 +564,7 @@ const stats=(g)=>{g.posts.forEach(q=>reveal(q,1));reveal(g.ground,1);g.net.style
     T_.push({g,y:tr.y+tr.h,ti})});
   const plateG=G(s.svg);plinth(plateG,CX,760,300);const rome=crest(s.svg,'roma',CX,556,175);
   const date=text(s,T.diff+.2,'num','27 · 05 · 2009',CX,1430,'font-size:100px');
-  const cold=E(s.svg,'rect',{width:1080,height:1920,fill:'url(#cold)'});cold.style.mixBlendMode='screen';
+  const cold=E(s.svg,'rect',{x:-140,width:1220,height:1920,fill:'url(#cold)'});cold.style.mixBlendMode='screen';
   const gl=glints(s,[[100,900,T.inRome+1],[800,480,T.roma+.5],[CX,900,T.diff+.2]]);
   s.draw=t=>{gl(t);
     T_.forEach(q=>{const a=T.inRome+.1+q.ti*.4,p=back(a,a+.7,t);tf(q.g,`translate(0 ${q.y}) scale(1 ${clamp(p,.001,1.05).toFixed(3)}) translate(0 ${-q.y})`);q.g.style.opacity=clamp(p*2)});
@@ -591,7 +594,7 @@ const stats=(g)=>{g.posts.forEach(q=>reveal(q,1));reveal(g.ground,1);g.net.style
   const pl=G(s.svg);plinth(pl,CX,1372,360);
   const crack=line(s.svg,'M440 1374L460 1400L444 1424L470 1446L458 1460',5,{stroke:'#120804'}),crackH=line(s.svg,'M443 1373L463 1399L447 1423L473 1445L461 1459',2,{stroke:'#f7dfa9'});
   const cupG=G(s.svg),cup=use(cupG,'cup'),stamp=enamel(s.svg,CX,CY,460,150,'LOST',96);
-  const red=E(s.svg,'rect',{width:1080,height:1920,fill:'url(#alarm)'});
+  const red=E(s.svg,'rect',{x:-140,width:1220,height:1920,fill:'url(#alarm)'});
   const gl=glints(s,[[330,1020,T.took+.4],[620,1000,T.took+.7]]),bs=burst(s.svg,20,'#ffb3a0');
   s.draw=t=>{gl(t);
     const sp=span(T.lost,T.took,t,.06,.3);stamp.style.opacity=sp;around(stamp,CX,CY,lerp(2.6,1,out(T.lost,T.lost+.3,t)),-8);
@@ -645,7 +648,7 @@ const stats=(g)=>{g.posts.forEach(q=>reveal(q,1));reveal(g.ground,1);g.net.style
 /* ───── 19 · leaving Manchester United: the red crest comes off ───── */
 { const s=shot(T.leave,T.rm),CY=840;
   K(s,T.leave+.1,'Manchester United · 2003 – 2009','مانشستر يونايتد',99,28);
-  const red=E(s.svg,'rect',{width:1080,height:1920,fill:'url(#alarm)'});
+  const red=E(s.svg,'rect',{x:-140,width:1220,height:1920,fill:'url(#alarm)'});
   rays(s.svg,CX,CY,260,900);
   const plate=G(s.svg);plinth(plate,CX,1090,400);
   const mu=crest(s.svg,'mu',CX,CY,235);
