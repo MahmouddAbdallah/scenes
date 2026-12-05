@@ -10,52 +10,54 @@ const label=(s,at,txt,x,y,size=30)=>text(s,at,'kicker',txt,x,y,`font-size:${size
 const bump=(t,at,d=.3)=>Math.max(0,1-Math.abs(t-at)/d);
 const gt=(p,x,y,str,size,extra={})=>E(p,'text',Object.assign({x,y,'text-anchor':'middle',fill:'url(#goldG)',style:`${NUM};font-weight:700;font-size:${size}px`},extra),str);
 
-/* ───── الصور: الملف المحلي في assets/photos/ بس (مفيش مصدر بديل) ─────
-   tag = السطر اللي تحت البرواز · need = اللقطة المطلوبة (بتظهر في الإطار البديل لو الصورة مش موجودة) */
-const CRED=(window.PHOTO_CREDITS||{});
-const P=(file,tag,need)=>({file,tag,need,credit:CRED[file]||'',srcs:['assets/photos/'+file]});
+/* ───── الصور: الملف المحلي في ../assets/photos/ الأول، وبعدين Wikimedia Commons (Special:FilePath) ─────
+   tag = السطر اللي تحت البرواز · credit = سطر الحقوق اللي بيظهر تحت الشاشة · commons = اسم الملف على Commons (من غيره الصورة محلية بس)
+   الترخيص اتراجع من صفحة كل ملف على Commons (مفصّل في Readme.md). الصور اللي مالهاش commons مفيش لها ترخيص حر اتلاقى،
+   فلو حطيت ملفها في ../assets/photos/ بيظهر، ولو لأ الشاشة بتتوسّط لوحدها من غير إطار فاضي. */
+const CF='https://commons.wikimedia.org/wiki/Special:FilePath/';
+const P=(file,tag,credit,commons,width)=>({file,tag,credit:credit||'',srcs:['../assets/photos/'+file].concat(commons?[CF+encodeURIComponent(commons)+'?width='+width]:[])});
 const PHOTOS={
-  sanSiro:P('san-siro-milan.jpg','SAN SIRO · MILAN','Stadio Giuseppe Meazza'),
-  penaltyWalk:P('final-2016-ronaldo-penalty-walk.jpg','MILAN · 28 MAY 2016','Ronaldo before the decisive kick'),
-  penaltyScore:P('final-2016-ronaldo-penalty-goal.jpg','THE DECISIVE PENALTY','Ronaldo scores the 5th penalty'),
-  trophy2016:P('final-2016-real-madrid-trophy.jpg','LA UNDÉCIMA · 2016','Real Madrid lift the cup'),
-  cardiff:P('cardiff-national-stadium-2017.jpg','CARDIFF · 3 JUNE 2017','National Stadium of Wales'),
-  goal2017:P('final-2017-ronaldo-goal.jpg','CARDIFF · RONALDO','Ronaldo scores against Juventus'),
-  turin:P('turin-juventus-stadium.jpg','TURIN · JUVENTUS STADIUM','Juventus Stadium, Turin')
+  sanSiro:P('san-siro-milan.jpg','SAN SIRO · MILAN','Prelvini · CC BY-SA 4.0 · Wikimedia Commons','Stadio Giuseppe Meazza 6.jpg',1920),
+  penaltyWalk:P('final-2016-ronaldo-penalty-walk.jpg','MILAN · THE LAST KICK'),
+  penaltyScore:P('final-2016-ronaldo-penalty-goal.jpg','MILAN · 28 MAY 2016'),
+  trophy2016:P('final-2016-real-madrid-trophy.jpg','MADRID · 29 MAY 2016 · THE ELEVENTH CUP','Cristina Cifuentes / D. Sinova (Comunidad de Madrid) · CC BY 2.0 · Wikimedia Commons','Sergio Ramos desde el balcón de la Presidencia de la Comunidad de Madrid con la Úndecima Copa de Europa.jpg',1400),
+  cardiff:P('cardiff-national-stadium-2017.jpg','MILLENNIUM STADIUM · 3 JUNE 2017','MTrizzino · CC BY-SA 4.0 · Wikimedia Commons','UEFA Champions League Final Cardiff 2017 adjusted.jpg',1920),
+  goal2017:P('final-2017-ronaldo-goal.jpg','CARDIFF · 4 – 1'),
+  turin:P('turin-juventus-stadium.jpg','JUVENTUS STADIUM · TURIN','Roberto Gearfil Lombardi · CC BY-SA 3.0 IT · Wikimedia Commons','Inside Juventus Stadium.jpg',1920)
 };
 function loadPhoto(key){const p=PHOTOS[key];return new Promise(res=>{let i=0,done=false,timer;const img=new Image();img.referrerPolicy='no-referrer';
   const next=()=>{clearTimeout(timer);if(done)return;if(i>=p.srcs.length){done=true;res();return}img.src=p.srcs[i++];timer=setTimeout(next,6000)};
   img.onload=()=>{clearTimeout(timer);done=true;p.img=img;res()};img.onerror=next;next()})}
 let ready=false;
 
-const PB={cx:500,cy:515,w:760,h:690};   /* صورة على الشمال */
+const PB={cx:500,cy:515,w:800,h:700};   /* صورة على الشمال */
 const photoAt=(s,key,at,enter,box=PB)=>s.cards.push({key,at,box,enter,el:null});
 
 /* ═════ 1 · عشر كاسات… والحادية عشرة فاضية ═════ */
 { const s=shot(0,T.may);
   label(s,.2,'Ten European crowns',960,96);
-  rays(s.svg,960,520,260,860,44);pool(s.svg,960,860,820);
-  const xs=Array.from({length:11},(_,i)=>960+(i-5)*158),cups=[];
+  rays(s.svg,960,520,260,860,44);pool(s.svg,960,790,820);
+  const xs=Array.from({length:11},(_,i)=>960+(i-5)*150),cups=[];
   xs.forEach((x,i)=>{const g=G(s.svg);
-    if(i<10){pool(g,x,750,62);const u=use(g,'cup');u.setAttribute('transform',`translate(${x} 610) scale(2.0)`);cups.push({g,x,y:610,at:.3+i*.14})}
-    else{E(g,'ellipse',{cx:x,cy:792,rx:80,ry:16,fill:'none',stroke:'#e5b66a','stroke-width':3,'stroke-dasharray':'12 10'});
-      E(g,'ellipse',{cx:x,cy:792,rx:80,ry:16,fill:'url(#bounce)',opacity:.55});cups.push({g,x,y:610,at:T.question,empty:true})}});
-  const q=text(s,T.question,'num','?',xs[10],590,'font-size:250px');q.pop=true;
-  const gl=glints(s,[[xs[2],420,1.6],[xs[7],470,2.3],[xs[10],430,T.question+.6]]),bs=burst(s.svg,22);
+    if(i<10){pool(g,x,684,58);const u=use(g,'cup');u.setAttribute('transform',`translate(${x} 590) scale(1.45)`);cups.push({g,x,y:590,at:.3+i*.14})}
+    else{E(g,'ellipse',{cx:x,cy:684,rx:66,ry:14,fill:'none',stroke:'#e5b66a','stroke-width':3,'stroke-dasharray':'12 10'});
+      E(g,'ellipse',{cx:x,cy:684,rx:66,ry:14,fill:'url(#bounce)',opacity:.55});cups.push({g,x,y:590,at:T.question,empty:true})}});
+  const q=text(s,T.question,'num','?',xs[10],585,'font-size:230px');q.pop=true;
+  const gl=glints(s,[[xs[2],500,1.6],[xs[7],520,2.3],[xs[10],470,T.question+.6]]),bs=burst(s.svg,22);
   s.draw=t=>{gl(t);cups.forEach(c=>{if(c.empty){const p=back(c.at,c.at+.6,t);c.g.style.opacity=clamp(p*2.5)}else pop(c.g,c.x,c.y,c.at,t,1)});
-    bs(xs[10],590,T.question,t,200,.9)};
+    bs(xs[10],585,T.question,t,200,.9)};
 }
 
 /* ═════ 2 · مايو 2016 · ميلانو ═════ */
 { const s=shot(T.may,T.rematch);const a=T.may;
   photoAt(s,'sanSiro',a,'wipeL');
-  label(s,a+.1,'Champions League final',960,96,26);
-  rays(s.svg,RX,420,200,520,32);pool(s.svg,RX,760,380);
-  const d=drum(s.svg,RX,380,520,270,220);
-  const mt=text(s,a+.5,'kicker','28 MAY',RX,600,'font-size:34px;letter-spacing:.4em');
-  flag(s,'it',RX-95,660,190,T.milano,1.5);
-  const ti=text(s,T.milano,'title','MILANO',RX,930,'font-size:100px');ti.pop=true;
-  const gl=glints(s,[[RX-270,260,a+.6],[RX+270,500,a+1.1]]);
+  label(s,a+.1,'Champions League final',RX,96,26);
+  rays(s.svg,RX,420,200,520,32);pool(s.svg,RX,800,380);
+  const d=drum(s.svg,RX,330,520,270,220);
+  text(s,a+.5,'kicker','28 MAY',RX,545,'font-size:34px;letter-spacing:.4em');
+  flag(s,'it',RX-75,610,150,T.milano,1.5);
+  const ti=text(s,T.milano,'title','MILANO',RX,925,'font-size:96px');ti.pop=true;
+  const gl=glints(s,[[RX-270,230,a+.6],[RX+270,470,a+1.1]]);
   s.draw=t=>{gl(t);d(2015+out(a+.2,a+1.3,t),v=>String(v))};
 }
 
@@ -80,17 +82,17 @@ const photoAt=(s,key,at,enter,box=PB)=>s.cards.push({key,at,box,enter,el:null});
 /* ═════ 4 · ركلات الترجيح ═════ */
 { const s=shot(T.shootout,T.eyes);const a=T.shootout;
   label(s,a+.1,'After extra time',960,96);
-  rays(s.svg,700,520,260,760,36);
-  const g=goal(s.svg,260,250,1140,650),sp=G(s.svg);
-  pool(s.svg,700,860,520);
-  E(sp,'ellipse',{cx:700,cy:860,rx:46,ry:11,fill:'#000',opacity:.55});E(sp,'ellipse',{cx:700,cy:858,rx:32,ry:7,fill:'url(#goldG)'});
+  rays(s.svg,620,520,260,760,36);
+  const g=goal(s.svg,180,250,1060,650),sp=G(s.svg);
+  pool(s.svg,620,860,520);
+  E(sp,'ellipse',{cx:620,cy:860,rx:46,ry:11,fill:'#000',opacity:.55});E(sp,'ellipse',{cx:620,cy:858,rx:32,ry:7,fill:'url(#goldG)'});
   const ball=use(s.svg,'ball');
-  const n=text(s,a+.5,'num','1 – 1',RX+30,520,'font-size:230px');n.pop=true;
-  const sl=G(s.svg);E(sl,'rect',{x:RX-250,y:690,width:560,height:3,fill:'url(#goldG)'});
-  label(s,a+.9,'Penalties',RX+30,760,34);
-  const gl=glints(s,[[270,260,a+.5],[1130,260,a+.9],[RX-110,380,a+1.2]]);
+  const n=text(s,a+.5,'num','1 – 1',RX+60,520,'font-size:230px');n.pop=true;
+  const sl=G(s.svg);E(sl,'rect',{x:RX-190,y:690,width:500,height:3,fill:'url(#goldG)'});
+  label(s,a+.9,'Penalties',RX+60,760,34);
+  const gl=glints(s,[[190,260,a+.5],[1050,260,a+.9],[RX-60,380,a+1.2]]);
   s.draw=t=>{gl(t);g.posts.forEach(q=>reveal(q,out(a,a+.6,t)));reveal(g.ground,out(a,a+.6,t));g.net.style.opacity=.3;
-    const p=clamp((t-(a+.35))/.5);place(ball,700,lerp(1130,832,out(0,1,p))-Math.sin(p*Math.PI)*70,lerp(6,6.2,p),p*320,t>=a+.3?1:0);
+    const p=clamp((t-(a+.35))/.5);place(ball,620,lerp(1130,832,out(0,1,p))-Math.sin(p*Math.PI)*70,lerp(6,6.2,p),p*320,t>=a+.3?1:0);
     sl.style.opacity=out(a+.8,a+1.2,t)};
 }
 
@@ -165,7 +167,7 @@ let SHOOT=null;   /* بيتشارك مع الشاشة 6 */
 /* ═════ 9 · كارديف ═════ */
 { const s=shot(T.cardiff,T.challenge);const a=T.cardiff;
   photoAt(s,'cardiff',a,'flip');
-  label(s,a+.1,'Champions League final',960,96,26);
+  label(s,a+.1,'Champions League final',RX,96,26);
   rays(s.svg,RX,500,230,560,32);pool(s.svg,RX,860,420);
   slab(s.svg,RX-360,300,720,430,40);
   const ti=text(s,a+.3,'title','CARDIFF',RX,470,'font-size:110px');ti.pop=true;
@@ -202,7 +204,7 @@ let SHOOT=null;   /* بيتشارك مع الشاشة 6 */
 /* ═════ 12 · 4–1 وهدفين لرونالدو ═════ */
 { const s=shot(T.two,T.only);const a=T.two;
   photoAt(s,'goal2017',a,'diag');
-  s.upd=matchCard(s,{cx:1400,y:175,home:'juv',away:'rm',at:a,w:860,goals:[
+  s.upd=matchCard(s,{cx:RX,y:175,home:'juv',away:'rm',at:a,w:900,goals:[
     [a+.75,'20′','RONALDO',1],[a+1.55,'27′','MANDŽUKIĆ',0],[a+2.2,'61′','CASEMIRO',1],[a+2.75,'64′','RONALDO',1],[a+3.55,'90′','ASENSIO',1]]});
   const gl=glints(s,[[1000,230,a+.9],[1800,820,a+2.8]]);
   s.draw=t=>{gl(t);s.upd(t)};
@@ -219,12 +221,12 @@ let SHOOT=null;   /* بيتشارك مع الشاشة 6 */
   const plates=[[480,'2008','MOSCOW',T.threeFinals+.75],[960,'2014','LISBON',T.threeFinals+1.95],[1440,'2017','CARDIFF',T.threeFinals+3.15]].map(([x,y,c,at])=>{
     const g=G(s.svg);slab(g,x-215,590,430,300,34);gt(g,x,745,y,134);
     E(g,'text',{x,y:815,'text-anchor':'middle',fill:'#f3d9a4',style:`${SERIF};font-weight:600;font-size:30px;letter-spacing:8px`},c);
-    const b=use(g,'ball');b.setAttribute('transform',`translate(${x} 650) scale(2.3)`);
+    const b=use(g,'ball');b.setAttribute('transform',`translate(${x} 592) scale(2.1)`);
     return {g,x,at,bs:burst(s.svg,18)}});
   const gl=glints(s,[[800,230,a+.8],[1120,430,a+1.6],[1440,610,T.threeFinals+3.4]]);
   s.draw=t=>{gl(t);pop(m,960,330,a,t);
     around(star,960,335,clamp(back(a+.15,a+.75,t),.001,1.2)*(1-smooth(T.threeFinals-.1,T.threeFinals+.25,t)));star.style.opacity=clamp(back(a+.15,a+.75,t)*2)*(1-smooth(T.threeFinals-.1,T.threeFinals+.25,t));
-    plates.forEach(q=>{slide(q.g,q.at,t,0,150);q.bs(q.x,640,q.at,t,200,.8)})};
+    plates.forEach(q=>{slide(q.g,q.at,t,0,150);q.bs(q.x,600,q.at,t,200,.8)})};
 }
 
 /* ═════ 14 · لقب ورا لقب ═════ */
@@ -245,7 +247,7 @@ let SHOOT=null;   /* بيتشارك مع الشاشة 6 */
   label(s,a+.05,'Champions League career goals',960,96,28);
   const r=rays(s.svg,960,520,260,740,40);pool(s.svg,960,860,520);
   const m=medallion(s.svg,960,520,235);
-  const n=text(s,a+.05,'num','67',960,510,'font-size:270px');
+  const n=text(s,a+.05,'num','67',960,510,'font-size:225px');
   const ring=Array.from({length:38},(_,i)=>{const an=-Math.PI/2+i*Math.PI*2/38,x=960+Math.cos(an)*330,y=520+Math.sin(an)*330,g=G(s.svg),b=use(g,'ball');b.setAttribute('transform',`translate(${x} ${y}) scale(1.35)`);return {g,x,y}});
   const bs=burst(s.svg,34),gl=glints(s,[[780,330,a+.9],[1150,700,a+1.7]]);
   s.draw=t=>{gl(t);around(r,960,520,1,t*8);pop(m,960,520,a,t);
@@ -285,24 +287,18 @@ const ENTER={
   diag:(p)=>{const x=lerp(-40,150,p);return {clip:p<.999?`polygon(-100px -100px,${x}% -100px,${x-34}% 120%,-100px 120%)`:'none',tr:`translateX(${((1-p)*-50).toFixed(1)}px)`}},
   blinds:(p)=>({clip:'none',mask:p<.999?`repeating-linear-gradient(90deg,#000 0,#000 ${(p*70).toFixed(1)}px,transparent ${(p*70).toFixed(1)}px,transparent 70px)`:'none',tr:`scale(${lerp(1.06,1,p).toFixed(4)})`})
 };
-/* إطار بديل لو الصورة مش موجودة: لوح دهب كامل بدل شاشة فاضية */
-function plateHTML(p){return `<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%">`+
-  `<defs><radialGradient id="plG" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#3a2512"/><stop offset=".6" stop-color="#1b1008"/><stop offset="1" stop-color="#0c0703"/></radialGradient></defs>`+
-  `<rect width="600" height="400" fill="url(#plG)"/><rect x="26" y="26" width="548" height="348" fill="none" stroke="#e5b66a" stroke-opacity=".45" stroke-width="2"/>`+
-  `<rect x="40" y="40" width="520" height="320" fill="none" stroke="#e5b66a" stroke-opacity=".2" stroke-width="1"/>`+
-  `<g transform="translate(300 170)"><circle r="78" fill="#120b06" stroke="#e5b66a" stroke-width="3"/><circle r="64" fill="none" stroke="#e5b66a" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 7"/><use href="#ball" transform="scale(4.6)"/></g>`+
-  `<text x="300" y="300" text-anchor="middle" fill="#f3d9a4" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="20" letter-spacing="4">${p.need.toUpperCase()}</text>`+
-  `<text x="300" y="332" text-anchor="middle" fill="#b9ab92" font-family="Cormorant Garamond,Georgia,serif" font-weight="500" font-size="15" letter-spacing="6">${p.file}</text></svg>`}
 function buildPhotos(){
-  shots.forEach(s=>s.cards.forEach(c=>{
-    if(c.el){c.el.remove();c.el=null}
-    const p=PHOTOS[c.key],nw=p.img?p.img.naturalWidth:600,nh=p.img?p.img.naturalHeight:400;
-    const k=Math.min(c.box.w/nw,c.box.h/nh,2.2),w=Math.round(nw*k),h=Math.round(nh*k);
-    const d=document.createElement('div');d.className='card'+(p.img?'':' empty');d.style.cssText=`width:${w}px;height:${h}px;left:${c.box.cx-w/2}px;top:${c.box.cy-h/2}px`;
-    if(p.img){const im=p.img.cloneNode();im.referrerPolicy='no-referrer';d.appendChild(im)}else d.insertAdjacentHTML('beforeend',plateHTML(p));
-    d.insertAdjacentHTML('beforeend','<i></i><b></b><b></b><b></b><b></b>');
-    const tag=document.createElement('span');tag.textContent=p.tag;d.appendChild(tag);
-    s.d.insertBefore(d,s.svg);c.el=d}));
+  shots.forEach(s=>{
+    s.noPhoto=s.cards.length>0&&s.cards.every(c=>!PHOTOS[c.key].img);   /* مفيش صورة → الشاشة كلها بتتوسّط */
+    s.cards.forEach(c=>{
+      if(c.el){c.el.remove();c.el=null}
+      const p=PHOTOS[c.key];if(!p.img)return;
+      const nw=p.img.naturalWidth,nh=p.img.naturalHeight,k=Math.min(c.box.w/nw,c.box.h/nh,2.2),w=Math.round(nw*k),h=Math.round(nh*k);
+      const d=document.createElement('div');d.className='card';d.style.cssText=`width:${w}px;height:${h}px;left:${c.box.cx-w/2}px;top:${c.box.cy-h/2}px`;
+      const im=p.img.cloneNode();im.referrerPolicy='no-referrer';d.appendChild(im);
+      d.insertAdjacentHTML('beforeend','<i></i><b></b><b></b><b></b><b></b>');
+      const tag=document.createElement('span');tag.textContent=p.tag;d.appendChild(tag);
+      s.d.insertBefore(d,s.svg);c.el=d})});
 }
 
 /* غبار دافي */
@@ -317,7 +313,8 @@ function render(t){
     const o=(s.a?smooth(s.a-.02,s.a+.16,t):1)*(1-smooth(s.b-.16,s.b-.02,t));
     s.d.style.visibility=o>0?'visible':'hidden';s.d.style.opacity=o;if(!o)return;
     const dir=i%2?1:-1,inP=s.a?out(s.a,s.a+.4,t):1,outP=smooth(s.b-.2,s.b,t);
-    s.d.style.transform=`translateX(${(dir*((1-inP)*110-outP*110)).toFixed(1)}px) scale(${(1+clamp(t-s.a,0,9)*.003-outP*.025).toFixed(4)})`;
+    const sx=s.noPhoto?(960-RX):0;
+    s.d.style.transform=`translateX(${(sx+dir*((1-inP)*110-outP*110)).toFixed(1)}px) scale(${(1+clamp(t-s.a,0,9)*.003-outP*.025).toFixed(4)})`;
     s.cards.forEach(c=>{if(!c.el)return;const p=out(c.at,c.at+.7,t),gone=c.until?smooth(c.until-.2,c.until,t):0,e=ENTER[c.enter](p),drift=1+clamp(t-c.at-.7,0,9)*.0035;
       c.el.style.opacity=clamp(p*2)*(1-gone);
       c.el.style.clipPath=e.clip;c.el.style.webkitMaskImage=c.el.style.maskImage=e.mask||'none';
@@ -375,9 +372,9 @@ addEventListener('keydown',e=>{
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
 addEventListener('resize',fit);fit();render(0);
 const whenLoaded=Promise.all(USED.map(loadPhoto));
-const countText=()=>{const n=USED.filter(k=>PHOTOS[k].img).length;return n===USED.length?'كل الصور جاهزة':n?`اتحمّل ${n} من ${USED.length} صورة — الباقي إطارات بديلة (assets/photos/README.txt)`:'مفيش صور لسه — الشاشات شغالة بإطارات بديلة (assets/photos/README.txt)'};
-/* زرار البداية ما يتعلقش على صورة بطيئة */
-function photosIn(){buildPhotos();render(playing?voice.currentTime:0);$('status').textContent=countText()}
+const countText=()=>{const n=USED.filter(k=>PHOTOS[k].img).length;return n===USED.length?'كل الصور جاهزة':n?`اتحمّل ${n} من ${USED.length} صورة — الباقي الشاشة بتتوسّط من غيره`:'مفيش صور اتحمّلت — الشاشات شغالة من غير صور (راجع Readme.md)'};
+/* زرار البداية ما يتعلقش على صورة بطيئة، وصورة بتوصل متأخر ما بتغيّرش الترتيب في نص التشغيل */
+function photosIn(){if(playing||starting)return;buildPhotos();render(0);$('status').textContent=countText()}
 Promise.race([whenLoaded,new Promise(r=>setTimeout(r,12000))]).then(()=>{ready=true;photosIn();schedule()});
 whenLoaded.then(photosIn);
 document.fonts&&document.fonts.ready.then(()=>render(playing?voice.currentTime:0));

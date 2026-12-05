@@ -1,8 +1,10 @@
 /* scene06-teams.js — شعارات الأندية + كروت النتايج والهدافين
-   ريال مدريد: assets/crests/real-madrid.png زي ما هو.
-   يوفنتوس وأتلتيكو: رسومات SVG تقريبية (مش الشعارات الرسمية).
-   لو عاوز شعارات رسمية للأتلتيكو/اليوفي: حطها في assets/crests/ وشيل الشرط (key===rm) من club(). */
+   ريال مدريد وأتلتيكو: ../assets/crests/real-madrid.png و atletico.png زي ما هم (أتلتيكو الصورة فيها هامش شفاف فبتتقصّ بالـ viewBox بس من غير تغيير في الملف).
+   يوفنتوس: مفيش ملف في ../assets/crests/ فمرسوم SVG تقريبي (مش الشعار الرسمي). لو حطيت juventus.png هناك غيّر null في CRESTS.
+   إيطاليا مش في ../assets/flags/flags.js (فيه fr/es/de/pt بس) فبتتضاف هنا كـ 3 شرايط بألوان العلم الرسمية. */
 'use strict';
+FLAG_SRC.it="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='214' height='480' fill='%23009246'/%3E%3Crect x='213' width='214' height='480' fill='%23fff'/%3E%3Crect x='426' width='214' height='480' fill='%23ce2b37'/%3E%3C/svg%3E";
+FLAG_IMG.it=new Image();FLAG_IMG.it.src=FLAG_SRC.it;
 (function(){
 var SH='M4 4H146V100Q146 152 75 174Q4 152 4 100Z';
 var F='font-family="Cairo,Tahoma,sans-serif" font-weight="900" text-anchor="middle"';
@@ -19,15 +21,22 @@ defs.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden=
 stage.insertBefore(defs.firstChild,stage.firstChild);
 })();
 
-const CRESTS={rm:['real-madrid','cr_rm','REAL MADRID'],juv:['juventus','cr_juv','JUVENTUS'],atm:['atletico-madrid','cr_atm','ATLÉTICO MADRID']};
+/* [ملف PNG في ../assets/crests/ أو null = رسم SVG, رمز SVG احتياطي, الاسم, قصّ الهامش الشفاف (viewBox) لو فيه] */
+const CRESTS={rm:['real-madrid','cr_rm','REAL MADRID',null],juv:[null,'cr_juv','JUVENTUS',null],atm:['atletico','cr_atm','ATLÉTICO MADRID','330 0 2337 3000']};
 /* الشعار جوّه ميدالية دهب */
 function club(p,key,x,y,r){
-  const [file,sym]=CRESTS[key],g=G(p);medallion(g,x,y,r);E(g,'circle',{cx:x,cy:y,r:r*.79,fill:'#f4ead6'});
+  const [file,sym,,crop]=CRESTS[key],g=G(p);medallion(g,x,y,r);E(g,'circle',{cx:x,cy:y,r:r*.79,fill:'#f4ead6'});
   const h=r*1.2,w=h*150/178;
   const tmp=key==='rm'?null:E(g,'use',{href:'#'+sym,x:x-w/2,y:y-h/2,width:w,height:h});
-  const im=new Image(),src=`assets/crests/${file}.png`;
-  im.onload=()=>{const k=Math.min(r*1.08/im.naturalWidth,r*1.24/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k;if(tmp)tmp.remove();E(g,'image',{href:src,x:x-iw/2,y:y-ih/2,width:iw,height:ih})};
-  if(key==='rm')im.src=src;return g;
+  if(file){
+    const src=`../assets/crests/${file}.png`,im=new Image();
+    im.onload=()=>{
+      const c=crop?crop.split(' ').map(Number):null,nw=c?c[2]:im.naturalWidth,nh=c?c[3]:im.naturalHeight,k=Math.min(r*1.08/nw,r*1.24/nh),iw=nw*k,ih=nh*k;
+      if(tmp)tmp.remove();
+      if(c){const sv=E(g,'svg',{x:x-iw/2,y:y-ih/2,width:iw,height:ih,viewBox:crop,preserveAspectRatio:'none'});E(sv,'image',{href:src,x:0,y:0,width:im.naturalWidth,height:im.naturalHeight})}
+      else E(g,'image',{href:src,x:x-iw/2,y:y-ih/2,width:iw,height:ih})};
+    im.src=src}
+  return g;
 }
 
 const NUM=`${SERIF};font-variant-numeric:lining-nums tabular-nums`;
@@ -54,7 +63,7 @@ function matchCard(s,o){
     E(g,'rect',{x:side?cx+66:x+44,y:ry-rowH/2+6,width:w/2-110,height:rowH-12,rx:14,fill:us?'url(#goldD)':'url(#silverD)',opacity:.17});
     E(g,'rect',{x:cx-56,y:ry-rowH/2+7,width:112,height:rowH-14,rx:(rowH-14)/2,fill:us?'url(#goldD)':'url(#silverD)',stroke:'#3b2708','stroke-width':2});
     E(g,'text',{x:cx,y:ry+11,'text-anchor':'middle',fill:'#241503',style:`${NUM};font-weight:700;font-size:32px`},min);
-    E(g,'text',{x:cx+dir*130,y:ry+12,'text-anchor':side?'start':'end',fill:/RONALDO/.test(name)?'url(#goldG)':'#f1ebe0',style:`${SERIF};font-weight:700;font-size:35px;letter-spacing:2px`},name);
+    E(g,'text',{x:cx+dir*130,y:ry+12,'text-anchor':side?'start':'end',fill:/RONALDO/.test(name)?'url(#goldG)':'#f1ebe0',style:`${SERIF};font-weight:700;font-size:31px;letter-spacing:2px`},name);
     const b=use(g,'ball');b.setAttribute('transform',`translate(${cx+dir*92} ${ry}) scale(2)`);
     return {g,at,side,dir}});
   return t=>{

@@ -1,6 +1,6 @@
 # رحلة كريستيانو مع دوري الأبطال — المشاهد
 
-الملف ده بيجمع شرح مشاهد 1 لـ 5. مشهد 6 لسه تحت الشغل ومش داخل هنا.
+الملف ده بيجمع شرح مشاهد 1 لـ 6.
 المسارات اللي بتبدأ بـ `../` محسوبة من جوّه فولدر المشهد.
 
 ```
@@ -12,13 +12,14 @@ full_scenes/
 │   └── flags/flags.js          ← الأعلام (مشهد 4 و 5)
 ├── download_scene04_images.py
 ├── download_scene05_photos.py
+├── download_scene06_photos.py
 ├── scene01/ … scene05/
 └── scene06/
 ```
 
-خطوط Cairo و Cormorant Garamond لسه في `scene05/assets/fonts/`، ومعاها `scene05/scene05-lib.js`، علشان مشهد 6 بيحمّلهم من هناك.
+خطوط Cairo و Cormorant Garamond لسه في `scene05/assets/fonts/`، ومعاها `scene05/scene05-lib.js`، علشان مشهد 6 بيحمّلهم من هناك (يعني ماتمسحش فولدر scene05).
 
-المحتويات: [مشهد 1](#scene01) · [مشهد 2](#scene02) · [مشهد 3](#scene03) · [مشهد 4](#scene04) · [مشهد 5](#scene05) · [مصادر الصور والرخص](#credits)
+المحتويات: [مشهد 1](#scene01) · [مشهد 2](#scene02) · [مشهد 3](#scene03) · [مشهد 4](#scene04) · [مشهد 5](#scene05) · [مشهد 6](#scene06) · [مصادر الصور والرخص](#credits)
 
 ---
 
@@ -388,6 +389,74 @@ Cormorant Garamond و Cairo محليين في `assets/fonts/` (رخصة OFL).
 
 ---
 
+<a id="scene06"></a>
+
+## مشهد 6
+
+**SCENE 06 — ميلانو وكارديف | 2016–17 (64.70 ث)**
+
+الملفات: `scene06.html` + `scene06-anim.js` (الشاشات والتوقيتات) + `scene06-teams.js` (الشعارات وكروت النتايج) + `scene06.wav` (ما اتلمسش).
+بيحمّل من برّه الفولدر: `../scene05/scene05-lib.js` (الخامات) و `../scene05/assets/fonts/` (الخطوط) و `../assets/flags/flags.js` و `../assets/crests/` و `../assets/photos/`.
+التحكم: Enter ابدأ/إعادة · R ريسِت · M كتم · F ملء الشاشة. في آخر الصوت بيبعت `CR7_SCENE_ENDED` (مشهد `06`) للـ index. مفيش ترجمة على الشاشة.
+
+#### الشاشات (التوقيتات في كائن `T`، متقاسة من وقفات `scene06.wav`)
+
+| الثانية | الشاشة |
+|---:|---|
+| 0.00 | 10 كاسات + الحادية عشرة فاضية "؟" (من 1.22) |
+| 5.42 | صورة سان سيرو + عدّاد 2016 + 28 MAY + علم إيطاليا (MILANO من 7.32) |
+| 8.32 | ريال × أتلتيكو + لوحتا 2014 · 2016 (II من 11.50) |
+| 14.38 | مرمى + 1–1 |
+| 16.66 | سلّم الركلات: ريال ✓✓✓✓ — أتلتيكو ✓✓✓✗ والخامسة مستنية |
+| 23.68 | 5–3 |
+| 25.70 | صورة الكأس + 10 ← 11 |
+| 29.32 | عدّاد 2016 ← 2017 |
+| 32.36 | صورة كارديف + CARDIFF · 3 JUNE 2017 |
+| 34.26 | يوفنتوس × ريال (VS من 35.90) |
+| 38.00 | مرمى + 2 |
+| 40.28 | كارت 4–1 بالهدافين |
+| 44.58 | نجمة ثم 3 لوحات: 2008 · 2014 · 2017 (من 46.68) |
+| 50.68 | كأسين 2016 · 2017 |
+| 52.30 | عدّاد 67 ← 105 |
+| 55.06 | عدّاد 2017 ← 2018 (APRIL من 58.02) |
+| 58.96 | صورة استاد يوفنتوس + تورينو + موجات |
+
+قياس الوقفات من الـ wav طابق كل التوقيتات دي. الصور ليها دخول مختلف لكل واحدة (ستارة، قزحية، سقوط، صعود، قلب، قطري، شيش) مربوط ببداية الجملة.
+
+#### الصور
+
+الترتيب: `../assets/photos/<الاسم>` الأول، وبعدين Wikimedia Commons (`Special:FilePath`) للأربعة اللي ليهم ترخيص حر. `python download_scene06_photos.py` (من فولدر `full_scenes`) بينزّلهم محلي.
+كل صورة بنسبة أبعادها من غير قص أو مط. لو الشاشة مالهاش صورة، العناصر بتتوسّط لوحدها من غير إطار فاضي.
+
+| الملف المحلي | الشاشة | الملف على Commons | الترخيص |
+|---|---|---|---|
+| `san-siro-milan.jpg` | 5.42 | Stadio Giuseppe Meazza 6.jpg — Prelvini | CC BY-SA 4.0 |
+| `final-2016-real-madrid-trophy.jpg` | 25.70 | Sergio Ramos desde el balcón de la Presidencia de la Comunidad de Madrid con la Úndecima Copa de Europa.jpg — Cristina Cifuentes / D. Sinova (Comunidad de Madrid) | CC BY 2.0 |
+| `cardiff-national-stadium-2017.jpg` | 32.36 | UEFA Champions League Final Cardiff 2017 adjusted.jpg — MTrizzino (اسم المؤلف من سجل الرفع، راجعه في صفحة الملف) | CC BY-SA 4.0 |
+| `turin-juventus-stadium.jpg` | 58.96 | Inside Juventus Stadium.jpg — Roberto Gearfil Lombardi | CC BY-SA 3.0 IT |
+| `final-2016-ronaldo-penalty-walk.jpg` | 16.66 | — لسه ملقيتش لقطة حرة | — |
+| `final-2016-ronaldo-penalty-goal.jpg` | 23.68 | — لسه ملقيتش لقطة حرة | — |
+| `final-2017-ronaldo-goal.jpg` | 40.28 | — لسه ملقيتش لقطة حرة | — |
+
+صورة الكأس من استقبال الفريق في بويرتا ديل سول يوم 29/5/2016 (تاني يوم النهائي)، مش من الملعب، وده مكتوب في الكابشن. صورة كارديف هي حفل الافتتاح جوه الاستاد. الأربع صفحات اتراجعت من نتايج بحث Commons ومن غير ما أقدر أفتح الصور نفسها عندي.
+سطر الحقوق بيظهر تحت الشاشة مع كل صورة (الـ BY و BY-SA محتاجين نسب).
+
+#### الشعارات والأعلام
+
+- ريال مدريد وأتلتيكو: `../assets/crests/real-madrid.png` و `atletico.png` زي ما هم (شعار أتلتيكو اللي في الملف هو الحالي من 2017، مش اللي كان ساعة النهائيين).
+- يوفنتوس: مفيش ملف، فمرسوم SVG تقريبي (مش الرسمي).
+- الأعلام: `../assets/flags/flags.js`، وعلم إيطاليا (مش موجود فيه) مضاف في `scene06-teams.js` بألوان العلم الرسمية.
+
+#### المعلومات والمصادر (اتراجعت)
+
+- نهائي ميلانو 28/5/2016، سان سيرو: 1–1 بعد الوقت الإضافي، راموس 15′ وكاراسكو 79′، ركلات 5–3 (فاسكيز، مارسيلو، بيل، راموس، رونالدو؛ خوانفران في القائم)، اللقب الحادي عشر — https://www.uefa.com/uefachampionsleague/match/2015789--real-madrid-vs-atletico/postmatch/report/ و https://www.espn.com/soccer/match/_/gameId/447229
+- نهائي كارديف 3/6/2017: يوفنتوس 1–4 ريال، رونالدو 20′ و64′، ماندجوكيتش 27′، كاسيميرو 61′، أسينسيو 90′ — https://www.realmadrid.com/en-US/news/football/first-team/latest-news/sixth-anniversary-of-the-duodecima و https://www.skysports.com/football/juventus-vs-real-madrid/report/371636
+- أول لاعب يسجّل في 3 نهائيات دوري أبطال (2008 · 2014 · 2017) وإجمالي 105 هدف بعد النهائي — https://www.uefa.com/uefachampionsleague/news/0250-0c5117c008df-de0901ea6dae-1000/ و https://global.espn.com/football/story/_/id/37523846/real-madrid-cristiano-ronaldo-nets-600th-career-goal-was-very-good . ملحوظة: ماحدّش قبله سجّل في 3 نهائيات **دوري أبطال**، لكن دي ستيفانو سجّل في 5 نهائيات كأس أوروبا (1956–60)، فالأدق «أول لاعب في دوري الأبطال».
+- 67 هدف قبل 2014-15 (مشهد 5) + 10 + 16 + 12 = 105 — https://www.uefa.com/uefachampionsleague/news/0250-0c5117b83e40-049fee5ad8db-1000--ronaldo-overtakes-messi-to-finish-as-top-scorer
+- تورينو 3/4/2018: يوفنتوس 0–3 ريال، والجمهور وقف يصفّق للمقصّية — https://www.uefa.com/uefachampionsleague/match/2021701--juventus-vs-real-madrid/postmatch/report/ و https://www.skysports.com/football/juventus-vs-real-madrid/report/388720
+
+---
+
 <a id="credits"></a>
 
 ## مصادر الصور والرخص
@@ -526,3 +595,7 @@ The script saves the files under `assets/photos/`; the scene already checks thos
 ###### Flags and fonts
 
 Flag artwork from `flag-icons` (MIT, © Panayiotis Lipiridis), embedded in `assets/flags/flags.js`. Cormorant Garamond and Cairo are bundled under the SIL Open Font License (`scene05/assets/fonts/`).
+
+### مشهد 6
+
+الصور الأربعة والتراخيص في جدول «الصور» في [قسم مشهد 6](#scene06). نسب الحقوق بتظهر على الشاشة تحت كل صورة، والترخيص اتراجع من صفحة كل ملف على Commons.
