@@ -1,6 +1,6 @@
 /* scene06-teams.js — شعارات الأندية + كروت النتايج والهدافين
-   ريال مدريد وأتلتيكو: ../assets/crests/real-madrid.png و atletico.png زي ما هم (أتلتيكو الصورة فيها هامش شفاف فبتتقصّ بالـ viewBox بس من غير تغيير في الملف).
-   يوفنتوس: مفيش ملف في ../assets/crests/ فمرسوم SVG تقريبي (مش الشعار الرسمي). لو حطيت juventus.png هناك غيّر null في CRESTS.
+   ريال مدريد وأتلتيكو: assets/crests/real-madrid.png و atletico.png زي ما هم (أتلتيكو الصورة فيها هامش شفاف فبتتقصّ بالـ viewBox بس من غير تغيير في الملف).
+   يوفنتوس: مفيش ملف في assets/crests/ فمرسوم SVG تقريبي (مش الشعار الرسمي). لو حطيت juventus.png هناك غيّر null في CRESTS.
    إيطاليا مش في ../assets/flags/flags.js (فيه fr/es/de/pt بس) فبتتضاف هنا كـ 3 شرايط بألوان العلم الرسمية. */
 'use strict';
 FLAG_SRC.it="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='214' height='480' fill='%23009246'/%3E%3Crect x='213' width='214' height='480' fill='%23fff'/%3E%3Crect x='426' width='214' height='480' fill='%23ce2b37'/%3E%3C/svg%3E";
@@ -21,7 +21,7 @@ defs.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden=
 stage.insertBefore(defs.firstChild,stage.firstChild);
 })();
 
-/* [ملف PNG في ../assets/crests/ أو null = رسم SVG, رمز SVG احتياطي, الاسم, قصّ الهامش الشفاف (viewBox) لو فيه] */
+/* [ملف PNG في assets/crests/ أو null = رسم SVG, رمز SVG احتياطي, الاسم, قصّ الهامش الشفاف (viewBox) لو فيه] */
 const CRESTS={rm:['real-madrid','cr_rm','REAL MADRID',null],juv:[null,'cr_juv','JUVENTUS',null],atm:['atletico','cr_atm','ATLÉTICO MADRID','330 0 2337 3000']};
 /* الشعار جوّه ميدالية دهب */
 function club(p,key,x,y,r){
@@ -29,7 +29,7 @@ function club(p,key,x,y,r){
   const h=r*1.2,w=h*150/178;
   const tmp=key==='rm'?null:E(g,'use',{href:'#'+sym,x:x-w/2,y:y-h/2,width:w,height:h});
   if(file){
-    const src=`../assets/crests/${file}.png`,im=new Image();
+    const src=`assets/crests/${file}.png`,im=new Image();
     im.onload=()=>{
       const c=crop?crop.split(' ').map(Number):null,nw=c?c[2]:im.naturalWidth,nh=c?c[3]:im.naturalHeight,k=Math.min(r*1.08/nw,r*1.24/nh),iw=nw*k,ih=nh*k;
       if(tmp)tmp.remove();
