@@ -15,14 +15,15 @@ const gt=(p,x,y,str,size,extra={})=>E(p,'text',Object.assign({x,y,'text-anchor':
    الترخيص اتراجع من صفحة كل ملف على Commons (مفصّل في Readme.md). الصور اللي مالهاش commons مفيش لها ترخيص حر اتلاقى،
    فلو حطيت ملفها في ../assets/photos/ بيظهر، ولو لأ الشاشة بتتوسّط لوحدها من غير إطار فاضي. */
 const CF='https://commons.wikimedia.org/wiki/Special:FilePath/';
-const P=(file,tag,credit,commons,width)=>({file,tag,credit:credit||'',srcs:['../assets/photos/'+file].concat(commons?[CF+encodeURIComponent(commons)+'?width='+width]:[])});
+const P=(file,tag,credit,commons,width,remote)=>({file,tag,credit:credit||'',srcs:['../assets/photos/'+file].concat(commons?[CF+encodeURIComponent(commons)+'?width='+width]:[]).concat(remote?[remote]:[])});
 const PHOTOS={
   sanSiro:P('san-siro-milan.jpg','SAN SIRO · MILAN','Prelvini · CC BY-SA 4.0 · Wikimedia Commons','Stadio Giuseppe Meazza 6.jpg',1920),
-  penaltyWalk:P('final-2016-ronaldo-penalty-walk.jpg','MILAN · THE LAST KICK'),
-  penaltyScore:P('final-2016-ronaldo-penalty-goal.jpg','MILAN · 28 MAY 2016'),
+  penaltyWalk:P('final-2016-ronaldo-penalty-walk.jpg','MILAN · RONALDO PREPARES FOR THE FINAL KICK','Michael Campanella / Getty Images · Rights-managed · permission required',null,null,'https://media.gettyimages.com/id/535187584/photo/real-madrid-v-club-atletico-de-madrid-uefa-champions-league-final.jpg?c=nKw3yTOlltSyPFAgHXRneDsIXXYmFXdwUjuQPlL_Kcc%3D&k=20&s=594x594&w=gi'),
+  penaltyScore:P('final-2016-ronaldo-penalty-goal.jpg','MILAN · THE DECISIVE PENALTY · 28 MAY 2016','VI-Images / Getty Images · Rights-managed · permission required',null,null,'https://media.gettyimages.com/id/537561146/photo/uefa-champions-league-final-real-madrid-v-atletico-madrid.jpg?c=hAP2sRxoDLV0f-cOm_jljInjFpCOj49WvL2nTUI7az0%3D&k=20&s=594x594&w=gi'),
   trophy2016:P('final-2016-real-madrid-trophy.jpg','MADRID · 29 MAY 2016 · THE ELEVENTH CUP','Cristina Cifuentes / D. Sinova (Comunidad de Madrid) · CC BY 2.0 · Wikimedia Commons','Sergio Ramos desde el balcón de la Presidencia de la Comunidad de Madrid con la Úndecima Copa de Europa.jpg',1400),
   cardiff:P('cardiff-national-stadium-2017.jpg','MILLENNIUM STADIUM · 3 JUNE 2017','MTrizzino · CC BY-SA 4.0 · Wikimedia Commons','UEFA Champions League Final Cardiff 2017 adjusted.jpg',1920),
-  goal2017:P('final-2017-ronaldo-goal.jpg','CARDIFF · 4 – 1'),
+  goal2017First:P('final-2017-ronaldo-first-goal.jpg','CARDIFF · RONALDO OPENS THE SCORING · 20TH MINUTE','Peter Powell / EPA · via The Guardian · permission required',null,null,'https://i.guim.co.uk/img/media/f3a1a8b13f002f952d9191d010d6e16389e11051/0_0_5000_3431/master/5000.jpg?crop=none&dpr=1&s=none&width=1600'),
+  goal2017Second:P('final-2017-ronaldo-second-goal.jpg','CARDIFF · RONALDO MAKES IT 3–1 · 64TH MINUTE','Matthias Hangst / Getty Images · Rights-managed · permission required',null,null,'https://i.guim.co.uk/img/media/ac294ec216fb00a1adccf9f78e3c13e759f21658/0_0_3500_2232/master/3500.jpg?crop=none&dpr=1&s=none&width=1600'),
   turin:P('turin-juventus-stadium.jpg','JUVENTUS STADIUM · TURIN','Roberto Gearfil Lombardi · CC BY-SA 3.0 IT · Wikimedia Commons','Inside Juventus Stadium.jpg',1920)
 };
 function loadPhoto(key){const p=PHOTOS[key];return new Promise(res=>{let i=0,done=false,timer;const img=new Image();img.referrerPolicy='no-referrer';
@@ -31,7 +32,7 @@ function loadPhoto(key){const p=PHOTOS[key];return new Promise(res=>{let i=0,don
 let ready=false;
 
 const PB={cx:500,cy:515,w:800,h:700};   /* صورة على الشمال */
-const photoAt=(s,key,at,enter,box=PB)=>s.cards.push({key,at,box,enter,el:null});
+const photoAt=(s,key,at,enter,box=PB)=>{const c={key,at,box,enter,el:null};s.cards.push(c);return c};
 
 /* ═════ 1 · عشر كاسات… والحادية عشرة فاضية ═════ */
 { const s=shot(0,T.may);
@@ -203,7 +204,9 @@ let SHOOT=null;   /* بيتشارك مع الشاشة 6 */
 
 /* ═════ 12 · 4–1 وهدفين لرونالدو ═════ */
 { const s=shot(T.two,T.only);const a=T.two;
-  photoAt(s,'goal2017',a,'diag');
+  const openingGoal=photoAt(s,'goal2017First',a,'diag');
+  openingGoal.until=a+2.45;
+  photoAt(s,'goal2017Second',a+2.40,'iris');
   s.upd=matchCard(s,{cx:RX,y:175,home:'juv',away:'rm',at:a,w:900,goals:[
     [a+.75,'20′','RONALDO',1],[a+1.55,'27′','MANDŽUKIĆ',0],[a+2.2,'61′','CASEMIRO',1],[a+2.75,'64′','RONALDO',1],[a+3.55,'90′','ASENSIO',1]]});
   const gl=glints(s,[[1000,230,a+.9],[1800,820,a+2.8]]);
