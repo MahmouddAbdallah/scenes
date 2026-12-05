@@ -425,8 +425,7 @@ Cormorant Garamond و Cairo محليين في `assets/fonts/` (رخصة OFL).
 
 #### الصور
 
-الترتيب: `../assets/photos/<الاسم>` الأول، وبعدين Wikimedia Commons (`Special:FilePath`) للأربعة اللي ليهم ترخيص حر. `python download_scene06_photos.py` (من فولدر `full_scenes`) بينزّلهم محلي.
-كل صورة بنسبة أبعادها من غير قص أو مط. لو الشاشة مالهاش صورة، العناصر بتتوسّط لوحدها من غير إطار فاضي.
+الترتيب: `../assets/photos/<الاسم>` الأول، وبعدها رابط المصدر الخارجي للصورة. صور Commons الأربع بتتحمّل من Wikimedia، ولقطات المباريات المحمية بتتحمّل من روابطها المرجعية كمعاينة؛ احفظ النسخ عالية الدقة محليًا فقط بعد الحصول على الترخيص. كل صورة بنسبة أبعادها من غير قص أو مط. لو المصدر الخارجي ما استجابش، حط النسخة المرخّصة في `assets/photos/` بالاسم المكتوب.
 
 | الملف المحلي | الشاشة | الملف على Commons | الترخيص |
 |---|---|---|---|
@@ -434,9 +433,10 @@ Cormorant Garamond و Cairo محليين في `assets/fonts/` (رخصة OFL).
 | `final-2016-real-madrid-trophy.jpg` | 25.70 | Sergio Ramos desde el balcón de la Presidencia de la Comunidad de Madrid con la Úndecima Copa de Europa.jpg — Cristina Cifuentes / D. Sinova (Comunidad de Madrid) | CC BY 2.0 |
 | `cardiff-national-stadium-2017.jpg` | 32.36 | UEFA Champions League Final Cardiff 2017 adjusted.jpg — MTrizzino (اسم المؤلف من سجل الرفع، راجعه في صفحة الملف) | CC BY-SA 4.0 |
 | `turin-juventus-stadium.jpg` | 58.96 | Inside Juventus Stadium.jpg — Roberto Gearfil Lombardi | CC BY-SA 3.0 IT |
-| `final-2016-ronaldo-penalty-walk.jpg` | 16.66 | — لسه ملقيتش لقطة حرة | — |
-| `final-2016-ronaldo-penalty-goal.jpg` | 23.68 | — لسه ملقيتش لقطة حرة | — |
-| `final-2017-ronaldo-goal.jpg` | 40.28 | — لسه ملقيتش لقطة حرة | — |
+| `final-2016-ronaldo-penalty-walk.jpg` | 16.66 | [Getty #535187584](https://www.gettyimages.no/detail/news-photo/cristiano-ronaldo-of-real-madrid-prepares-to-take-his-news-photo/535187584) — Michael Campanella | Rights-managed · permission required |
+| `final-2016-ronaldo-penalty-goal.jpg` | 23.68 | [Getty #537561146](https://www.gettyimages.ie/detail/news-photo/cristiano-ronaldo-of-real-madrid-scores-the-winning-penalty-news-photo/537561146) — VI-Images | Rights-managed · permission required |
+| `final-2017-ronaldo-first-goal.jpg` | 40.28 | [The Guardian gallery](https://www.theguardian.com/football/gallery/2017/jun/04/juventus-real-madrid-champions-league-final-in-pictures) — Peter Powell / EPA (Ronaldo celebrates the 20′ opener) | Copyrighted editorial photo · permission required |
+| `final-2017-ronaldo-second-goal.jpg` | 42.68 | [The Guardian gallery](https://www.theguardian.com/football/gallery/2017/jun/04/juventus-real-madrid-champions-league-final-in-pictures) — Matthias Hangst / Getty Images (Ronaldo's 64′ goal) | Rights-managed editorial photo · permission required |
 
 صورة الكأس من استقبال الفريق في بويرتا ديل سول يوم 29/5/2016 (تاني يوم النهائي)، مش من الملعب، وده مكتوب في الكابشن. صورة كارديف هي حفل الافتتاح جوه الاستاد. الأربع صفحات اتراجعت من نتايج بحث Commons ومن غير ما أقدر أفتح الصور نفسها عندي.
 سطر الحقوق بيظهر تحت الشاشة مع كل صورة (الـ BY و BY-SA محتاجين نسب).
