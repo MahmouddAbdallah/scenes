@@ -1,98 +1,148 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#120b06">
-<title>CR7 — Champions League | Scene 06 — Milano to Cardiff</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090705">
+<title>CR7 — ميلانو وكارديف | المشهد السادس</title>
 <style>
-@font-face{font-family:'Cormorant Garamond';font-weight:400;font-display:block;src:url(../scene05/assets/fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:'Cormorant Garamond';font-weight:400;font-display:block;src:url(../scene05/assets/fonts/cormorant-garamond-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
-@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:block;src:url(../scene05/assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:block;src:url(../scene05/assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
-@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:block;src:url(../scene05/assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:block;src:url(../scene05/assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
-@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:block;src:url(../scene05/assets/fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:block;src:url(../scene05/assets/fonts/cormorant-garamond-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+0300-0301,U+1E00-1EFF}
-@font-face{font-family:'Cairo';font-weight:700;font-display:block;src:url(../scene05/assets/fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:'Cairo';font-weight:700;font-display:block;src:url(../scene05/assets/fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:'Cairo';font-weight:800;font-display:block;src:url(../scene05/assets/fonts/cairo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:'Cairo';font-weight:800;font-display:block;src:url(../scene05/assets/fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:'Cairo';font-weight:900;font-display:block;src:url(../scene05/assets/fonts/cairo-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
-@font-face{font-family:'Cairo';font-weight:900;font-display:block;src:url(../scene05/assets/fonts/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-:root{--cream:#f1ebe0;--gold:#e5b66a;--gold2:#f3d9a4;--muted:#b9ab92;--serif:'Cormorant Garamond','Didot',Georgia,serif;--ar:Tahoma,'Segoe UI',sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--cream);font-family:var(--ar);user-select:none}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;direction:ltr;background:radial-gradient(ellipse 68% 79% at 50% 58%,#2c1b0d 0,#120b06 55%,#000 100%)}
-.layer,.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
-.shot{visibility:hidden}
-#leak{mix-blend-mode:screen;opacity:.85;z-index:60;background:radial-gradient(ellipse 47% 56% at 88% 8%,rgba(255,168,84,.30),transparent 70%),radial-gradient(ellipse 42% 65% at 4% 100%,rgba(70,150,170,.22),transparent 70%),radial-gradient(ellipse 47% 56% at 70% 100%,rgba(255,150,60,.14),transparent 70%)}
-#dust{z-index:65;mix-blend-mode:screen;opacity:.8}
-#vignette{z-index:70;opacity:.7;background:radial-gradient(ellipse 75% 75% at 50% 50%,transparent 45%,rgba(0,0,0,.85) 100%)}
-#grain{z-index:82;mix-blend-mode:overlay;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#frameLine{z-index:75;left:46px;top:26px;width:1828px;height:1028px;border:1px solid rgba(236,200,140,.16)}
-#frameLine:before,#frameLine:after{content:"";position:absolute;width:76px;height:76px;border:0 solid rgba(236,200,140,.75)}
-#frameLine:before{left:-1px;top:-1px;border-width:2px 0 0 2px}
-#frameLine:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
-#sweep{position:absolute;top:-60px;left:-420px;width:420px;height:1200px;z-index:95;mix-blend-mode:screen;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,236,190,.35) 40%,rgba(255,255,255,.95) 50%,rgba(255,236,190,.35) 60%,transparent)}
-#flash{z-index:100;background:#fff3dc;opacity:0}
-.t{position:absolute;white-space:nowrap;text-align:center;opacity:0}
-.kicker{font:500 28px/1 var(--serif);letter-spacing:.5em;padding-left:.5em;color:var(--gold);text-transform:uppercase}
-.ar{direction:rtl;font-family:var(--ar);line-height:1.35;color:var(--cream);text-shadow:0 5px 30px rgba(0,0,0,.9)}
-.num{font:400 300px/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums;text-shadow:0 10px 60px rgba(229,182,106,.35),0 6px 30px #000}
-.title{font:400 112px/1 var(--serif);letter-spacing:.08em;padding-left:.08em;text-shadow:0 6px 30px #000}
-.goldline{width:170px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.card{position:absolute;opacity:0;border:1px solid rgba(222,190,131,.6);box-shadow:0 32px 100px rgba(0,0,0,.6)}
-.card img{display:block;width:100%;height:100%}
-.card span{position:absolute;left:0;bottom:-62px;white-space:nowrap;font:500 22px/1 var(--serif);letter-spacing:.36em;color:var(--gold)}
-svg.layer{overflow:visible}
-.num,.title,.gilt{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%),linear-gradient(180deg,#fffaf0 8%,#f7dc9c 34%,#c8923f 52%,#8f6126 62%,#e9c378 76%,#fff0c6 92%);background-size:280% 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.num{padding:.06em .08em}
-.ar.gilt{color:transparent;text-shadow:none;line-height:1.6;padding:0 20px}
-.card{padding:0;border:0;box-shadow:0 0 0 3px #f7dfa9,0 0 0 9px #6f4b1c,0 0 0 11px #e5b66a,0 0 0 24px #120b06,0 0 0 25px rgba(229,182,106,.65),0 50px 110px 24px rgba(0,0,0,.65),0 0 140px 20px rgba(229,182,106,.2)}
-.card i{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.card i:after{content:"";position:absolute;top:-20%;bottom:-20%;width:26%;left:var(--sheen,-60%);transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,240,205,.3),transparent)}
-.card b{position:absolute;width:54px;height:54px;border:0 solid #fff0c6}
-.card b:nth-of-type(1){left:-24px;top:-24px;border-width:4px 0 0 4px}
-.card b:nth-of-type(2){right:-24px;top:-24px;border-width:4px 4px 0 0}
-.card b:nth-of-type(3){left:-24px;bottom:-24px;border-width:0 0 4px 4px}
-.card b:nth-of-type(4){right:-24px;bottom:-24px;border-width:0 4px 4px 0}
-#gate{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.82);transition:opacity .5s,visibility .5s}
-#gate.hide{opacity:0;visibility:hidden}
-#panel{text-align:center;direction:rtl;border:1px solid rgba(236,200,140,.35);padding:46px 70px;background:#120b06}
-#panel h1{font-size:34px;font-weight:400;margin-bottom:12px}
-#status{color:var(--muted);font-size:16px;margin-bottom:24px}
-#start{border:1px solid var(--gold);background:#2c1b0d;color:var(--gold2);padding:12px 46px;font:18px/1.6 var(--ar);cursor:pointer}
-#hint{margin-top:18px;font-size:12px;color:#7d766a;direction:ltr}
-#credit{position:absolute;left:64px;bottom:34px;z-index:90;font:12px var(--ar);direction:ltr;color:rgba(240,230,211,.55)}
-</style>
-<style>.flag{position:absolute;pointer-events:none;filter:drop-shadow(0 16px 18px rgba(0,0,0,.65))}.card span{font-size:18px;letter-spacing:.26em}</style>
-<style>
-.name{font:600 34px/1.1 var(--serif);letter-spacing:.2em;padding-left:.2em;color:var(--cream);text-shadow:0 4px 20px #000}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{--gold:#e6bd79;--gold2:#f7e4bb;--cream:#f5eee2;--muted:#b8a88e;--black:#090705;--panel:#17110b;--line:rgba(230,189,121,.28)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--cream);font-family:Cairo,Tahoma,sans-serif;user-select:none}
+#stage{position:absolute;width:1920px;height:1080px;left:0;top:0;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse at 52% 46%,#2d1b0c 0,#120c07 54%,#030303 100%)}
+#ambient{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 88% 10%,rgba(255,172,81,.17),transparent 45%),radial-gradient(ellipse at 8% 100%,rgba(57,119,132,.15),transparent 45%)}
+#grain{position:absolute;inset:0;z-index:70;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vignette{position:absolute;inset:0;z-index:71;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 50% 48%,transparent 34%,rgba(0,0,0,.76) 100%)}
+#border{position:absolute;inset:27px 46px;z-index:74;border:1px solid rgba(236,200,140,.2);pointer-events:none}#border:before,#border:after{content:"";position:absolute;width:72px;height:72px;border-color:rgba(236,200,140,.8);border-style:solid}#border:before{left:-1px;top:-1px;border-width:2px 0 0 2px}#border:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+#topline{position:absolute;top:64px;left:100px;right:100px;display:flex;align-items:center;justify-content:space-between;z-index:20;direction:ltr;color:var(--muted);font:500 18px 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;text-transform:uppercase}
+#brand{color:var(--gold);font-size:24px;letter-spacing:.42em}
+#photoFrame{position:absolute;left:112px;top:158px;width:850px;height:710px;z-index:10;opacity:0;transform:translateX(-85px) scale(.97);transition:opacity .8s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);padding:0;box-shadow:0 0 0 3px #f7dfa9,0 0 0 8px #60421e,0 0 0 10px #e6bd79,0 40px 100px rgba(0,0,0,.7);background:#1c140b}
+#photoFrame.show{opacity:1;transform:translateX(0) scale(1)}
+#photo{width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:linear-gradient(135deg,#20160b,#0a0806)}
+#photoShade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.06),transparent 48%,rgba(0,0,0,.40))}
+#photoCaption{position:absolute;left:0;bottom:-56px;direction:ltr;text-align:left;color:var(--gold);font:500 19px 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;text-shadow:0 3px 18px #000;max-width:100%;white-space:nowrap}
+#credit{position:absolute;left:114px;bottom:80px;z-index:12;direction:ltr;text-align:left;color:rgba(245,238,226,.52);font:12px Cairo,Arial,sans-serif;max-width:850px}
+#right{position:absolute;right:125px;top:195px;width:760px;height:660px;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#kicker{font:500 27px 'Cormorant Garamond',Georgia,serif;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:32px;direction:ltr;opacity:0;transform:translateY(18px);transition:all .65s}
+#title{font:400 104px/1.03 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em;color:var(--gold2);text-shadow:0 8px 40px rgba(0,0,0,.9);margin:0 0 22px;opacity:0;transform:translateY(24px);transition:all .75s}
+#arabic{font:800 42px/1.55 Cairo,Tahoma,sans-serif;color:var(--cream);text-shadow:0 4px 28px #000;margin:0;max-width:100%;opacity:0;transform:translateY(20px);transition:all .85s}
+#stat{font:500 28px 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;color:var(--gold);margin-top:32px;direction:ltr;opacity:0;transform:translateY(18px);transition:all .85s}
+#rule{width:180px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto 0;opacity:0;transition:opacity .9s}
+#right.ready #kicker,#right.ready #title,#right.ready #arabic,#right.ready #stat,#right.ready #rule{opacity:1;transform:translateY(0)}
+#visual{position:absolute;left:112px;top:158px;width:850px;height:710px;z-index:9;display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:22px;padding:30px}
+#visual.show{display:flex}
+.cup{width:88px;height:132px;position:relative;opacity:0;transform:translateY(35px) scale(.85);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.cup.on{opacity:1;transform:translateY(0) scale(1)}
+.cup svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(230,189,121,.22))}
+#cupQuestion{font:400 185px/1 'Cormorant Garamond',Georgia,serif;color:var(--gold2);width:100%;text-align:center;text-shadow:0 0 40px rgba(230,189,121,.35);opacity:0;transform:scale(.65);transition:all .7s}
+#cupQuestion.on{opacity:1;transform:scale(1)}
+#penalties{position:absolute;left:155px;top:275px;width:770px;z-index:14;display:none;direction:ltr}
+#penalties.show{display:block}
+.pen-row{display:flex;align-items:center;gap:22px;margin:22px 0;opacity:0;transform:translateX(-35px);transition:all .45s}
+.pen-row.on{opacity:1;transform:translateX(0)}
+.pen-team{width:255px;font:600 23px 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em;color:var(--cream)}
+.dots{display:flex;gap:12px}.dot{width:32px;height:32px;border:2px solid rgba(230,189,121,.7);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:700 20px Cairo;background:rgba(230,189,121,.08)}.dot.miss{border-color:#a75948;color:#e28e77}.dot.pending{border-style:dashed;opacity:.55}
+#scoreBig{font:400 190px/.9 'Cormorant Garamond',Georgia,serif;color:var(--gold2);text-shadow:0 0 50px rgba(230,189,121,.22);direction:ltr}
+#scoreSmall{font:500 24px 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;color:var(--gold);margin-top:18px;direction:ltr}
+#finals{display:none;position:absolute;left:145px;top:300px;width:790px;z-index:14;justify-content:center;gap:22px;direction:ltr}
+#finals.show{display:flex}.final-year{border:1px solid rgba(230,189,121,.55);background:linear-gradient(145deg,rgba(230,189,121,.12),rgba(0,0,0,.4));width:220px;height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 25px 45px rgba(0,0,0,.35);opacity:0;transform:translateY(30px);transition:all .7s}.final-year.on{opacity:1;transform:translateY(0)}.final-year strong{font:400 72px 'Cormorant Garamond',Georgia,serif;color:var(--gold2)}.final-year span{font:600 16px Cairo,sans-serif;color:var(--muted);letter-spacing:.16em;margin-top:15px}
+#trophyPair{display:none;position:absolute;left:140px;top:260px;width:790px;height:540px;align-items:center;justify-content:space-evenly;z-index:14}#trophyPair.show{display:flex}.trophyUnit{text-align:center;opacity:0;transform:translateY(30px);transition:all .8s}.trophyUnit.on{opacity:1;transform:translateY(0)}.trophyUnit svg{width:170px;height:220px;filter:drop-shadow(0 18px 25px rgba(230,189,121,.22))}.trophyUnit b{display:block;margin-top:10px;font:500 32px 'Cormorant Garamond',serif;color:var(--gold2);letter-spacing:.16em}
+#counter{display:none;position:absolute;left:145px;top:310px;width:790px;z-index:14;text-align:center;direction:ltr}#counter.show{display:block}#counter .old{font:400 122px 'Cormorant Garamond',serif;color:rgba(245,238,226,.42)}#counter .arrow{font:400 95px 'Cormorant Garamond',serif;color:var(--gold);margin:0 25px}#counter .new{font:400 180px 'Cormorant Garamond',serif;color:var(--gold2);text-shadow:0 0 55px rgba(230,189,121,.3)}#counter small{display:block;color:var(--muted);font:500 20px 'Cormorant Garamond',serif;letter-spacing:.3em;margin-top:10px}
+#progress{position:absolute;left:46px;right:46px;bottom:28px;height:3px;background:rgba(230,189,121,.18);z-index:88}#bar{height:100%;width:0;background:linear-gradient(90deg,#8b622a,#f4d89f);box-shadow:0 0 18px rgba(230,189,121,.6)}
+#timer{position:absolute;right:74px;bottom:50px;z-index:89;direction:ltr;font:500 14px 'Cormorant Garamond',serif;letter-spacing:.18em;color:rgba(245,238,226,.48)}
+#controls{position:absolute;top:35px;right:64px;z-index:130;display:flex;gap:9px;direction:ltr}button{font-family:Cairo,sans-serif;cursor:pointer}#controls button{background:rgba(14,10,6,.7);border:1px solid var(--line);color:var(--gold2);padding:7px 14px;font-size:12px}#gate{position:absolute;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;background:rgba(3,3,3,.88);transition:opacity .6s,visibility .6s}#gate.hide{opacity:0;visibility:hidden}#panel{width:670px;padding:56px 65px;border:1px solid rgba(230,189,121,.42);background:linear-gradient(145deg,#1c1209,#080605);text-align:center;box-shadow:0 35px 110px rgba(0,0,0,.65)}#panel .mini{color:var(--gold);font:500 18px 'Cormorant Garamond',serif;letter-spacing:.45em;direction:ltr}#panel h1{font:800 36px Cairo;margin:22px 0 8px}#status{font:400 15px Cairo;color:var(--muted);margin:0 0 28px}#start{padding:14px 46px;background:linear-gradient(135deg,#70501f,#2a1b0b);border:1px solid var(--gold);color:#fff0ce;font-size:18px;font-weight:700}#hint{margin-top:22px;color:#837664;font:12px 'Cormorant Garamond',serif;direction:ltr;letter-spacing:.1em}
+@media(max-width:700px){#panel{width:90%;padding:28px 18px}#panel h1{font-size:25px}#status{font-size:13px}}
 </style>
 </head>
 <body>
 <div id="stage">
-  <div id="world" class="layer"></div>
-  <div id="leak" class="layer"></div>
-  <canvas id="dust" class="layer" width="1920" height="1080"></canvas>
-  <div id="vignette" class="layer"></div>
-  <div id="grain" class="layer"></div>
-  <div id="frameLine" class="layer"></div>
-  <div id="flash" class="layer"></div>
-  <div id="sweep"></div>
-  <div id="credit"></div>
-  <div id="gate"><div id="panel">
-    <h1>المشهد السادس — ميلانو وكارديف 2016 – 17</h1>
-    <div id="status">بنحمّل الصور والصوت…</div>
-    <button id="start">ابدأ المشهد السادس</button>
-    <div id="hint">ENTER play / restart · R reset · M mute · F fullscreen</div>
-  </div></div>
+ <div id="ambient"></div><div id="topline"><span id="brand">CRISTIANO RONALDO</span><span>THE ROAD TO THE ELEVENTH & THE TWELFTH</span></div>
+ <div id="photoFrame"><img id="photo" alt="لقطة أرشيفية لكريستيانو رونالدو من الحدث نفسه"><div id="photoShade"></div><div id="photoCaption"></div></div>
+ <div id="credit"></div><div id="visual"></div><div id="penalties"></div><div id="finals"></div><div id="trophyPair"></div><div id="counter"></div>
+ <div id="right"><div id="kicker"></div><h1 id="title"></h1><p id="arabic"></p><div id="stat"></div><div id="rule"></div></div>
+ <div id="grain"></div><div id="vignette"></div><div id="border"></div>
+ <div id="controls"><button id="mute">MUTE</button><button id="full">FULL SCREEN</button></div>
+ <div id="timer">00:00 / 01:04</div><div id="progress"><div id="bar"></div></div>
+ <div id="gate"><div id="panel"><div class="mini">CHAMPIONS LEAGUE · 2016—2017</div><h1>المشهد السادس — ميلانو وكارديف</h1><div id="status">بنجهّز الصور والصوت…</div><button id="start">ابدأ المشهد السادس</button><div id="hint">ENTER PLAY / R RESET / M MUTE / F FULL SCREEN</div></div></div>
 </div>
 <audio id="voice" preload="auto"></audio>
-<script src="../scene05/scene05-lib.js"></script>
-<script src="../assets/flags/flags.js"></script>
-<script src="scene06-teams.js"></script>
-<script src="scene06-anim.js"></script>
-</body>
-</html>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), stage=$('stage'), voice=$('voice');
+const AUDIO_LOCAL='./scene06.wav';
+const AUDIO_REMOTE='https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene06/scene06.wav';
+const PHOTO={
+ sanSiro:{file:'san-siro-milan.jpg',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Stadio%20Giuseppe%20Meazza%206.jpg?width=1800',caption:'SAN SIRO · MILAN · 28 MAY 2016',credit:'Prelvini · CC BY-SA 4.0 · Wikimedia Commons',pos:'center 48%'},
+ milanPenaltyWalk:{file:'final-2016-ronaldo-penalty-walk.jpg',src:'https://media.gettyimages.com/id/535187584/photo/real-madrid-v-club-atletico-de-madrid-uefa-champions-league-final.jpg?c=nKw3yTOlltSyPFAgHXRneDsIXXYmFXdwUjuQPlL_Kcc%3D&k=20&s=594x594&w=gi',caption:'MILAN · RONALDO PREPARES FOR THE FINAL KICK',credit:'Michael Campanella / Getty Images · Rights-managed · permission required',pos:'center 44%'},
+ milanPenalty:{file:'final-2016-ronaldo-penalty-goal.jpg',src:'https://media.gettyimages.com/id/537561146/photo/uefa-champions-league-final-real-madrid-v-atletico-madrid.jpg?c=hAP2sRxoDLV0f-cOm_jljInjFpCOj49WvL2nTUI7az0%3D&k=20&s=594x594&w=gi',caption:'THE DECISIVE PENALTY · 28 MAY 2016',credit:'VI-Images / Getty Images · Rights-managed · permission required',pos:'center 45%'},
+ milanCup:{file:'final-2016-real-madrid-trophy.jpg',src:'https://media.gettyimages.com/id/535010910/photo/real-madrid-v-club-atletico-de-madrid-uefa-champions-league-final.jpg?c=juTqy-v_3Lbuf4LF5gUn7REdMhmfG4uyou7jaZ-VmfU%3D&k=20&s=594x594&w=gi',caption:'MILAN 2016 · THE ELEVENTH CUP',credit:'Matthias Hangst / Getty Images · Rights-managed · permission required',pos:'center 38%'},
+ cardiff:{file:'cardiff-national-stadium-2017.jpg',src:'https://commons.wikimedia.org/wiki/Special:FilePath/UEFA%20Champions%20League%20Final%20Cardiff%202017%20adjusted.jpg?width=1800',caption:'NATIONAL STADIUM OF WALES · CARDIFF · 3 JUNE 2017',credit:'MTrizzino · CC BY-SA 4.0 · Wikimedia Commons',pos:'center 46%'},
+ firstGoal:{file:'final-2017-ronaldo-first-goal.jpg',src:'https://i.guim.co.uk/img/media/f3a1a8b13f002f952d9191d010d6e16389e11051/0_0_5000_3431/master/5000.jpg?crop=none&dpr=1&s=none&width=1600',caption:'CARDIFF · RONALDO OPENS THE SCORING · 20TH MINUTE',credit:'Peter Powell / EPA · via The Guardian · editorial photo · permission required',pos:'center 38%'},
+ secondGoal:{file:'final-2017-ronaldo-second-goal.jpg',src:'https://i.guim.co.uk/img/media/ac294ec216fb00a1adccf9f78e3c13e759f21658/0_0_3500_2232/master/3500.jpg?crop=none&dpr=1&s=none&width=1600',caption:'CARDIFF · RONALDO MAKES IT 3–1 · 64TH MINUTE',credit:'Matthias Hangst / Getty Images · via The Guardian · permission required',pos:'center 44%'},
+ turin:{file:'turin-juventus-stadium.jpg',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Inside%20Juventus%20Stadium.jpg?width=1800',caption:'TURIN · APRIL 2018 · THE NEXT CHAPTER',credit:'Roberto Gearfil Lombardi · CC BY-SA 3.0 IT · Wikimedia Commons',pos:'center 45%'}
+};
+const EVENTS=[
+ {t:0,kind:'cups',kicker:'TEN EUROPEAN CROWNS',title:'10 → ?',arabic:'عشر كاسات… والحادية عشرة لسه فاضية',stat:'THE NEXT ONE IS WAITING'},
+ {t:5.42,kind:'photo',photo:'sanSiro',kicker:'CHAMPIONS LEAGUE FINAL',title:'MILANO',arabic:'28 مايو 2016 — سان سيرو',stat:'REAL MADRID  ·  ATLÉTICO MADRID'},
+ {t:8.32,kind:'match',kicker:'THE MADRID DERBY · AGAIN',title:'REAL  ×  ATLETI',arabic:'نهائي تاني قدام نفس الجار… والمرّة دي في ميلانو',stat:'LISBON 2014  →  MILAN 2016'},
+ {t:14.38,kind:'score',kicker:'AFTER EXTRA TIME',title:'1 — 1',arabic:'الماتش خلص تعادل… واللقب هيتحسم من نقطة الجزاء',stat:'RAMOS 15′  ·  CARRASCO 79′'},
+ {t:16.66,kind:'penalties',photo:'milanPenaltyWalk',kicker:'THE SHOOTOUT',title:'كل ركلة بتقرّب الكأس',arabic:'ريال سجّل أربع… وأتلتيكو ضيّع الرابعة',stat:'THE FIFTH KICK IS WAITING'},
+ {t:23.68,kind:'photo',photo:'milanPenalty',kicker:'THE FINAL KICK',title:'5 — 3',arabic:'رونالدو يسجّل ركلة الحسم… وريال ياخد الحادية عشرة',stat:'28 MAY 2016  ·  SAN SIRO'},
+ {t:25.70,kind:'photo',photo:'milanCup',kicker:'LA UNDÉCIMA',title:'11 EUROPEAN CUPS',arabic:'الكأس الحادية عشرة… ورونالدو بطل الليلة',stat:'MILAN 2016'},
+ {t:29.32,kind:'counter',kicker:'ONE YEAR LATER',title:'2016  →  2017',arabic:'بس القصة ما خلصتش عند كده',stat:'THE DEFENDING CHAMPIONS'},
+ {t:32.36,kind:'photo',photo:'cardiff',kicker:'CHAMPIONS LEAGUE FINAL',title:'CARDIFF',arabic:'3 يونيو 2017 — النهائي قدّام يوفنتوس',stat:'JUVENTUS  ×  REAL MADRID'},
+ {t:34.26,kind:'match',kicker:'A NEW FINAL',title:'JUVE  ×  REAL',arabic:'خصم تقيل… لكن رونالدو كان جاهز',stat:'NATIONAL STADIUM OF WALES'},
+ {t:38.00,kind:'photo',photo:'firstGoal',kicker:'20TH MINUTE',title:'RONALDO  ·  1–0',arabic:'الهدف الأول… ورونالدو يفتح النهائي',stat:'CARDIFF · 3 JUNE 2017'},
+ {t:40.28,kind:'photo',photo:'secondGoal',kicker:'64TH MINUTE',title:'RONALDO  ·  3–1',arabic:'والتاني كمان… هدفه بيقرب ريال من الكأس',stat:'FINAL SCORE  ·  JUVENTUS 1 — 4 REAL'},
+ {t:44.58,kind:'finals',kicker:'THREE FINALS',title:'2008  ·  2014  ·  2017',arabic:'أول لاعب يسجّل في 3 نهائيات لدوري الأبطال',stat:'THE RECORD WAS MADE IN CARDIFF'},
+ {t:50.68,kind:'trophies',kicker:'BACK TO BACK',title:'11  +  12',arabic:'لقب في ميلانو… وبعده لقب في كارديف',stat:'TWO FINALS  ·  TWO TROPHIES'},
+ {t:52.30,kind:'counter',kicker:'THE GOAL COUNT',title:'67  →  105',arabic:'في موسمين… العدّاد زاد 38 هدف',stat:'CHAMPIONS LEAGUE GOALS'},
+ {t:55.06,kind:'counter',kicker:'APRIL 2018',title:'2017  →  2018',arabic:'والمحطة الجاية… تورينو',stat:'A MOMENT THE RIVALS WOULD REMEMBER'},
+ {t:58.96,kind:'photo',photo:'turin',kicker:'TURIN · ITALY',title:'APRIL 2018',arabic:'هناك… جمهور يوفنتوس نفسه هيقف يصفّق',stat:'NEXT CHAPTER  ·  THE OVERHEAD KICK'}
+];
+let active=-1,started=false,muted=false,raf=0,manualStart=0,remoteTried=false;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+function clearSpecial(){['visual','penalties','finals','trophyPair','counter'].forEach(id=>{$(id).classList.remove('show');$(id).innerHTML=''});}
+function cupSvg(){return `<svg viewBox="0 0 100 145" aria-hidden="true"><defs><linearGradient id="cupGold" x1="0" x2="1"><stop stop-color="#9d6b25"/><stop offset=".45" stop-color="#fff0bc"/><stop offset=".72" stop-color="#bd8a3e"/><stop offset="1" stop-color="#f7dfaa"/></linearGradient></defs><path d="M26 12h48l-5 52c-2 20-10 28-19 28S33 84 31 64z" fill="url(#cupGold)" stroke="#f5d89d" stroke-width="2"/><path d="M26 25H9c0 24 12 35 25 35M74 25h17c0 24-12 35-25 35" fill="none" stroke="#e9c378" stroke-width="6"/><path d="M43 92h14v20H43z" fill="url(#cupGold)"/><path d="M30 112h40v10H30z" fill="url(#cupGold)"/><path d="M22 124h56v9H22z" fill="#b78236" stroke="#f2d99f"/></svg>`}
+function trophySvg(){return `<svg viewBox="0 0 160 210"><defs><linearGradient id="tg" x1="0" x2="1"><stop stop-color="#9d6b25"/><stop offset=".5" stop-color="#fff0bc"/><stop offset="1" stop-color="#b17d34"/></linearGradient></defs><path d="M42 18h76l-8 91c-3 20-15 30-30 30s-27-10-30-30z" fill="url(#tg)" stroke="#f6dfa9" stroke-width="3"/><path d="M42 32H14c0 42 18 60 41 61M118 32h28c0 42-18 60-41 61" fill="none" stroke="#e7c27f" stroke-width="9"/><path d="M70 139h20v29H70z" fill="url(#tg)"/><path d="M51 168h58v13H51zM40 184h80v15H40z" fill="url(#tg)"/></svg>`}
+function renderSpecial(kind){clearSpecial();if(kind==='cups'){const v=$('visual');v.classList.add('show');v.innerHTML=Array.from({length:10},(_,i)=>`<div class="cup" data-i="${i}">${cupSvg()}</div>`).join('')+`<div id="cupQuestion">?</div>`;requestAnimationFrame(()=>{document.querySelectorAll('.cup').forEach((n,i)=>setTimeout(()=>n.classList.add('on'),i*90));setTimeout(()=>$('cupQuestion').classList.add('on'),1050)});}
+ if(kind==='penalties'){$('penalties').classList.add('show');$('penalties').innerHTML=`<div class="pen-row" data-i="0"><div class="pen-team">REAL MADRID</div><div class="dots">${[1,2,3,4,5].map((n)=>`<span class="dot ${n===5?'pending':''}">${n===5?'·':'✓'}</span>`).join('')}</div></div><div class="pen-row" data-i="1"><div class="pen-team">ATLÉTICO MADRID</div><div class="dots">${['✓','✓','✓','×'].map((n)=>`<span class="dot ${n==='×'?'miss':''}">${n}</span>`).join('')}</div></div><div id="scoreSmall">THE FIFTH KICK IS STILL TO COME</div>`;setTimeout(()=>document.querySelectorAll('.pen-row').forEach((n,i)=>setTimeout(()=>n.classList.add('on'),i*350)),70);}
+ if(kind==='finals'){$('finals').classList.add('show');$('finals').innerHTML=[['2008','MOSCOW'],['2014','LISBON'],['2017','CARDIFF']].map((x,i)=>`<div class="final-year" data-i="${i}"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');setTimeout(()=>document.querySelectorAll('.final-year').forEach((n,i)=>setTimeout(()=>n.classList.add('on'),i*250)),70);}
+ if(kind==='trophies'){$('trophyPair').classList.add('show');$('trophyPair').innerHTML=[['2016','MILAN'],['2017','CARDIFF']].map((x,i)=>`<div class="trophyUnit" data-i="${i}">${trophySvg()}<b>${x[0]} · ${x[1]}</b></div>`).join('');setTimeout(()=>document.querySelectorAll('.trophyUnit').forEach((n,i)=>setTimeout(()=>n.classList.add('on'),i*350)),70);}
+ if(kind==='counter'){$('counter').classList.add('show');$('counter').innerHTML=`<span class="old">${active===14?'67':'2017'}</span><span class="arrow">→</span><span class="new">${active===14?'105':'2018'}</span><small>${active===14?'CHAMPIONS LEAGUE GOALS':'THE NEXT CHAPTER'}</small>`;}
+}
+function setPhoto(key){
+ const f=$('photoFrame'),p=PHOTO[key];
+ f.classList.remove('show');
+ if(!p){$('photo').removeAttribute('src');$('photoCaption').textContent='';$('credit').textContent='';return}
+ const img=$('photo');
+ img.style.objectPosition=p.pos||'center';
+ $('photoCaption').textContent=p.caption;
+ $('credit').textContent=p.credit;
+ /* HTML موجود داخل full_scenes/scene06، لذلك مجلد الصور المشترك هو ../assets/photos/ */
+ const sources=[`../assets/photos/${p.file}`,`./assets/photos/${p.file}`,p.src].filter(Boolean);
+ let sourceIndex=0;
+ img.onerror=()=>{
+   sourceIndex++;
+   if(sourceIndex<sources.length){img.src=sources[sourceIndex];return}
+   img.removeAttribute('src');
+   $('photoCaption').textContent=p.caption+' · PHOTO SOURCE UNAVAILABLE';
+ };
+ img.onload=()=>f.classList.add('show');
+ img.src=sources[sourceIndex];
+}
+function showEvent(i){if(i===active)return;active=i;const e=EVENTS[i];$('right').classList.remove('ready');$('kicker').textContent=e.kicker;$('title').textContent=e.title;$('arabic').textContent=e.arabic;$('stat').textContent=e.stat;setPhoto(e.photo||null);renderSpecial(e.kind);requestAnimationFrame(()=>setTimeout(()=>$('right').classList.add('ready'),60));}
+function fmt(t){const s=Math.floor(t);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function render(){if(!started)return;const t=voice.readyState>=2&&!voice.paused?voice.currentTime:(performance.now()-manualStart)/1000;let i=0;for(let n=0;n<EVENTS.length;n++){if(t>=EVENTS[n].t)i=n;else break}showEvent(i);$('bar').style.width=(Math.min(t,64.7)/64.7*100)+'%';$('timer').textContent=`${fmt(t)} / 01:04`;if(t>=64.7){finish();return}raf=requestAnimationFrame(render)}
+function finish(){started=false;cancelAnimationFrame(raf);$('bar').style.width='100%';$('timer').textContent='01:04 / 01:04';if(window.parent!==window)window.parent.postMessage({type:'CR7_SCENE_ENDED',scene:'06'},'*')}
+async function start(){if(started){reset();return}started=true;$('gate').classList.add('hide');manualStart=performance.now();try{if(!voice.src)voice.src=AUDIO_LOCAL;await voice.play();}catch(e){if(!remoteTried){remoteTried=true;voice.src=AUDIO_REMOTE;voice.load();try{await voice.play()}catch(e2){voice.pause()}}}cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+function reset(){started=false;cancelAnimationFrame(raf);voice.pause();try{voice.currentTime=0}catch(e){}active=-1;$('bar').style.width='0';$('gate').classList.remove('hide');showEvent(0)}
+voice.src=AUDIO_LOCAL;voice.addEventListener('error',()=>{if(!remoteTried){remoteTried=true;voice.src=AUDIO_REMOTE;voice.load();$('status').textContent='الصوت بيتحمّل من نسخة المشروع الأصلية…'}else{$('status').textContent='الصوت غير متاح حاليًا؛ الحركة تقدر تشتغل بدون صوت.'}});
+voice.addEventListener('ended',()=>{started=false;cancelAnimationFrame(raf);showEvent(EVENTS.length-1);finish()});
+$('start').addEventListener('click',start);$('mute').addEventListener('click',()=>{muted=!muted;voice.muted=muted;$('mute').textContent=muted?'UNMUTE':'MUTE'});$('full').addEventListener('click',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{}));
+addEventListener('keydown',e=>{if(e.code==='Enter'){e.preventDefault();if(!started)start();else reset()}else if(e.code==='KeyR')reset();else if(e.code==='KeyM')$('mute').click();else if(e.code==='KeyF')$('full').click()});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='CR7_START')start();if(d.type==='CR7_MUTE'){muted=!!d.muted;voice.muted=muted;$('mute').textContent=muted?'UNMUTE':'MUTE'}});
+// Show a first-frame preview before the user starts playback.
+showEvent(0);
+</script>
+</body></html>
