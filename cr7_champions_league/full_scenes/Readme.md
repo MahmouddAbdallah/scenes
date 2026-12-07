@@ -34,18 +34,18 @@ full_scenes/
 
 صور محلية (اختياري، بتتقدّم على النت): في `../assets/photos/`: `ronaldo-marseille-2009-goal.jpg` `ronaldo-madrid-2009-angle.jpg` `ronaldo-united-action.jpg` `ronaldo-united-nov-2008.jpg` `ronaldo-madrid-2015.jpg` `ronaldo-madrid-2016.jpg` `ronaldo-2018.jpg` `young-ronaldo.jpg`
 
-| الثانية | الشاشة |
-|---:|---|
-| 0.0 | مرمى دهبي، كورة تدخل، 140 |
-| 4.0 | 183 ملعب صغير |
-| 8.6 | صورة + CRISTIANO RONALDO |
-| 10.9 | صورة + #1 + ختم "صعب تتكرر" |
-| 17.3 | حيطة الخمس كاسات |
-| 21.0 | جووول / CR7 |
-| 25.3 | من أول يوم؟ تتشطب |
-| 29.5 | الطريق للقمة |
-| 31.7 | رجوع بالزمن، العدّادات لصفر |
-| 39.3 | الحكاية من أولها |
+| الثانية | الشاشة                      |
+| ------: | --------------------------- |
+|     0.0 | مرمى دهبي، كورة تدخل، 140   |
+|     4.0 | 183 ملعب صغير               |
+|     8.6 | صورة + CRISTIANO RONALDO    |
+|    10.9 | صورة + #1 + ختم "صعب تتكرر" |
+|    17.3 | حيطة الخمس كاسات            |
+|    21.0 | جووول / CR7                 |
+|    25.3 | من أول يوم؟ تتشطب           |
+|    29.5 | الطريق للقمة                |
+|    31.7 | رجوع بالزمن، العدّادات لصفر |
+|    39.3 | الحكاية من أولها            |
 
 التحكم: Enter تشغيل/إعادة · R رجوع · M كتم · F ملء الشاشة
 
@@ -65,25 +65,25 @@ full_scenes/
 
 #### الشاشات (التوقيتات في كائن `T`، متقاسة من الصوت)
 
-| الثانية | الشاشة |
-|---:|---|
-| 0.00 | صورة البداية + عدّاد دهب بيلف لحد 000 (يقف عند 1.25) |
-| 2.78 | ساعة رملية، ميدالية الصفر، ولوحة المواسم 2003 ← 2005 |
-| 7.94 | لوحة 2003 بتتقلّب |
-| 9.46 | الصورة + CRISTIANO RONALDO |
-| 11.20 | تيشيرت 7 + الكاس + شعار يونايتد (12.52) |
-| 14.84 | الحذاء الدهبي تحت القبة، وختم «لسه.» (16.60) |
-| 18.24 | الصورة + ميدالية «سريع» (19.45) و«مهارات» (20.35) |
-| 21.76 | ملعب مجسّم: مراوغة بين المدافعين وفلاشات جمهور |
-| 24.58 | المرمى: تلات تسديدات ضايعة |
-| 27.90 | كورة مقفول عليها + عدّاد «رقم الماتش» بيلف |
-| 32.95 | 27 |
-| 34.70 | 26 ماتش بيتملّوا (35.80) والعدّاد صفر (37.20) |
-| 39.20 | أول هدف (39.80): يونايتد 7–1 روما |
-| 41.55 | صورة 2008 + أعمدة دهب صاعدة |
-| 43.92 | عملة بتتقلب من WINGER لـ FINISHER (45.55) |
-| 48.16 | خريطة أوروبا مجسّمة: من مانشستر لموسكو (50.46) |
-| 51.48 | صورة النهائي + 2008 (آخر كادر بيفضل ثابت) |
+| الثانية | الشاشة                                               |
+| ------: | ---------------------------------------------------- |
+|    0.00 | صورة البداية + عدّاد دهب بيلف لحد 000 (يقف عند 1.25) |
+|    2.78 | ساعة رملية، ميدالية الصفر، ولوحة المواسم 2003 ← 2005 |
+|    7.94 | لوحة 2003 بتتقلّب                                    |
+|    9.46 | الصورة + CRISTIANO RONALDO                           |
+|   11.20 | تيشيرت 7 + الكاس + شعار يونايتد (12.52)              |
+|   14.84 | الحذاء الدهبي تحت القبة، وختم «لسه.» (16.60)         |
+|   18.24 | الصورة + ميدالية «سريع» (19.45) و«مهارات» (20.35)    |
+|   21.76 | ملعب مجسّم: مراوغة بين المدافعين وفلاشات جمهور       |
+|   24.58 | المرمى: تلات تسديدات ضايعة                           |
+|   27.90 | كورة مقفول عليها + عدّاد «رقم الماتش» بيلف           |
+|   32.95 | 27                                                   |
+|   34.70 | 26 ماتش بيتملّوا (35.80) والعدّاد صفر (37.20)        |
+|   39.20 | أول هدف (39.80): يونايتد 7–1 روما                    |
+|   41.55 | صورة 2008 + أعمدة دهب صاعدة                          |
+|   43.92 | عملة بتتقلب من WINGER لـ FINISHER (45.55)            |
+|   48.16 | خريطة أوروبا مجسّمة: من مانشستر لموسكو (50.46)       |
+|   51.48 | صورة النهائي + 2008 (آخر كادر بيفضل ثابت)            |
 
 التحكم: Enter تشغيل/إعادة · R رجوع · M كتم · F ملء الشاشة
 رسائل الـ index: `CR7_START` · `CR7_MUTE` · `CR7_SCENE_ENDED` (مشهد `02`)
@@ -133,15 +133,16 @@ full_scenes/
 
 الصور يتم تحميلها من Wikimedia Commons، مع بدائل محلية اختيارية داخل `../assets/photos/`. أضفت اسم المصوّر والرخصة داخل بيانات الصورة، وتظهر نسبة الصورة الحالية أسفل الكادر.
 
-| الملف | الاستخدام | صاحب الصورة / الرخصة |
-|---|---|---|
-| `Cristiano_Ronaldo.jpg` | رونالدو مع مانشستر يونايتد، 2006 | AtilaTheHun · CC BY 2.0 |
-| `Ronaldo_-_Manchester_United_vs_Chelsea.jpg` | لقطة لعب مع يونايتد، 29 أبريل 2006 | Ray Booysen · CC BY 2.0 |
-| `C_ronaldo_cropped.png` | بورتريه أرشيفي | Ray Booysen · CC BY 2.0 |
-| `Cristiano_Ronaldo_-_Celtic_2008.jpg` | يونايتد ضد سيلتيك، 21 أكتوبر 2008 | Gordon Flood · CC BY 2.0 |
-| `2008_Champions_League_final_second_half.jpg` | هجمة لمانشستر يونايتد في نهائي موسكو ضد تشيلسي، 21 مايو 2008 | nathan17 · CC BY 2.0 |
+| الملف                                         | الاستخدام                                                    | صاحب الصورة / الرخصة     |
+| --------------------------------------------- | ------------------------------------------------------------ | ------------------------ |
+| `Cristiano_Ronaldo.jpg`                       | رونالدو مع مانشستر يونايتد، 2006                             | AtilaTheHun · CC BY 2.0  |
+| `Ronaldo_-_Manchester_United_vs_Chelsea.jpg`  | لقطة لعب مع يونايتد، 29 أبريل 2006                           | Ray Booysen · CC BY 2.0  |
+| `C_ronaldo_cropped.png`                       | بورتريه أرشيفي                                               | Ray Booysen · CC BY 2.0  |
+| `Cristiano_Ronaldo_-_Celtic_2008.jpg`         | يونايتد ضد سيلتيك، 21 أكتوبر 2008                            | Gordon Flood · CC BY 2.0 |
+| `2008_Champions_League_final_second_half.jpg` | هجمة لمانشستر يونايتد في نهائي موسكو ضد تشيلسي، 21 مايو 2008 | nathan17 · CC BY 2.0     |
 
 روابط صفحات الصور:
+
 - https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo.jpg
 - https://commons.wikimedia.org/wiki/File:Ronaldo_-_Manchester_United_vs_Chelsea.jpg
 - https://commons.wikimedia.org/wiki/File:C_ronaldo_cropped.png
@@ -168,28 +169,28 @@ full_scenes/
 
 #### الشاشات (التوقيتات في كائن `T`، متقاسة من الصوت)
 
-| الثانية | الشاشة |
-|---:|---|
-| 0.00 | نفس آخر كادر في scene02 (صورة موسكو + 2008) ← «موسكو» تدخل جنب الرقم، نبضة عند 1.40 |
-| 3.43 | شاشة قلب دهب بخط نبض بيسرّع (نهائي كله أعصاب) + صورة الملعب |
-| 6.03 | الصورة + CRISTIANO RONALDO، وعند 7.50 ميدالية 42 هدف في الموسم (عدّاد + 42 جوهرة بتنوّر) |
-| 9.25 | إكليل غار + ميدالية 8 + 8 كور دهب بتنزل على الرف (هدّاف البطولة) |
-| 13.08 | شعار يونايتد (13.08) وشعار تشيلسي (14.10) على قواعد دهب + VS |
-| 16.35 | المرمى: الكورة بتطير للرأسية، 26′ عند 17.25 + صورة الرأسية |
-| 18.53 | ساعة إيقاف دهب بتجري لـ120 دقيقة، السكور 1–1، رونالدو 26′ ولامبارد 45′ |
-| 20.83 | نقطة الجزاء والكورة والمرمى + صورة الركلات |
-| 23.33 | قفاز دهب يصدّ الكورة (24.30) + ختم MISSED + صورة ركلة رونالدو |
-| 26.03 | لوحة الركلات الـ14 كلها (دهب = دخلت، X أحمر = ضاعت) وعدّاد النتيجة بيتحدّث |
-| 29.62 | الركلة الأخيرة: القفاز يصدّ (31.20)، 6 – 5، كونفيتي + صورة الكأس |
-| 32.40 | الكأس تنزل على القاعدة (33.90)، 2008 |
-| 36.90 | عدّاد 2008 ← 2009 + صورة روما |
-| 40.20 | كوليزيوم دهب بيتبني دور دور، شعار روما، وعند 43.38 الإضاءة تبرد (نهاية مختلفة) |
-| 45.48 | شعار برشلونة + عدّادين 2 – 0 (46.40) + إيتو 10′ وميسي 70′ + الصورة |
-| 48.05 | ختم LOST ← الكأس تطلع (49.40) ← تقع والقاعدة تتشرّخ (50.90) + الصورة |
-| 52.75 | علامة استفهام دهب داخل ميدالية + الصورة |
-| 56.73 | لافتة طريق: MANCHESTER ناحية، وعلامة استفهام ناحية تانية |
-| 60.30 | شعار يونايتد على القاعدة، بيتنزع (61.45)، ومسح ضوء من الأحمر للأبيض (61.90) |
-| 62.55 | شعار ريال مدريد + صورة + 2009 (63.20)، وآخر كادر بيفضل ثابت للمشهد 4 |
+| الثانية | الشاشة                                                                                   |
+| ------: | ---------------------------------------------------------------------------------------- |
+|    0.00 | نفس آخر كادر في scene02 (صورة موسكو + 2008) ← «موسكو» تدخل جنب الرقم، نبضة عند 1.40      |
+|    3.43 | شاشة قلب دهب بخط نبض بيسرّع (نهائي كله أعصاب) + صورة الملعب                              |
+|    6.03 | الصورة + CRISTIANO RONALDO، وعند 7.50 ميدالية 42 هدف في الموسم (عدّاد + 42 جوهرة بتنوّر) |
+|    9.25 | إكليل غار + ميدالية 8 + 8 كور دهب بتنزل على الرف (هدّاف البطولة)                         |
+|   13.08 | شعار يونايتد (13.08) وشعار تشيلسي (14.10) على قواعد دهب + VS                             |
+|   16.35 | المرمى: الكورة بتطير للرأسية، 26′ عند 17.25 + صورة الرأسية                               |
+|   18.53 | ساعة إيقاف دهب بتجري لـ120 دقيقة، السكور 1–1، رونالدو 26′ ولامبارد 45′                   |
+|   20.83 | نقطة الجزاء والكورة والمرمى + صورة الركلات                                               |
+|   23.33 | قفاز دهب يصدّ الكورة (24.30) + ختم MISSED + صورة ركلة رونالدو                            |
+|   26.03 | لوحة الركلات الـ14 كلها (دهب = دخلت، X أحمر = ضاعت) وعدّاد النتيجة بيتحدّث               |
+|   29.62 | الركلة الأخيرة: القفاز يصدّ (31.20)، 6 – 5، كونفيتي + صورة الكأس                         |
+|   32.40 | الكأس تنزل على القاعدة (33.90)، 2008                                                     |
+|   36.90 | عدّاد 2008 ← 2009 + صورة روما                                                            |
+|   40.20 | كوليزيوم دهب بيتبني دور دور، شعار روما، وعند 43.38 الإضاءة تبرد (نهاية مختلفة)           |
+|   45.48 | شعار برشلونة + عدّادين 2 – 0 (46.40) + إيتو 10′ وميسي 70′ + الصورة                       |
+|   48.05 | ختم LOST ← الكأس تطلع (49.40) ← تقع والقاعدة تتشرّخ (50.90) + الصورة                     |
+|   52.75 | علامة استفهام دهب داخل ميدالية + الصورة                                                  |
+|   56.73 | لافتة طريق: MANCHESTER ناحية، وعلامة استفهام ناحية تانية                                 |
+|   60.30 | شعار يونايتد على القاعدة، بيتنزع (61.45)، ومسح ضوء من الأحمر للأبيض (61.90)              |
+|   62.55 | شعار ريال مدريد + صورة + 2009 (63.20)، وآخر كادر بيفضل ثابت للمشهد 4                     |
 
 التحكم: Enter تشغيل/إعادة · R رجوع · M كتم · F ملء الشاشة
 رسالة الـ index: `CR7_SCENE_ENDED` (مشهد `03`)
@@ -221,8 +222,8 @@ full_scenes/
 محفوظة للتاريخ بس: `scene03-fx.js` اتدمج بعدها جوّه الـ HTML (شوف فوق).
 
 > فك الـ zip فوق الريبو (نفس المسارات) وخلاص:
->   cr7_champions_league/full_scenes/scene03/scene03.html   (معدّل — فيه سطر تحميل scene03-fx.js)
->   cr7_champions_league/full_scenes/scene03/scene03-fx.js  (الإضافات الجديدة)
+> cr7_champions_league/full_scenes/scene03/scene03.html (معدّل — فيه سطر تحميل scene03-fx.js)
+> cr7_champions_league/full_scenes/scene03/scene03-fx.js (الإضافات الجديدة)
 > الصوت والتوقيتات ما اتغيروش.
 
 ---
@@ -239,29 +240,29 @@ full_scenes/
 
 #### الشاشات (التوقيتات في كائن `T`، متقاسة من الصوت)
 
-| الثانية | الشاشة |
-|---:|---|
-| 0.00 | صورة الوصول + شعار ريال بيلف + علم إسبانيا والبرتغال + 2009 |
-| 5.26 | الكاس، وبوابة دهب بتنزل تقفل عليها |
-| 8.76 | صورة ليون + علم فرنسا + 2010 |
-| 10.80 | كارت النتيجة 1–1، المجموع 1–2، ختم OUT |
-| 13.08 | «أصعب السنين»: صورة + 2011 / 2012 / 2013 |
-| 16.70 | حيطة طوب دهب + 3 ميداليات سنين + أعلام |
-| 23.34 | برشلونة: المجموع 1–3 |
-| 24.80 | بايرن: المجموع 3–3 |
-| 26.70 | ركلات الترجيح 1–3 + قفاز بيصد |
-| 28.40 | دورتموند: المجموع 3–4 |
-| 30.74 | 3 كروت EXIT |
-| 32.02 | الكاس بتبعد والكورة بتقع من على السلم |
-| 34.70 | كور بتدخل المرمى ورا بعض |
-| 38.58 | إكليل + عدّاد 12 (يوصل عند 41.10) + 12 كورة |
-| 41.65 | أعمدة عملات: رونالدو 12 · ليفاندوفسكي 10 |
-| 43.55 | عدّاد 50 + صورة الهدف رقم 50 |
-| 45.92 | أهداف كل موسم في مدريد 7 · 6 · 10 · 12، والإجمالي من 15 لـ 50 |
-| 50.70 | 3 محاولات بتخبط في درع حوالين الكاس |
-| 52.98 | ساعة رملية |
-| 55.26 | عدّاد السنة 2013 ← 2014 |
-| 58.12 | الحيطة بتتبني، الكورة بتكسرها (60.55)، الكاس + علم البرتغال + 2014 |
+| الثانية | الشاشة                                                             |
+| ------: | ------------------------------------------------------------------ |
+|    0.00 | صورة الوصول + شعار ريال بيلف + علم إسبانيا والبرتغال + 2009        |
+|    5.26 | الكاس، وبوابة دهب بتنزل تقفل عليها                                 |
+|    8.76 | صورة ليون + علم فرنسا + 2010                                       |
+|   10.80 | كارت النتيجة 1–1، المجموع 1–2، ختم OUT                             |
+|   13.08 | «أصعب السنين»: صورة + 2011 / 2012 / 2013                           |
+|   16.70 | حيطة طوب دهب + 3 ميداليات سنين + أعلام                             |
+|   23.34 | برشلونة: المجموع 1–3                                               |
+|   24.80 | بايرن: المجموع 3–3                                                 |
+|   26.70 | ركلات الترجيح 1–3 + قفاز بيصد                                      |
+|   28.40 | دورتموند: المجموع 3–4                                              |
+|   30.74 | 3 كروت EXIT                                                        |
+|   32.02 | الكاس بتبعد والكورة بتقع من على السلم                              |
+|   34.70 | كور بتدخل المرمى ورا بعض                                           |
+|   38.58 | إكليل + عدّاد 12 (يوصل عند 41.10) + 12 كورة                        |
+|   41.65 | أعمدة عملات: رونالدو 12 · ليفاندوفسكي 10                           |
+|   43.55 | عدّاد 50 + صورة الهدف رقم 50                                       |
+|   45.92 | أهداف كل موسم في مدريد 7 · 6 · 10 · 12، والإجمالي من 15 لـ 50      |
+|   50.70 | 3 محاولات بتخبط في درع حوالين الكاس                                |
+|   52.98 | ساعة رملية                                                         |
+|   55.26 | عدّاد السنة 2013 ← 2014                                            |
+|   58.12 | الحيطة بتتبني، الكورة بتكسرها (60.55)، الكاس + علم البرتغال + 2014 |
 
 التحكم: Enter تشغيل/إعادة · R رجوع · M كتم · F ملء الشاشة
 رسائل الـ index: `CR7_START` · `CR7_MUTE` · `CR7_SCENE_ENDED` (مشهد `04`)
@@ -285,6 +286,7 @@ full_scenes/
 - أهداف رونالدو: 15 مع يونايتد، وبعدين 7 · 6 · 10 · 12 مع مدريد = 50 بنهاية 2012/13 (من غير الأدوار التمهيدية).
 
 المصادر:
+
 - https://www.espn.co.uk/football/report/_/gameId/285592
 - https://africa.espn.com/football/report/_/gameId/340833
 - https://www.uefa.com/uefachampionsleague/news/0252-0cdc68c5ee7f-854c7d82fcc8-1000--record-breaking-ronaldo-takes-scoring-honours
@@ -300,9 +302,9 @@ full_scenes/
 محفوظة للتاريخ بس: الشرح اللي فوق (SCENE04.md) أحدث منها.
 
 > حط الملفات دي في فولدر scene04 وبدّل القديم:
->   scene04.html      (اتعدّل سطر واحد: بيحمّل scene04-anim.js)
->   scene04-anim.js   (جديد: الأنيميشنز والأعلام والعدّادات)
->   SCENE04.md        (شرح التحديث)
+> scene04.html (اتعدّل سطر واحد: بيحمّل scene04-anim.js)
+> scene04-anim.js (جديد: الأنيميشنز والأعلام والعدّادات)
+> SCENE04.md (شرح التحديث)
 > scene04-fx.js والصور (assets) و scene04.wav فاضلين زي ما هم — الصوت والتوقيتات ما اتلمسوش.
 
 ---
@@ -314,37 +316,38 @@ full_scenes/
 **SCENE 05 — لشبونة… الديسيما | 2013–14 (إعادة تصميم بنظام scene01 – 04)**
 
 الملفات: `scene05.html` + `scene05-anim.js` (الشاشات والتشغيل) + `scene05-teams.js` (الشعارات وكروت النتايج)
-+ `scene05-lib.js` (الخامات، من scene04) + `../assets/flags/flags.js` + `scene05.wav` + `../assets/` + `assets/fonts/`.
-بدّل فولدر scene05 القديم كله. الصوت زي ما هو، وهو الساعة الرئيسية. مفيش ترجمة على الشاشة.
+
+- `scene05-lib.js` (الخامات، من scene04) + `../assets/flags/flags.js` + `scene05.wav` + `../assets/` + `assets/fonts/`.
+  بدّل فولدر scene05 القديم كله. الصوت زي ما هو، وهو الساعة الرئيسية. مفيش ترجمة على الشاشة.
 
 #### الشاشات (التوقيتات في كائن `T`)
 
-| الثانية | الشاشة |
-|---:|---|
-| 0.00 | مرمى دهب والكور بتدخل ورا بعض ← THE ATTACK |
-| 5.43 | صورة + عدّاد السنة 2013 ← 2014 + علم البرتغال |
-| 7.87 | صورة + لوح دهب: 7 والاسم بيتحفر |
-| 13.40 | عدّاد 17 + 17 كورة + 11 ملعب |
-| 17.13 | صورة + 17 تحت قبة زجاج بقفل |
-| 21.95 | كارت ذهاب شالكه 1–6 بالهدافين |
-| 24.70 | كارت إياب شالكه 3–1 |
-| 28.03 | الـ11 ماتش بأهداف رونالدو في كل واحد، وماتش بايرن 0 |
-| 31.09 | كارت ذهاب بايرن 1–0 |
-| 33.25 | كارت إياب بايرن 0–4 |
-| 35.46 | ملعب النور |
-| 39.41 | جودين 36′ · 0–1 |
-| 41.31 | ساعة بتجري من 80 لـ 90+3 |
-| 43.70 | راموس 90+3′ · 1–1 |
-| 46.20 | بيل 110′ · 2–1 (صورة الهدف وبعدها الاحتفال 47.18) |
-| 48.20 | مارسيلو 118′ · 3–1 |
-| 50.83 | ركلة رونالدو 120′ · 4–1 |
-| 52.87 | كارت النهائي كامل بالهدافين |
-| 54.84 | 10 كاسات |
-| 56.76 | صورة الكأس + LA DÉCIMA |
-| 58.59 | عدّاد 50 ← 67 |
-| 62.85 | عدّاد السنين 2002 ← 2014 (12 سنة) |
-| 67.11 | صورة + الكأس وعلامة استفهام |
-| 70.96 | 2014 ← 2016 · MILANO |
+| الثانية | الشاشة                                              |
+| ------: | --------------------------------------------------- |
+|    0.00 | مرمى دهب والكور بتدخل ورا بعض ← THE ATTACK          |
+|    5.43 | صورة + عدّاد السنة 2013 ← 2014 + علم البرتغال       |
+|    7.87 | صورة + لوح دهب: 7 والاسم بيتحفر                     |
+|   13.40 | عدّاد 17 + 17 كورة + 11 ملعب                        |
+|   17.13 | صورة + 17 تحت قبة زجاج بقفل                         |
+|   21.95 | كارت ذهاب شالكه 1–6 بالهدافين                       |
+|   24.70 | كارت إياب شالكه 3–1                                 |
+|   28.03 | الـ11 ماتش بأهداف رونالدو في كل واحد، وماتش بايرن 0 |
+|   31.09 | كارت ذهاب بايرن 1–0                                 |
+|   33.25 | كارت إياب بايرن 0–4                                 |
+|   35.46 | ملعب النور                                          |
+|   39.41 | جودين 36′ · 0–1                                     |
+|   41.31 | ساعة بتجري من 80 لـ 90+3                            |
+|   43.70 | راموس 90+3′ · 1–1                                   |
+|   46.20 | بيل 110′ · 2–1 (صورة الهدف وبعدها الاحتفال 47.18)   |
+|   48.20 | مارسيلو 118′ · 3–1                                  |
+|   50.83 | ركلة رونالدو 120′ · 4–1                             |
+|   52.87 | كارت النهائي كامل بالهدافين                         |
+|   54.84 | 10 كاسات                                            |
+|   56.76 | صورة الكأس + LA DÉCIMA                              |
+|   58.59 | عدّاد 50 ← 67                                       |
+|   62.85 | عدّاد السنين 2002 ← 2014 (12 سنة)                   |
+|   67.11 | صورة + الكأس وعلامة استفهام                         |
+|   70.96 | 2014 ← 2016 · MILANO                                |
 
 التوقيتات متقاسة من وقفات `scene05.wav` ومن توقيتات النسخة السابقة. توقيتات أهداف النهائي جوّه الجملة
 (43.70 · 46.20 · 47.18 · 48.20) منقولة من النسخة السابقة، فراجعها بالسمع.
@@ -401,25 +404,25 @@ Cormorant Garamond و Cairo محليين في `assets/fonts/` (رخصة OFL).
 
 #### الشاشات (التوقيتات في كائن `T`، متقاسة من وقفات `scene06.wav`)
 
-| الثانية | الشاشة |
-|---:|---|
-| 0.00 | 10 كاسات + الحادية عشرة فاضية "؟" (من 1.22) |
-| 5.42 | صورة سان سيرو + عدّاد 2016 + 28 MAY + علم إيطاليا (MILANO من 7.32) |
-| 8.32 | ريال × أتلتيكو + لوحتا 2014 · 2016 (II من 11.50) |
-| 14.38 | مرمى + 1–1 |
-| 16.66 | سلّم الركلات: ريال ✓✓✓✓ — أتلتيكو ✓✓✓✗ والخامسة مستنية |
-| 23.68 | 5–3 |
-| 25.70 | صورة الكأس + 10 ← 11 |
-| 29.32 | عدّاد 2016 ← 2017 |
-| 32.36 | صورة كارديف + CARDIFF · 3 JUNE 2017 |
-| 34.26 | يوفنتوس × ريال (VS من 35.90) |
-| 38.00 | مرمى + 2 |
-| 40.28 | كارت 4–1 بالهدافين |
-| 44.58 | نجمة ثم 3 لوحات: 2008 · 2014 · 2017 (من 46.68) |
-| 50.68 | كأسين 2016 · 2017 |
-| 52.30 | عدّاد 67 ← 105 |
-| 55.06 | عدّاد 2017 ← 2018 (APRIL من 58.02) |
-| 58.96 | صورة استاد يوفنتوس + تورينو + موجات |
+| الثانية | الشاشة                                                             |
+| ------: | ------------------------------------------------------------------ |
+|    0.00 | 10 كاسات + الحادية عشرة فاضية "؟" (من 1.22)                        |
+|    5.42 | صورة سان سيرو + عدّاد 2016 + 28 MAY + علم إيطاليا (MILANO من 7.32) |
+|    8.32 | ريال × أتلتيكو + لوحتا 2014 · 2016 (II من 11.50)                   |
+|   14.38 | مرمى + 1–1                                                         |
+|   16.66 | سلّم الركلات: ريال ✓✓✓✓ — أتلتيكو ✓✓✓✗ والخامسة مستنية             |
+|   23.68 | 5–3                                                                |
+|   25.70 | صورة الكأس + 10 ← 11                                               |
+|   29.32 | عدّاد 2016 ← 2017                                                  |
+|   32.36 | صورة كارديف + CARDIFF · 3 JUNE 2017                                |
+|   34.26 | يوفنتوس × ريال (VS من 35.90)                                       |
+|   38.00 | مرمى + 2                                                           |
+|   40.28 | كارت 4–1 بالهدافين                                                 |
+|   44.58 | نجمة ثم 3 لوحات: 2008 · 2014 · 2017 (من 46.68)                     |
+|   50.68 | كأسين 2016 · 2017                                                  |
+|   52.30 | عدّاد 67 ← 105                                                     |
+|   55.06 | عدّاد 2017 ← 2018 (APRIL من 58.02)                                 |
+|   58.96 | صورة استاد يوفنتوس + تورينو + موجات                                |
 
 قياس الوقفات من الـ wav طابق كل التوقيتات دي. الصور ليها دخول مختلف لكل واحدة (ستارة، قزحية، سقوط، صعود، قلب، قطري، شيش) مربوط ببداية الجملة.
 
@@ -427,16 +430,16 @@ Cormorant Garamond و Cairo محليين في `assets/fonts/` (رخصة OFL).
 
 الترتيب: `../assets/photos/<الاسم>` الأول، وبعدها رابط المصدر الخارجي للصورة. صور Commons الأربع بتتحمّل من Wikimedia، ولقطات المباريات المحمية بتتحمّل من روابطها المرجعية كمعاينة؛ احفظ النسخ عالية الدقة محليًا فقط بعد الحصول على الترخيص. كل صورة بنسبة أبعادها من غير قص أو مط. لو المصدر الخارجي ما استجابش، حط النسخة المرخّصة في `assets/photos/` بالاسم المكتوب.
 
-| الملف المحلي | الشاشة | الملف على Commons | الترخيص |
-|---|---|---|---|
-| `san-siro-milan.jpg` | 5.42 | Stadio Giuseppe Meazza 6.jpg — Prelvini | CC BY-SA 4.0 |
-| `final-2016-real-madrid-trophy.jpg` | 25.70 | Sergio Ramos desde el balcón de la Presidencia de la Comunidad de Madrid con la Úndecima Copa de Europa.jpg — Cristina Cifuentes / D. Sinova (Comunidad de Madrid) | CC BY 2.0 |
-| `cardiff-national-stadium-2017.jpg` | 32.36 | UEFA Champions League Final Cardiff 2017 adjusted.jpg — MTrizzino (اسم المؤلف من سجل الرفع، راجعه في صفحة الملف) | CC BY-SA 4.0 |
-| `turin-juventus-stadium.jpg` | 58.96 | Inside Juventus Stadium.jpg — Roberto Gearfil Lombardi | CC BY-SA 3.0 IT |
-| `final-2016-ronaldo-penalty-walk.jpg` | 16.66 | [Getty #535187584](https://www.gettyimages.no/detail/news-photo/cristiano-ronaldo-of-real-madrid-prepares-to-take-his-news-photo/535187584) — Michael Campanella | Rights-managed · permission required |
-| `final-2016-ronaldo-penalty-goal.jpg` | 23.68 | [Getty #537561146](https://www.gettyimages.ie/detail/news-photo/cristiano-ronaldo-of-real-madrid-scores-the-winning-penalty-news-photo/537561146) — VI-Images | Rights-managed · permission required |
-| `final-2017-ronaldo-first-goal.jpg` | 40.28 | [The Guardian gallery](https://www.theguardian.com/football/gallery/2017/jun/04/juventus-real-madrid-champions-league-final-in-pictures) — Peter Powell / EPA (Ronaldo celebrates the 20′ opener) | Copyrighted editorial photo · permission required |
-| `final-2017-ronaldo-second-goal.jpg` | 42.68 | [The Guardian gallery](https://www.theguardian.com/football/gallery/2017/jun/04/juventus-real-madrid-champions-league-final-in-pictures) — Matthias Hangst / Getty Images (Ronaldo's 64′ goal) | Rights-managed editorial photo · permission required |
+| الملف المحلي                          | الشاشة | الملف على Commons                                                                                                                                                                                 | الترخيص                                              |
+| ------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `san-siro-milan.jpg`                  | 5.42   | Stadio Giuseppe Meazza 6.jpg — Prelvini                                                                                                                                                           | CC BY-SA 4.0                                         |
+| `final-2016-real-madrid-trophy.jpg`   | 25.70  | Sergio Ramos desde el balcón de la Presidencia de la Comunidad de Madrid con la Úndecima Copa de Europa.jpg — Cristina Cifuentes / D. Sinova (Comunidad de Madrid)                                | CC BY 2.0                                            |
+| `cardiff-national-stadium-2017.jpg`   | 32.36  | UEFA Champions League Final Cardiff 2017 adjusted.jpg — MTrizzino (اسم المؤلف من سجل الرفع، راجعه في صفحة الملف)                                                                                  | CC BY-SA 4.0                                         |
+| `turin-juventus-stadium.jpg`          | 58.96  | Inside Juventus Stadium.jpg — Roberto Gearfil Lombardi                                                                                                                                            | CC BY-SA 3.0 IT                                      |
+| `final-2016-ronaldo-penalty-walk.jpg` | 16.66  | [Getty #535187584](https://www.gettyimages.no/detail/news-photo/cristiano-ronaldo-of-real-madrid-prepares-to-take-his-news-photo/535187584) — Michael Campanella                                  | Rights-managed · permission required                 |
+| `final-2016-ronaldo-penalty-goal.jpg` | 23.68  | [Getty #537561146](https://www.gettyimages.ie/detail/news-photo/cristiano-ronaldo-of-real-madrid-scores-the-winning-penalty-news-photo/537561146) — VI-Images                                     | Rights-managed · permission required                 |
+| `final-2017-ronaldo-first-goal.jpg`   | 40.28  | [The Guardian gallery](https://www.theguardian.com/football/gallery/2017/jun/04/juventus-real-madrid-champions-league-final-in-pictures) — Peter Powell / EPA (Ronaldo celebrates the 20′ opener) | Copyrighted editorial photo · permission required    |
+| `final-2017-ronaldo-second-goal.jpg`  | 42.68  | [The Guardian gallery](https://www.theguardian.com/football/gallery/2017/jun/04/juventus-real-madrid-champions-league-final-in-pictures) — Matthias Hangst / Getty Images (Ronaldo's 64′ goal)    | Rights-managed editorial photo · permission required |
 
 صورة الكأس من استقبال الفريق في بويرتا ديل سول يوم 29/5/2016 (تاني يوم النهائي)، مش من الملعب، وده مكتوب في الكابشن. صورة كارديف هي حفل الافتتاح جوه الاستاد. الأربع صفحات اتراجعت من نتايج بحث Commons ومن غير ما أقدر أفتح الصور نفسها عندي.
 سطر الحقوق بيظهر تحت الشاشة مع كل صورة (الـ BY و BY-SA محتاجين نسب).
@@ -469,16 +472,16 @@ Cormorant Garamond و Cairo محليين في `assets/fonts/` (رخصة OFL).
 
 The HTML uses the following match-specific photographs. Run `python download_scene04_images.py` from `full_scenes` to save local copies in `assets/photos/`; the scene checks those local files first and falls back to the source URLs.
 
-| Local file | What it shows | Credit / source |
-|---|---|---|
-| `arrival.jpg` | Cristiano Ronaldo at Real Madrid in 2010 | Dagmara Gurdziel / RC Lens; Wikimedia Commons permission record (VRT) |
-| `lyon.jpg` | Ronaldo surrounded by Jérémy Toulalan and Aly Cissokho, 10 Mar 2010 | Alejandro Ramos; CC BY-SA 2.0, Wikimedia Commons |
-| `lyon_close.jpg` | Real Madrid–Lyon, 10 Mar 2010 | Jan S0L0; CC BY-SA 2.0, Wikimedia Commons |
-| `barcelona.jpg` | Ronaldo takes a shot in the 27 Apr 2011 Champions League semi-final | Dani Pozo / AFP / Getty Images; The Guardian gallery |
-| `bayern_penalty.jpg` | Manuel Neuer saves Ronaldo's penalty in the 25 Apr 2012 shoot-out | Daniel Ochoa de Olza / AP; The Guardian gallery |
-| `bayern_after.jpg` | Ronaldo and Real Madrid players react after the shoot-out | Shaun Botterill / Getty Images; The Guardian gallery |
-| `dortmund.jpg` | Ronaldo takes on Lukasz Piszczek in Dortmund, 24 Apr 2013 | Patrik Stollarz / AFP / Getty Images; The Guardian gallery |
-| `fifty_goal.jpg` | Ronaldo celebrates his 50th Champions League goal | Lars Baron / Bongarts / Getty Images; The Guardian gallery |
+| Local file           | What it shows                                                       | Credit / source                                                       |
+| -------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `arrival.jpg`        | Cristiano Ronaldo at Real Madrid in 2010                            | Dagmara Gurdziel / RC Lens; Wikimedia Commons permission record (VRT) |
+| `lyon.jpg`           | Ronaldo surrounded by Jérémy Toulalan and Aly Cissokho, 10 Mar 2010 | Alejandro Ramos; CC BY-SA 2.0, Wikimedia Commons                      |
+| `lyon_close.jpg`     | Real Madrid–Lyon, 10 Mar 2010                                       | Jan S0L0; CC BY-SA 2.0, Wikimedia Commons                             |
+| `barcelona.jpg`      | Ronaldo takes a shot in the 27 Apr 2011 Champions League semi-final | Dani Pozo / AFP / Getty Images; The Guardian gallery                  |
+| `bayern_penalty.jpg` | Manuel Neuer saves Ronaldo's penalty in the 25 Apr 2012 shoot-out   | Daniel Ochoa de Olza / AP; The Guardian gallery                       |
+| `bayern_after.jpg`   | Ronaldo and Real Madrid players react after the shoot-out           | Shaun Botterill / Getty Images; The Guardian gallery                  |
+| `dortmund.jpg`       | Ronaldo takes on Lukasz Piszczek in Dortmund, 24 Apr 2013           | Patrik Stollarz / AFP / Getty Images; The Guardian gallery            |
+| `fifty_goal.jpg`     | Ronaldo celebrates his 50th Champions League goal                   | Lars Baron / Bongarts / Getty Images; The Guardian gallery            |
 
 ###### Source pages
 
@@ -490,7 +493,6 @@ The HTML uses the following match-specific photographs. Run `python download_sce
 - https://www.theguardian.com/football/gallery/2013/apr/24/champions-league-borussia-dortmund
 
 **Rights:** Wikimedia images are under their file-page licenses; comply with the attribution and ShareAlike conditions. Guardian images are editorial photographs with rights held by their respective photographers/agencies; the source page is credited for reference, but this package does not grant a reuse license. Obtain the required permission before public release, as planned.
-
 
 ###### Flags
 
@@ -504,24 +506,24 @@ The scene now uses **real match photographs**, not generic stadium shots or gene
 
 ###### Exact image-to-narration mapping
 
-| Audio time | Spoken moment | Photo used |
-|---:|---|---|
-| 00:00 | Opening: “ده كان هجوم” | Ronaldo in action against Schalke, first leg |
-| 00:05 | 2013–14 season | Ronaldo and Bale celebrating in the Schalke second leg |
-| 00:13 | 17 goals in 11 matches | Ronaldo goal/action moment from the Schalke tie; 17-goal graphic remains on-screen |
-| 00:21 | Two goals in each Schalke match | First-leg goal-mouth photo, then a second-leg celebration photo at 00:24.95 |
-| 00:28 | The only blank, against Bayern | First-leg Real Madrid–Bayern match photo from 23 April 2014 |
-| 00:35 | Lisbon final | Actual Estádio da Luz panorama |
-| 00:39 | Atlético lead | Diego Godín and Atlético celebrating the opening goal |
-| 00:43.70 | Ramos equalizes | Real Madrid celebrating Ramos's 93rd-minute equalizer |
-| 00:46.20 | Bale puts Madrid ahead | Bale's extra-time header |
-| 00:48.20 | Marcelo makes it 3–1 | Marcelo celebrating the third goal |
-| 00:50.55 | Ronaldo's penalty | Ronaldo's penalty moment, 120th minute |
-| 00:52.72 | The 4–1 celebration | Ronaldo celebrating after the penalty |
-| 00:54.84 | La Décima | Iker Casillas lifting the trophy |
-| 00:58.59 | 67 career goals | The Real Madrid team celebrating the title |
-| 01:02.85 | The dream finally comes true | Trophy celebration frame |
-| 01:07.11 | “Can he do it again?” | Return to the captain and cup, held as a bridge to Milan 2016 |
+| Audio time | Spoken moment                   | Photo used                                                                         |
+| ---------: | ------------------------------- | ---------------------------------------------------------------------------------- |
+|      00:00 | Opening: “ده كان هجوم”          | Ronaldo in action against Schalke, first leg                                       |
+|      00:05 | 2013–14 season                  | Ronaldo and Bale celebrating in the Schalke second leg                             |
+|      00:13 | 17 goals in 11 matches          | Ronaldo goal/action moment from the Schalke tie; 17-goal graphic remains on-screen |
+|      00:21 | Two goals in each Schalke match | First-leg goal-mouth photo, then a second-leg celebration photo at 00:24.95        |
+|      00:28 | The only blank, against Bayern  | First-leg Real Madrid–Bayern match photo from 23 April 2014                        |
+|      00:35 | Lisbon final                    | Actual Estádio da Luz panorama                                                     |
+|      00:39 | Atlético lead                   | Diego Godín and Atlético celebrating the opening goal                              |
+|   00:43.70 | Ramos equalizes                 | Real Madrid celebrating Ramos's 93rd-minute equalizer                              |
+|   00:46.20 | Bale puts Madrid ahead          | Bale's extra-time header                                                           |
+|   00:48.20 | Marcelo makes it 3–1            | Marcelo celebrating the third goal                                                 |
+|   00:50.55 | Ronaldo's penalty               | Ronaldo's penalty moment, 120th minute                                             |
+|   00:52.72 | The 4–1 celebration             | Ronaldo celebrating after the penalty                                              |
+|   00:54.84 | La Décima                       | Iker Casillas lifting the trophy                                                   |
+|   00:58.59 | 67 career goals                 | The Real Madrid team celebrating the title                                         |
+|   01:02.85 | The dream finally comes true    | Trophy celebration frame                                                           |
+|   01:07.11 | “Can he do it again?”           | Return to the captain and cup, held as a bridge to Milan 2016                      |
 
 ###### Photo sources
 
@@ -563,20 +565,26 @@ These image files are served by RTVE's photo archive; credits below follow the c
    - [RTVE photo gallery, image 10](https://www.rtve.es/fotogalerias/las-mejores-imagenes-de-la-final-de-la-champions-entre-real-madrid-y-atletico/136855/real-madrids-ronaldo-scores-penalty-against-atletico-madrid-during-their-champions-league-final-soccer-match-at-the-luz-stadium-in-lisbon/10/)
    - [Direct image](https://img2.rtve.es/i/?crop=yes&i=1400967038452.JPG&w=800)
 10. **Ronaldo after scoring** — AFP, Franck Fife.
-   - [RTVE photo gallery, image 11](https://www.rtve.es/fotogalerias/las-mejores-imagenes-de-la-final-de-la-champions-entre-real-madrid-y-atletico/136855/491655011/11/)
-   - [Direct image](https://img2.rtve.es/i/?crop=yes&i=1400967037949.jpg&w=800)
+
+- [RTVE photo gallery, image 11](https://www.rtve.es/fotogalerias/las-mejores-imagenes-de-la-final-de-la-champions-entre-real-madrid-y-atletico/136855/491655011/11/)
+- [Direct image](https://img2.rtve.es/i/?crop=yes&i=1400967037949.jpg&w=800)
+
 11. **Casillas lifts the cup** — Reuters, Michael Dalder.
-   - [RTVE photo gallery, image 2](https://www.rtve.es/fotogalerias/las-mejores-imagenes-de-la-final-de-la-champions-entre-real-madrid-y-atletico/136855/491655011/2/)
-   - [Direct image](https://img.rtve.es/i/?crop=yes&i=1400968241800.JPG&w=800)
+
+- [RTVE photo gallery, image 2](https://www.rtve.es/fotogalerias/las-mejores-imagenes-de-la-final-de-la-champions-entre-real-madrid-y-atletico/136855/491655011/2/)
+- [Direct image](https://img.rtve.es/i/?crop=yes&i=1400968241800.JPG&w=800)
+
 12. **Team celebration** — AFP, Francisco Leong.
-   - [RTVE photo gallery, image 2](https://www.rtve.es/fotogalerias/las-mejores-imagenes-de-la-final-de-la-champions-entre-real-madrid-y-atletico/136855/491655011/2/)
-   - [Direct image](https://img.rtve.es/i/?crop=yes&i=1400968238238.jpg&w=800)
+
+- [RTVE photo gallery, image 2](https://www.rtve.es/fotogalerias/las-mejores-imagenes-de-la-final-de-la-champions-entre-real-madrid-y-atletico/136855/491655011/2/)
+- [Direct image](https://img.rtve.es/i/?crop=yes&i=1400968238238.jpg&w=800)
 
 ##### Stadium frame
 
 13. **Estádio da Luz / 2014 final venue** — Biser Todorov, **CC BY-SA 4.0**, Wikimedia Commons.
-   - [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Final_Champions_League_2014_Lesboa.jpg)
-   - [Direct image](https://upload.wikimedia.org/wikipedia/commons/6/6b/Final_Champions_League_2014_Lesboa.jpg)
+
+- [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Final_Champions_League_2014_Lesboa.jpg)
+- [Direct image](https://upload.wikimedia.org/wikipedia/commons/6/6b/Final_Champions_League_2014_Lesboa.jpg)
 
 ###### Copyright and permission
 
@@ -599,3 +607,102 @@ Flag artwork from `flag-icons` (MIT, © Panayiotis Lipiridis), embedded in `asse
 ### مشهد 6
 
 الصور الأربعة والتراخيص في جدول «الصور» في [قسم مشهد 6](#scene06). نسب الحقوق بتظهر على الشاشة تحت كل صورة، والترخيص اتراجع من صفحة كل ملف على Commons.
+
+### مشهد 7
+
+🎙️ 1. النص مع Expression Tags
+[curiosity] بس بعد ما ساب ريال مدريد... هل رونالدو قدر يكمل بنفس القوة؟ ولا العدّاد كان خلاص قرب يقف؟
+
+[storytelling] رونالدو راح يوفنتوس، وهناك سجل 14 هدف في دوري الأبطال، ومن أهم لحظاته الهاتريك اللي عمله قدام أتلتيكو مدريد سنة 2019، بعد ما يوفنتوس كان خسر ماتش الذهاب بهدفين!
+
+[excited] رونالدو سجل 3 أهداف، وقلب النتيجة، وخلّى يوفنتوس يكمل المشوار!
+
+[serious] لكن رغم كل ده، دوري الأبطال فضلت بعيدة عنه... خرج قدام أياكس، وبعدها ليون، وبعدها بورتو.
+
+[reflective] وبعدها رجع مانشستر يونايتد من جديد... ورجع معاه الحماس والذكريات.
+
+[enthusiasm] وفي أول ماتش ليه بعد العودة، احتاج 13 دقيقة بس علشان يرجع يسجل من جديد!
+
+[awe] ورغم كل المحطات دي، عدّاد رونالدو فضل بيزيد... لحد ما وصل لـ140 هدف في دوري أبطال أوروبا!
+
+[slow] 140 هدف... 5 بطولات... و183 ماتش!
+
+[serious] رحلة بدأت من الصفر سنة 2003، ووصلت لرقم محدش قدر يقرب منه بسهولة.
+
+[curiosity] لكن السؤال اللي فاضل... هل هيظهر لاعب يقدر يكسر الرقم ده؟ وهل هنشوف حد يوصل لـ140 هدف من جديد؟
+
+[emphasis] كريستيانو قرر يسيب ريال مدريد... بعد تسع سنين مليانين إنجازات! 2. النص بدون تأثيرات — لتحديث
+index.html
+عمرك شوفت جمهور فريق واقف بيصفق للاعب من الفريق المنافس؟ مش بعد الماتش... لأ، بعد ما سجّل في مرماهم! الحكاية دي حصلت في تورينو، في أبريل 2018... في ماتش ريال مدريد ويوفنتوس. عرضية من داني كارفاخال... ورونالدو يطلع في الهوا... ويضربها مقصية خرافية! الكورة تدخل الجون... لكن المفاجأة كانت في اللي حصل بعدها! جمهور يوفنتوس نفسه وقف يصفق لرونالدو! تخيل إن جمهور الفريق اللي بتلعب ضده يقوم من مكانه علشان يحييك! واللحظة دي ماكانتش مجرد هدف حلو... دي كانت لحظة خلت العالم كله يعترف بقيمة رونالدو. والموسم ده كمان كان استثنائي... رونالدو سجل 15 هدف في دوري الأبطال، وكان هداف البطولة للسنة السادسة على التوالي! وبعدها في نهائي كييف، ريال مدريد كسب ليفربول 3-1، ورونالدو حقق اللقب الخامس في مشواره بدوري الأبطال! وفي فبراير من نفس السنة، كان وصل لـ100 هدف في دوري الأبطال بقميص ريال مدريد لوحده! رونالدو وقتها كان حقق كل حاجة تقريبًا... خمس بطولات، وأرقام قياسية، وإنجازات صعب تتكرر. لكن اللي محدش كان متوقعه... إنه بعد كل النجاح ده، ياخد قرار مفاجئ! كريستيانو قرر يسيب ريال مدريد... بعد تسع سنين مليانين إنجازات! 3. توجيه الأداء الصوتي
+
+- الـHook: فضول ودهشة، وكأنك بتحكي موقف مش طبيعي حصل فعلًا.
+- المقصية: ارفع الحماس تدريجيًا، واعمل وقفة قبل كلمة «مقصية خرافية».
+- تصفيق الجمهور: نبرة إعجاب وانبهار، مع التركيز على جملة «جمهور يوفنتوس نفسه وقف يصفق».
+- الإنجازات: نبرة فخر وحماس، مع التشديد على أرقام 15 و5 و100.
+- النهاية: اهدى تدريجيًا، وخلي قرار الرحيل ييجي بنبرة مفاجأة.
+
+4. اقتراح للمونتاج
+   8
+1. الـHook: شاشة سوداء، نسمع صوت تصفيق الجمهور، وبعدها تظهر مدرجات يوفنتوس.
+1. المقصية: اعرض عرضية كارفاخال، وبعدها المقصية بالحركة البطيئة، وسيب صوت الجمهور الحقيقي يظهر.
+1. تصفيق الجمهور: ركّز على وجوه الجماهير وهي بتصفق، مع لقطة رونالدو وهو بيحيي المدرجات.
+1. أرقام الموسم: أظهر الأرقام بالتتابع: 15 GOALS ثم 6 YEARS ثم 100 REAL MADRID GOALS.
+1. نهائي كييف: اعرض الاحتفال باللقب الخامس، مع ظهور 5TH UCL TITLE.
+1. قرار الرحيل: لقطة رونالدو وهو ماشي في نفق الملعب بالقميص الأبيض، والموسيقى تهدى تدريجيًا.
+   مهم من هنا ورايح: هخلي النص كله بالمصري البسيط، حتى توجيهات الأداء والمونتاج، وهراعي إن كل جملة تكون سهلة على Google AI Studio في القراءة والنطق.
+
+### مشهد 8
+
+🎙️ 1. النص مع Expression Tags
+[curiosity] بس بعد ما ساب ريال مدريد... هل رونالدو قدر يكمل بنفس القوة؟ ولا العدّاد كان خلاص قرب يقف؟
+
+[short pause]
+
+[storytelling] رونالدو راح يوفنتوس، وهناك سجل 14 هدف في دوري الأبطال، ومن أهم لحظاته الهاتريك اللي عمله قدام أتلتيكو مدريد سنة 2019، بعد ما يوفنتوس كان خسر ماتش الذهاب بهدفين!
+
+[excited] رونالدو سجل 3 أهداف، وقلب النتيجة، وخلّى يوفنتوس يكمل المشوار!
+
+[serious] لكن رغم كل ده، دوري الأبطال فضلت بعيدة عنه... خرج قدام أياكس، وبعدها ليون، وبعدها بورتو.
+
+[short pause] [reflective] وبعدها رجع مانشستر يونايتد من جديد... ورجع معاه الحماس والذكريات.
+
+[enthusiasm] وفي أول ماتش ليه بعد العودة، احتاج 13 دقيقة بس علشان يرجع يسجل من جديد!
+
+[awe] ورغم كل المحطات دي، عدّاد رونالدو فضل بيزيد... لحد ما وصل لـ140 هدف في دوري أبطال أوروبا!
+
+[short pause] [slow] 140 هدف... 5 بطولات... و183 ماتش!
+
+[serious] رحلة بدأت من الصفر سنة 2003، ووصلت لرقم محدش قدر يقرب منه بسهولة.
+
+[short pause] [curiosity] لكن السؤال اللي فاضل... هل هيظهر لاعب يقدر يكسر الرقم ده؟ وهل هنشوف حد يوصل لـ140 هدف من جديد؟ 2. النص بدون تأثيرات — لتحديث index.html
+بس بعد ما ساب ريال مدريد... هل رونالدو قدر يكمل بنفس القوة؟ ولا العدّاد كان خلاص قرب يقف؟ رونالدو راح يوفنتوس، وهناك سجل 14 هدف في دوري الأبطال، ومن أهم لحظاته الهاتريك اللي عمله قدام أتلتيكو مدريد سنة 2019، بعد ما يوفنتوس كان خسر ماتش الذهاب بهدفين! رونالدو سجل 3 أهداف، وقلب النتيجة، وخلّى يوفنتوس يكمل المشوار! لكن رغم كل ده، دوري الأبطال فضلت بعيدة عنه... خرج قدام أياكس، وبعدها ليون، وبعدها بورتو. وبعدها رجع مانشستر يونايتد من جديد... ورجع معاه الحماس والذكريات. وفي أول ماتش ليه بعد العودة، احتاج 13 دقيقة بس علشان يرجع يسجل من جديد! ورغم كل المحطات دي، عدّاد رونالدو فضل بيزيد... لحد ما وصل لـ140 هدف في دوري أبطال أوروبا! 140 هدف... 5 بطولات... و183 ماتش! رحلة بدأت من الصفر سنة 2003، ووصلت لرقم محدش قدر يقرب منه بسهولة. لكن السؤال اللي فاضل... هل هيظهر لاعب يقدر يكسر الرقم ده؟ وهل هنشوف حد يوصل لـ140 هدف من جديد؟ 3. توجيه الأداء الصوتي
+
+- الـHook: فضول واضح، وكأنك بتسأل المشاهد هل رونالدو انتهى ولا لسه عنده حاجة يقدمها.
+- يوفنتوس: نبرة حماسية، خصوصًا عند ذكر الهاتريك أمام أتلتيكو مدريد.
+- الخروج من البطولة: اخفض الحماس شوية، وخلي فيه إحساس بالإحباط.
+- العودة لمانشستر: نبرة فيها حنين وحماس، كأننا بنرجع لبداية الحكاية.
+- 140 هدف: قل الرقم ببطء وفخر، واعمل وقفة صغيرة بين كل رقم والتاني.
+- السؤال الأخير: نبرة هادئة ومليانة فضول، وسيب مساحة بعد السؤال علشان المشاهد يفكر فيه.
+
+4. اقتراح للمونتاج
+   9
+1. الـHook: اعرض رونالدو وهو بيغادر ريال مدريد، وبعدها يظهر قميص يوفنتوس مع صوت انتقال قوي.
+1. يوفنتوس: اعرض لقطات رونالدو مع يوفنتوس، ثم الهاتريك أمام أتلتيكو مدريد. أظهر الرقم HAT-TRICK مع كل هدف.
+1. الخروج الأوروبي: اعرض لقطات سريعة للخروج أمام أياكس وليون وبورتو، مع خفض الموسيقى تدريجيًا.
+1. العودة لمانشستر: اعرض لحظة تقديم رونالدو من جديد بقميص يونايتد، ثم لقطة هدفه في أول مباراة عودة، مع ظهور WELCOME BACK.
+1. الرقم النهائي: اجمع أبرز أهدافه في دوري الأبطال، والعداد يبدأ من صفر ويصعد تدريجيًا إلى 140.
+1. ختام الرحلة: اعرض الأرقام الثلاثة على الشاشة:
+   140
+   هدف
+   5
+   بطولات
+   183
+   ماتش
+   CRISTIANO RONALDO
+   140 GOALS
+   UEFA CHAMPIONS LEAGUE
+1. النهاية: بعد السؤال الأخير، خلّي العدّاد يثبت على 140، وتتحول الصورة تدريجيًا لملعب فاضي، مع موسيقى الافتتاح بنسخة هادية، وبعدها يظهر عنوان الفيديو.
+
+اللمسة الإخراجية: بلاش تقفل الفيديو بسرعة بعد السؤال. اترك ثانية صمت، وخلي الرقم 140 ثابت على الشاشة، علشان المشاهد يستوعب حجم الرحلة اللي تابعها.
+index(2).html
+ملحوظة مهمة: حافظت على تسلسل وأرقام السيناريو الأصلي. لكن جملة الـ13 دقيقة محتاجة مراجعة قبل التسجيل؛ لأن توقيت أول هدف لرونالدو في مباراة عودته لمانشستر يونايتد لا يطابق هذه المدة بحسب سجل المباراة.
