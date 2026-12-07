@@ -1,0 +1,153 @@
+{
+  "scene": "scene07",
+  "title": "مقصية رونالدو وتصفيق جمهور يوفنتوس ثم قرار الرحيل عن ريال مدريد",
+  "repository": "https://github.com/MahmouddAbdallah/scenes/tree/main/cr7_champions_league/full_scenes/scene07",
+  "audio": {
+    "path": "cr7_champions_league/full_scenes/scene07/scene07.wav",
+    "url": "https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/cr7_champions_league/full_scenes/scene07/scene07.wav",
+    "duration_seconds": 40.61,
+    "format": "WAV, mono, 24000 Hz, 16-bit PCM"
+  },
+  "timing_note": "مدة الصوت مأخوذة من ترويسة ملف WAV. بدايات ونهايات الصور تقديرية وموزعة على حدود جمل النص حسب طول كل جملة، وليست word-level alignment. راجعها على موجة الصوت عند المونتاج، وقد تحتاج تحريكًا بسيطًا بمقدار 0.2–0.5 ثانية.",
+  "assets": [
+    {
+      "id": "S07_01",
+      "start": 0.0,
+      "end": 4.27,
+      "filename": "juventus_crowd_reaction.jpg",
+      "narration_anchor": "عمرك شوفت جمهور فريق واقف بيصفق للاعب من الفريق المنافس؟ مش بعد الماتش... لأ، بعد ما سجّل في مرماهم!",
+      "visual": "لقطة قريبة لجمهور يوفنتوس والمدرجات؛ افتح بها السؤال قبل كشف الهدف.",
+      "image_url": "https://medias.lequipe.fr/img-photo-jpg/foto-ipp-massimo-rana-torino-03-04-2018-ottavi-calcio-champions-league-2017-2018-juventus-real-madri/1500000001231214/4%3A82%2C2386%3A1625-850-550-75/a723a.jpg",
+      "source_page": "https://www.lequipe.fr/Football/Diaporama/Comme-ribery-ils-ont-ete-ovationnes-par-le-public-adverse/7740",
+      "rights_note": "صورة صحفية محمية بحقوق النشر؛ راجع شروط الناشر واطلب الإذن قبل الاستخدام العام أو التجاري."
+    },
+    {
+      "id": "S07_02",
+      "start": 4.39,
+      "end": 7.3,
+      "filename": "carvajal_cross_build_up_uefa.jpg",
+      "narration_anchor": "الحكاية دي حصلت في تورينو، في أبريل 2018... في ماتش ريال مدريد ويوفنتوس. عرضية من داني كارفاخال...",
+      "visual": "تسلسل رسمي من UEFA يوضح بناء الهجمة، تحرك اللاعبين، استعداد كارفاخال للعرضية، ثم وصول الكرة إلى منطقة الجزاء.",
+      "image_url": null,
+      "source_page": "https://www.uefa.com/MultimediaFiles/Download/Publications/uefaorg/General/02/56/86/48/2568648_DOWNLOAD.pdf#page=23",
+      "download_note": "افتح صفحة 23 من تقرير UEFA، ثم قص الإطارات 1 إلى 4 من تسلسل Ronaldo's bicycle kick – sequence of play. هذا ملف PDF وليس صورة JPG مباشرة.",
+      "rights_note": "تقرير UEFA رسمي ومحمي بحقوق النشر؛ استخدمه وفق شروط UEFA."
+    },
+    {
+      "id": "S07_03",
+      "start": 7.42,
+      "end": 9.89,
+      "filename": "ronaldo_bicycle_kick_main.jpg",
+      "narration_anchor": "ورونالدو يطلع في الهوا... ويضربها مقصية خرافية!",
+      "visual": "الصورة الرئيسية للمقصية؛ خليها Hero Shot مع حركة تكبير بطيئة جدًا من غير تغيير أبعاد اللاعب.",
+      "image_url": "https://boutique.so/cdn/shop/products/Icon_MAR_030418_04_02_1200x1200.jpg?v=1680284319",
+      "source_page": "https://boutique.so/fr-fr/products/la-retournee-acrobatique-de-ronaldo-2018",
+      "rights_note": "حقوق الصورة غير موضحة في نتيجة البحث؛ تحقّق من صاحب الصورة والترخيص قبل النشر."
+    },
+    {
+      "id": "S07_04",
+      "start": 10.01,
+      "end": 12.26,
+      "filename": "ronaldo_bicycle_goal_net_angle.jpg",
+      "narration_anchor": "الكورة تدخل الجون... لكن المفاجأة كانت في اللي حصل بعدها!",
+      "visual": "زاوية مختلفة للكرة والمرمى أثناء اللقطة؛ استخدمها كقطع سريع بعد الصورة الرئيسية، وليس كصورة مكررة ممتدة.",
+      "image_url": "https://cloudfront-eu-central-1.images.arcpublishing.com/irishtimes/6RMX5FRVVYSISODAEDDHDYLHQI.jpg",
+      "source_page": "https://www.irishtimes.com/sport/soccer/champions-league/cristiano-ronaldo-silences-turin-to-put-real-on-brink-of-last-four-1.3449626",
+      "rights_note": "صورة صحفية من The Irish Times؛ يلزم التحقق من ترخيص إعادة الاستخدام."
+    },
+    {
+      "id": "S07_05",
+      "start": 12.38,
+      "end": 16.42,
+      "filename": "juventus_standing_ovation.jpg",
+      "narration_anchor": "جمهور يوفنتوس نفسه وقف يصفق لرونالدو! تخيل إن جمهور الفريق اللي بتلعب ضده يقوم من مكانه علشان يحييك!",
+      "visual": "لقطة المقصية مع ظهور جمهور يوفنتوس في الخلفية؛ المصدر يشرح تحديدًا رد فعل الجمهور وتصفيقه.",
+      "image_url": "https://www.joe.co.uk/_next/image?q=75&url=https%3A%2F%2Fcms.joe.co.uk%2Fuploads%2F2018%2F04%2Fronnie.jpg%3Fheight%3D546%26width%3D1024&w=1536",
+      "source_page": "https://www.joe.co.uk/sport/football/the-entire-juventus-stadium-gave-cristiano-ronaldo-a-standing-ovation-after-he-scored-this-worldie-170864",
+      "rights_note": "صورة منشورة بمقال صحفي؛ اطلب الإذن من صاحب الحقوق قبل إعادة الاستخدام."
+    },
+    {
+      "id": "S07_06",
+      "start": 16.54,
+      "end": 19.91,
+      "filename": "ronaldo_real_madrid_celebration_2018.jpg",
+      "narration_anchor": "واللحظة دي ماكانتش مجرد هدف حلو... دي كانت لحظة خلت العالم كله يعترف بقيمة رونالدو.",
+      "visual": "لقطة احتفال لرونالدو بقميص ريال مدريد؛ اترك مساحة جانبية للنص أو رقم الموسم.",
+      "image_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2018/07/10/thumbs_b_c_19a74c9a976a0339f1cbb99411103acf.jpg?v=210656",
+      "source_page": "https://www.aa.com.tr/ar/رياضة/قدم-15-رقمًا-خالدة-لرونالدو-في-ريال-مدريد-/1200318",
+      "rights_note": "صورة وكالة أنباء؛ يلزم الرجوع إلى Anadolu Agency لشروط الترخيص."
+    },
+    {
+      "id": "S07_07",
+      "start": 20.03,
+      "end": 24.29,
+      "filename": "ronaldo_ucl_15_goals_sixth_season.jpg",
+      "narration_anchor": "والموسم ده كمان كان استثنائي... رونالدو سجل 15 هدف في دوري الأبطال، وكان هداف البطولة للسنة السادسة على التوالي!",
+      "visual": "إنفوجراف يوضح 15 هدفًا في موسم 2017/18. ركّز على خانة 2017/18، وأضف عنوان SIXTH CONSECUTIVE TOP SCORER إذا احتجت توضيحًا.",
+      "image_url": "https://pbs.twimg.com/media/EXGn_YKWkAA1ATZ.jpg",
+      "source_page": "https://x.com/totalcristiano/status/1256970529833132034",
+      "rights_note": "منشور حساب على X؛ الصورة قد تكون إعادة تصميم غير رسمية. راجع صاحب التصميم ولا تعتمد عليها كمصدر إحصائي وحيد."
+    },
+    {
+      "id": "S07_08",
+      "start": 24.41,
+      "end": 28.23,
+      "filename": "ronaldo_fifth_champions_league_title_kyiv.jpg",
+      "narration_anchor": "وبعدها في نهائي كييف، ريال مدريد كسب ليفربول 3-1، ورونالدو حقق اللقب الخامس في مشواره بدوري الأبطال!",
+      "visual": "رونالدو مع كأس دوري الأبطال ويشير بخمس أصابع؛ أظهر 3–1 وFIFTH UCL TITLE كنص منفصل.",
+      "image_url": "https://i.insider.com/5b44f29142e1cc33b7688f31?format=jpeg&width=1200",
+      "source_page": "https://www.businessinsider.com/cristiano-ronaldo-real-madrid-transfer-fees-2018-7",
+      "rights_note": "الصورة منشورة لدى Business Insider ويبدو أنها صورة تحريرية مرخصة؛ اطلب الإذن قبل الاستخدام."
+    },
+    {
+      "id": "S07_09",
+      "start": 28.35,
+      "end": 31.94,
+      "filename": "ronaldo_100_ucl_goals_real_madrid.jpg",
+      "narration_anchor": "وفي فبراير من نفس السنة، كان وصل لـ100 هدف في دوري الأبطال بقميص ريال مدريد لوحده!",
+      "visual": "رونالدو في مباراة ريال مدريد وباريس سان جيرمان؛ أظهر رقم 100 مع عبارة REAL MADRID ONLY.",
+      "image_url": "https://static.euronews.com/articles/stories/03/07/94/60/1200x675_story-b8b7188b-3b47-57ed-b629-34f60d473069_678744.jpg",
+      "source_page": "https://arabic.euronews.com/2018/02/15/real-madrid-crush-psg-3-to-1",
+      "rights_note": "صورة صحفية من Euronews؛ تحقّق من ترخيص الصورة قبل إعادة استخدامها."
+    },
+    {
+      "id": "S07_10",
+      "start": 32.06,
+      "end": 35.21,
+      "filename": "ronaldo_kyiv_final_tunnel_walk.jpg",
+      "narration_anchor": "رونالدو وقتها كان حقق كل حاجة تقريبًا... خمس بطولات، وأرقام قياسية، وإنجازات صعب تتكرر.",
+      "visual": "رونالدو من الخلف وهو يسير في نفق نهائي كييف 2018؛ لقطة هادئة تلخص حجم الرحلة قبل الانتقال للجملة الأخيرة.",
+      "image_url": "https://img.emisorasunidas.com/upload/2020/05/17161D544C43416D17100F55514944721F131918554B4076171E-1200x800.webp",
+      "source_page": "https://emisorasunidas.com/2020/05/26/dos-anos-ultimo-partido-cristiano-ronaldo-real-madrid/",
+      "rights_note": "صورة صحفية منشورة لدى Emisoras Unidas؛ راجع شروط الاستخدام."
+    },
+    {
+      "id": "S07_11",
+      "start": 35.33,
+      "end": 38.24,
+      "filename": "ronaldo_kyiv_last_real_madrid_walk.jpg",
+      "narration_anchor": "لكن اللي محدش كان متوقعه... إنه بعد كل النجاح ده، ياخد قرار مفاجئ!",
+      "visual": "رونالدو يحيي الجمهور في نهائي كييف؛ خفّض الإضاءة تدريجيًا وابدأ تمهيد قرار الرحيل.",
+      "image_url": "https://img.vavel.com/ac5zkrhmh5pmpep2pczajo4zqi-1748349471313.jpg",
+      "source_page": "https://www.vavel.com/es/futbol/2025/05/27/real-madrid/1224113-cristiano-ronaldo-siete-anos-del-adios-silencioso-al-real-madrid.html",
+      "rights_note": "صورة صحفية من VAVEL؛ اطلب الإذن قبل إعادة الاستخدام."
+    },
+    {
+      "id": "S07_12",
+      "start": 38.36,
+      "end": 40.61,
+      "filename": "ronaldo_juventus_unveiling_2018.jpg",
+      "narration_anchor": "كريستيانو قرر يسيب ريال مدريد... بعد تسع سنين مليانين إنجازات!",
+      "visual": "صورة تقديمه في يوفنتوس وهو يحمل قميص رقم 7؛ اقفل عليها مع تاريخ JULY 2018 أو عبارة A NEW CHAPTER.",
+      "image_url": "https://www.spotlightnepal.com/media/images/Juventus-made-an-almighty-fuss-of-.2e16d0ba.fill-650x500.jpg",
+      "source_page": "https://www.spotlightnepal.com/2018/07/17/cristiano-ronaldo-unveiled-new-100m-juventus-signing-wanted-to-leave-real-madrid-for-big-club/",
+      "rights_note": "مصدر الصورة وترخيصها يحتاجان إلى مراجعة؛ اطلب الإذن قبل النشر."
+    }
+  ],
+  "fact_check_sources": {
+    "juventus_match_date_and_bicycle_kick": "https://www.uefa.com/uefachampionsleague/news/0244-0e9cc700ac91-9a60690bf9e1-1000--ronaldo-brilliance-puts-madrid-in-charge-against-juventus/",
+    "15_goals_and_sixth_consecutive_top_scorer": "https://www.uefa.com/uefachampionsleague/news/0245-0e98d71b8ca4-7d6c75ba169e-1000--ronaldo-finishes-clear-as-champions-league-top-scorer/",
+    "kyiv_final_3_1_and_fifth_title": "https://www.uefa.com/uefachampionsleague/news/0250-0c5117b83097-712dd4b75ccb-1000--ronaldo-first-to-win-five-champions-league-titles/",
+    "100th_champions_league_goal_for_real_madrid": "https://www.uefa.com/uefachampionsleague/news/0242-0e9cb182a0f5-259126a5d5c8-1000--real-madrid-strike-late-to-leave-paris-with-it-all-to-do/"
+  }
+}
