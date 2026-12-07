@@ -1,0 +1,187 @@
+{
+  "project": "cr7_champions_league",
+  "scene": "scene08",
+  "language": "ar-EG",
+  "audio": {
+    "file": "cr7_champions_league/full_scenes/scene08/scene08.wav",
+    "duration_seconds": 38.615,
+    "format": "WAV PCM mono 24 kHz"
+  },
+  "save_images_to": "cr7_champions_league/full_scenes/assets/photos/",
+  "timing_note": "التوقيتات تقديرية وموزعة حسب ترتيب جمل README.md على مدة ملف الصوت الفعلية 38.615 ثانية. راجع نقطة التغيير أثناء الاستماع؛ قد تحتاج تحريك كل نقطة عدة فريمات.",
+  "image_policy_note": "الروابط المباشرة تفتح ملف الصورة. صور Wikimedia الموضحة برخصة Creative Commons قابلة للاستخدام بشرط نسب العمل واتباع شروط الرخصة. باقي الصور تحريرية أو لم يتضح ترخيص إعادة استخدامها؛ لا تفترض أن وجود رابط مباشر يسمح بإعادة النشر.",
+  "script_fact_check": [
+    {
+      "issue": "السكربت يقول إن رونالدو سجل بعد 13 دقيقة في أول مباراة بعد العودة لمانشستر يونايتد.",
+      "correction": "أول هدف له في مباراة عودته ضد نيوكاسل يوم 11 سبتمبر 2021 سُجّل في الدقيقة 45+2، وليس الدقيقة 13.",
+      "source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-newcastle-united-fc-premier-league-20210911"
+    }
+  ],
+  "images": [
+    {
+      "id": "real_madrid_farewell",
+      "start": 0.0,
+      "end": 4.4,
+      "filename": "scene08_01_real_madrid_farewell.jpg",
+      "what_to_show": "رونالدو بقميص ريال مدريد في آخر مباراة له مع الفريق؛ لقطة وداع تمهّد لسؤال: هل سيكمل بنفس القوة؟",
+      "on_screen_text": "THE END OF AN ERA",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Ronaldo_in_2018.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ronaldo_in_2018.jpg",
+      "credit": "Anton Zaitsev / soccer.ru",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "usage_note": "مسموح وفق شروط الرخصة مع ذكر المصور والرابط للرخصة، وأي تعديل يجب توضيحه."
+    },
+    {
+      "id": "juventus_presentation",
+      "start": 4.4,
+      "end": 6.7,
+      "filename": "scene08_02_juventus_presentation.jpg",
+      "what_to_show": "لحظة تقديم رونالدو لاعبًا ليوفنتوس وهو يرفع القميص رقم 7؛ ده أوضح انتقال بصري من ريال مدريد ليوفنتوس.",
+      "on_screen_text": "NEW CHAPTER · JUVENTUS",
+      "direct_image_url": "https://cdn.tuttosport.com/images/2018/07/16/201651376-ec325b29-8f53-4e24-957d-466200aed83a.jpg",
+      "source_page": "https://www.tuttosport.com/news/calcio/serie-a/juventus/2018/07/16-45460822/juventus_ronaldo_si_presenta_qui_per_scrivere_la_storia",
+      "credit": "Tuttosport / photographer not identified in the image result",
+      "license": "غير موضح؛ صورة تحريرية، إذن الاستخدام مطلوب",
+      "usage_note": "الصورة مناسبة للتقديم الرسمي؛ لا تعتبرها مرخصة لإعادة الاستخدام."
+    },
+    {
+      "id": "juventus_ucl_action",
+      "start": 6.7,
+      "end": 9.3,
+      "filename": "scene08_03_juventus_action_2019.jpg",
+      "what_to_show": "رونالدو أثناء اللعب بقميص يوفنتوس في 2019؛ لقطة انتقال من التقديم إلى أرقامه وأدائه في دوري الأبطال.",
+      "on_screen_text": "14 UCL GOALS FOR JUVENTUS",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Cristiano-ronaldo-juventus-2019.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Cristiano-ronaldo-juventus-2019.jpg",
+      "credit": "Anton Zaitsev / Soccer.ru",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "usage_note": "مسموح وفق شروط الرخصة مع نسب الصورة للمصور وذكر الرخصة."
+    },
+    {
+      "id": "atletico_hat_trick",
+      "start": 9.3,
+      "end": 15.7,
+      "filename": "scene08_04_atletico_hat_trick_2019.jpg",
+      "what_to_show": "رونالدو في لقطة رأسية/احتفال من ليلة الهاتريك أمام أتلتيكو مدريد؛ يفضّل قصّ الصورة على رونالدو والجمهور مع بقاء سياق الملعب.",
+      "on_screen_text": "HAT-TRICK · JUVENTUS 3–0 ATLÉTICO",
+      "direct_image_url": "https://ss.sport-express.ru/userfiles/materials/138/1386526/full.jpg",
+      "source_page": "https://m.sport-express.ru/football/champions-league/reviews/krishtianu-ronaldu-zabil-tri-gola-atletiko-yuventus-pobedil-i-vyshel-v-1-4-lch-1522552/",
+      "credit": "Sport-Express image; photographer/rights holder not confirmed",
+      "license": "غير موضح؛ صورة تحريرية، إذن الاستخدام مطلوب",
+      "usage_note": "الحدث موثق في 12 مارس 2019؛ الصورة نفسها ليست موضحة برخصة حرة."
+    },
+    {
+      "id": "ajax_elimination",
+      "start": 15.7,
+      "end": 16.95,
+      "filename": "scene08_05_ajax_elimination_2019.jpg",
+      "what_to_show": "لقطة رونالدو بعد خروج يوفنتوس أمام أياكس؛ الأفضل اختيار كادر الإحباط/الجلوس بدل لقطة لعب عادية.",
+      "on_screen_text": "ELIMINATED BY AJAX",
+      "direct_image_url": "https://st1.uvnimg.com/71/9f/f129429c4e95b2fab115cf0b7657/2019-04-16t204538z-953465309-rc1ec5124640-rtrmadp-3-soccer-champions-juv-aja.JPG",
+      "source_page": "https://www.tudn.com/futbol/uefa-champions-league/cristiano-ronaldo-a-blanco-y-negro-en-la-eliminacion-de-juventus-en-la-champions-league-fotos",
+      "credit": "Reuters / via TUDN",
+      "license": "حقوق Reuters؛ إذن الاستخدام مطلوب",
+      "usage_note": "الصورة مرتبطة مباشرة بخروج يوفنتوس أمام أياكس."
+    },
+    {
+      "id": "lyon_elimination",
+      "start": 16.95,
+      "end": 18.2,
+      "filename": "scene08_06_lyon_elimination_2020.jpg",
+      "what_to_show": "رونالدو متأثر بعد إقصاء يوفنتوس أمام ليون رغم تسجيله هدفين؛ لقطة إظهار الإحباط.",
+      "on_screen_text": "OUT · LYON",
+      "direct_image_url": "https://www.washingtonpost.com/wp-apps/imrs.php?impolicy=high_res&src=https%3A%2F%2Farc-anglerfish-washpost-prod-washpost.s3.amazonaws.com%2Fpublic%2F2UHWWZWZAEI6VJ4IFTUGZ2ARFE.jpg&w=1440",
+      "source_page": "https://www.washingtonpost.com/sports/soccer/ronaldo-nets-2-but-juventus-knocked-out-of-champs-lg-by-lyon/2020/08/07/98f46394-d8f1-11ea-a788-2ce86ce81129_story.html",
+      "credit": "Antonio Calanni / Associated Press",
+      "license": "حقوق AP؛ إذن الاستخدام مطلوب",
+      "usage_note": "الكادر موصوف في المصدر كلقطة رد فعل رونالدو أثناء مباراة الإقصاء أمام ليون."
+    },
+    {
+      "id": "porto_elimination",
+      "start": 18.2,
+      "end": 19.55,
+      "filename": "scene08_07_porto_elimination_2021.jpg",
+      "what_to_show": "رونالدو في حالة إحباط بعد خروج يوفنتوس أمام بورتو؛ استخدم لقطة الركوع/التغطية على الوجه إن كانت متاحة في المصدر.",
+      "on_screen_text": "OUT · PORTO",
+      "direct_image_url": "https://www.si.com/.image/c_fill%2Cw_1440%2Car_1440%3A810%2Cf_auto%2Cq_auto%2Cg_auto/MTc5NDg5MzU0MjMyNjM2NzQ5/ronaldo.jpg",
+      "source_page": "https://www.si.com/soccer/2021/03/09/porto-eliminate-ronaldo-juventus-champions-league",
+      "credit": "Sports Illustrated; photographer/rights holder not confirmed",
+      "license": "غير موضح؛ صورة تحريرية، إذن الاستخدام مطلوب",
+      "usage_note": "المقال يخص إقصاء يوفنتوس أمام بورتو في مارس 2021."
+    },
+    {
+      "id": "manchester_return",
+      "start": 19.55,
+      "end": 22.35,
+      "filename": "scene08_08_manchester_united_return.jpg",
+      "what_to_show": "رونالدو بقميص مانشستر يونايتد الأحمر في ظهوره الأول بعد العودة؛ لقطة تصفيق/تحية للجمهور.",
+      "on_screen_text": "WELCOME BACK",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Manchester_United_v_Newcastle_United%2C_11_September_2021_%2810%29.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Manchester_United_v_Newcastle_United,_11_September_2021_(10).jpg",
+      "credit": "راجع صفحة Wikimedia للحصول على اسم المصور كما هو مسجل",
+      "license": "CC BY-SA 4.0 (حسب صفحة الملف؛ راجع صفحة المصدر قبل النشر)",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "usage_note": "صورة مناسبة لعودة رونالدو إلى أولد ترافورد؛ التزم ببيانات النسب الظاهرة في صفحة Commons."
+    },
+    {
+      "id": "manchester_first_goal",
+      "start": 22.35,
+      "end": 25.9,
+      "filename": "scene08_09_manchester_first_goal_return.jpg",
+      "what_to_show": "لقطة احتفال رونالدو بهدفه في مباراة العودة أمام نيوكاسل؛ استخدمها مع لقطة قصيرة للجمهور إن احتجت إيقاعًا أسرع.",
+      "on_screen_text": "THE RETURN · FIRST GOAL",
+      "direct_image_url": "https://assets.manutd.com/AssetPicker/images/0/0/15/170/1026699/GettyImages_13396687201631381169476_medium.jpg",
+      "source_page": "https://www.manutd.com/en/news/detail/cristiano-ronaldo-instagram-message-after-man-utd-4-newcastle-1-on-11-sep-2021",
+      "credit": "Manchester United / Getty Images",
+      "license": "حقوق Getty Images/Manchester United؛ إذن الاستخدام مطلوب",
+      "usage_note": "تنبيه تاريخي: الهدف الأول في مباراة العودة ضد نيوكاسل كان في الدقيقة 45+2، وليس بعد 13 دقيقة."
+    },
+    {
+      "id": "ucl_140_record",
+      "start": 25.9,
+      "end": 30.2,
+      "filename": "scene08_10_uefa_140_goals_award.jpg",
+      "what_to_show": "رونالدو في تكريم UEFA له كأفضل هداف في تاريخ دوري الأبطال؛ ابدأ العدّاد حتى 140 فوق الصورة.",
+      "on_screen_text": "140 UCL GOALS",
+      "direct_image_url": "https://sportal365images.com/process/smp-images-production/sportnieuws.nl/31082024/17dd5aee-c783-419d-8894-0905ab6d4213.jpg?operations=fit%281200%3A630%29",
+      "source_page": "https://sportnieuws.nl/voetbal/nieuws/verveelde-cristiano-ronaldo-zorgt-voor-verbazing-met-enorm-dure-sieraden-2024083106232252977/",
+      "credit": "Sportnieuws / rights holder not confirmed",
+      "license": "غير موضح؛ صورة تحريرية، إذن الاستخدام مطلوب",
+      "usage_note": "أرقام UEFA الرسمية: 140 هدفًا و183 مشاركة و5 ألقاب."
+    },
+    {
+      "id": "five_ucl_titles",
+      "start": 30.2,
+      "end": 32.35,
+      "filename": "scene08_11_five_champions_league_titles.jpg",
+      "what_to_show": "رونالدو رافعًا خمسة أصابع بجوار كأس دوري الأبطال؛ استخدمها عند ذكر خمس بطولات.",
+      "on_screen_text": "5 CHAMPIONS LEAGUE TITLES",
+      "direct_image_url": "https://cdn.mos.cms.futurecdn.net/FE9ZSYe3Qx8x8aTskXY3ML.jpg",
+      "source_page": "https://www.fourfourtwo.com/features/players-who-made-100-champions-league-appearances",
+      "credit": "FourFourTwo / photographer not confirmed in the image result",
+      "license": "غير موضح؛ إذن الاستخدام مطلوب",
+      "usage_note": "الصورة متطابقة بصريًا مع رقم خمسة، لكن لا تعتبرها صورة مرخصة للاستخدام المجاني."
+    },
+    {
+      "id": "empty_stadium_outro",
+      "start": 35.2,
+      "end": 38.615,
+      "filename": "scene08_12_empty_stadium_night.jpg",
+      "what_to_show": "ملعب كرة قدم خالٍ ليلًا تحت الأضواء؛ اترك الرقم 140 ثابتًا ثم خفّض الإضاءة تدريجيًا.",
+      "on_screen_text": "WILL ANYONE REACH 140?",
+      "direct_image_url": "https://library.sportingnews.com/styles/twitter_card_120x120/s3/2023-09/shutterstock_1219773904.jpg?itok=1_CL-fFk",
+      "source_page": "https://www.sportingnews.com/es/futbol/news/espana-noruega-historial-partidos-resultados/f02ef2ffac14223f1bd03f23",
+      "credit": "Shutterstock image via Sporting News",
+      "license": "صورة تجارية/مخزنية؛ إذن الاستخدام مطلوب",
+      "usage_note": "ملعب عام خالٍ ليلاً؛ مناسب للختام الهادئ."
+    }
+  ],
+  "visual_only_segment": {
+    "start": 32.35,
+    "end": 35.2,
+    "instruction": "من غير صورة ثابتة مكررة: اعرض 140 / 5 / 183 مع خط زمني سريع لمسيرة رونالدو، ثم انتقل للملعب الخالي في آخر لقطة."
+  },
+  "official_statistics_source": "https://www.uefa.com/uefachampionsleague/news/0290-1bba8222dbee-c67bbff473ca-1000--cristiano-ronaldo-honoured-as-uefa-champions-league-all-/"
+}
