@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة محمد صلاح: من نجريج لإسطنبول</title>
+<meta name="theme-color" content="#071433">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071433'/%3E%3Ctext x='16' y='24' font-size='20' text-anchor='middle' fill='%23ff7a6b'%3E11%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071433;--p:#0e1f4a;--l:#223a73;--t:#eef2fb;--m:#8fa0c6;--a:#6ea8ff;--r:#ff7a6b;--g:#ffd36b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#18306b 0,transparent 55%) no-repeat fixed,var(--bg);color:var(--t);font-family:Cairo,Tahoma,sans-serif;line-height:1.9}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+header{padding:36px 0 14px}
+h1{font-size:clamp(30px,5.5vw,52px);line-height:1.25;margin:0 0 10px;font-weight:900}
+header p{color:var(--m);max-width:720px;margin:0 0 16px}
+.btn{font:inherit;font-weight:600;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:10px;padding:8px 16px;cursor:pointer;margin-inline-end:8px}
+.btn:hover,.btn.on{border-color:var(--a)}
+.btn.on{background:var(--l)}
+.tabs{margin:0 0 14px}
+.legend{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:14px 20px;margin:16px 0;font-size:15px;max-width:860px}
+.legend ul{margin:6px 0 0;padding-inline-start:20px;color:#c9d4ec}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;color:var(--t);border:1px solid var(--l);border-radius:99px;padding:0 14px;background:var(--p);cursor:pointer}
+.chip:hover{border-color:var(--a)}
+.ctr{position:sticky;top:0;z-index:5;background:rgba(7,20,51,.94);border-bottom:1px solid var(--l)}
+.ctr .wrap{display:flex;align-items:baseline;gap:16px;padding-top:8px;padding-bottom:8px}
+#num{font-size:clamp(44px,9vw,72px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--a);min-width:2.3ch;direction:ltr;text-align:right}
+#lbl{color:var(--m);font-size:15px}
+.prog{height:3px;width:0;background:var(--a);transition:width .6s}
+body[data-m=long] #shortv,body[data-m=short] #longv,body[data-m=short] .ctr{display:none}
+[data-e]{--e:var(--a)}
+[data-e=pain]{--e:var(--r)}
+[data-e=glory]{--e:var(--g)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:22px 0 6px}
+.dur{color:var(--m);font-size:14px}
+.ls{border-inline-start:4px solid var(--e);padding:4px 24px;margin:34px 0;scroll-margin-top:110px}
+.mk{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:600;background:var(--e);color:#071433;padding:0 14px;border-radius:99px}
+.tag{font-size:13px;color:var(--e);border:1px solid var(--e);border-radius:99px;padding:0 12px}
+.yr{margin-inline-start:auto;font-size:20px;font-weight:900;color:var(--e);direction:ltr}
+.nr{font-size:clamp(19px,2.2vw,24px);line-height:2.05;margin:0 0 8px}
+.nr b{color:var(--e);font-weight:600}
+.note{color:var(--m);font-size:14px;border-top:1px dashed var(--l);padding-top:6px;margin:6px 0 0}
+.scene{margin-top:38px;padding:26px;background:var(--p);border:1px solid var(--l);border-top:4px solid var(--e);border-radius:20px;scroll-margin-top:16px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.scene h2{font-size:clamp(26px,4vw,40px);line-height:1.25;margin:8px 0 18px;font-weight:900}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.stage{position:sticky;top:16px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#0a1738,var(--e) 300%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.ls .stage{top:100px}
+.cap{position:absolute;bottom:10px;inset-inline-start:10px;z-index:3;font-size:11px;color:#dbe4fa;background:rgba(7,20,51,.78);padding:2px 12px;border-radius:99px;max-width:94%;line-height:1.7}
+.cap:empty{display:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:grid;place-content:center;gap:4px;text-align:center;color:var(--m);font-size:13px;padding:14px;direction:ltr}
+.ov{position:absolute;inset-inline:12px;top:14%;z-index:2;text-align:center;font-weight:900;font-size:24px;line-height:1.55;text-shadow:0 2px 12px #000}
+.ov span{background:var(--e);color:#071433;padding:2px 12px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.box{background:var(--bg);border:1px solid var(--l);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.box h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:10px}
+.box h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--e);color:#071433;display:inline-grid;place-items:center;font-size:15px}
+.cp{margin-inline-start:auto;font:inherit;font-size:13px;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:8px;padding:0 14px;cursor:pointer}
+.cp:hover{border-color:var(--a)}
+.lab{display:block;font-size:12px;color:var(--m);margin-top:10px}
+.box p{margin:0}
+.hk{font-size:22px;font-weight:900;color:var(--e)}
+.body{font-size:18px}
+.rh{color:var(--g);font-weight:600}
+.lp{color:var(--a);font-weight:600}
+.sm{font-size:13px;color:var(--m);margin-top:6px!important}
+.cut{margin:4px 0 0;padding:12px 18px;border-inline-start:3px solid var(--a);color:var(--m);font-size:15px}
+.cut b{color:var(--a)}
+#tp{position:fixed;inset:0;z-index:20;background:#000;display:none;flex-direction:column}
+#tp.on{display:flex}
+.tpbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:var(--p);border-bottom:1px solid var(--l);font-size:14px}
+#tpb{flex:1;overflow-y:scroll;padding:40vh 8vw 80vh;font-size:48px;line-height:1.9;font-weight:600}
+#tpb p{margin:0 0 1.2em}
+footer{margin:44px 0;padding-top:16px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.stage,.ls .stage{position:static;aspect-ratio:16/10}.scene{padding:18px}.ls{padding:4px 14px}}
+</style>
+</head>
+<body data-m="long">
+<header class="wrap">
+  <h1>رحلة محمد صلاح: من نجريج لإسطنبول</h1>
+  <p>9 مشاهد بتحكي الرحلة بالترتيب. كل مشهد ليه نسختين: نسخة للفيديو الطويل بتكمّل على اللي قبلها، ونسخة Short مستقلة بهوك خاص بيها، لأن الشورت بيوصل للمشاهد من غير أي سياق. العدّاد اللي فوق في وضع الفيديو الطويل هو عمر صلاح: بيبدأ من 34، يرجع لورا، وبعدين يطلع مع الحكاية.</p>
+  <div class="tabs"><button class="btn on" data-m="long">🎬 الفيديو الطويل (قراءة متواصلة)</button><button class="btn" data-m="short">📱 Shorts (كل مشهد = شورت)</button></div>
+  <div class="legend"><b>إزاي تقلّل الـ swipe away في الشورتات:</b>
+    <ul>
+      <li><b>أول 3 ثواني:</b> الهوك منطوق ومكتوب على الشاشة من أول فريم، وفي حركة. من غير مقدمة ولا لوجو ولا «أهلًا بيكم».</li>
+      <li><b>فجوة الفضول:</b> ماتقولش الإجابة في أول 15 ثانية. الهوك بيفتح سؤال، والنص التاني بيقفله.</li>
+      <li><b>إعادة الشد:</b> الجملة الذهبية في نص الشورت (حوالي ثانية 12-15). وغيّر الصورة أو الزووم كل 2-3 ثواني.</li>
+      <li><b>نهاية بتلفّ:</b> الجملة الأخيرة (الزرقا) بتكمّل أول جملة، فالشورت يتعاد لوحده وبيرفع وقت المشاهدة.</li>
+      <li><b>الطول 25-40 ثانية، واختبر الهوك:</b> انشر الأساسي، وجرّب البديل في شورت تاني، وقارن عمود Viewed vs swiped away في YouTube Studio.</li>
+    </ul></div>
+  <nav class="nav" id="nav"></nav>
+</header>
+<div class="ctr"><div class="wrap"><div id="num">34</div><div id="lbl"></div></div><div class="prog" id="prog"></div></div>
+<main class="wrap" id="longv"></main>
+<main class="wrap" id="shortv"></main>
+<div id="tp"><div class="tpbar"><button class="btn" id="tpp">▶ ابدأ</button><label>السرعة <input type="range" id="tps" min="1" max="12" value="4"></label><label>حجم الخط <input type="range" id="tpf" min="28" max="80" value="48"></label><button class="btn" id="tpx">✕ إغلاق</button></div><div id="tpb"></div></div>
+<footer class="wrap">أرقام ختام الرحلة (257 هدف في 442 ماتش، لقبين دوري ودوري أبطال، 12 هدف في الموسم الأخير، توقيع تروبزون سبور لسنتين) من تقرير AP بتاريخ 6 أغسطس 2026. باقي المعلومات من المعرفة العامة، وراجع قبل التسجيل: مدة المواصلات وسنه لما دخل المقاولون، 15 هدف في روما، مبلغ الـ34 مليون، رقم الـ47 مساهمة، وتفاصيل جملة «تحت الأتوبيس». الصور بتتحمّل تلقائي من Wikimedia Commons (محتاجة إنترنت)، واسم الملف والمصوّر والرخصة مكتوبين على كل صورة. لو مشهد ملقاش صورة بتظهر خانة فاضية. وللنشر على يوتيوب حط صورك المرخّصة في full_scenes/assets/photos/ بالأسماء salah-1.jpg لحد salah-9.jpg وهتظهر بدل صور Commons.</footer>
+<script>
+/* بيانات المشاهد (دي اللي تعدّل فيها)
+ y=السنة  t=العنوان  e=الإحساس (curious / pain / glory)  v=عمر صلاح في المشهد (العدّاد)
+ hook,a,b,out = نص الفيديو الطويل (hook بيربط بالمشهد اللي قبله، out بيفتح اللي بعده)
+ vis = اللقطات   cut = لقطة الربط
+ sh = نسخة الشورت: h الهوك الأساسي، h2 بديل للاختبار، k نوع الهوك، tx نص الشاشة، rh جملة إعادة الشد، lp جملة النهاية اللي بتلفّ
+ الشورت = h + a + rh + b + lp */
+const S=[
+{y:"أغسطس 2026",t:"المطار",e:"curious",v:34,
+ hook:"أغسطس 2026. مطار إسطنبول. وآلاف الناس واقفين مستنيين راجل عنده 34 سنة.",
+ a:"ده محمد صلاح. كسب الدوري الإنجليزي مرتين، وجاب دوري أبطال أوروبا مع ليفربول، وسجّل 257 هدف في 442 ماتش، وبعدين قرر يمشي ويفتح صفحة جديدة في تركيا.",
+ b:"بس الحكاية دي ماابتدتش في أنفيلد، ولا حتى في أوروبا. ابتدت في قرية صغيرة في الغربية، عند عيّل صغير حلمه أكبر من البلد كلها.",
+ out:"تعالوا نرجّع العدّاد لورا… لحد ما كان عنده 14 سنة.",
+ cut:"العدّاد 34 يلف لورا بسرعة، وصورة المطار الملوّنة تبهت وتبقى أرشيف قديم.",
+ vis:"وصوله إسطنبول وسط الجمهور، لقطات سريعة من أنفيلد، وبعدين العدّاد يرجع لورا.",
+ sh:{h:"257 هدف مع ليفربول… وهو اللي قرر يمشي. ليه؟",h2:"من أنفيلد لتركيا… إيه اللي حصل لمحمد صلاح بالظبط؟",k:"سؤال مفتوح",tx:"257 هدف… وساب ليفربول ليه؟",rh:"بس الإجابة مش في تركيا.",lp:"والإجابة بدأت من عيّل عنده 14 سنة… ومن هنا بدأ كل ده."},
+ img:"Salah Trabzonspor Istanbul airport fans"},
+{y:"2006–2010",t:"نجريج… والمواصلات",e:"curious",v:14,
+ hook:"نجريج، الغربية. وعيّل عنده تمرين في القاهرة.",
+ a:"كان عنده حوالي 14 سنة لما بدأ يسافر من بلده للقاهرة علشان يتمرّن مع المقاولون العرب. مشوار بياخد ساعات، وكام مواصلة، رايح جاي كل يوم.",
+ b:"أغلب العيال كانوا هيسيبوا الحلم من أول أسبوع. لكن هو كمّل، لحد ما طلع للفريق الأول في المقاولون سنة 2010.",
+ out:"بس الحلم كان أكبر من الدوري المصري بكتير… وفرصة جاية له من سويسرا.",
+ cut:"الأتوبيس يقف، والعيّل ينزل منه… ونفس الخطوة تتحول لخطوة لاعب محترف.",
+ vis:"صور من الغربية وطريق المواصلات، وبعدين أرشيف المقاولون. كلمة «ساعات» كبيرة على الشاشة.",
+ sh:{h:"قبل ما يبقى نجم ليفربول… كان بيضيّع ساعات كل يوم في المواصلات علشان يتمرّن.",h2:"لو كل تمرين هيكلّفك ساعات في المواصلات… كنت هتكمّل؟",k:"تناقض + سؤال للمشاهد",tx:"ساعات في المواصلات… كل يوم",rh:"وده كان لسه أسهل حاجة في الحكاية.",lp:"ومن هنا بدأ العِند اللي وصّله لأوروبا."},
+ img:"Nagrig Gharbia Salah childhood"},
+{y:"2012–2013",t:"بازل: أول خطوة بره",e:"curious",v:20,
+ hook:"سويسرا، يناير 2012. أول مرة صلاح يعيش بعيد عن مصر.",
+ a:"وقّع مع بازل وعنده 19 سنة، وساب بلده ودخل دوري أسرع وأقوى بكتير. اتعلّم الانضباط والسرعة، واتعلّم كمان يعتمد على نفسه.",
+ b:"وبعد سنتين بس، اسمه بقى بيتقال في الأندية الكبيرة. وفي يناير 2014 جاله العرض اللي أي لاعب بيحلم بيه: تشيلسي، في إنجلترا.",
+ out:"حلم الدوري الإنجليزي اتحقق… بس مش زي ما كان متخيّله.",
+ cut:"تذكرة طيران لإنجلترا على الشاشة، وتفتح على باب نادي تشيلسي.",
+ vis:"لقطات من بازل وأوروبا، وبعدين خبر «تشيلسي تضم صلاح». خريطة صغيرة: مصر ← سويسرا ← إنجلترا.",
+ sh:{h:"سافر من مصر وعنده 19 سنة. وبعد سنتين بس… تشيلسي كانت عايزاه.",h2:"من نجريج لتشيلسي في سنتين بس… إزاي؟",k:"رقم + قفزة",tx:"19 سنة… ووصل لتشيلسي",rh:"والسر مش الموهبة بس.",lp:"وكان لازم ينجح في الامتحان الأصعب: إنجلترا."},
+ img:"Mohamed Salah FC Basel 2013"},
+{y:"2014–2017",t:"تشيلسي… وروما",e:"pain",v:23,
+ hook:"لندن، 2014. واد مصري داخل تشيلسي وفي دماغه حلم كبير.",
+ a:"بس ماخدش فرصة حقيقية، وقعد على الدكة ماتشات كتير، وبدأ الكلام إنه ماينفعش في إنجلترا. وبعدين اتعار لفيورنتينا وروما.",
+ b:"في إيطاليا اتعلّم يخلّص قدام المرمى. وفي موسم 2016-17 مع روما سجّل 15 هدف في الدوري، وبقى من أخطر المهاجمين هناك.",
+ out:"الكل ساعتها كان شايف إن إنجلترا مش لصلاح… ماعدا ليفربول.",
+ cut:"صلاح بيعدّي من نفق ملعب في روما، ويخرج من نفق أنفيلد.",
+ vis:"لقطة الدكة في تشيلسي، وبعدين 3 أهداف في إيطاليا. كلمة «مش مناسب» تتشطب على الشاشة.",
+ sh:{h:"الدوري الإنجليزي رفضه. وبعد 3 سنين رجعله وكسر رقم قياسي.",h2:"تشيلسي قالتله: مش لينا. وهو قرر يثبتلهم العكس.",k:"تناقض + وعد",tx:"رفضوه… ورجع يكسر رقمهم",rh:"والسر كان في إيطاليا.",lp:"ورجع لإنجلترا… بس المرة دي الإنجليز هما اللي بقوا يخافوا."},
+ img:"Salah AS Roma 2017"},
+{y:"2017–2018",t:"الموسم المجنون",e:"glory",v:25,
+ hook:"يونيو 2017. ليفربول بتدفع 34 مليون جنيه، والناس كلها بتسأل: ليه؟",
+ a:"الإجابة جت في موسم واحد: 44 هدف في كل البطولات، منهم 32 في الدوري، ووقتها كان ده رقم قياسي في موسم من 38 ماتش، وخد جايزة الهداف.",
+ b:"وفي أكتوبر 2017، الدقيقة 95 قدام الكونغو، ضربة جزاء. صلاح بيسجّل، ومصر تتأهل لكأس العالم بعد 28 سنة غياب.",
+ out:"اسمه بقى على كل لسان، ووصل نهائي دوري الأبطال… وهناك كانت أصعب لحظة في حياته.",
+ cut:"فرحة برج العرب تتحول لأنوار استاد كييف.",
+ vis:"عدّاد الـ32 يطلع واحد واحد، وبعدين ضربة جزاء الدقيقة 95 بالبطيء وردّ فعل المدرج.",
+ sh:{h:"الدقيقة 95. ضربة جزاء. ومصر كلها حابسة نفسها.",h2:"32 هدف في موسم واحد… في أصعب دوري في العالم.",k:"لحظة توتر",tx:"الدقيقة 95",rh:"وده كان نص الحكاية بس.",lp:"ومن اللحظة دي اتولد الاسم اللي الدنيا كلها بتعرفه: الملك المصري."},
+ img:"Salah Liverpool 2018 goal Anfield"},
+{y:"2018–2019",t:"كييف… ومدريد",e:"pain",v:26,
+ hook:"كييف، مايو 2018. نهائي دوري الأبطال… وصلاح واقع على الأرض.",
+ a:"بعد حوالي نص ساعة، احتكاك مع سيرجيو راموس، وكتف صلاح بتتصاب، ويخرج من الملعب وهو بيعيّط. ليفربول يخسر 3-1، ومصر كلها قلبها بيدق على كأس العالم.",
+ b:"وبعد سنة، مدريد 2019. بعد دقيقتين بس من أول النهائي قدام توتنهام، صلاح يسجّل ضربة جزاء، وليفربول يكسب 2-0 ويبقى بطل أوروبا.",
+ out:"الدموع بقت كأس. بس لسه فيه حلم أكبر: لقب الدوري اللي ليفربول مستنيه من 30 سنة.",
+ cut:"دموعه في كييف على وش ثابت، تتحول لابتسامته وهو رافع الكأس في مدريد.",
+ vis:"خروجه من الملعب بالبطيء من غير موسيقى، وبعدين قطع حاد على ضربة الدقيقة 2 والكأس.",
+ sh:{h:"خرج من نهائي أوروبا بيعيّط… وبعد سنة، رد بهدف في أول دقيقتين.",h2:"راموس أصاب كتفه في الدقيقة 30. وصلاح رد بعد سنة في الدقيقة 2.",k:"قبل / بعد",tx:"من الدموع… للدقيقة 2",rh:"والرد ماكانش كلام. كان في الملعب.",lp:"وكده الدموع بقت كأس."},
+ img:"Salah Kyiv 2018 injury Madrid 2019 trophy"},
+{y:"2020",t:"30 سنة انتظار",e:"glory",v:28,
+ hook:"يونيو 2020. ليفربول مستنية لقب الدوري من 30 سنة.",
+ a:"الموسم اللي قبله ضاع منهم اللقب بنقطة واحدة وهما جايبين 97 نقطة، رقم رهيب. وصلاح ماوقفش، وسجّل 19 هدف في الدوري الموسم ده.",
+ b:"وفي 25 يونيو 2020 اللقب اتحسم رسمي بفوز تشيلسي على سيتي وهما مش حتى في الملعب. أول دوري لليفربول من 1990، وأول دوري إنجليزي في حياة صلاح.",
+ out:"القمة كانت قريبة، بس الوجع الجاي مش في ليفربول. كان مع مصر.",
+ cut:"احتفال أنفيلد من غير جمهور بسبب كورونا، يتحول لجمهور مصري كامل في الملعب.",
+ vis:"عدّاد «30» ينزل لصفر، وبعدين صورة الكأس. وضّح إن الاحتفال كان من غير جمهور.",
+ sh:{h:"30 سنة وليفربول مستنية لقب واحد. وصلاح كان في قلب اللي جابه.",h2:"ليفربول ضاع منها اللقب بنقطة واحدة… وبعدها بسنة جابته.",k:"رقم + مفارقة",tx:"30 سنة انتظار",rh:"واللقب جه بطريقة غريبة.",lp:"وبقى لأنفيلد ملك… اسمه محمد صلاح."},
+ img:"Liverpool 2020 Premier League champions Salah"},
+{y:"2022",t:"3 ضربات في 4 شهور",e:"pain",v:29,
+ hook:"فبراير، مارس، مايو 2022. تلات ماتشات كبيرة… ونتيجة واحدة.",
+ a:"فبراير: نهائي أمم أفريقيا قدام السنغال، ومصر تخسر بضربات الترجيح. مارس: نفس السنغال في ماتش التأهل لكأس العالم، ومصر تخسر بالترجيح تاني.",
+ b:"ومايو: نهائي دوري الأبطال في باريس قدام ريال مدريد، وكورتوا يصد كل حاجة، وليفربول يخسر 1-0. تلات ضربات في أقل من 4 شهور.",
+ out:"أي حد كان هيقفل وخلاص. بس صلاح كمّل… ومعاه رقم محدش كتبه قبله.",
+ cut:"وشه بعد صفارة باريس، يتحول لنفس الوش وهو بيتمرن من جديد.",
+ vis:"3 لقطات حزن بنفس الإطار، وتحت كل واحدة اسم البطولة وكلمة «خسر». لقطة باريس من غير تعليق.",
+ sh:{h:"في 4 شهور بس… خسر نهائي أفريقيا، وحلم كأس العالم، ونهائي أوروبا.",h2:"لو خسرت 3 مرات ورا بعض… كنت هتكمّل؟",k:"رقم + سؤال",tx:"4 شهور · 3 ضربات",rh:"واتنين منهم كانوا بنفس الطريقة.",lp:"وهو لسه ماقالش خلاص."},
+ img:"Salah Senegal 2022 penalties Paris final"},
+{y:"2025–2026",t:"القمة… والرحيل",e:"curious",v:34,
+ hook:"أبريل 2025. ليفربول بطل، وصلاح أحسن لاعب في إنجلترا.",
+ a:"في موسم 2024-25 سجّل 29 هدف وصنع 18، يعني 47 مساهمة تهديفية، وده أكبر رقم في موسم من 38 ماتش، وجاب الدوري التاني له مع ليفربول.",
+ b:"وبعدها الدنيا اتقلبت: قعد على الدكة، وبعد ماتش ليدز اتكلّم قدام الكل وقال إن النادي رماه «تحت الأتوبيس»، وخلّص الموسم بـ12 هدف بس. وفي مارس 2026 قال إنه ماشي، وفي أغسطس وقّع لتروبزون سبور لمدة سنتين.",
+ out:"257 هدف، ودوري أبطال، ودوريين… وبداية من قرية في الغربية. والعدّاد لسه شغّال.",
+ cut:"العدّاد يرجع لـ34 ويقف، ويتحول لصورة المطار من أول الفيديو.",
+ vis:"لقطات القمة بإيقاع سريع، وبعدين صمت عند «تحت الأتوبيس». اقفل على صورة المطار وعدّاد 34.",
+ sh:{h:"موسم 47 مساهمة تهديفية… وبعدها بشهور بقى بره ليفربول.",h2:"إزاي لاعب يكسر رقم قياسي… وبعد سنة يمشي من النادي؟",k:"قمة ثم سقوط",tx:"من 47 مساهمة… للرحيل",rh:"والبداية كانت جملة قالها بعد ماتش.",lp:"وكل ده بدأ من عيّل كان بيركب مواصلات ساعات علشان يتمرّن."},
+ img:"Salah Liverpool 2025 title Anfield"}
+];
+const $=id=>document.getElementById(id),TX={curious:"فضول",pain:"وجع",glory:"انتصار"};
+const W=s=>s.trim().split(/\s+/).length,sec=w=>Math.round(w/2.5);
+const full=s=>[s.hook,s.a,s.b,s.out].join(" "),short=s=>[s.sh.h,s.a,s.sh.rh,s.b,s.sh.lp].join(" ");
+const tot=S.reduce((n,s)=>n+sec(W(full(s)))+2,0);
+// الفيديو الطويل: كله على بعضه
+$("longv").innerHTML=`<div class="bar"><button class="btn" id="copy">نسخ السكريبت كامل</button><button class="btn" id="tpo">▶ وضع التلقين</button><span class="dur">المدة تقريبًا ${Math.floor(tot/60)}:${String(tot%60).padStart(2,"0")} دقيقة قراءة، من غير اللقطات والفواصل</span></div>`+
+S.map((s,i)=>`<section class="ls" id="l${i}" data-e="${s.e}" data-i="${i}"><div class="mk"><span class="badge">${i+1}</span><b>${s.t}</b><span class="yr">${s.y}</span></div><div class="cols"><div class="stage"><div class="ph"><span>حط الصورة هنا</span><code>salah-${i+1}.jpg</code><small>${s.img}</small></div><img data-i="${i}" alt=""><div class="cap"></div></div><div><p class="nr">${s.hook} ${s.a} ${s.b} <b>${s.out}</b></p><p class="note">🎞 ${s.vis}<br>↓ ${s.cut}</p></div></div></section>`).join("");
+// الشورتات: كل مشهد كارت مستقل بهوكه
+$("shortv").innerHTML=S.map((s,i)=>{const x=s.sh,T=sec(W(short(s))),ha=sec(W(x.h)),mid=sec(W(x.h+" "+s.a)),end=T-sec(W(x.lp)),nx=S[i+1];
+return `<section class="scene" id="s${i}" data-e="${s.e}"><div class="top"><span class="badge">Short ${i+1} من ${S.length}</span><span class="tag">${TX[s.e]}</span><span class="yr">${s.y}</span></div><h2>${s.t}</h2>
+<div class="cols"><div class="stage"><div class="ph"><span>حط الصورة هنا</span><code>salah-${i+1}.jpg</code><small>${s.img}</small></div><img data-i="${i}" alt=""><div class="cap"></div><div class="ov"><span>${x.tx}</span></div></div>
+<div class="side">
+<div class="box"><h3><i>١</i> الهوك (أول 3 ثواني)</h3><span class="lab">الهوك الأساسي · النوع: ${x.k} · حوالي ${ha} ثواني</span><p class="hk">${x.h}</p><span class="lab">بديل للاختبار (A/B)</span><p>${x.h2}</p><p class="sm">النص على الشاشة من أول فريم: ${x.tx}</p></div>
+<div class="box"><h3><i>٢</i> السكريبت كامل (حوالي ${T} ثانية)<button class="cp" data-i="${i}">نسخ</button></h3><p class="body">${x.h} ${s.a} <span class="rh">${x.rh}</span> ${s.b} <span class="lp">${x.lp}</span></p><p class="sm">الخريطة: 0-${ha}ث هوك · ثانية ${mid} إعادة شد (الذهبي) · ثانية ${end} نهاية بتلفّ (الأزرق)</p></div>
+<div class="box"><h3><i>٣</i> اعرض واعمل</h3><p>${s.vis}</p></div>
+<div class="cut"><b>التعليق المثبّت:</b> ${nx?`«الجزء ${i+2}: ${nx.t}» + لينك الفيديو الكامل`:"لينك الفيديو الكامل + «قولّي في الكومنتات: أحسن لحظة في رحلته؟»"}</div>
+</div></div></section>`}).join("");
+const IM=[
+{q:["Mohamed Salah 2025","Mohamed Salah Liverpool"]},
+{q:["Mohamed Salah Mokawloon","Mohamed Salah Egypt"]},
+{f:["Zenit-bazel 2013 (2).jpg"],q:["Mohamed Salah Basel"]},
+{f:["Mohamed Salah.JPG"],q:["Mohamed Salah Roma","Mohamed Salah Chelsea"]},
+{f:["Mohamed Salah 2018.jpg"],q:["Mohamed Salah Liverpool 2018"]},
+{q:["Mohamed Salah Champions League","Mohamed Salah Liverpool 2019"]},
+{f:["Liverpool vs. Chelsea, 14 August 2019 52.jpg","Liverpool vs. Chelsea, UEFA Super Cup 2019-08-14 57.jpg"],q:["Mohamed Salah Liverpool 2020"]},
+{q:["Mohamed Salah Egypt 2022","Mohamed Salah Egypt national team"]},
+{f:["2022-07-21 Fußball, Männer,Freundschaftsspiel, RB Leipzig - FC Liverpool 1DX 2067 by Stepro.jpg"],q:["Mohamed Salah 2024"]}
+];
+const used=new Set(),strip=h=>(h||"").replace(/<[^>]*>/g,"").trim();
+const api=async q=>{const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1400&"+q),j=await r.json();return Object.values((j.query||{}).pages||{}).filter(x=>x.imageinfo).sort((a,b)=>(a.index||0)-(b.index||0))};
+const ok=p=>!used.has(p.title)&&/\.jpe?g$/i.test(p.title);
+async function find(i){const m=IM[i];try{if(m.f){const r=(await api("titles="+encodeURIComponent(m.f.map(n=>"File:"+n).join("|")))).find(ok);if(r)return r}for(const q of m.q){const r=(await api("generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch="+encodeURIComponent(q))).find(p=>ok(p)&&/salah/i.test(p.title+JSON.stringify(p.imageinfo[0].extmetadata.ImageDescription||"")));if(r)return r}}catch(e){}}
+const ready=(async()=>{for(let i=0;i<S.length;i++){const p=await find(i);if(p){used.add(p.title);IM[i].p=p}}})();
+function ld(im){const i=+im.dataset.i,cap=im.parentNode.querySelector(".cap");im.style.objectPosition="center 28%";
+im.onload=()=>{cap.textContent=im.dataset.c||""};
+im.onerror=()=>ready.then(()=>{const p=IM[i].p;if(!p)return im.remove();const x=p.imageinfo[0],e=x.extmetadata||{},v=k=>strip((e[k]||{}).value);im.dataset.c=[p.title.replace(/^File:/,"").replace(/\.\w+$/,"").slice(0,60),v("Artist").slice(0,40),v("LicenseShortName"),"Wikimedia Commons"].filter(Boolean).join(" · ");im.onerror=()=>im.remove();im.src=x.thumburl||x.url});
+im.src=`./full_scenes/assets/photos/salah-${i+1}.jpg`}
+document.querySelectorAll(".stage img").forEach(ld);
+document.querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(short(S[b.dataset.i]));b.textContent="تم"}catch(e){b.textContent="تعذر"}setTimeout(()=>b.textContent="نسخ",1500)});
+$("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText(S.map(s=>`[${s.y}] ${s.t}\n${full(s)}`).join("\n\n"));b.textContent="تم النسخ"}catch(e){b.textContent="تعذر النسخ"}setTimeout(()=>b.textContent="نسخ السكريبت كامل",1800)};
+// التبديل بين الوضعين + الفهرس
+document.querySelectorAll(".tabs .btn").forEach(b=>b.onclick=()=>{document.body.dataset.m=b.dataset.m;document.querySelectorAll(".tabs .btn").forEach(x=>x.classList.toggle("on",x===b));scrollTo(0,0)});
+$("nav").innerHTML=S.map((s,i)=>`<button class="chip" data-i="${i}">${i+1} · ${s.t}</button>`).join("");
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>$((document.body.dataset.m=="long"?"l":"s")+c.dataset.i).scrollIntoView({behavior:"smooth"}));
+// العدّاد (عمر صلاح) بيتغير مع المشهد في وضع الفيديو الطويل
+let cur=34,raf;const R=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function tick(to){cancelAnimationFrame(raf);const f=cur,t0=performance.now(),d=R?0:Math.min(1400,500+Math.abs(to-f)*40);(function g(t){const k=d?Math.min(1,(t-t0)/d):1;cur=Math.round(f+(to-f)*(1-Math.pow(1-k,3)));$("num").textContent=cur;if(k<1)raf=requestAnimationFrame(g)})(t0)}
+function fin(i){$("lbl").textContent=`عمر محمد صلاح · ${S[i].y} · ${S[i].t}`;$("prog").style.width=(i+1)/S.length*100+"%"}
+fin(0);
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=+en.target.dataset.i;tick(S[i].v);fin(i)}}),{rootMargin:"-40% 0px -50% 0px"});
+document.querySelectorAll(".ls").forEach(el=>io.observe(el));
+// وضع التلقين: نص الفيديو الطويل بخط كبير وتمرير تلقائي
+let pr=0,pos=0;const tb=$("tpb");
+function stop(){cancelAnimationFrame(pr);pr=0;$("tpp").textContent="▶ ابدأ"}
+function run(){pos+=+$("tps").value/6;tb.scrollTop=pos;pr=requestAnimationFrame(run)}
+$("tpo").onclick=()=>{tb.innerHTML=S.map(s=>`<p>${full(s)}</p>`).join("");$("tp").classList.add("on");tb.scrollTop=pos=0};
+$("tpx").onclick=()=>{$("tp").classList.remove("on");stop()};
+$("tpp").onclick=()=>{if(pr)stop();else{pos=tb.scrollTop;$("tpp").textContent="⏸ وقف";run()}};
+$("tpf").oninput=e=>tb.style.fontSize=e.target.value+"px";
+</script>
+</body>
+</html>
