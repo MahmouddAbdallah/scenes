@@ -608,8 +608,21 @@
       });
 
       /* ══════ ٣) الصعود: رجعوا · أقوى · 2019–2020 · 19 هدف (الرتم بيسرّع) ══════ */
-      photo(T.back, T.back2, 'punch', 'p4', [.5, .45, 1.4], [.5, .4, 1.05], { grade: 'warm', low: 'رجعوا', lowSize: 270, lowColor: GOLD, credit: 'Liverpool FC', crest: 'liverpool' });
-      photo(T.back2, T.season, 'whipR', 'p3', [.4, .4, 1.05], [.5, .38, 1.4], { grade: 'warm', low: 'أقوى!', lowSize: 290, lowColor: IVORY, credit: 'Liverpool FC', crest: 'liverpool' });
+      /* "رجعوا أقوى" — الكلمتين بيظهروا جنب بعض وبيفضلوا على الشاشة لحد آخر الجملة */
+      const band = (r, y0, h) => el(r, 'div', '', `left:0;top:${y0}px;width:1080px;height:${h}px;background:linear-gradient(180deg,transparent,rgba(4,2,3,.82) 55%,rgba(4,2,3,.9));z-index:2`);
+      cut(T.back, T.back2, 'punch', '#06080c', r => {
+        amb(r, PH.p4, 1); const c = cam(r, PH.p4, [.5, .45, 1.4], [.5, .4, 1.05], T.back, T.back2, 'warm', 340, 1000), cr = crest(r, 'liverpool', 40 + 52, 252, 104);
+        band(r, 900, 440); const w = word(r, 'رجعوا', 1010, 300, T.back + .06, GOLD, plate + ';z-index:3'); credit(r, 'الصورة: Liverpool FC');
+        return t => { c(t); const p = pr(t, T.back + .1, .3); set(cr, clamp(p * 3), lerp(1.8, 1, out(p))); w(t) }
+      });
+      cut(T.back2, T.season, 'whipR', '#06080c', r => {
+        amb(r, PH.p3, 1); const c = cam(r, PH.p3, [.4, .4, 1.05], [.5, .38, 1.4], T.back2, T.season, 'warm', 340, 1000), cr = crest(r, 'liverpool', 40 + 52, 252, 104);
+        band(r, 840, 500);
+        const ar = svg(r, [0, 1, 2].map(i => `<path class="ch" d="M${340 + i * 200} 860l60-70 60 70" fill="none" stroke="${GOLD}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`).join('')), chs = [...ar.querySelectorAll('.ch')],
+          rg = rings(r, T.back2, 540, 1230, GOLD, 2, .9), w1 = word(r, 'رجعوا', 930, 150, T.back2, IVORY, plate + ';z-index:3'), w2 = tx(r, 'أقوى!', 1040, 330, 'line-height:1.3;z-index:3'); w2.style.cssText += goldTxt;
+        const ul = el(r, 'div', '', `left:240px;top:1405px;width:600px;height:12px;border-radius:6px;background:linear-gradient(90deg,transparent,${GOLD},transparent);z-index:3;transform-origin:50% 50%`); credit(r, 'الصورة: Liverpool FC');
+        return t => { c(t); const p = pr(t, T.back2 + .1, .3); set(cr, clamp(p * 3), lerp(1.8, 1, out(p))); rg(t); w1(t); pop(w2, t, T.back2 + .06, 2.6); chs.forEach((q, i) => { const k = ((t - T.back2) * 1.6 + i * .33) % 1; q.style.opacity = t < T.back2 + .15 ? 0 : Math.sin(Math.PI * k) * .9; q.style.transform = `translateY(${-k * 90}px)` }); ul.style.opacity = pr(t, T.back2 + .3, .2); ul.style.transform = `scaleX(${out(pr(t, T.back2 + .3, .45))})` }
+      });
       photo(T.season, T.goals, 'punch', 'p1', [.55, .45, 1.4], [.55, .42, 1.1], { grade: 'warm', top: '2019–2020', topCss: 'direction:ltr;', topSize: 190, topColor: GOLD, low: 'PREMIER LEAGUE', lowAt: 17.0, lowSize: 84, lowCss: 'direction:ltr;letter-spacing:6px;', lowColor: IVORY, credit: 'Liverpool FC', crest: 'liverpool' });
       cut(T.goals, T.g19, 'whipL', '#0a0306', r => {
         amb(r, PH.p4, 1); const c = cam(r, PH.p4, [.3, .45, 1.2], [.7, .45, 1.2], T.goals, T.g19, 'warm', 340, 780), n = tx(r, '0', 740, 300, `color:${GOLD};direction:ltr;line-height:1.1;${plate}`), l = tx(r, 'هدف في الدوري', 1150, 76, `color:${IVORY}`); credit(r, 'الصورة: Liverpool FC');
@@ -785,9 +798,9 @@
       TEND = END + 1;
       build(); CLICK = SUB_AT + 1.5; BELL = SUB_AT + 2.25;
       /* الفلاش والدقّات للحظات المفصلية بس — باقي القطعات بتاخد "تكّة" خفيفة عشان الإيقاع، والصوت يفضل واضح */
-      FLASH = [[0, .5, '#fff'], [1.34, .5, '#ffd27a'], [5.32, .4, '#ff2a3c'], [12.55, .3, '#fff'], [T.g19, .45, '#ffd27a'], [24.25, .35, '#ffd27a'], [T.champ, .8, '#fff'], [T.nolike, .7, '#fff'], [T.first, .45, '#ffd27a']];
+      FLASH = [[0, .5, '#fff'], [1.34, .5, '#ffd27a'], [5.32, .4, '#ff2a3c'], [12.55, .3, '#fff'], [T.back2, .35, '#ffd27a'], [T.g19, .45, '#ffd27a'], [24.25, .35, '#ffd27a'], [T.champ, .8, '#fff'], [T.nolike, .7, '#fff'], [T.first, .45, '#ffd27a']];
       const hit = () => { tone(80, 30, .55, .22); tone(190, 60, .2, .06, 'triangle') };
-      const KEY = [0, 1.54, 5.32, T.g19, 24.25, T.champ, T.nolike, T.first, T.egypt];
+      const KEY = [0, 1.54, 5.32, T.back2, T.g19, 24.25, T.champ, T.nolike, T.first, T.egypt];
       SFX = [...CUTS.filter(([a, fx]) => a > 0 && fx !== 'none' && !KEY.includes(a)).map(([a, fx]) => [Math.max(0, a - .05), () => fx.startsWith('whip') ? whoosh(.28, .07, 600, 3400) : fx === 'shake' ? tone(120, 45, .25, .16) : tone(240, 90, .07, .06, 'triangle')]),
       ...KEY.map(a => [a, hit]),
       ...Array.from({ length: 13 }, (_, i) => [.06 + i * .1, () => tone(260 + i * 70, 300 + i * 70, .05, .06, 'square')]),
