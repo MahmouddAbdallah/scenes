@@ -1,0 +1,88 @@
+{
+  "scene": "salah-journey / scene06",
+  "scene_title": "وجع ثم انتصار",
+  "audio_file": "scene06.wav",
+  "audio_duration_seconds": 30.52,
+  "timeline_note": "التوقيتات تقريبية للمونتاج ومبنية على ترتيب السكربت؛ اضبط نقاط القطع النهائية على موجة الصوت عند التركيب.",
+  "save_directory": "assets/photos",
+  "images": [
+    {
+      "start": "00:00.000",
+      "end": "00:03.400",
+      "narration": "خرج من نهائي دوري الأبطال وهو بيعيّط... وبعد سنة، رجع وسجّل في أول دقيقتين!",
+      "visual": "لقطة قريبة لصلاح وهو خارج من نهائي 2018 باكيًا. افتح بها الشورت مباشرة، ويمكن عمل زوم بطيء على وجهه.",
+      "filename": "2018-salah-tears-kyiv.jpg",
+      "save_to": "assets/photos/2018-salah-tears-kyiv.jpg",
+      "image_url": "https://i.guim.co.uk/img/media/38358fdf7bafb2a64f88153127a163e4049147b7/761_117_1754_1053/master/1754.jpg?auto=format&fit=crop&height=1200&quality=85&s=0deb77c04c53ec01d4869a96e0929699&width=1200",
+      "source_page": "https://www.theguardian.com/football/blog/2018/may/26/liverpool-mohamed-salah-cruel-end-real-madrid-sergio-ramos-champions-league",
+      "credit": "Tom Jenkins / The Guardian"
+    },
+    {
+      "start": "00:03.400",
+      "end": "00:07.000",
+      "narration": "كييف، مايو 2018... محمد صلاح في نهائي دوري الأبطال قدام ريال مدريد.",
+      "visual": "لقطة الاحتكاك بين صلاح وسيرجيو راموس من نفس النهائي؛ استخدمها مع ظهور نص صغير: Kyiv · 2018.",
+      "filename": "2018-salah-ramos-challenge.jpg",
+      "save_to": "assets/photos/2018-salah-ramos-challenge.jpg",
+      "image_url": "https://cdn.img.anlatilaninotesi.com.tr/img/103365/67/1033656786_0%3A97%3A5568%3A3243_1920x0_80_0_0_856db0d78f2f174c6fd223b3447fe3d2.jpg",
+      "source_page": "https://anlatilaninotesi.com.tr/20180530/muhammed-salah-sergio-ramosu-suclamiyor-1033656311.html",
+      "credit": "Sputnik Türkiye"
+    },
+    {
+      "start": "00:07.000",
+      "end": "00:11.600",
+      "narration": "بعد حوالي نص ساعة، حصل احتكاك مع سيرجيو راموس، وكتف صلاح اتصاب. مقدرش يكمّل، وخرج من الملعب وهو بيعيّط.",
+      "visual": "صلاح جالس على أرض الملعب ويتلقى العلاج من الجهاز الطبي؛ دي لقطة مناسبة لجملة إصابة الكتف وعدم قدرته على الاستمرار.",
+      "filename": "2018-salah-injury-treatment.jpg",
+      "save_to": "assets/photos/2018-salah-injury-treatment.jpg",
+      "image_url": "https://assets.goal.com/images/v3/blt557f2aae64e60c95/blt557f2aae64e60c95.jpg",
+      "source_page": "https://www.goal.com/es-mx/noticias/mohamed-salah-deja-la-final-lesionado-en-el-hombro/2zvlhp0oy7cp1denx66295q1n",
+      "credit": "Goal.com"
+    },
+    {
+      "start": "00:11.600",
+      "end": "00:15.000",
+      "narration": "ليفربول خسر النهائي 3-1... والحلم اللي كان قريب منه انتهى بالدموع.",
+      "visual": "صورة إحباط لاعبي ليفربول بعد الخسارة في كييف؛ استخدم حركة بطيئة للخلف مع إبراز نتيجة 3-1 على الشاشة.",
+      "filename": "2018-liverpool-final-defeat.jpg",
+      "save_to": "assets/photos/2018-liverpool-final-defeat.jpg",
+      "image_url": "https://www.theanfieldwrap.com/uploads/2018/05/P180526-129-Champions_League_Final.jpg",
+      "source_page": "https://www.theanfieldwrap.com/2018/05/liverpool-reds-can-bounce-back-and-fight-again-after-heartbreaking-kiev-ko/",
+      "credit": "The Anfield Wrap"
+    },
+    {
+      "start": "00:15.000",
+      "end": "00:21.000",
+      "narration": "لكن استنى... الحكاية ما خلصتش هنا! بعد سنة واحدة، في مدريد 2019، صلاح رجع يلعب نهائي دوري الأبطال، المرة دي قدام توتنهام.",
+      "visual": "اكسر الإيقاع الحزين بانتقال سريع إلى لقطة ركلة الجزاء في نهائي 2019. أظهر عنوانًا قصيرًا: Madrid · 2019.",
+      "filename": "2019-salah-penalty-final.jpg",
+      "save_to": "assets/photos/2019-salah-penalty-final.jpg",
+      "image_url": "https://www.shorouknews.com/uploadedimages/Sections/Sports/original/saaaaaaaaaaaaalaah.jpg",
+      "source_page": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=01062019&id=a12c77ab-bc4c-41fd-a93f-2f12faca7faa",
+      "credit": "بوابة الشروق"
+    },
+    {
+      "start": "00:21.000",
+      "end": "00:26.000",
+      "narration": "وبعد دقيقتين بس، تقدم وسجّل ضربة جزاء، وليفربول كسب 2-0 ورفع كأس أوروبا للمرة السادسة في تاريخه.",
+      "visual": "زاوية أخرى للحظة دخول ركلة الجزاء؛ استخدمها لحظة كلمة سجّل، ثم اعرض 1-0 ونتيجة المباراة 2-0 بشكل سريع.",
+      "filename": "2019-salah-winning-penalty-angle.jpg",
+      "save_to": "assets/photos/2019-salah-winning-penalty-angle.jpg",
+      "image_url": "https://backend.liverpoolfc.com/sites/default/files/styles/lg/public/2025-11/mohamed-salah-ucl-final-goal-01112025_%281%29_2d456b3a1396e28d89f4dd4b25ced8a1.webp?itok=7f-ucVO2",
+      "source_page": "https://www.liverpoolfc.com/es/news/mohamed-salahs-250-lfc-goals-six-writers-select-their-favourites",
+      "credit": "Liverpool FC"
+    },
+    {
+      "start": "00:26.000",
+      "end": "00:30.520",
+      "narration": "السنة اللي فاتت كانت دموع... والسنة دي بقت فرحة وكأس. وكده... الدموع بقت كأس!",
+      "visual": "صلاح يرفع كأس دوري الأبطال؛ اختم بزوم هادئ على الكأس وعبارة: الدموع بقت كأس!",
+      "filename": "2019-salah-lifts-champions-league-trophy.jpg",
+      "save_to": "assets/photos/2019-salah-lifts-champions-league-trophy.jpg",
+      "image_url": "https://img.youm7.com/ArticleImgs/2021/6/1/52444-%D9%85%D8%AD%D9%85%D8%AF-%D8%B5%D9%84%D8%A7%D8%AD-%D9%8A%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D9%83%D8%A3%D8%B3.jpg",
+      "source_page": "https://www.youm7.com/story/2021/6/1/الملك-يرفع-أغلى-الكؤوس-ليفربول-يستعيد-ذكريات-التتويج-بدورى-أبطال/5339991",
+      "credit": "اليوم السابع"
+    }
+  ],
+  "usage_note": "الروابط تقود إلى الصور أو صفحات مصادرها. وجود رابط مباشر لا يعني أن الصورة مجانية أو أن إعادة نشرها مسموحة؛ راجع شروط الترخيص/الحقوق الخاصة بكل مصدر قبل النشر."
+}
