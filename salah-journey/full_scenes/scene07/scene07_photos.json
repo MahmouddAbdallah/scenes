@@ -1,0 +1,171 @@
+{
+  "project": "salah-journey",
+  "scene": "scene07",
+  "scene_title": "انتصار وفخر",
+  "script_file_used": "salah-journey/full_scenes/scene07/scene07.md",
+  "audio_file": "salah-journey/full_scenes/scene07/scene07.wav",
+  "photos_directory": "assets/photos",
+  "script_duration_estimate_seconds": {
+    "min": 35,
+    "max": 40
+  },
+  "timeline_basis": "The timestamps below are an approximate editorial guide based on the 35–40 second estimate written in scene07.md. They are not frame-accurate speech alignment; make the final cuts against the audio waveform in your editor.",
+  "audio_validation_warning": {
+    "status": "WAV header fields are inconsistent; exact duration cannot safely be inferred from the header alone.",
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "bits_per_sample": 16,
+    "block_align_bytes": 2,
+    "declared_byte_rate_bytes_per_second": 96000,
+    "byte_rate_expected_from_other_header_fields": 48000,
+    "data_chunk_bytes": 2502720,
+    "duration_if_sample_rate_and_block_align_are_trusted_seconds": 52.14,
+    "duration_if_declared_byte_rate_is_trusted_seconds": 26.07,
+    "recommendation": "Use the sequence and rough timestamps as a starting point, then align the final cuts to the actual playback in the editor. The WAV header disagrees with the 35–40 second estimate in the script notes."
+  },
+  "download_note": "I could not download the photo files into this package. Use each image_url (direct image URL) or source_page_url, then save the image with the exact filename shown into assets/photos. Some sites may block direct downloads; open source_page_url if image_url does not load.",
+  "rights_note": "These are editorial, club, or publisher photographs, not confirmed public-domain images. Check the source's reuse terms and obtain permission or an appropriate licence before publishing, especially for monetized YouTube use.",
+  "chronology_note": "Do not use a photograph of Salah's exact 19th league goal as though it happened before Liverpool clinched the title. The Premier League records that his 19th league goal came against Brighton on 8 July 2020, after the title was clinched on 25 June 2020. The 2019–20 action photographs below are season-context images, not claims to show that exact goal.",
+  "timeline": [
+    {
+      "id": "S07_01",
+      "start": "00:00.00",
+      "end": "00:04.80",
+      "start_seconds": 0.0,
+      "end_seconds": 4.8,
+      "filename": "s07_01_salah_liverpool_2019_20_action.jpg",
+      "save_to": "assets/photos/s07_01_salah_liverpool_2019_20_action.jpg",
+      "image_url": "https://d3j2s6hdd6a7rg.cloudfront.net/v2/uploads/media/default/0002/08/83bd39b2746804581a275298a29fcd675eee7983.jpeg",
+      "source_page_url": "https://www.liverpoolfc.com/news/first-team/399834-gallery-the-best-photos-from-liverpool-s-title-winning-season",
+      "source_credit": "Liverpool FC official 2019–20 title-winning season photo gallery.",
+      "voice_cue": "30 سنة انتظار... وليفربول حسمت الدوري وهي مش بتلعب! إزاي؟",
+      "what_it_shows": "Mohamed Salah in Liverpool's red kit during the 2019–20 title-winning season.",
+      "edit_direction": "ابدأ بصورة صلاح في لقطة لعب حقيقية، مع Zoom-in هادئ. أظهر 30 YEARS على الشاشة. لا تبدأ بصورة كأس؛ خلّي المشاهد يسأل إزاي اللقب اتحسم.",
+      "accuracy_note": "Season-context action photograph; it is not the title-clinching match."
+    },
+    {
+      "id": "S07_02",
+      "start": "00:04.80",
+      "end": "00:10.20",
+      "start_seconds": 4.8,
+      "end_seconds": 10.2,
+      "filename": "s07_02_salah_klopp_liverpool_97_points_2019.jpg",
+      "save_to": "assets/photos/s07_02_salah_klopp_liverpool_97_points_2019.jpg",
+      "image_url": "https://e0.365dm.com/19/03/768x432/skysports-jurgen-klopp-liverpool_4625622.jpg?20190331211353=",
+      "source_page_url": "https://www.skysports.com/football/news/11095/11849224/could-liverpool-still-be-caught-history-suggests-the-reds-shouldnt-celebrate-just-yet",
+      "source_credit": "Sky Sports; photograph captioned in connection with Liverpool's 2018–19 title heartbreak.",
+      "voice_cue": "الموسم اللي قبله، اللقب ضاع منهم بفارق نقطة واحدة، رغم إنهم جمعوا 97 نقطة.",
+      "what_it_shows": "Jürgen Klopp and Mohamed Salah after Liverpool's 2018–19 near-miss.",
+      "edit_direction": "خفّض سرعة الحركة قليلًا، واكتب 97 POINTS ثم 1 POINT SHORT. خلي الإحساس هنا إحباط وحرمان، مش احتفال.",
+      "accuracy_note": "This image is from the previous season context; the statistic is 97 points for Liverpool versus Manchester City's 98 in 2018–19."
+    },
+    {
+      "id": "S07_03",
+      "start": "00:10.20",
+      "end": "00:15.20",
+      "start_seconds": 10.2,
+      "end_seconds": 15.2,
+      "filename": "s07_03_salah_liverpool_2019_20_dribbling.jpg",
+      "save_to": "assets/photos/s07_03_salah_liverpool_2019_20_dribbling.jpg",
+      "image_url": "https://d3j2s6hdd6a7rg.cloudfront.net/v2/uploads/media/default/0002/08/e348298204161c4f0eb8a82ebef98056b30e8e05.jpeg",
+      "source_page_url": "https://www.liverpoolfc.com/news/first-team/399834-gallery-the-best-photos-from-liverpool-s-title-winning-season",
+      "source_credit": "Liverpool FC official 2019–20 title-winning season photo gallery.",
+      "voice_cue": "لكن صلاح وفريقه رجعوا أقوى. في موسم 2019-2020، صلاح سجّل 19 هدف في الدوري...",
+      "what_it_shows": "Salah carrying the ball in Liverpool's 2019–20 red home kit.",
+      "edit_direction": "استخدم حركة Pan خفيفة مع الرقم 19 GOALS. الصورة من موسم 2019–20 نفسه، لكنها ليست لقطة الهدف رقم 19 تحديدًا.",
+      "accuracy_note": "The Premier League confirms Salah finished the 2019–20 league campaign with 19 goals. His 19th came against Brighton on 8 July 2020, after the title had already been clinched."
+    },
+    {
+      "id": "S07_04",
+      "start": "00:15.20",
+      "end": "00:20.50",
+      "start_seconds": 15.2,
+      "end_seconds": 20.5,
+      "filename": "s07_04_salah_liverpool_2019_20_season_photo.jpg",
+      "save_to": "assets/photos/s07_04_salah_liverpool_2019_20_season_photo.jpg",
+      "image_url": "https://d3j2s6hdd6a7rg.cloudfront.net/v2/uploads/media/default/0002/08/237e381a34540b267bacbd6e177eb40435b1a583.jpeg",
+      "source_page_url": "https://www.liverpoolfc.com/news/first-team/399834-gallery-the-best-photos-from-liverpool-s-title-winning-season",
+      "source_credit": "Liverpool FC official 2019–20 title-winning season photo gallery.",
+      "voice_cue": "وليفربول كانت قريبة من حلم مستنياه من سنة 1990. بس لحظة الحسم كانت أغرب مما تتخيل!",
+      "what_it_shows": "Liverpool players celebrating during the title-winning season, with Salah among the group.",
+      "edit_direction": "ارفع الموسيقى تدريجيًا، ثم اعمل توقفًا بصريًا قصيرًا قبل جملة لحظة الحسم. أظهر 25 JUNE 2020 في نهاية اللقطة تمهيدًا للمباراة التالية.",
+      "accuracy_note": "This is a 2019–20 team celebration image, not a photograph of the title being mathematically confirmed."
+    },
+    {
+      "id": "S07_05",
+      "start": "00:20.50",
+      "end": "00:30.50",
+      "start_seconds": 20.5,
+      "end_seconds": 30.5,
+      "filename": "s07_05_chelsea_man_city_title_clincher_25_june_2020.jpg",
+      "save_to": "assets/photos/s07_05_chelsea_man_city_title_clincher_25_june_2020.jpg",
+      "image_url": "https://resources.premierleague.pulselive.com/photo-resources/2020/06/25/7f5a667a-067d-4853-b706-545d046cbf3f/2020-06-25T195230Z_280350973_UP1EG6P1J7IP9_RTRMADP_3_SOCCER-ENGLAND-CHE-MCI-REPORT.JPG?width=1440",
+      "source_page_url": "https://www.premierleague.com/en/news/1695650/chelsea-beat-manchester-city-to-give-liverpool-the-title",
+      "source_credit": "Premier League match report; Reuters editorial photograph hosted by the Premier League.",
+      "voice_cue": "يوم 25 يونيو 2020، تشيلسي كسبت مانشستر سيتي، والنتيجة دي حسمت اللقب رسميًا لليفربول... من غير ما تلعب!",
+      "what_it_shows": "Christian Pulisic in action for Chelsea against Manchester City in the exact match that confirmed Liverpool as champions.",
+      "edit_direction": "دي أهم لقطة في المشهد. ابدأها مع جملة لحظة الحسم، ثم أظهر النتيجة تدريجيًا: CHELSEA 2–1 MAN CITY. عند كلمة من غير ما تلعب، اعمل Cut سريع لشعار ليفربول أو كارت نصّي CHAMPIONS؛ لا تقدّم الصورة على أنها مباراة لليفربول.",
+      "accuracy_note": "This is from the actual Chelsea 2–1 Manchester City match on 25 June 2020. Liverpool were confirmed champions as a result; Liverpool were not playing in this match."
+    },
+    {
+      "id": "S07_06",
+      "start": "00:30.50",
+      "end": "00:36.50",
+      "start_seconds": 30.5,
+      "end_seconds": 36.5,
+      "filename": "s07_06_salah_henderson_premier_league_trophy_2020.jpg",
+      "save_to": "assets/photos/s07_06_salah_henderson_premier_league_trophy_2020.jpg",
+      "image_url": "https://www.arabnews.com/sites/default/files/userimages/17/5850021235658857.jpg",
+      "source_page_url": "https://www.arabnews.com/node/1708731/sport",
+      "source_credit": "Arab News photo coverage of Liverpool's 2019–20 Premier League trophy presentation.",
+      "voice_cue": "بعد 30 سنة انتظار، ليفربول رجعت بطلة الدوري الإنجليزي، وصلاح حقق أول لقب دوري إنجليزي في مسيرته.",
+      "what_it_shows": "Jordan Henderson and Mohamed Salah celebrating with the Premier League trophy at Anfield during the July 2020 presentation.",
+      "edit_direction": "حوّل الإيقاع من التوتر إلى الانتصار. استخدم Zoom بطيئًا على صلاح والكأس، واكتب 30 YEARS OF WAITING — FINALLY CHAMPIONS.",
+      "accuracy_note": "The trophy presentation took place in July 2020, after the title was clinched on 25 June. Use it for the later celebration line, not as the exact moment the title was confirmed."
+    },
+    {
+      "id": "S07_07",
+      "start": "00:36.50",
+      "end": "00:40.00",
+      "start_seconds": 36.5,
+      "end_seconds": 40.0,
+      "filename": "s07_07_salah_egypt_national_team_transition.jpg",
+      "save_to": "assets/photos/s07_07_salah_egypt_national_team_transition.jpg",
+      "image_url": "https://images.rtl.fr/~c/2000v2000/rtl/www/1361196-mohamed-salah-avec-l-egypte-au-caire-le-21-juin-2019.jpg",
+      "source_page_url": "https://www.rtl.fr/sport/football/can-2019-l-egypte-pays-hote-remporte-son-match-d-ouverture-contre-le-zimbabwe-1-0-7797900990",
+      "source_credit": "RTL photo coverage of Egypt's 2019 Africa Cup of Nations campaign.",
+      "voice_cue": "لكن بعد الفرحة دي... كان فيه وجع تاني مستنيه. والمرة دي، الوجع كان مع منتخب مصر.",
+      "what_it_shows": "Salah in Egypt's red national-team shirt during the 2019 Africa Cup of Nations.",
+      "edit_direction": "غيّر ألوان الصورة والموسيقى بهدوء إلى أجواء منتخب مصر. اختم على صلاح بقميص مصر مع تمهيد بصري للمشهد التالي، من غير ما توحي أن الصورة نفسها تمثل الحدث المؤلم القادم.",
+      "accuracy_note": "This is a national-team transition image from AFCON 2019; it is not a photograph of the later incident referenced in the next scene."
+    }
+  ],
+  "verified_story_facts": {
+    "previous_liverpool_league_season": "2018–19",
+    "previous_season_points": 97,
+    "previous_season_champion_points": 98,
+    "salah_premier_league_goals_2019_20": 19,
+    "title_clincher_match_date": "2020-06-25",
+    "title_clincher_result": "Chelsea 2-1 Manchester City",
+    "liverpool_were_playing_in_title_clincher_match": false,
+    "liverpool_trophy_presentation_month": "2020-07"
+  },
+  "fact_sources": [
+    {
+      "fact": "Liverpool's 97 points in 2018–19 were one point fewer than Manchester City's 98.",
+      "url": "https://www.premierleague.com/es/news/1228169"
+    },
+    {
+      "fact": "Chelsea beat Manchester City 2–1 on 25 June 2020, confirming Liverpool as champions.",
+      "url": "https://www.premierleague.com/en/news/1695650/chelsea-beat-manchester-city-to-give-liverpool-the-title"
+    },
+    {
+      "fact": "Salah's 19th league goal in 2019–20 came against Brighton on 8 July 2020.",
+      "url": "https://www.premierleague.com/en/news/1712686"
+    },
+    {
+      "fact": "Liverpool's 2019–20 title ended a 30-year wait.",
+      "url": "https://www.liverpoolfc.com/news/first-team/399834-gallery-the-best-photos-from-liverpool-s-title-winning-season"
+    }
+  ]
+}
