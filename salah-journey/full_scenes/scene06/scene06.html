@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>رحلة محمد صلاح | المشهد 06 · Short 1080×1920</title>
+  <!-- خط Cairo: بيتسحب تلقائيًا من scene01.html (نفس الخط المدمج هناك). لو اتفتح الملف مباشرة من غير سيرفر هيستخدم خط النظام -->
+  <style id="fontcss"></style>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 900;
+      color: #f4ecdc;
+      user-select: none
+    }
+
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      direction: ltr;
+      background: #070b10
+    }
+
+    .shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      visibility: hidden
+    }
+
+    .shot>*,
+    .tx,
+    .gr,
+    .amb,
+    svg.full {
+      position: absolute
+    }
+
+    /* نص في المنطقة الآمنة: x من 140 لـ 940 */
+    .tx {
+      left: 140px;
+      width: 800px;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.35;
+      direction: rtl;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, .75)
+    }
+
+    .tx span {
+      display: inline-block
+    }
+
+    .flat {
+      text-shadow: none
+    }
+
+    /* الصور: كانفس مصغّر بنفس نسبة الصورة (من غير قص ولا تشويه) */
+    .gr {
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .7)
+    }
+
+    .gr canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .gr.cold canvas {
+      filter: saturate(.42) brightness(.84) contrast(.98)
+    }
+
+    .gr.cold::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(78, 104, 138, .36);
+      mix-blend-mode: color
+    }
+
+    .gr.warm canvas {
+      filter: saturate(1.12) contrast(1.05)
+    }
+
+    .gr.warm::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(255, 170, 70, .1), rgba(120, 10, 20, .18));
+      mix-blend-mode: soft-light
+    }
+
+    .amb.w {
+      filter: blur(48px) brightness(.4) saturate(1.2)
+    }
+
+    .amb {
+      left: -80px;
+      top: -80px;
+      width: 1240px;
+      height: 2080px;
+      filter: blur(48px) brightness(.3) saturate(.5)
+    }
+
+    svg.full {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: visible
+    }
+
+    .cr {
+      left: 140px;
+      width: 800px;
+      top: 1556px;
+      text-align: center;
+      font: 700 18px/1.4 'Cairo', sans-serif;
+      opacity: .4;
+      direction: rtl
+    }
+
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      z-index: 40;
+      pointer-events: none
+    }
+
+    #vig {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      background: radial-gradient(ellipse 85% 70% at 50% 48%, transparent 55%, rgba(0, 0, 0, .6))
+    }
+
+    /* YouTube lower third (منسوخ من scene01، بس مكانه اتنقل تحت عشان ميغطيش وش صلاح) */
+    #sub {
+      position: absolute;
+      z-index: 50;
+      left: 140px;
+      top: 1332px;
+      width: 800px;
+      height: 176px;
+      direction: rtl;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 20px;
+      border-radius: 36px;
+      background: rgba(14, 8, 10, .95);
+      border: 3px solid rgba(211, 16, 47, .85);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .7);
+      visibility: hidden
+    }
+
+    #subAv {
+      width: 104px;
+      height: 104px;
+      flex: none;
+      border-radius: 50%;
+      background: #d3102f center/cover;
+      border: 4px solid #f4ecdc;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    #subName {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      font-size: 36px;
+      line-height: 1.8;
+      text-align: right
+    }
+
+    #subName span {
+      display: inline-block
+    }
+
+    #subBtn {
+      flex: none;
+      width: 200px;
+      height: 86px;
+      border-radius: 50px;
+      background: #e60023;
+      color: #fff;
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    #subBtn.done {
+      background: #3a3134;
+      color: #f4ecdc;
+      font-size: 28px
+    }
+
+    #bell {
+      flex: none;
+      width: 60px;
+      height: 60px;
+      transform-origin: 50% 8%
+    }
+
+    #cursor {
+      position: absolute;
+      z-index: 51;
+      width: 70px;
+      height: 90px;
+      visibility: hidden;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .6))
+    }
+
+    #safe {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none
+    }
+
+    #safe i {
+      position: absolute;
+      background: rgba(255, 40, 40, .25)
+    }
+
+    body.showsafe #safe {
+      display: block
+    }
+
+    #hud {
+      display: none;
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      z-index: 80;
+      font: 700 26px/1.4 monospace;
+      color: #0f0;
+      background: rgba(0, 0, 0, .6);
+      padding: 6px 12px;
+      direction: ltr;
+      white-space: pre
+    }
+
+    body.cal #hud {
+      display: block
+    }
+
+    #gate {
+      position: absolute;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 3, 4, .9);
+      direction: rtl
+    }
+
+    #gate.hide {
+      display: none
+    }
+
+    #panel {
+      width: 800px;
+      text-align: center;
+      padding: 60px;
+      border: 3px solid #d3102f;
+      border-radius: 40px;
+      background: #12090c
+    }
+
+    #panel h1 {
+      font-size: 56px;
+      line-height: 1.7
+    }
+
+    #status {
+      font-size: 28px;
+      line-height: 1.7;
+      opacity: .65;
+      margin: 14px 0 34px
+    }
+
+    #start {
+      font: 900 40px/2 'Cairo', sans-serif;
+      padding: 6px 80px;
+      border: 0;
+      border-radius: 60px;
+      background: #d3102f;
+      color: #fff;
+      cursor: pointer
+    }
+
+    #start:disabled {
+      opacity: .4;
+      cursor: wait
+    }
+
+    #hint {
+      margin-top: 30px;
+      font-size: 22px;
+      opacity: .45;
+      direction: ltr
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stage">
+    <div id="world"></div>
+    <div id="vig"></div>
+    <div id="flash"></div>
+    <div id="sub">
+      <div id="subAv"><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff">
+          <path d="M8 5v14l11-7z" />
+        </svg></div>
+      <div id="subName"></div>
+      <div id="subBtn">اشترك</div>
+      <svg id="bell" viewBox="0 0 24 24" fill="#f4ecdc">
+        <path
+          d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z" />
+      </svg>
+    </div>
+    <svg id="cursor" viewBox="0 0 14 18">
+      <path d="M1 1v13.5l3.4-3 2.2 5.2 2.7-1.2-2.2-5 4.6-.2z" fill="#fff" stroke="#000" stroke-width="1" />
+    </svg>
+    <div id="safe"><i style="left:0;top:0;width:1080px;height:180px"></i><i
+        style="left:0;top:1540px;width:1080px;height:380px"></i><i
+        style="left:940px;top:180px;width:140px;height:1360px"></i></div>
+    <div id="hud"></div>
+    <div id="gate">
+      <div id="panel">
+        <h1>رحلة محمد صلاح<br>المشهد السادس</h1>
+        <div id="status">بنحمّل الصور والصوت…</div>
+        <button id="start" disabled>ابدأ المشهد</button>
+        <div id="hint">ENTER start · R reset · M mute · F fullscreen</div>
+      </div>
+    </div>
+  </div>
+  <audio id="voice" src="scene06.wav" preload="auto"></audio>
+  <script>
+    'use strict';
+    /* ═════════ غيّر دول بس (نفس قيم scene01) ═════════ */
+    const CHANNEL_NAME = '[اكتب اسم القناة هنا]';
+    const CHANNEL_AVATAR = '';        // مسار صورة القناة، مثال: '../assets/channel.jpg'
+    let SUB_AT = 16.1;                // كارت الاشتراك: 15 اتأخر لأقرب وقفة في الصوت (الكود بيضبطه من الصوت لو قدر يقراه)
+    const SUB_LEN = 4;
+    /* لو عايز تثبّت بدايات الجمل بإيدك (8 أرقام بالثواني: بداية الجمل 2..9) حطها هنا بدل null */
+    const MANUAL = null;
+    /* ════════════════════════════════════════════════ */
+
+    const P = '../assets/photos/', FONT_SRC = '../scene01/scene01.html';
+    const $ = id => document.getElementById(id), voice = $('voice'), stage = $('stage');
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, p) => a + (b - a) * p;
+    const pr = (t, at, d = .45) => clamp((t - at) / d), out = p => 1 - Math.pow(1 - p, 3), back = p => { const x = p - 1; return 1 + x * x * (2.7 * x + 1.7) };
+    const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v) };
+    const IVORY = '#f4ecdc', RED = '#d3102f', GOLD = '#f2c14e', COLD = '#c4cfdb', COLDDIM = '#7f90a3';
+
+    /* ───── أدوات البناء (نفس نظام المشاهد اللي فاتت) ───── */
+    const NS = 'http://www.w3.org/2000/svg', shots = [];
+    const sv = (p, tag, a = {}) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n };
+    function shot(a, b, bg, build, k = .05, kd = .3) { const root = document.createElement('div'); root.className = 'shot'; root.style.background = bg; $('world').appendChild(root); shots.push({ a, b, root, k, kd, draw: build(root) }) }
+    function el(root, tag, cls, css, html = '') { const e = document.createElement(tag); e.className = cls; e.style.cssText = css; e.innerHTML = html; root.appendChild(e); return e }
+    function tx(root, html, top, size, css = '') { const d = el(root, 'div', 'tx', `top:${top}px;font-size:${size}px;${css}`, `<span>${html}</span>`); return d.firstChild }
+    const credit = (root, c, top = 1556) => el(root, 'div', 'cr', `top:${top}px`, c);
+    function svg(root, inner) { const w = document.createElementNS(NS, 'svg'); w.setAttribute('class', 'full'); w.setAttribute('viewBox', '0 0 1080 1920'); w.innerHTML = inner; root.appendChild(w); return w }
+    function set(e, o = 1, s = 1, x = 0, y = 0, r = 0) { e.style.opacity = o; e.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})` }
+    const pop = (e, t, at, from = 1.7, r = 0) => { const p = pr(t, at, .32); set(e, clamp(p * 3), lerp(from, 1, out(p)), 0, 0, r) };
+    const up = (e, t, at, dy = 90) => { const p = out(pr(t, at, .45)); set(e, p, 1, 0, (1 - p) * dy) };
+    const slow = (e, t, at, d = .9, dy = 28) => { const p = out(pr(t, at, d)); set(e, p, 1, 0, (1 - p) * dy) };
+
+    /* ───── الصور: بتتصغّر على كانفس بنفس النسبة (الكبيرة جدًا 5448×3064 بتتصغّر للأداء) ───── */
+    function loadPhoto(file, maxW) {
+      return new Promise(res => {
+        const im = new Image();
+        im.onload = () => { const k = Math.min(1, maxW / im.naturalWidth), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h); res({ c, w, h, nw: im.naturalWidth, ok: true }) };
+        im.onerror = () => res({ c: null, w: 1200, h: 800, nw: 1200, ok: false, file });
+        im.src = P + file
+      })
+    }
+    /* صورة داخل صندوق بنسبتها الحقيقية، ومتتكبرش أكتر من 1.6 مرة عن حجمها الأصلي */
+    function ph(root, Q, x, y, w, h, cls = '') {
+      const k = Math.min(w / Q.w, h / Q.h, 1.6 * Q.nw / Q.w), dw = Math.round(Q.w * k), dh = Math.round(Q.h * k);
+      const d = el(root, 'div', 'gr ' + cls, `left:${Math.round(x + (w - dw) / 2)}px;top:${Math.round(y + (h - dh) / 2)}px;width:${dw}px;height:${dh}px`);
+      const c = document.createElement('canvas'); c.width = Q.w; c.height = Q.h; const g = c.getContext('2d');
+      if (Q.c) g.drawImage(Q.c, 0, 0); else { g.fillStyle = '#2a2f36'; g.fillRect(0, 0, Q.w, Q.h) } d.appendChild(c); return d
+    }
+    function amb(root, Q, w) { const c = document.createElement('canvas'); c.width = 96; c.height = Math.round(96 * Q.h / Q.w); if (Q.c) c.getContext('2d').drawImage(Q.c, 0, 0, c.width, c.height); c.className = 'amb' + (w ? ' w' : ''); root.appendChild(c); return c }
+
+    /* ───── ألوان وتدرجات مشتركة (معدن فضي للكأس) ───── */
+    (() => {
+      const root = document.createElementNS(NS, 'svg'); root.setAttribute('width', '0'); root.setAttribute('height', '0'); root.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none'; stage.appendChild(root);
+      const defs = sv(root, 'defs'), grad = (type, id, attrs, stops) => { const g = sv(defs, type, Object.assign({ id }, attrs)); stops.forEach(([o, c, a = 1]) => sv(g, 'stop', { offset: o, 'stop-color': c, 'stop-opacity': a })) };
+      grad('linearGradient', 'rz-silver', {}, [[0, '#2f333a'], [.08, '#aab0ba'], [.17, '#ffffff'], [.25, '#c9ced6'], [.39, '#59606b'], [.52, '#d5dae2'], [.63, '#ffffff'], [.71, '#cfd4dc'], [.85, '#656c77'], [.93, '#c3c8d0'], [1, '#2f333a']]);
+      grad('linearGradient', 'rz-shadeY', { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, '#fff', .28], [.3, '#fff', 0], [.75, '#000', .15], [1, '#000', .5]]);
+      grad('radialGradient', 'rz-shadow', {}, [[0, '#000', .85], [.55, '#000', .42], [1, '#000', 0]]);
+      grad('linearGradient', 'rz-sheen', { x1: 0, y1: 0, x2: 1, y2: 0 }, [[0, '#fff', 0], [.5, '#fff', .6], [1, '#fff', 0]]);
+    })();
+
+    /* ═══════ لوحة نتيجة استاد: إطار معدن، أسلاك تعليق، نقاط LED حقيقية، زجاج ولمعة، ومنظور ═══════ */
+    const FONT5 = { 0: '01110 10001 10011 10101 11001 10001 01110', 1: '00100 01100 00100 00100 00100 00100 01110', 2: '01110 10001 00001 00010 00100 01000 11111', 3: '11110 00001 00001 01110 00001 00001 11110' };
+    let bdN = 0;
+    function board(root, x, y, W, pal, nameL, nameR) {
+      const id = 'bd' + (bdN++), hh = Math.round(330 * W / 940);
+      const wrap = el(root, 'div', '', `left:${x}px;top:${y}px;width:${W}px;height:${hh}px`);
+      const inner = el(wrap, 'div', '', 'position:absolute;left:0;top:0;width:100%;height:100%;transform:perspective(1500px) rotateX(9deg);transform-origin:50% 0');
+      const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 940 330'); s.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible'; inner.appendChild(s);
+      s.innerHTML = `<defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b727c"/><stop offset=".08" stop-color="#2a2e35"/><stop offset=".5" stop-color="#15181d"/><stop offset=".92" stop-color="#2b3036"/><stop offset="1" stop-color="#0d0f12"/></linearGradient>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".17"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+    <filter id="${id}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.4"/></filter></defs>
+    <path d="M150 14L230-120M790 14L710-120" stroke="#0c0e11" stroke-width="9" stroke-linecap="round"/><path d="M150 14L230-120M790 14L710-120" stroke="#5d646e" stroke-width="2.4" stroke-linecap="round" transform="translate(-2 0)"/>
+    <rect x="0" y="14" width="940" height="316" rx="26" fill="url(#${id}f)"/><rect x="14" y="28" width="912" height="288" rx="16" fill="#05070a" stroke="#000" stroke-width="3"/>
+    <rect x="1.5" y="15.5" width="937" height="313" rx="25" fill="none" stroke="#9aa1ab" stroke-opacity=".35" stroke-width="2"/>
+    ${[[24, 38], [916, 38], [24, 306], [916, 306]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#3a4047"/><circle cx="${p[0] - 1.6}" cy="${p[1] - 1.6}" r="2.2" fill="#c3c8d0"/>`).join('')}
+    <g id="${id}n"></g>`;
+      const names = [[235, nameL], [705, nameR]]; names.forEach(([nx, nm]) => { [true, false].forEach(gl => { const t = sv(s, 'text', { x: nx, y: 84, 'text-anchor': 'middle', 'font-family': 'Cairo,sans-serif', 'font-weight': 900, 'font-size': 30, 'letter-spacing': 4, fill: pal.led }); if (gl) { t.setAttribute('filter', `url(#${id}b)`); t.setAttribute('opacity', '.7') } t.textContent = nm }) });
+      const dots = [], cells = [[193, 120], [663, 120]];
+      cells.forEach(([x0, y0]) => { const arr = []; for (let r = 0; r < 7; r++)for (let c = 0; c < 5; c++) { const cx = x0 + c * 21, cy = y0 + r * 21; const gl = sv(s, 'circle', { cx, cy, r: 9, fill: pal.led, filter: `url(#${id}b)`, opacity: 0 }), core = sv(s, 'circle', { cx, cy, r: 5.8, fill: pal.off }); arr.push({ gl, core, r, c }) } dots.push(arr) });
+      const dash = [0, 1, 2, 3].map(i => { const cx = 440 + i * 20, cy = 183; return [sv(s, 'circle', { cx, cy, r: 9, fill: pal.led, filter: `url(#${id}b)`, opacity: 0 }), sv(s, 'circle', { cx, cy, r: 5.8, fill: pal.off })] });
+      sv(s, 'rect', { x: 14, y: 28, width: 912, height: 288, rx: 16, fill: `url(#${id}g)` });
+      const sheen = sv(s, 'rect', { x: 0, y: 28, width: 70, height: 288, fill: 'url(#rz-sheen)', opacity: .35, transform: 'skewX(-18)' });
+      let last = '';
+      return {
+        wrap, set(l, r, b = 1, sh = -1) {
+          const key = l + '|' + r + '|' + b.toFixed(2); if (key !== last) {
+            last = key;[l, r].forEach((v, k) => { const rows = FONT5[v].split(' '); dots[k].forEach(d => { const on = rows[d.r][d.c] === '1'; d.core.setAttribute('fill', on ? pal.led : pal.off); d.core.style.opacity = on ? Math.min(1, .35 + b * .65) : 1; d.gl.setAttribute('opacity', on ? (.55 * b).toFixed(2) : 0) }) });
+            dash.forEach(([g, c]) => { c.setAttribute('fill', pal.led); c.style.opacity = Math.min(1, .35 + b * .65); g.setAttribute('opacity', (.55 * b).toFixed(2)) })
+          }
+          if (sh >= 0) sheen.setAttribute('transform', `translate(${lerp(-80, 940, sh).toFixed(0)} 0) skewX(-18)`)
+        }
+      }
+    }
+
+    /* ═══════ كأس فضي معدني (انعكاسات حادة) ═══════ */
+    const CUP = () => {
+      const lay = (d, ws) => ws.map(([w, c]) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('');
+      const W = [[22, '#262a31'], [17, '#8c939e'], [10, '#e2e6ec'], [3.4, '#fff']], hL = 'M-112 -300C-232 -318 -238 -170 -84 -176', hR = 'M112 -300C232 -318 238 -170 84 -176', body = 'M-30 -112C-76 -134 -118 -190 -122 -300L-122 -340H122L122 -300C118 -190 76 -134 30 -112Z';
+      return `<defs><clipPath id="cupclip"><path d="${body}"/></clipPath></defs><ellipse cx="0" cy="3" rx="128" ry="15" fill="url(#rz-shadow)"/>
+    <path d="M-98 0Q-98 -16-66 -24H66Q98 -16 98 0Z" fill="url(#rz-silver)"/><path d="M-98 0Q-98 -16-66 -24H66Q98 -16 98 0Z" fill="url(#rz-shadeY)"/>
+    <path d="M-24 -24C-20 -56-28 -84-36 -112H36C28 -84 20 -56 24 -24Z" fill="url(#rz-silver)"/><ellipse cx="0" cy="-100" rx="34" ry="9" fill="url(#rz-silver)"/>
+    ${lay(hL, W)}${lay(hR, W)}<path d="${body}" fill="url(#rz-silver)"/><path d="${body}" fill="url(#rz-shadeY)"/>
+    <ellipse cx="0" cy="-340" rx="122" ry="17" fill="url(#rz-silver)"/><ellipse cx="0" cy="-339" rx="110" ry="12" fill="#14161a"/>
+    <path d="M-70-300C-78-240-58-190-22-150" stroke="#fff" stroke-opacity=".8" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M76-296C82-256 70-214 50-184" stroke="#fff" stroke-opacity=".4" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <rect class="sw" x="-40" y="-345" width="52" height="240" fill="url(#rz-sheen)" clip-path="url(#cupclip)" transform="translate(-300 0) skewX(-16)"/>`
+    };
+
+    /* ═══════ التوقيت: بدايات الجمل من الصوت نفسه ═══════
+       تقدير أولي من نسب الكلام، وبعدين الكود بيفك ملف الصوت وبيلاقي الوقفات الفعلية ويثبّت كل بداية جملة على وقفة. */
+    let END = 61.04, S = [0, 6.8, 14.0, 23.2, 30.0, 33.8, 42.0, 52.0, 57.9], PIV = null, TLMODE = 'تقديري (اتفتح من غير سيرفر؟ شغّله من http عشان القياس من الصوت يشتغل)', GAPS = [];
+    const A = (i, f = 0) => S[i] + f * ((i + 1 < S.length ? S[i + 1] : END) - S[i]);
+    async function analyze() {
+      await new Promise(res => { if (voice.readyState >= 1) res(); else { voice.addEventListener('loadedmetadata', res, { once: true }); setTimeout(res, 4000) } });
+      if (isFinite(voice.duration) && voice.duration > 5) END = voice.duration;
+      if (MANUAL && MANUAL.length === 8) { S = [0, ...MANUAL]; TLMODE = 'يدوي'; return }
+      try {
+        const raw = await (await fetch(voice.getAttribute('src'))).arrayBuffer();
+        const buf = await new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100).decodeAudioData(raw);
+        END = buf.duration; const ch0 = buf.getChannelData(0), ch1 = buf.numberOfChannels > 1 ? buf.getChannelData(1) : ch0, sr = buf.sampleRate, hop = Math.round(sr / 100), n = Math.floor(ch0.length / hop), db = new Float32Array(n);
+        for (let i = 0; i < n; i++) { let s = 0; const a = i * hop, b = Math.min(ch0.length, a + hop * 2); for (let j = a; j < b; j++) { const v = (ch0[j] + ch1[j]) / 2; s += v * v } db[i] = Math.max(-90, 10 * Math.log10(s / (b - a) + 1e-12)) }
+        const sorted = Array.from(db).sort((x, y) => x - y), lo = Math.max(-80, sorted[Math.floor(n * .05)]), hi = sorted[Math.floor(n * .95)], thr = lo + (hi - lo) * .2, gaps = []; let st = -1;
+        for (let i = 0; i <= n; i++) { const q = i < n && db[i] < thr; if (q && st < 0) st = i; if (!q && st >= 0) { const d = (i - st) / 100; if (d >= .22 && st > 30 && i < n - 5) gaps.push({ s: st / 100, e: i / 100, d }); st = -1 } }
+        GAPS = gaps;
+        /* تخصيص 9 وقفات بالترتيب (8 بدايات جمل + وقفة "لكن استنى…" جوه الجملة الخامسة): أقرب لتقديري + وقفة أطول = أحسن */
+        const E = [S[1], S[2], S[3], S[4], S[4] + .4 * (S[5] - S[4]), S[5], S[6], S[7], S[8]], NB = E.length, G = gaps.length, cost = (i, g) => Math.abs(gaps[g].e - E[i]) - 1.2 * Math.min(gaps[g].d, 1.2), dp = [], bk = [];
+        if (G < NB) { TLMODE = 'تقديري (الوقفات المكتشفة قليلة)'; return }
+        for (let i = 0; i < NB; i++) { dp.push(new Array(G).fill(Infinity)); bk.push(new Array(G).fill(-1)); for (let g = 0; g < G; g++) { if (i === 0) dp[i][g] = cost(i, g); else for (let h = 0; h < g; h++) { const v = dp[i - 1][h] + cost(i, g); if (v < dp[i][g]) { dp[i][g] = v; bk[i][g] = h } } } }
+        let g = 0; for (let k = 1; k < G; k++) if (dp[NB - 1][k] < dp[NB - 1][g]) g = k; const pick = []; for (let i = NB - 1; i >= 0; i--) { pick[i] = g; g = bk[i][g] }
+        const e = pick.map(k => Math.max(0, gaps[k].e - .04));
+        S = [0, e[0], e[1], e[2], e[3], e[5], e[6], e[7], e[8]]; PIV = e[4]; TLMODE = 'مقاس من الصوت';
+        /* كارت الاشتراك على أقرب وقفة بعد الثانية 15 (بحد أقصى 3 ثواني تأخير) */
+        const sub = gaps.filter(q => q.s >= 15 && q.s <= 18).sort((x, y) => Math.abs(x.s - 16.1) - Math.abs(y.s - 16.1))[0]; if (sub) SUB_AT = +(sub.s + .05).toFixed(2)
+      } catch (e) { console.warn('analyze:', e) }
+    }
+
+    /* ───── المشهد ───── */
+    const PH = {};
+    function build() {
+      const TEND = END + 1.4, S1 = S[1], S2 = S[2], S3 = S[3], S4 = S[4], S5 = S[5], S6 = S[6], S7 = S[7], S8 = S[8], pv = PIV || A(4, .45);
+      const coldBg = '#070b10';
+      /* 1 · الهوك: دموع كييف، من غير حماس: ظهور بطيء */
+      shot(0, A(0, .5), coldBg, r => {
+        amb(r, PH.tears); const p1 = ph(r, PH.tears, 60, 380, 960, 700, 'cold'), a = tx(r, 'من الدموع…', 1160, 126, `color:${COLD}`), d = A(0, .5);
+        credit(r, 'الصورة: Tom Jenkins / The Guardian');
+        return t => { set(p1, .55 + .45 * pr(t, 0, 1.2), 1 + .03 * clamp(t / d)); slow(a, t, .9, 1.2, 22) }
+      }, .012, .8);
+      /* 2 · "للقب أوروبا!" بهدوء، وخيط ذهبي خفيف بس أول لمحة دفا */
+      shot(A(0, .5), S1, coldBg, r => {
+        const g = ph(r, PH.tears, -60, 140, 1200, 900, 'cold'); g.style.filter = 'blur(10px)';
+        const a = tx(r, 'للقب أوروبا!', 760, 118, `color:${COLD}`), ln = el(r, 'div', '', `left:340px;top:960px;width:400px;height:5px;background:linear-gradient(90deg,transparent,#b89a5a,transparent);transform-origin:50% 50%`), d = S1 - A(0, .5);
+        return t => { const x = t - A(0, .5); set(g, .2 + .08 * clamp(x / d)); slow(a, t, A(0, .5) + .15, 1, 22); ln.style.transform = `scaleX(${out(pr(t, A(0, .5) + .8, 1.8))})`; ln.style.opacity = .85 }
+      }, .012, .8);
+      /* 3 · كارت KYIV · 2018 */
+      shot(S1, A(1, .55), 'linear-gradient(#0a1119,#18232f)', r => {
+        const a = tx(r, 'KYIV', 640, 270, `color:${COLD};direction:ltr;line-height:1.1;letter-spacing:6px`), b = tx(r, '· 2018', 960, 190, `color:${COLDDIM};direction:ltr;line-height:1.2`), ln = el(r, 'div', '', `left:240px;top:930px;width:600px;height:4px;background:${COLDDIM};transform-origin:0 50%`);
+        return t => { slow(a, t, S1 + .1, 1.1, 30); slow(b, t, S1 + .7, 1.1, 30); ln.style.transform = `scaleX(${out(pr(t, S1 + .5, 1.4))})`; a.style.letterSpacing = (6 + (t - S1) * 2) + 'px' }
+      }, .012, .8);
+      /* 4 · الاحتكاك مع راموس (صورة التحدي كاملة) */
+      shot(A(1, .55), A(2, .3), coldBg, r => {
+        amb(r, PH.ramos); const p1 = ph(r, PH.ramos, 40, 280, 1000, 900, 'cold'), a = tx(r, 'الاحتكاك مع راموس', 1215, 78, `color:${COLD}`), d = A(2, .3) - A(1, .55);
+        a.style.cssText += ';background:rgba(40,56,76,.82);padding:0 40px;border-radius:22px;text-shadow:none'; credit(r, 'الصورة: Sputnik Türkiye');
+        return t => { set(p1, clamp((t - A(1, .55)) / .8), 1 + .03 * clamp((t - A(1, .55)) / d)); slow(a, t, S2 + .05, .9, 20) }
+      }, .012, .8);
+      /* 5 · الإصابة والعلاج (بهدوء، من غير نص) */
+      shot(A(2, .3), A(2, .7), '#05080c', r => {
+        amb(r, PH.injury); const p1 = ph(r, PH.injury, 30, 280, 1020, 920, 'cold'), d = A(2, .7) - A(2, .3), t0 = A(2, .3); credit(r, 'الصورة: Goal.com');
+        return t => set(p1, 1, 1 + .035 * clamp((t - t0) / d))
+      }, .01, .9);
+      /* 6 · خروجه باكيًا: رجوع لصورة الدموع بتكوين مختلف وهدوء أكتر */
+      shot(A(2, .7), S3, '#05080c', r => {
+        amb(r, PH.tears); const p1 = ph(r, PH.tears, 130, 420, 820, 600, 'cold'), d = S3 - A(2, .7), t0 = A(2, .7); credit(r, 'الصورة: Tom Jenkins / The Guardian');
+        return t => set(p1, 1, 1.04 - .04 * clamp((t - t0) / d))
+      }, .01, .9);
+      /* 7 · خسارة 3-1 على لوحة نتيجة واقعية */
+      const dim = { led: '#cfe3f4', off: '#0e1319' };
+      const lossDraw = (r, small) => {
+        amb(r, PH.defeat); const p1 = small ? ph(r, PH.defeat, 130, 330, 820, 560, 'cold') : ph(r, PH.defeat, 40, 250, 1000, 700, 'cold'), bd = board(r, small ? 190 : 70, small ? 960 : 980, small ? 700 : 940, dim, 'REAL MADRID', 'LIVERPOOL'); credit(r, 'الصورة: The Anfield Wrap');
+        return { p1, bd }
+      };
+      shot(S3, A(3, .5), coldBg, r => {
+        const { p1, bd } = lossDraw(r, false), t0 = S3, d = A(3, .5) - S3;
+        return t => { set(p1, .6 + .4 * pr(t, t0, .8), 1.06 - .06 * clamp((t - t0) / d)); const on = t >= t0 + .5, f = t < t0 + .5 + .6 ? (rnd(Math.floor(t * 22)) > .45) : true; const l = on && f ? 3 : 0, rr = on && f ? 1 : 0; bd.set(l, rr, 1, pr(t, t0 + 1.2, 2.2)); set(bd.wrap, clamp((t - t0) / .7)) }
+      }, .012, .8);
+      shot(A(3, .5), S4, coldBg, r => {
+        const { p1, bd } = lossDraw(r, true), t0 = A(3, .5), d = S4 - t0;
+        return t => { set(p1, 1 - .45 * pr(t, t0, d), 1.0 - .05 * clamp((t - t0) / d)); const b = 1 - .8 * pr(t, t0 + .2, d - .3); bd.set(3, 1, b); set(bd.wrap, 1 - .5 * pr(t, t0, d)) }
+      }, .01, .9);
+      /* 8 · "لكن استنى…": وقفة، سكون بارد */
+      shot(S4, pv, '#04070a', r => {
+        const a = tx(r, 'لكن استنى…', 800, 112, `color:${COLD}`);
+        return t => { slow(a, t, S4 + .1, .9, 20); a.style.opacity = a.style.opacity * (1 - .5 * pr(t, pv - 1, 1)) }
+      }, .008, .9);
+      /* 9 · قطع حاد: الألوان تدفى فجأة */
+      shot(pv, S5, 'radial-gradient(circle at 50% 46%,#c9142e,#5e0a1a 55%,#1a0509)', r => {
+        const s = svg(r, Array.from({ length: 16 }, (_, i) => `<path d="M540 900L${540 + Math.cos(i * Math.PI / 8) * 1400} ${900 + Math.sin(i * Math.PI / 8) * 1400}" stroke="${GOLD}" stroke-width="${i % 2 ? 4 : 12}" opacity=".16"/>`).join('') + Array.from({ length: 36 }, (_, i) => `<circle r="${3 + rnd(i) * 5}" fill="${GOLD}"/>`).join(''));
+        const a = tx(r, 'الحكاية', 600, 190, `color:${IVORY};line-height:1.3`), b = tx(r, 'ما خلصتش هنا!', 880, 120, `color:${GOLD};line-height:1.3`);
+        return t => { const d = t - pv; s.style.transformOrigin = '540px 900px'; s.style.transform = `rotate(${d * 6}deg)`; [...s.querySelectorAll('circle')].forEach((c, i) => { c.setAttribute('transform', `translate(${rnd(i + 3) * 1080} ${((rnd(i + 9) * 1900 - d * (120 + rnd(i + 5) * 220)) % 1920 + 1920) % 1920})`); c.style.opacity = .5 + .5 * Math.sin(d * 6 + i) }); pop(a, t, pv + .02, 2.1); pop(b, t, pv + .5, 1.6) }
+      }, .06, .25);
+      /* 10 · MADRID · 2019 */
+      shot(S5, A(5, .45), 'linear-gradient(160deg,#6d0b1e,#1d0509 70%)', r => {
+        const s = svg(r, `<rect id="sw" x="-300" y="0" width="260" height="1920" fill="${GOLD}" opacity=".18" transform="skewX(-14)"/>`), a = tx(r, 'MADRID', 620, 230, `color:${IVORY};direction:ltr;line-height:1.1`), b = tx(r, '2019', 920, 300, `color:${GOLD};direction:ltr;line-height:1.1`);
+        return t => { pop(a, t, S5 + .02, 1.9); pop(b, t, S5 + .35, 2.2); s.firstChild.setAttribute('transform', `translate(${lerp(-100, 1500, pr(t, S5 + .2, 1.1))} 0) skewX(-14)`) }
+      }, .06, .25);
+      /* 11 · ملعب بمنظور حقيقي: كاميرا بتقرب من نقطة الجزاء (من غير صور) */
+      shot(A(5, .45), S6, '#0b0306', r => {
+        const s = svg(r, `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0408"/><stop offset="1" stop-color="#7a1424"/></linearGradient><radialGradient id="fg"><stop offset="0" stop-color="#fff4d2" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d2" stop-opacity="0"/></radialGradient><radialGradient id="bl" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e6e2da"/><stop offset="1" stop-color="#8d8a84"/></radialGradient></defs>
+      <rect x="0" y="0" width="1080" height="760" fill="url(#sk)"/><circle cx="170" cy="260" r="210" fill="url(#fg)"/><circle cx="910" cy="300" r="190" fill="url(#fg)"/>`);
+        const F = 1250, HY = 760, CH = 2.2, X = (x, z) => 540 + x * F / z, Y = (z) => HY + CH * F / z, d0 = A(5, .45), g = sv(s, 'g'), ls = sv(s, 'g'), ball = sv(s, 'circle', { fill: 'url(#bl)' }), bs = sv(s, 'ellipse', { fill: 'url(#rz-shadow)' }), goal = sv(s, 'path', { fill: 'none', stroke: '#f4f4ee', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+        const stripes = []; for (let k = 0; k < 14; k++)stripes.push(sv(g, 'path', { fill: k % 2 ? '#1c5a2a' : '#237033' }));
+        const a = tx(r, 'ضربة جزاء', 220, 96, `color:${GOLD}`); 
+        const pl = sv(ls, 'path', { fill: 'none', stroke: '#fff', 'stroke-opacity': .85, 'stroke-linejoin': 'round' });
+        return t => {
+          const p = clamp((t - d0) / (S6 - d0)), cz = lerp(14, 24.5, out(p)), ZG = 40, near = z => Math.max(.9, z - cz);
+          stripes.forEach((q, k) => { const z0 = 8 + k * 4, z1 = z0 + 4, a0 = near(z0), a1 = near(z1); q.setAttribute('d', `M${X(-40, a0)} ${Y(a0)}L${X(40, a0)} ${Y(a0)}L${X(40, a1)} ${Y(a1)}L${X(-40, a1)} ${Y(a1)}Z`) });
+          const L = [[-20.16, 23.5, 20.16, 23.5], [-20.16, 23.5, -20.16, ZG], [20.16, 23.5, 20.16, ZG], [-9.16, 34.5, 9.16, 34.5], [-9.16, 34.5, -9.16, ZG], [9.16, 34.5, 9.16, ZG], [-45, ZG, 45, ZG]]; let dd = ''; L.forEach(([x0, z0, x1, z1]) => { const a0 = near(z0), a1 = near(z1); dd += `M${X(x0, a0).toFixed(1)} ${Y(a0).toFixed(1)}L${X(x1, a1).toFixed(1)} ${Y(a1).toFixed(1)}` }); pl.setAttribute('d', dd); pl.setAttribute('stroke-width', Math.max(2, .16 * F / near(30)).toFixed(1));
+          const zs = 29, ds = near(zs), by = Y(ds), br = Math.max(4, .11 * F / ds); ball.setAttribute('cx', X(0, ds)); ball.setAttribute('cy', by - br); ball.setAttribute('r', br); bs.setAttribute('cx', X(0, ds) + br * .3); bs.setAttribute('cy', by); bs.setAttribute('rx', br * 1.15); bs.setAttribute('ry', br * .3);
+          const gz = near(ZG), gy0 = Y(gz), gt = gy0 - 2.44 * F / gz; goal.setAttribute('d', `M${X(-3.66, gz)} ${gy0}V${gt}H${X(3.66, gz)}V${gy0}`); goal.setAttribute('stroke-width', Math.max(3, .14 * F / gz).toFixed(1));
+          slow(a, t, d0 + .5, .8, 24)
+        }
+      }, .05, .25);
+      /* 12 · الجزاء + "دقيقتين" */
+      shot(S6, A(6, .38), '#0a0406', r => {
+        amb(r, PH.pen, 1); const p1 = ph(r, PH.pen, 40, 260, 1000, 900, 'warm'), a = tx(r, 'دقيقتين', 1200, 130, `color:${GOLD}`), ring = svg(r, `<circle cx="540" cy="1000" r="0" fill="none" stroke="${GOLD}" stroke-width="10" opacity="0"/>`); credit(r, 'الصورة: بوابة الشروق');
+        const d = A(6, .38) - S6;
+        return t => { set(p1, clamp((t - S6) / .35), 1 + .05 * clamp((t - S6) / d)); pop(a, t, A(6, .04), 1.8); const q = ring.firstChild, k = pr(t, A(6, .04), .9); q.setAttribute('r', 120 + k * 520); q.setAttribute('opacity', k > 0 ? (1 - k) * .8 : 0) }
+      }, .05, .25);
+      /* 13 · زاوية الهدف + 2-0 */
+      const warm = { led: '#ffd27a', off: '#190c0a' };
+      shot(A(6, .38), A(6, .7), '#0a0406', r => {
+        amb(r, PH.angle, 1); const p1 = ph(r, PH.angle, 40, 230, 1000, 760, 'warm'), bd = board(r, 70, 990, 940, warm, 'LIVERPOOL', 'TOTTENHAM'); credit(r, 'الصورة: Liverpool FC');
+        const t0 = A(6, .38), d = A(6, .7) - t0;
+        return t => { set(p1, 1, 1.05 - .05 * clamp((t - t0) / d)); const on = t >= A(6, .52); bd.set(on ? 2 : 0, 0, 1, pr(t, A(6, .52), 1.2)); set(bd.wrap, clamp((t - t0) / .4), 1 + (on ? .05 * Math.sin(Math.PI * pr(t, A(6, .52), .35)) : 0)) }
+      }, .05, .25);
+      /* 14 · الكأس + رقم 6 */
+      shot(A(6, .7), S7, '#0a0406', r => {
+        amb(r, PH.trophy, 1); const p1 = ph(r, PH.trophy, 40, 240, 1000, 740, 'warm'), s = svg(r, `<g id="cupg" transform="translate(310 1300) scale(.95)">${CUP()}</g>`), n = tx(r, '6', 990, 330, `color:${GOLD};direction:ltr;line-height:1.1;left:600px;width:340px;text-shadow:0 12px 0 #7a1020,0 20px 50px #000`); credit(r, 'الصورة: اليوم السابع');
+        const t0 = A(6, .7), sw = s.querySelector('.sw');
+        return t => { set(p1, 1, 1.05 - .05 * clamp((t - t0) / (S7 - t0))); pop(n, t, t0 + .35, 2.6, -4); const q = pr(t, t0 + .3, 1.2); sw.setAttribute('transform', `translate(${lerp(-150, 190, q).toFixed(1)} 0) skewX(-16)`); sw.style.opacity = q > 0 && q < 1 ? 1 : 0; s.firstChild.style.opacity = clamp((t - t0) / .4) }
+      }, .05, .25);
+      /* 15 · السنة اللي فاتت دموع... والسنة دي فرحة وكأس */
+      shot(S7, S8, '#05080c', r => {
+        const left = el(r, 'div', '', `left:0;top:0;width:1080px;height:1920px;overflow:hidden`), right = el(r, 'div', '', `left:0;top:0;width:1080px;height:1920px;overflow:hidden;clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)`);
+        ph(left, PH.tears, 60, 430, 960, 700, 'cold'); ph(right, PH.trophy, 40, 430, 1000, 760, 'warm');
+        const yl = tx(left, '2018', 1240, 120, `color:${COLD};direction:ltr`), yr = tx(right, '2019', 1240, 120, `color:${GOLD};direction:ltr`), t0 = S7, d = S8 - S7, cut = A(7, .42);
+        right.style.background = 'radial-gradient(circle at 50% 50%,#7d0f23,#17050a)'; left.style.background = '#070b10';
+        const ln = el(r, 'div', '', `left:0;top:0;width:8px;height:2300px;background:${GOLD};opacity:0;transform-origin:50% 0;box-shadow:0 0 40px ${GOLD}`);
+        return t => {
+          const p = out(pr(t, cut, .9)), e = lerp(1080 + 300, -300, p); /* حافة مائلة بتتحرك من اليمين للشمال */
+          right.style.clipPath = `polygon(${e + 300}px 0,1080px 0,1080px 1920px,${e}px 1920px)`; ln.style.opacity = p > 0 && p < 1 ? 1 : 0; ln.style.transform = `translateX(${e + 296}px) rotate(8.9deg)`;
+          set(left, 1, 1.04 - .04 * clamp((t - t0) / d)); slow(yl, t, t0 + .3, .8, 20); slow(yr, t, cut + .5, .8, 20)
+        }
+      }, .012, .8);
+      /* 16 · الخاتمة: الدموع بقت كأس! تهدى وتثبت على الكأس */
+      shot(S8, 999, '#0a0406', r => {
+        amb(r, PH.trophy, 1); const p1 = ph(r, PH.trophy, 40, 560, 1000, 820, 'warm'), sh = el(r, 'div', '', `left:0;top:0;width:1080px;height:760px;background:linear-gradient(rgba(10,4,6,.92),rgba(10,4,6,0))`);
+        const a = tx(r, 'الدموع', 230, 190, `color:${IVORY};line-height:1.2`), b = tx(r, 'بقت كأس!', 450, 170, `color:${GOLD};line-height:1.2`), quiet = A(8, .55);
+        return t => {
+          const z = 1 + .13 * clamp((t - S8) / (TEND - S8)); set(p1, 1, z); const q = pr(t, quiet, 1.2);
+          pop(a, t, S8 + .05, 1.6); pop(b, t, S8 + .5, 1.6); const k = 1 - .22 * q; a.style.transform += ` scale(${k})`; b.style.transform += ` scale(${k})`; a.style.opacity = a.style.opacity * (1 - .75 * q); b.style.opacity = b.style.opacity * (1 - .75 * q); sh.style.opacity = 1 - .7 * q
+        }
+      }, .05, .25);
+      /* ───── كل نص لازم يدخل في عرض 800 ───── */
+      document.querySelectorAll('.tx').forEach(d => { const s = d.firstChild, w = s.offsetWidth; if (w > 800) d.style.fontSize = (parseFloat(d.style.fontSize) * 780 / w) + 'px' });
+      return TEND
+    }
+
+    /* ───── كارت الاشتراك (منسوخ من scene01) ───── */
+    const nameEl = $('subName').appendChild(document.createElement('span')); nameEl.textContent = CHANNEL_NAME;
+    function fitName() { const box = $('subName'); let f = 36; nameEl.style.fontSize = f + 'px'; while (nameEl.offsetWidth > box.clientWidth && f > 18) nameEl.style.fontSize = (--f) + 'px' }
+    if (CHANNEL_AVATAR) { $('subAv').innerHTML = ''; $('subAv').style.backgroundImage = `url("${CHANNEL_AVATAR}")` }
+    let CLICK, BELL;
+    function drawSub(t) {
+      const card = $('sub'), cur = $('cursor'), btn = $('subBtn'), x = t - SUB_AT, on = x >= 0 && x <= SUB_LEN;
+      card.style.visibility = on ? 'visible' : 'hidden'; cur.style.visibility = on && t < CLICK + .7 ? 'visible' : 'hidden'; if (!on) return;
+      const p = out(pr(t, SUB_AT, .45)) * (1 - Math.pow(pr(t, SUB_AT + SUB_LEN - .4, .4), 2));
+      card.style.opacity = p; card.style.transform = `translateY(${(1 - p) * 60}px)`;
+      const done = t >= CLICK; btn.classList.toggle('done', done); btn.textContent = done ? 'تم الاشتراك' : 'اشترك';
+      btn.style.transform = `scale(${1 - .13 * Math.sin(Math.PI * pr(t, CLICK - .08, .22))})`;
+      const bx = card.offsetLeft + btn.offsetLeft + btn.offsetWidth / 2, by = card.offsetTop + btn.offsetTop + btn.offsetHeight / 2, m = out(pr(t, SUB_AT + .55, .85));
+      cur.style.left = lerp(bx + 230, bx - 6, m) + 'px'; cur.style.top = lerp(by + 210, by, m) + 'px'; cur.style.opacity = pr(t, SUB_AT + .5, .2) * (1 - pr(t, CLICK + .4, .3));
+      cur.style.transform = `scale(${1 - .18 * Math.sin(Math.PI * pr(t, CLICK - .08, .22))})`;
+      const a = t - BELL; $('bell').style.transform = a > 0 && a < 1.1 ? `rotate(${Math.sin(a * 30) * 28 * (1 - a / 1.1)}deg)` : 'none';
+      $('bell').style.fill = t >= BELL ? '#ffc531' : IVORY;
+    }
+
+    /* ───── الرسم: دالة في الوقت بس ───── */
+    let FLASH = [], TEND = 62, SFX = [];
+    function render(t) {
+      shots.forEach(s => {
+        const on = t >= s.a && t < s.b; s.root.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
+        const z = 1 + s.k * (1 - out(pr(t, s.a, s.kd))); s.root.style.transform = s.a ? `scale(${z})` : 'none'; s.draw(t)
+      });
+      let f = 0, col = '#fff'; FLASH.forEach(([at, k, c]) => { const a = t - at; if (a >= 0 && a < .25) { const v = k * (1 - a / .25); if (v > f) { f = v; col = c } } }); $('flash').style.opacity = f; $('flash').style.background = col;
+      drawSub(t);
+      if (document.body.classList.contains('cal')) { const si = S.filter(v => t >= v).length; $('hud').textContent = `t=${t.toFixed(2)}  جملة ${si}/9  [${TLMODE}]\nS=${S.map(v => v.toFixed(2)).join(' ')}\nPIV=${PIV && PIV.toFixed(2)} SUB_AT=${SUB_AT}` }
+    }
+
+    /* ───── مؤثرات خفيفة متولدة (من غير ملفات): هادية، ومفيش هزل ───── */
+    let AC = null, mute = false;
+    function tone(f1, f2, d, g, type = 'sine', delay = 0) { if (mute || !AC) return; const t = AC.currentTime + delay, o = AC.createOscillator(), v = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + d); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .008); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(AC.destination); o.start(t); o.stop(t + d + .02) }
+    function whoosh(d, g, f1, f2) { if (mute || !AC) return; const n = Math.floor(AC.sampleRate * d), b = AC.createBuffer(1, n, AC.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++)x[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n); const s = AC.createBufferSource(), f = AC.createBiquadFilter(), v = AC.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.setValueAtTime(f1, AC.currentTime); f.frequency.exponentialRampToValueAtTime(f2, AC.currentTime + d); v.gain.value = g; s.connect(f).connect(v).connect(AC.destination); s.start() }
+
+    /* ───── التشغيل: ملف الصوت هو الساعة ───── */
+    let playing = false, raf = 0, fired = new Set(), tailFrom = 0, clock = 0;
+    function loop(now) {
+      if (!playing) return;
+      if (voice.ended) { if (!tailFrom) tailFrom = now; clock = END + (now - tailFrom) / 1000 }
+      else clock = voice.currentTime;
+      SFX.forEach(([at, fn], i) => { if (!fired.has(i) && clock >= at) { fired.add(i); if (clock - at < .3) fn() } });
+      render(Math.min(clock, TEND));
+      if (clock >= TEND) { playing = false; if (window.parent !== window) window.parent.postMessage({ type: 'SALAH_SCENE_ENDED', scene: '06' }, '*'); return }
+      raf = requestAnimationFrame(loop);
+    }
+    async function start() {
+      if (playing) return;
+      try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); await AC.resume() } catch (e) { }
+      $('gate').classList.add('hide'); fired = new Set(); tailFrom = 0; voice.currentTime = 0; voice.muted = mute; render(0);
+      try { await voice.play(); playing = true; raf = requestAnimationFrame(loop) } catch (e) { reset(); $('status').textContent = 'الصوت ما اشتغلش — اتأكد إن scene06.wav جنب الملف' }
+    }
+    function reset() { playing = false; cancelAnimationFrame(raf); voice.pause(); voice.currentTime = 0; render(0); $('gate').classList.remove('hide') }
+    $('start').addEventListener('click', start);
+    addEventListener('keydown', e => {
+      if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) $('gate').classList.contains('hide') ? reset() : start() }
+      else if (e.code === 'KeyR') reset();
+      else if (e.code === 'KeyM') { mute = !mute; voice.muted = mute }
+      else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { });
+    });
+    addEventListener('message', e => { const d = e.data || {}; if (d.type === 'SALAH_START') start(); if (d.type === 'SALAH_MUTE') { mute = !!d.muted; voice.muted = mute } });
+    function fit() { const k = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = `translate(${(innerWidth - 1080 * k) / 2}px,${(innerHeight - 1920 * k) / 2}px) scale(${k})` }
+    addEventListener('resize', fit); fit();
+    const q = new URLSearchParams(location.search); if (q.has('safe')) document.body.classList.add('showsafe'); if (q.has('cal')) document.body.classList.add('cal');
+
+    /* ───── الإقلاع: خط ← صور ← قياس الصوت ← بناء ───── */
+    (async () => {
+      try { const h = await (await fetch(FONT_SRC)).text(), m = h.match(/@font-face\s*\{[^}]*\}/g); if (m) $('fontcss').textContent = m.join('\n') } catch (e) { }
+      try { await document.fonts.load("900 40px 'Cairo'", 'صلاح 257') } catch (e) { }
+      const list = [['tears', '2018-salah-tears-kyiv.jpg', 1100], ['ramos', '2018-salah-ramos-challenge.jpg', 1500], ['injury', '2018-salah-injury-treatment.jpg', 1600], ['defeat', '2018-liverpool-final-defeat.jpg', 1500], ['pen', '2019-salah-penalty-final.jpg', 1500], ['angle', '2019-salah-winning-penalty-angle.jpg', 1500], ['trophy', '2019-salah-lifts-champions-league-trophy.jpg', 1500]];
+      await Promise.all([...list.map(async ([k, f, w]) => { PH[k] = await loadPhoto(f, w) }), analyze()]);
+      TEND = build(); CLICK = SUB_AT + 1.5; BELL = SUB_AT + 2.25;
+      FLASH = [[PIV || A(4, .45), .55, '#ff8a3c'], [S[5], .35, '#ff4a2a'], [S[6], .22, '#ffd27a']];
+      SFX = [[PIV || A(4, .45), () => { tone(70, 28, .9, .34); tone(190, 60, .25, .1, 'triangle') }], [S[5], () => whoosh(.7, .12, 3200, 260)], [A(6, .7) + .35, () => tone(110, 55, .5, .14)], [CLICK, () => { tone(2100, 900, .045, .12, 'square'); tone(1200, 700, .05, .07, 'triangle', .07) }], [BELL, () => { tone(1760, 1750, .5, .06); tone(2637, 2620, .4, .03); tone(1760, 1750, .45, .045, 'sine', .18) }]];
+      fitName();
+      const bad = list.filter(([k]) => !PH[k].ok).map(([, f]) => f);
+      $('status').innerHTML = (bad.length ? `ما اتحمّلتش: ${bad.join(' ، ')}` : 'كل الصور جاهزة') + `<br>التوقيت: ${TLMODE} · المدة ${END.toFixed(2)}ث · الاشتراك ${SUB_AT}ث`;
+      window.__TL = { S, PIV, SUB_AT, END, GAPS, TLMODE };
+      const still = q.get('t'); if (still !== null) { $('gate').classList.add('hide'); render(+still) } else render(0);
+      $('start').disabled = false; document.body.dataset.ready = '1';
+    })();
+  </script>
+</body>
+
+</html>
