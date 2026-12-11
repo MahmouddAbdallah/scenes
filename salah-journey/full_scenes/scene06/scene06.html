@@ -371,10 +371,9 @@
     /* ═════════ غيّر دول بس (نفس قيم scene01) ═════════ */
     const CHANNEL_NAME = '[اكتب اسم القناة هنا]';
     const CHANNEL_AVATAR = '';        // مسار صورة القناة، مثال: '../assets/channel.jpg'
-    let SUB_AT = 16.1;                // كارت الاشتراك: 15 اتأخر لأقرب وقفة في الصوت (الكود بيضبطه من الصوت لو قدر يقراه)
+    const SUB_AT = 16.1;              // كارت الاشتراك (ثانية في ملف الصوت)
     const SUB_LEN = 4;
-    /* لو عايز تثبّت بدايات الجمل بإيدك (8 أرقام بالثواني: بداية الجمل 2..9) حطها هنا بدل null */
-    const MANUAL = null;
+    const SPEED = 1.12;               // سرعة الراوي (ملف الصوت نفسه متغيرش). 1 = السرعة الأصلية
     /* ════════════════════════════════════════════════ */
 
     const P = '../assets/photos/', FONT_SRC = '../scene01/scene01.html';
@@ -472,163 +471,191 @@
     <rect class="sw" x="-40" y="-345" width="52" height="240" fill="url(#rz-sheen)" clip-path="url(#cupclip)" transform="translate(-300 0) skewX(-16)"/>`
     };
 
-    /* ═══════ التوقيت: بدايات الجمل من الصوت نفسه ═══════
-       تقدير أولي من نسب الكلام، وبعدين الكود بيفك ملف الصوت وبيلاقي الوقفات الفعلية ويثبّت كل بداية جملة على وقفة. */
-    let END = 61.04, S = [0, 6.8, 14.0, 23.2, 30.0, 33.8, 42.0, 52.0, 57.9], PIV = null, TLMODE = 'تقديري (اتفتح من غير سيرفر؟ شغّله من http عشان القياس من الصوت يشتغل)', GAPS = [];
-    const A = (i, f = 0) => S[i] + f * ((i + 1 < S.length ? S[i + 1] : END) - S[i]);
-    async function analyze() {
-      await new Promise(res => { if (voice.readyState >= 1) res(); else { voice.addEventListener('loadedmetadata', res, { once: true }); setTimeout(res, 4000) } });
-      if (isFinite(voice.duration) && voice.duration > 5) END = voice.duration;
-      if (MANUAL && MANUAL.length === 8) { S = [0, ...MANUAL]; TLMODE = 'يدوي'; return }
-      try {
-        const raw = await (await fetch(voice.getAttribute('src'))).arrayBuffer();
-        const buf = await new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100).decodeAudioData(raw);
-        END = buf.duration; const ch0 = buf.getChannelData(0), ch1 = buf.numberOfChannels > 1 ? buf.getChannelData(1) : ch0, sr = buf.sampleRate, hop = Math.round(sr / 100), n = Math.floor(ch0.length / hop), db = new Float32Array(n);
-        for (let i = 0; i < n; i++) { let s = 0; const a = i * hop, b = Math.min(ch0.length, a + hop * 2); for (let j = a; j < b; j++) { const v = (ch0[j] + ch1[j]) / 2; s += v * v } db[i] = Math.max(-90, 10 * Math.log10(s / (b - a) + 1e-12)) }
-        const sorted = Array.from(db).sort((x, y) => x - y), lo = Math.max(-80, sorted[Math.floor(n * .05)]), hi = sorted[Math.floor(n * .95)], thr = lo + (hi - lo) * .2, gaps = []; let st = -1;
-        for (let i = 0; i <= n; i++) { const q = i < n && db[i] < thr; if (q && st < 0) st = i; if (!q && st >= 0) { const d = (i - st) / 100; if (d >= .22 && st > 30 && i < n - 5) gaps.push({ s: st / 100, e: i / 100, d }); st = -1 } }
-        GAPS = gaps;
-        /* تخصيص 9 وقفات بالترتيب (8 بدايات جمل + وقفة "لكن استنى…" جوه الجملة الخامسة): أقرب لتقديري + وقفة أطول = أحسن */
-        const E = [S[1], S[2], S[3], S[4], S[4] + .4 * (S[5] - S[4]), S[5], S[6], S[7], S[8]], NB = E.length, G = gaps.length, cost = (i, g) => Math.abs(gaps[g].e - E[i]) - 1.2 * Math.min(gaps[g].d, 1.2), dp = [], bk = [];
-        if (G < NB) { TLMODE = 'تقديري (الوقفات المكتشفة قليلة)'; return }
-        for (let i = 0; i < NB; i++) { dp.push(new Array(G).fill(Infinity)); bk.push(new Array(G).fill(-1)); for (let g = 0; g < G; g++) { if (i === 0) dp[i][g] = cost(i, g); else for (let h = 0; h < g; h++) { const v = dp[i - 1][h] + cost(i, g); if (v < dp[i][g]) { dp[i][g] = v; bk[i][g] = h } } } }
-        let g = 0; for (let k = 1; k < G; k++) if (dp[NB - 1][k] < dp[NB - 1][g]) g = k; const pick = []; for (let i = NB - 1; i >= 0; i--) { pick[i] = g; g = bk[i][g] }
-        const e = pick.map(k => Math.max(0, gaps[k].e - .04));
-        S = [0, e[0], e[1], e[2], e[3], e[5], e[6], e[7], e[8]]; PIV = e[4]; TLMODE = 'مقاس من الصوت';
-        /* كارت الاشتراك على أقرب وقفة بعد الثانية 15 (بحد أقصى 3 ثواني تأخير) */
-        const sub = gaps.filter(q => q.s >= 15 && q.s <= 18).sort((x, y) => Math.abs(x.s - 16.1) - Math.abs(y.s - 16.1))[0]; if (sub) SUB_AT = +(sub.s + .05).toFixed(2)
-      } catch (e) { console.warn('analyze:', e) }
+    /* ═══════ التوقيت: متقاس من وقفات scene06.wav (ثواني الملف نفسه) ═══════ */
+    const END = 61.04, TEND = END + .9;
+
+    /* ───── نافذة صورة بكاميرا: from/to = [fx, fy, zoom] والنسبة ثابتة (من غير تشويه) ───── */
+    const PH = {};
+    function cam(root, Q, from, to, a, b, grade = 'cold', y = 390, h = 1130) {
+      const d = el(root, 'div', 'gr ' + grade, `left:0;top:${y}px;width:1080px;height:${h}px`), c = document.createElement('canvas');
+      c.width = Q.w; c.height = Q.h; if (Q.c) c.getContext('2d').drawImage(Q.c, 0, 0);
+      c.style.cssText = `width:${Q.w}px;height:${Q.h}px;transform-origin:0 0`; d.appendChild(c);
+      const base = Math.max(1080 / Q.w, h / Q.h);
+      return t => {
+        const p = clamp((t - a) / (b - a)), e = .55 * out(p) + .45 * p;
+        const s = base * lerp(from[2], to[2], e), x = clamp(540 - lerp(from[0], to[0], e) * Q.w * s, 1080 - Q.w * s, 0), yy = clamp(h / 2 - lerp(from[1], to[1], e) * Q.h * s, h - Q.h * s, 0);
+        c.style.transform = `translate(${x}px,${yy}px) scale(${s})`
+      }
+    }
+    /* كلمة بتنزل على الشاشة بضربة */
+    function word(root, html, top, size, at, color = IVORY, css = '') {
+      const w = tx(root, html, top, size, `color:${color};line-height:1.3;${css}`);
+      return t => pop(w, t, at, 2.1)
+    }
+    const plate = 'text-shadow:0 10px 0 #5e0a1a,0 18px 40px #000';
+    const RADIAL = 'radial-gradient(circle at 50% 46%,#c9142e,#5e0a1a 55%,#14040a)', NIGHT = 'radial-gradient(circle at 50% 46%,#24405c,#0b1420 55%,#04070b)';
+    /* أشعة وجزيئات متحركة لكروت العناوين */
+    function burst(r, a, col) {
+      const s = svg(r, `<g>${Array.from({ length: 18 }, (_, i) => `<path d="M540 900L${540 + Math.cos(i * Math.PI / 9) * 1500} ${900 + Math.sin(i * Math.PI / 9) * 1500}" stroke="${col}" stroke-width="${i % 2 ? 6 : 22}" opacity=".15"/>`).join('')}</g>` + Array.from({ length: 34 }, (_, i) => `<circle r="${3 + rnd(i) * 6}" fill="${col}"/>`).join(''));
+      const g = s.querySelector('g'), cs = [...s.querySelectorAll('circle')]; g.style.transformOrigin = '540px 900px';
+      return t => { const d = t - a; g.style.transform = `rotate(${d * 14}deg)`; cs.forEach((c, i) => { c.setAttribute('transform', `translate(${rnd(i + 3) * 1080} ${((rnd(i + 9) * 1920 - d * (260 + rnd(i + 5) * 420)) % 1920 + 1920) % 1920})`); c.style.opacity = .35 + .45 * rnd(i + 1) }) }
+    }
+    /* أعلام مرسومة بالكود (SVG بسيط) */
+    const FLAGS = {
+      en: '<rect width="60" height="40" fill="#fff"/><path d="M26 0h8v40h-8zM0 16h60v8H0z" fill="#ce1124"/>',
+      es: '<rect width="60" height="40" fill="#aa151b"/><rect y="10" width="60" height="20" fill="#f1bf00"/>',
+      ua: '<rect width="60" height="20" fill="#0057b7"/><rect y="20" width="60" height="20" fill="#ffd700"/>'
+    };
+    const flagSvg = (k, w = 150) => `<svg viewBox="0 0 60 40" width="${w}" height="${w * 2 / 3}" style="border-radius:12px;box-shadow:0 10px 30px #000a,0 0 0 4px #ffffff55;flex:none">${FLAGS[k]}</svg>`;
+    /* اسم فريق + شعاره جنبه */
+    function teamTag(root, k, name, top, size) {
+      const d = el(root, 'div', 'tx', `top:${top}px;left:90px;width:900px;font-size:${size}px;color:${IVORY};line-height:1.3;display:flex;align-items:center;justify-content:center;gap:34px;direction:ltr;text-shadow:0 10px 0 #5e0a1a,0 18px 40px #000`, `<div style="flex:none;width:250px;height:250px;border-radius:50%;background:#f4ecdc;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px #000a,0 0 0 8px #ffffff40"><img src="../assets/crests/${k}.png" style="height:190px;width:auto"></div>` + `<span style="direction:rtl">${name}</span>`);
+      return d
+    }
+    const all = (...f) => t => f.forEach(x => x(t));
+
+    /* ───── القطعات: كل لقطة [بداية، نهاية، نوع الدخول] ───── */
+    const CUTS = [];
+    function cut(a, b, fx, bg, build) { CUTS.push([a, fx]); shot(a, b, bg, build); shots[shots.length - 1].fx = fx }
+
+    /* لقطة صورة: خلفية مضببة + نافذة بكاميرا + كلمة فوق / تحت */
+    function photo(a, b, fx, key, from, to, o = {}) {
+      cut(a, b, fx, '#06080c', r => {
+        amb(r, PH[key], o.grade === 'warm');
+        const f = [cam(r, PH[key], from, to, a, b, o.grade || 'cold')];
+        if (o.top) f.push(word(r, o.top, o.topY || 195, o.topSize || 118, o.topAt || a + .06, o.topColor || IVORY, plate));
+        if (o.low) f.push(word(r, o.low, 1170, o.lowSize || 104, o.lowAt || a + .1, o.lowColor || GOLD, plate));
+        if (o.extra) f.push(o.extra(r));
+        if (o.credit) credit(r, 'الصورة: ' + o.credit);
+        return all(...f)
+      })
+    }
+    /* كارت عنوان */
+    function card(a, b, fx, bg, col, lines) {
+      cut(a, b, fx, bg, r => all(burst(r, a, col), ...lines.map(([html, top, size, at, color, css]) => word(r, html, top, size, at, color, (css || '') + ';' + plate))))
+    }
+    /* عدّاد دايري */
+    function dial(a, b, mins, label, labelAt, col) {
+      cut(a, b, 'punch', NIGHT, r => {
+        const s = svg(r, `<circle cx="540" cy="760" r="330" fill="rgba(0,0,0,.35)" stroke="#ffffff22" stroke-width="30"/><circle class="arc" cx="540" cy="760" r="330" fill="none" stroke="${col}" stroke-width="30" stroke-linecap="round" transform="rotate(-90 540 760)" stroke-dasharray="2073.5" stroke-dashoffset="2073.5"/><path class="hand" d="M540 760V480" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="540" cy="760" r="24" fill="#fff"/>`);
+        const arc = s.querySelector('.arc'), hand = s.querySelector('.hand'), w = word(r, label, 1170, 140, labelAt, col, plate), n = tx(r, '', 800, 190, `color:${IVORY};direction:ltr;line-height:1.1;${plate}`), d = Math.min(1, (b - a) * .65);
+        return t => { const p = out(pr(t, a, d)); arc.setAttribute('stroke-dashoffset', 2073.5 * (1 - p * mins / 60)); hand.setAttribute('transform', `rotate(${p * mins * 6} 540 760)`); n.textContent = Math.round(p * mins) + '′'; set(n); w(t) }
+      })
+    }
+    /* مواجهة الفريقين */
+    function versus(a, b, right, left, rc, lc, fr, fl) {
+      cut(a, b, 'punch', '#07060a', r => {
+        const s = svg(r, `<path class="u" d="M0 0H1080V760L0 1020Z" fill="${rc}"/><path class="d" d="M0 1020L1080 760V1920H0Z" fill="${lc}"/>`), u = s.querySelector('.u'), dn = s.querySelector('.d');
+        const x = teamTag(r, fr, right, 450, 130), y = teamTag(r, fl, left, 1130, 130), v = word(r, '×', 760, 190, a + .45, GOLD, plate);
+        return t => { const p = out(pr(t, a, .3)); u.setAttribute('transform', `translate(${(p - 1) * 1080} 0)`); dn.setAttribute('transform', `translate(${(1 - p) * 1080} 0)`); set(x, p, 1, (1 - p) * -700); const q = out(pr(t, a + .7, .3)); set(y, q, 1, (1 - q) * 700); v(t) }
+      })
+    }
+    /* خريطة أوكرانيا (مبسّطة) ودبوس على كييف */
+    const UA = [[22.1, 48.4], [22.6, 49.1], [24, 50.4], [23.6, 51.6], [25.8, 51.9], [27.5, 51.6], [30.5, 51.4], [31.8, 52.1], [33.8, 52.3], [35.4, 51.1], [36.7, 50.2], [39.8, 49.6], [40.1, 49.1], [39.7, 47.8], [37.4, 46.9], [35.3, 46.3], [36.6, 45.4], [35.5, 45], [34.4, 44.5], [33.5, 44.5], [32.5, 45.4], [33.6, 46.1], [32, 46.3], [31, 46.6], [30.2, 45.8], [29.7, 45.3], [30.1, 46.4], [29.2, 46.5], [28.9, 47.8], [28.2, 48.2], [26.6, 48.3], [24.9, 47.7], [24, 47.9], [22.9, 47.95]];
+    const MX = lo => 540 + (lo - 31) * 52, MY = la => 1010 - (la - 48.4) * 52 * 1.55;
+    function kyivMap(a, b) {
+      cut(a, b, 'punch', NIGHT, r => {
+        const pts = UA.map(([lo, la]) => `${MX(lo).toFixed(1)},${MY(la).toFixed(1)}`).join(' '), kx = MX(30.52), ky = MY(50.45);
+        const s = svg(r, `<g stroke="#ffffff14" stroke-width="2">${Array.from({ length: 12 }, (_, i) => `<path d="M${i * 100} 330V1500"/>`).join('')}${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${330 + i * 100}H1080"/>`).join('')}</g>
+          <polygon class="fill" points="${pts}" fill="#2b4a6e" opacity="0"/><polygon class="line" points="${pts}" fill="none" stroke="#9fc3e8" stroke-width="6" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <circle class="r1" cx="${kx}" cy="${ky}" r="0" fill="none" stroke="#ff2a44" stroke-width="6"/><circle class="r2" cx="${kx}" cy="${ky}" r="0" fill="none" stroke="#ff2a44" stroke-width="6"/>
+          <g class="pin"><path d="M${kx} ${ky}c-34-46-52-70-52-96a52 52 0 1 1 104 0c0 26-18 50-52 96z" fill="#e60023" stroke="#fff" stroke-width="6"/><circle cx="${kx}" cy="${ky - 96}" r="20" fill="#fff"/></g>`);
+        const fill = s.querySelector('.fill'), line = s.querySelector('.line'), r1 = s.querySelector('.r1'), r2 = s.querySelector('.r2'), pin = s.querySelector('.pin');
+        const k = word(r, 'KYIV', 200, 250, a + .1, IVORY, 'direction:ltr;' + plate), my = word(r, 'مايو 2018', 190, 190, 9.3, GOLD, plate), kk = r.querySelectorAll('.tx')[0], my0 = r.querySelectorAll('.tx')[1], fl = el(r, 'div', '', `left:0;width:1080px;top:1420px;display:flex;justify-content:center;gap:24px;align-items:center;font-size:84px;direction:rtl;color:${COLD};text-shadow:0 10px 0 #5e0a1a`, flagSvg('ua', 130) + '<span>كييف · أوكرانيا</span>');
+        return t => {
+          const p = pr(t, a, .6); line.setAttribute('stroke-dashoffset', 1 - out(p)); fill.setAttribute('opacity', .85 * pr(t, a + .3, .4));
+          const d = out(pr(t, a + .35, .3)); pin.setAttribute('transform', `translate(0 ${-(1 - d) * 420})`); pin.style.opacity = clamp(d * 3);
+          [r1, r2].forEach((c, i) => { const q = pr(t, a + .62 + i * .22, .6); c.setAttribute('r', q * 200); c.style.opacity = q > 0 ? 1 - q : 0 }); k(t); kk.style.display = t >= 9.3 ? 'none' : ''; my0.style.opacity = t >= 9.3 ? 1 : 0; if (t >= 9.3) my(t); set(fl, pr(t, a + .45, .3), 1, 0, (1 - out(pr(t, a + .45, .3))) * 50)
+        }
+      })
     }
 
-    /* ───── المشهد ───── */
-    const PH = {};
     function build() {
-      const TEND = END + 1.4, S1 = S[1], S2 = S[2], S3 = S[3], S4 = S[4], S5 = S[5], S6 = S[6], S7 = S[7], S8 = S[8], pv = PIV || A(4, .45);
-      const coldBg = '#070b10';
-      /* 1 · الهوك: دموع كييف، من غير حماس: ظهور بطيء */
-      shot(0, A(0, .5), coldBg, r => {
-        amb(r, PH.tears); const p1 = ph(r, PH.tears, 60, 380, 960, 700, 'cold'), a = tx(r, 'من الدموع…', 1160, 126, `color:${COLD}`), d = A(0, .5);
-        credit(r, 'الصورة: Tom Jenkins / The Guardian');
-        return t => { set(p1, .55 + .45 * pr(t, 0, 1.2), 1 + .03 * clamp(t / d)); slow(a, t, .9, 1.2, 22) }
-      }, .012, .8);
-      /* 2 · "للقب أوروبا!" بهدوء، وخيط ذهبي خفيف بس أول لمحة دفا */
-      shot(A(0, .5), S1, coldBg, r => {
-        const g = ph(r, PH.tears, -60, 140, 1200, 900, 'cold'); g.style.filter = 'blur(10px)';
-        const a = tx(r, 'للقب أوروبا!', 760, 118, `color:${COLD}`), ln = el(r, 'div', '', `left:340px;top:960px;width:400px;height:5px;background:linear-gradient(90deg,transparent,#b89a5a,transparent);transform-origin:50% 50%`), d = S1 - A(0, .5);
-        return t => { const x = t - A(0, .5); set(g, .2 + .08 * clamp(x / d)); slow(a, t, A(0, .5) + .15, 1, 22); ln.style.transform = `scaleX(${out(pr(t, A(0, .5) + .8, 1.8))})`; ln.style.opacity = .85 }
-      }, .012, .8);
-      /* 3 · كارت KYIV · 2018 */
-      shot(S1, A(1, .55), 'linear-gradient(#0a1119,#18232f)', r => {
-        const a = tx(r, 'KYIV', 640, 270, `color:${COLD};direction:ltr;line-height:1.1;letter-spacing:6px`), b = tx(r, '· 2018', 960, 190, `color:${COLDDIM};direction:ltr;line-height:1.2`), ln = el(r, 'div', '', `left:240px;top:930px;width:600px;height:4px;background:${COLDDIM};transform-origin:0 50%`);
-        return t => { slow(a, t, S1 + .1, 1.1, 30); slow(b, t, S1 + .7, 1.1, 30); ln.style.transform = `scaleX(${out(pr(t, S1 + .5, 1.4))})`; a.style.letterSpacing = (6 + (t - S1) * 2) + 'px' }
-      }, .012, .8);
-      /* 4 · الاحتكاك مع راموس (صورة التحدي كاملة) */
-      shot(A(1, .55), A(2, .3), coldBg, r => {
-        amb(r, PH.ramos); const p1 = ph(r, PH.ramos, 40, 280, 1000, 900, 'cold'), a = tx(r, 'الاحتكاك مع راموس', 1215, 78, `color:${COLD}`), d = A(2, .3) - A(1, .55);
-        a.style.cssText += ';background:rgba(40,56,76,.82);padding:0 40px;border-radius:22px;text-shadow:none'; credit(r, 'الصورة: Sputnik Türkiye');
-        return t => { set(p1, clamp((t - A(1, .55)) / .8), 1 + .03 * clamp((t - A(1, .55)) / d)); slow(a, t, S2 + .05, .9, 20) }
-      }, .012, .8);
-      /* 5 · الإصابة والعلاج (بهدوء، من غير نص) */
-      shot(A(2, .3), A(2, .7), '#05080c', r => {
-        amb(r, PH.injury); const p1 = ph(r, PH.injury, 30, 280, 1020, 920, 'cold'), d = A(2, .7) - A(2, .3), t0 = A(2, .3); credit(r, 'الصورة: Goal.com');
-        return t => set(p1, 1, 1 + .035 * clamp((t - t0) / d))
-      }, .01, .9);
-      /* 6 · خروجه باكيًا: رجوع لصورة الدموع بتكوين مختلف وهدوء أكتر */
-      shot(A(2, .7), S3, '#05080c', r => {
-        amb(r, PH.tears); const p1 = ph(r, PH.tears, 130, 420, 820, 600, 'cold'), d = S3 - A(2, .7), t0 = A(2, .7); credit(r, 'الصورة: Tom Jenkins / The Guardian');
-        return t => set(p1, 1, 1.04 - .04 * clamp((t - t0) / d))
-      }, .01, .9);
-      /* 7 · خسارة 3-1 على لوحة نتيجة واقعية */
-      const dim = { led: '#cfe3f4', off: '#0e1319' };
-      const lossDraw = (r, small) => {
-        amb(r, PH.defeat); const p1 = small ? ph(r, PH.defeat, 130, 330, 820, 560, 'cold') : ph(r, PH.defeat, 40, 250, 1000, 700, 'cold'), bd = board(r, small ? 190 : 70, small ? 960 : 980, small ? 700 : 940, dim, 'REAL MADRID', 'LIVERPOOL'); credit(r, 'الصورة: The Anfield Wrap');
-        return { p1, bd }
-      };
-      shot(S3, A(3, .5), coldBg, r => {
-        const { p1, bd } = lossDraw(r, false), t0 = S3, d = A(3, .5) - S3;
-        return t => { set(p1, .6 + .4 * pr(t, t0, .8), 1.06 - .06 * clamp((t - t0) / d)); const on = t >= t0 + .5, f = t < t0 + .5 + .6 ? (rnd(Math.floor(t * 22)) > .45) : true; const l = on && f ? 3 : 0, rr = on && f ? 1 : 0; bd.set(l, rr, 1, pr(t, t0 + 1.2, 2.2)); set(bd.wrap, clamp((t - t0) / .7)) }
-      }, .012, .8);
-      shot(A(3, .5), S4, coldBg, r => {
-        const { p1, bd } = lossDraw(r, true), t0 = A(3, .5), d = S4 - t0;
-        return t => { set(p1, 1 - .45 * pr(t, t0, d), 1.0 - .05 * clamp((t - t0) / d)); const b = 1 - .8 * pr(t, t0 + .2, d - .3); bd.set(3, 1, b); set(bd.wrap, 1 - .5 * pr(t, t0, d)) }
-      }, .01, .9);
-      /* 8 · "لكن استنى…": وقفة، سكون بارد */
-      shot(S4, pv, '#04070a', r => {
-        const a = tx(r, 'لكن استنى…', 800, 112, `color:${COLD}`);
-        return t => { slow(a, t, S4 + .1, .9, 20); a.style.opacity = a.style.opacity * (1 - .5 * pr(t, pv - 1, 1)) }
-      }, .008, .9);
-      /* 9 · قطع حاد: الألوان تدفى فجأة */
-      shot(pv, S5, 'radial-gradient(circle at 50% 46%,#c9142e,#5e0a1a 55%,#1a0509)', r => {
-        const s = svg(r, Array.from({ length: 16 }, (_, i) => `<path d="M540 900L${540 + Math.cos(i * Math.PI / 8) * 1400} ${900 + Math.sin(i * Math.PI / 8) * 1400}" stroke="${GOLD}" stroke-width="${i % 2 ? 4 : 12}" opacity=".16"/>`).join('') + Array.from({ length: 36 }, (_, i) => `<circle r="${3 + rnd(i) * 5}" fill="${GOLD}"/>`).join(''));
-        const a = tx(r, 'الحكاية', 600, 190, `color:${IVORY};line-height:1.3`), b = tx(r, 'ما خلصتش هنا!', 880, 120, `color:${GOLD};line-height:1.3`);
-        return t => { const d = t - pv; s.style.transformOrigin = '540px 900px'; s.style.transform = `rotate(${d * 6}deg)`; [...s.querySelectorAll('circle')].forEach((c, i) => { c.setAttribute('transform', `translate(${rnd(i + 3) * 1080} ${((rnd(i + 9) * 1900 - d * (120 + rnd(i + 5) * 220)) % 1920 + 1920) % 1920})`); c.style.opacity = .5 + .5 * Math.sin(d * 6 + i) }); pop(a, t, pv + .02, 2.1); pop(b, t, pv + .5, 1.6) }
-      }, .06, .25);
-      /* 10 · MADRID · 2019 */
-      shot(S5, A(5, .45), 'linear-gradient(160deg,#6d0b1e,#1d0509 70%)', r => {
-        const s = svg(r, `<rect id="sw" x="-300" y="0" width="260" height="1920" fill="${GOLD}" opacity=".18" transform="skewX(-14)"/>`), a = tx(r, 'MADRID', 620, 230, `color:${IVORY};direction:ltr;line-height:1.1`), b = tx(r, '2019', 920, 300, `color:${GOLD};direction:ltr;line-height:1.1`);
-        return t => { pop(a, t, S5 + .02, 1.9); pop(b, t, S5 + .35, 2.2); s.firstChild.setAttribute('transform', `translate(${lerp(-100, 1500, pr(t, S5 + .2, 1.1))} 0) skewX(-14)`) }
-      }, .06, .25);
-      /* 11 · ملعب بمنظور حقيقي: كاميرا بتقرب من نقطة الجزاء (من غير صور) */
-      shot(A(5, .45), S6, '#0b0306', r => {
-        const s = svg(r, `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0408"/><stop offset="1" stop-color="#7a1424"/></linearGradient><radialGradient id="fg"><stop offset="0" stop-color="#fff4d2" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d2" stop-opacity="0"/></radialGradient><radialGradient id="bl" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e6e2da"/><stop offset="1" stop-color="#8d8a84"/></radialGradient></defs>
-      <rect x="0" y="0" width="1080" height="760" fill="url(#sk)"/><circle cx="170" cy="260" r="210" fill="url(#fg)"/><circle cx="910" cy="300" r="190" fill="url(#fg)"/>`);
-        const F = 1250, HY = 760, CH = 2.2, X = (x, z) => 540 + x * F / z, Y = (z) => HY + CH * F / z, d0 = A(5, .45), g = sv(s, 'g'), ls = sv(s, 'g'), ball = sv(s, 'circle', { fill: 'url(#bl)' }), bs = sv(s, 'ellipse', { fill: 'url(#rz-shadow)' }), goal = sv(s, 'path', { fill: 'none', stroke: '#f4f4ee', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-        const stripes = []; for (let k = 0; k < 14; k++)stripes.push(sv(g, 'path', { fill: k % 2 ? '#1c5a2a' : '#237033' }));
-        const a = tx(r, 'ضربة جزاء', 220, 96, `color:${GOLD}`); 
-        const pl = sv(ls, 'path', { fill: 'none', stroke: '#fff', 'stroke-opacity': .85, 'stroke-linejoin': 'round' });
+      /* ══════ الإنترو (0 → 8.2) ══════ */
+      photo(0, 1.2, 'punch', 'tears', [.47, .45, 1.28], [.47, .42, 1.06], { top: 'خرج من النهائي', topAt: .02, low: '2018', lowAt: .45, lowColor: COLD, credit: 'Tom Jenkins / The Guardian' });
+      photo(1.2, 2.4, 'whipL', 'tears', [.47, .36, 1.75], [.465, .34, 1.95], { top: 'خرج من النهائي', topAt: .5, credit: 'Tom Jenkins / The Guardian' });
+      photo(2.4, 3.55, 'punch', 'tears', [.465, .32, 2.2], [.462, .31, 2.55], { low: 'بيعيّط', lowSize: 190, lowAt: 2.55, lowColor: IVORY, credit: 'Tom Jenkins / The Guardian' });
+      cut(3.55, 5.1, 'whipU', RADIAL, r => {
+        const bg = burst(r, 3.55, GOLD), a = word(r, 'وبعد سنة…', 470, 130, 4.04, IVORY, plate), y = tx(r, '2018', 760, 340, `color:${GOLD};direction:ltr;line-height:1.1;${plate}`);
+        return t => { bg(t); a(t); const flip = t >= 4.35; y.textContent = flip ? '2019' : '2018'; y.style.color = flip ? GOLD : COLD; set(y, 1, flip ? lerp(1.6, 1, out(pr(t, 4.35, .28))) : 1, 0, flip || t < 4.05 ? 0 : (rnd(Math.floor(t * 30)) - .5) * 50) }
+      });
+      photo(5.1, 5.8, 'punch', 'trophy', [.45, .42, 1.35], [.44, .38, 1.05], { grade: 'warm', top: 'رجع!', topSize: 200, topY: 160, topColor: GOLD, credit: 'اليوم السابع' });
+      photo(5.8, 6.75, 'whipL', 'pen', [.52, .56, 1.25], [.57, .52, 1.55], { grade: 'warm', top: 'وسجّل!', topSize: 190, topY: 165, credit: 'بوابة الشروق' });
+      photo(6.75, 8.2, 'punch', 'angle', [.45, .45, 1.35], [.3, .5, 1.12], { grade: 'warm', top: 'في أول', topAt: 6.75, low: 'دقيقتين!', lowSize: 170, lowAt: 6.95, credit: 'Liverpool FC' });
+
+      /* ══════ كييف (8.2 → 15) ══════ */
+      kyivMap(8.2, 11.3);
+      photo(11.3, 12.85, 'whipR', 'ramos', [.3, .45, 1.05], [.5, .35, 1.25], { top: 'محمد صلاح', topAt: 11.45, low: 'نهائي دوري الأبطال', lowSize: 80, lowAt: 11.95, credit: 'Sputnik Türkiye' });
+      versus(12.85, 15, 'ليفربول', 'ريال مدريد', '#8e0f24', '#2b3a63', 'liverpool', 'real-madrid');
+
+      /* ══════ الإصابة (15 → 25) ══════ */
+      dial(15, 16.55, 30, 'نص ساعة', 15.45, GOLD);
+      photo(16.55, 17.55, 'whipL', 'ramos', [.52, .45, 1], [.45, .35, 1.25], { top: 'احتكاك', credit: 'Sputnik Türkiye' });
+      photo(17.55, 18.8, 'shake', 'ramos', [.4, .3, 1.7], [.38, .28, 2], { top: 'راموس', topSize: 170, topAt: 17.6, credit: 'Sputnik Türkiye' });
+      photo(18.8, 20.8, 'punch', 'injury', [.58, .45, 1.1], [.64, .38, 1.9], { top: 'الكتف', topSize: 170, topY: 170, topAt: 19.2, topColor: '#ff5b6e', credit: 'Goal.com', extra: r => { const s = svg(r, `<circle cx="540" cy="955" r="150" fill="none" stroke="#ff2a44" stroke-width="12"/>`), c = s.firstChild; return t => { const p = out(pr(t, 19.5, .35)); c.setAttribute('r', lerp(520, 150, p) + Math.sin(t * 12) * 8); c.style.opacity = t < 19.5 ? 0 : .9 } } });
+      photo(20.8, 22.2, 'whipU', 'injury', [.58, .28, 2.3], [.58, .26, 2.7], { low: 'مقدرش يكمّل', lowSize: 120, lowColor: IVORY, lowAt: 20.9, credit: 'Goal.com' });
+      photo(22.2, 23.5, 'whipR', 'tears', [.62, .5, 1.1], [.5, .45, 1.2], { top: 'خرج…', topSize: 150, credit: 'Tom Jenkins / The Guardian' });
+      photo(23.5, 25.05, 'punch', 'tears', [.465, .34, 1.9], [.462, .32, 2.5], { credit: 'Tom Jenkins / The Guardian' });
+
+      /* ══════ الخسارة (25 → 31.8) ══════ */
+      const dim = { led: '#cfe3f4', off: '#0e1319' }, warm = { led: '#ffd27a', off: '#190c0a' };
+      cut(25.05, 27.8, 'shake', '#06080c', r => {
+        amb(r, PH.defeat); const c = cam(r, PH.defeat, [.4, .45, 1.15], [.4, .4, 1], 25.05, 27.8, 'cold', 180, 760), bd = board(r, 40, 1030, 1000, dim, 'REAL MADRID', 'LIVERPOOL'); credit(r, 'الصورة: The Anfield Wrap');
+        return t => { c(t); const on = t >= 25.6; bd.set(on ? 3 : 0, on ? 1 : 0, 1, pr(t, 25.7, 1.4)); set(bd.wrap, 1, lerp(1.5, 1, out(pr(t, 25.05, .3))) + (on ? .06 * Math.sin(Math.PI * pr(t, 25.6, .3)) : 0)) }
+      });
+      /* الحلم اللي كان قريب: كأس دوري الأبطال بتلمع، وبعدين بتبهت وتبعد */
+      cut(27.8, 29.9, 'whipL', NIGHT, r => {
+        const bg = burst(r, 27.8, GOLD), s = svg(r, `<circle class="gl" cx="540" cy="900" r="560" fill="url(#cupglow)"/><defs><radialGradient id="cupglow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><g class="cg">${CUP()}</g>`),
+          cg = s.querySelector('.cg'), gl = s.querySelector('.gl'), sw = s.querySelector('.sw'), a = word(r, 'الحلم', 190, 190, 27.9, GOLD, plate), b = word(r, 'كان قريب منه', 1330, 110, 28.45, IVORY, plate);
         return t => {
-          const p = clamp((t - d0) / (S6 - d0)), cz = lerp(14, 24.5, out(p)), ZG = 40, near = z => Math.max(.9, z - cz);
-          stripes.forEach((q, k) => { const z0 = 8 + k * 4, z1 = z0 + 4, a0 = near(z0), a1 = near(z1); q.setAttribute('d', `M${X(-40, a0)} ${Y(a0)}L${X(40, a0)} ${Y(a0)}L${X(40, a1)} ${Y(a1)}L${X(-40, a1)} ${Y(a1)}Z`) });
-          const L = [[-20.16, 23.5, 20.16, 23.5], [-20.16, 23.5, -20.16, ZG], [20.16, 23.5, 20.16, ZG], [-9.16, 34.5, 9.16, 34.5], [-9.16, 34.5, -9.16, ZG], [9.16, 34.5, 9.16, ZG], [-45, ZG, 45, ZG]]; let dd = ''; L.forEach(([x0, z0, x1, z1]) => { const a0 = near(z0), a1 = near(z1); dd += `M${X(x0, a0).toFixed(1)} ${Y(a0).toFixed(1)}L${X(x1, a1).toFixed(1)} ${Y(a1).toFixed(1)}` }); pl.setAttribute('d', dd); pl.setAttribute('stroke-width', Math.max(2, .16 * F / near(30)).toFixed(1));
-          const zs = 29, ds = near(zs), by = Y(ds), br = Math.max(4, .11 * F / ds); ball.setAttribute('cx', X(0, ds)); ball.setAttribute('cy', by - br); ball.setAttribute('r', br); bs.setAttribute('cx', X(0, ds) + br * .3); bs.setAttribute('cy', by); bs.setAttribute('rx', br * 1.15); bs.setAttribute('ry', br * .3);
-          const gz = near(ZG), gy0 = Y(gz), gt = gy0 - 2.44 * F / gz; goal.setAttribute('d', `M${X(-3.66, gz)} ${gy0}V${gt}H${X(3.66, gz)}V${gy0}`); goal.setAttribute('stroke-width', Math.max(3, .14 * F / gz).toFixed(1));
-          slow(a, t, d0 + .5, .8, 24)
+          const p = out(pr(t, 27.8, .5)), f = pr(t, 29.2, .65), x = (t - 27.8);
+          bg(t); cg.setAttribute('transform', `translate(540 ${1230 + f * 100 + (1 - p) * 200}) scale(${(1.9 + .05 * x) * (1 - .1 * f)})`);
+          cg.style.opacity = clamp(p * 2) * (1 - .55 * f); cg.style.filter = `grayscale(${f})`; gl.style.opacity = (1 - f) * (.75 + .25 * Math.sin(x * 9)); gl.setAttribute('cy', 900 + f * 120);
+          const q = ((t - 28) % 1) ; sw.setAttribute('transform', `translate(${lerp(-150, 190, q)} 0) skewX(-16)`); a(t); b(t)
         }
-      }, .05, .25);
-      /* 12 · الجزاء + "دقيقتين" */
-      shot(S6, A(6, .38), '#0a0406', r => {
-        amb(r, PH.pen, 1); const p1 = ph(r, PH.pen, 40, 260, 1000, 900, 'warm'), a = tx(r, 'دقيقتين', 1200, 130, `color:${GOLD}`), ring = svg(r, `<circle cx="540" cy="1000" r="0" fill="none" stroke="${GOLD}" stroke-width="10" opacity="0"/>`); credit(r, 'الصورة: بوابة الشروق');
-        const d = A(6, .38) - S6;
-        return t => { set(p1, clamp((t - S6) / .35), 1 + .05 * clamp((t - S6) / d)); pop(a, t, A(6, .04), 1.8); const q = ring.firstChild, k = pr(t, A(6, .04), .9); q.setAttribute('r', 120 + k * 520); q.setAttribute('opacity', k > 0 ? (1 - k) * .8 : 0) }
-      }, .05, .25);
-      /* 13 · زاوية الهدف + 2-0 */
-      const warm = { led: '#ffd27a', off: '#190c0a' };
-      shot(A(6, .38), A(6, .7), '#0a0406', r => {
-        amb(r, PH.angle, 1); const p1 = ph(r, PH.angle, 40, 230, 1000, 760, 'warm'), bd = board(r, 70, 990, 940, warm, 'LIVERPOOL', 'TOTTENHAM'); credit(r, 'الصورة: Liverpool FC');
-        const t0 = A(6, .38), d = A(6, .7) - t0;
-        return t => { set(p1, 1, 1.05 - .05 * clamp((t - t0) / d)); const on = t >= A(6, .52); bd.set(on ? 2 : 0, 0, 1, pr(t, A(6, .52), 1.2)); set(bd.wrap, clamp((t - t0) / .4), 1 + (on ? .05 * Math.sin(Math.PI * pr(t, A(6, .52), .35)) : 0)) }
-      }, .05, .25);
-      /* 14 · الكأس + رقم 6 */
-      shot(A(6, .7), S7, '#0a0406', r => {
-        amb(r, PH.trophy, 1); const p1 = ph(r, PH.trophy, 40, 240, 1000, 740, 'warm'), s = svg(r, `<g id="cupg" transform="translate(310 1300) scale(.95)">${CUP()}</g>`), n = tx(r, '6', 990, 330, `color:${GOLD};direction:ltr;line-height:1.1;left:600px;width:340px;text-shadow:0 12px 0 #7a1020,0 20px 50px #000`); credit(r, 'الصورة: اليوم السابع');
-        const t0 = A(6, .7), sw = s.querySelector('.sw');
-        return t => { set(p1, 1, 1.05 - .05 * clamp((t - t0) / (S7 - t0))); pop(n, t, t0 + .35, 2.6, -4); const q = pr(t, t0 + .3, 1.2); sw.setAttribute('transform', `translate(${lerp(-150, 190, q).toFixed(1)} 0) skewX(-16)`); sw.style.opacity = q > 0 && q < 1 ? 1 : 0; s.firstChild.style.opacity = clamp((t - t0) / .4) }
-      }, .05, .25);
-      /* 15 · السنة اللي فاتت دموع... والسنة دي فرحة وكأس */
-      shot(S7, S8, '#05080c', r => {
-        const left = el(r, 'div', '', `left:0;top:0;width:1080px;height:1920px;overflow:hidden`), right = el(r, 'div', '', `left:0;top:0;width:1080px;height:1920px;overflow:hidden;clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)`);
-        ph(left, PH.tears, 60, 430, 960, 700, 'cold'); ph(right, PH.trophy, 40, 430, 1000, 760, 'warm');
-        const yl = tx(left, '2018', 1240, 120, `color:${COLD};direction:ltr`), yr = tx(right, '2019', 1240, 120, `color:${GOLD};direction:ltr`), t0 = S7, d = S8 - S7, cut = A(7, .42);
-        right.style.background = 'radial-gradient(circle at 50% 50%,#7d0f23,#17050a)'; left.style.background = '#070b10';
-        const ln = el(r, 'div', '', `left:0;top:0;width:8px;height:2300px;background:${GOLD};opacity:0;transform-origin:50% 0;box-shadow:0 0 40px ${GOLD}`);
-        return t => {
-          const p = out(pr(t, cut, .9)), e = lerp(1080 + 300, -300, p); /* حافة مائلة بتتحرك من اليمين للشمال */
-          right.style.clipPath = `polygon(${e + 300}px 0,1080px 0,1080px 1920px,${e}px 1920px)`; ln.style.opacity = p > 0 && p < 1 ? 1 : 0; ln.style.transform = `translateX(${e + 296}px) rotate(8.9deg)`;
-          set(left, 1, 1.04 - .04 * clamp((t - t0) / d)); slow(yl, t, t0 + .3, .8, 20); slow(yr, t, cut + .5, .8, 20)
-        }
-      }, .012, .8);
-      /* 16 · الخاتمة: الدموع بقت كأس! تهدى وتثبت على الكأس */
-      shot(S8, 999, '#0a0406', r => {
-        amb(r, PH.trophy, 1); const p1 = ph(r, PH.trophy, 40, 560, 1000, 820, 'warm'), sh = el(r, 'div', '', `left:0;top:0;width:1080px;height:760px;background:linear-gradient(rgba(10,4,6,.92),rgba(10,4,6,0))`);
-        const a = tx(r, 'الدموع', 230, 190, `color:${IVORY};line-height:1.2`), b = tx(r, 'بقت كأس!', 450, 170, `color:${GOLD};line-height:1.2`), quiet = A(8, .55);
-        return t => {
-          const z = 1 + .13 * clamp((t - S8) / (TEND - S8)); set(p1, 1, z); const q = pr(t, quiet, 1.2);
-          pop(a, t, S8 + .05, 1.6); pop(b, t, S8 + .5, 1.6); const k = 1 - .22 * q; a.style.transform += ` scale(${k})`; b.style.transform += ` scale(${k})`; a.style.opacity = a.style.opacity * (1 - .75 * q); b.style.opacity = b.style.opacity * (1 - .75 * q); sh.style.opacity = 1 - .7 * q
-        }
-      }, .05, .25);
-      /* ───── كل نص لازم يدخل في عرض 800 ───── */
+      });
+      photo(29.9, 31.85, 'punch', 'tears', [.463, .32, 2.5], [.47, .45, 1.05], { top: 'انتهى بالدموع', topAt: 30.35, topColor: COLD, credit: 'Tom Jenkins / The Guardian' });
+
+      /* ══════ التحوّل (31.85 → 37) ══════ */
+      cut(31.85, 33.05, 'none', '#000', r => { const w = tx(r, 'لكن استنى…', 800, 150, `color:${IVORY}`); return t => { const p = pr(t, 32.02, .12); set(w, p, 1 + .12 * pr(t, 32.02, 1), t < 32.25 ? (rnd(Math.floor(t * 40)) - .5) * 40 : 0, 0) } });
+      card(33.05, 35.65, 'punch', RADIAL, GOLD, [['الحكاية', 560, 220, 33.15, IVORY], ['ما خلصتش', 880, 160, 33.85, GOLD], ['هنا!', 1100, 220, 34.45, IVORY]]);
+      card(35.65, 37.05, 'whipU', RADIAL, GOLD, [['بعد سنة', 620, 210, 35.8, IVORY], ['واحدة', 920, 210, 36.2, GOLD]]);
+
+      /* ══════ مدريد (37 → 43.8) ══════ */
+      card(37.05, 38.5, 'punch', RADIAL, GOLD, [['MADRID', 640, 220, 37.12, IVORY, 'direction:ltr'], ['2019', 940, 320, 37.55, GOLD, 'direction:ltr']]);
+      photo(38.5, 40.1, 'whipL', 'angle', [.7, .3, 1], [.4, .45, 1.15], { grade: 'warm', top: 'صلاح رجع', topSize: 150, topY: 175, credit: 'Liverpool FC' });
+      photo(40.1, 41.7, 'punch', 'angle', [.2, .6, 1.5], [.14, .58, 2.2], { grade: 'warm', low: 'نهائي تاني', lowAt: 40.2, credit: 'Liverpool FC' });
+      versus(41.7, 43.8, 'ليفربول', 'توتنهام', '#8e0f24', '#16213f', 'liverpool', 'tottenham');
+
+      /* ══════ ضربة الجزاء (43.8 → 52.65) ══════ */
+      dial(43.8, 45.75, 2, 'دقيقتين بس', 44.35, GOLD);
+      cut(45.75, 47.35, 'punch', '#0b0306', r => {
+        const s = svg(r, `<rect width="1080" height="900" fill="#3a0a14"/><rect y="900" width="1080" height="1020" fill="#1c5a2a"/>${[0, 1, 2, 3].map(i => `<path d="M0 ${980 + i * i * 65}H1080" stroke="#237033" stroke-width="${30 + i * 28}"/>`).join('')}
+          <g class="net" stroke="#ffffff55" stroke-width="3">${Array.from({ length: 17 }, (_, i) => `<path d="M${140 + i * 50} 500V900"/>`).join('')}${Array.from({ length: 9 }, (_, i) => `<path d="M140 ${500 + i * 50}H940"/>`).join('')}</g><path d="M130 900V490H950V900" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
+          <ellipse cx="540" cy="1370" rx="70" ry="14" fill="#0006"/><circle class="ball" r="60" fill="#fff" stroke="#222" stroke-width="6"/><circle class="boom" cx="790" cy="610" r="0" fill="none" stroke="${GOLD}" stroke-width="16"/>`);
+        const ball = s.querySelector('.ball'), boom = s.querySelector('.boom'), net = s.querySelector('.net'), K = 46.55;
+        const a = word(r, 'تقدّم…', 220, 140, 45.95, IVORY, plate), b = word(r, 'وسجّل!', 1130, 210, K + .22, GOLD, plate);
+        return t => { const p = pr(t, K, .26); ball.setAttribute('cx', lerp(540, 790, p)); ball.setAttribute('cy', lerp(1310, 610, p)); ball.setAttribute('r', lerp(62, 36, p)); const k = pr(t, K + .26, .6); boom.setAttribute('r', k * 420); boom.style.opacity = k > 0 ? 1 - k : 0; net.setAttribute('transform', k > 0 && k < 1 ? `translate(${Math.sin(k * 40) * 10 * (1 - k)} 0)` : ''); a(t); b(t) }
+      });
+      photo(47.35, 48.75, 'shake', 'pen', [.35, .5, 1.05], [.57, .55, 1.6], { grade: 'warm', top: 'ضربة جزاء', topColor: GOLD, credit: 'بوابة الشروق' });
+      cut(48.75, 50.3, 'punch', '#0a0406', r => {
+        amb(r, PH.angle, 1); const c = cam(r, PH.angle, [.35, .4, 1.1], [.35, .4, 1.3], 48.75, 50.3, 'warm', 180, 760), bd = board(r, 40, 1030, 1000, warm, 'LIVERPOOL', 'TOTTENHAM'); credit(r, 'الصورة: Liverpool FC');
+        return t => { c(t); const on = t >= 49.15; bd.set(on ? 2 : 0, 0, 1, pr(t, 49.2, .9)); set(bd.wrap, 1, 1 + (on ? .08 * Math.sin(Math.PI * pr(t, 49.15, .3)) : 0)) }
+      });
+      cut(50.3, 52.65, 'whipU', RADIAL, r => {
+        const bg = burst(r, 50.3, GOLD), s = svg(r, `<g transform="translate(330 1330) scale(1.55)">${CUP()}</g>`), n = word(r, '6', 600, 470, 50.95, GOLD, `direction:ltr;left:560px;width:420px;${plate}`), l = word(r, 'كأس أوروبا', 230, 130, 50.4, IVORY, plate), sw = s.querySelector('.sw');
+        return t => { bg(t); n(t); l(t); set(s, 1, 1, 0, (1 - out(pr(t, 50.3, .4))) * 500); const q = ((t - 50.6) % 1.1) / 1.1; sw.setAttribute('transform', `translate(${lerp(-150, 190, q)} 0) skewX(-16)`) }
+      });
+
+      /* ══════ الخاتمة ══════ */
+      photo(52.65, 54.95, 'whipR', 'tears', [.47, .36, 2], [.47, .45, 1.1], { top: '2018', topSize: 170, topColor: COLD, low: 'دموع', lowSize: 160, lowColor: COLD, lowAt: 53.7, credit: 'Tom Jenkins / The Guardian' });
+      photo(54.95, 57.75, 'whipL', 'trophy', [.45, .55, 1.6], [.44, .38, 1.05], { grade: 'warm', top: '2019', topSize: 170, topColor: GOLD, low: 'فرحة وكأس', lowSize: 140, lowAt: 56.2, credit: 'اليوم السابع' });
+      cut(57.75, 999, 'punch', '#0a0406', r => {
+        amb(r, PH.trophy, 1); const c = cam(r, PH.trophy, [.45, .5, 1.45], [.43, .38, 1.05], 57.75, TEND, 'warm', 640, 900), a = word(r, 'الدموع', 160, 190, 58.8, IVORY, plate), b = word(r, 'بقت كأس!', 395, 175, 59.9, GOLD, plate); credit(r, 'الصورة: اليوم السابع');
+        return all(c, a, b)
+      });
+
       document.querySelectorAll('.tx').forEach(d => { const s = d.firstChild, w = s.offsetWidth; if (w > 800) d.style.fontSize = (parseFloat(d.style.fontSize) * 780 / w) + 'px' });
-      return TEND
     }
 
     /* ───── كارت الاشتراك (منسوخ من scene01) ───── */
@@ -651,15 +678,27 @@
     }
 
     /* ───── الرسم: دالة في الوقت بس ───── */
-    let FLASH = [], TEND = 62, SFX = [];
+    let FLASH = [], SFX = [];
+    /* دخول كل لقطة: ضربة زوم / سحب سريع / رجّة */
+    function enter(s, t) {
+      const a = t - s.a, q = 1 - out(clamp(a / .22)), z = 1 + .035 * clamp(a / 2.5);
+      let x = 0, y = 0, k = z, bl = 0;
+      if (s.a === 0) return `scale(${k})`;
+      if (s.fx === 'punch') k = z + .28 * q;
+      else if (s.fx === 'whipL' || s.fx === 'whipR') { x = (s.fx === 'whipL' ? 1 : -1) * 460 * q; k = z + .1 * q; bl = 14 * q }
+      else if (s.fx === 'whipU') { y = 620 * q; bl = 12 * q }
+      else if (s.fx === 'shake') { const d = Math.max(0, 1 - a / .45); x = Math.sin(a * 75) * 34 * d; y = Math.cos(a * 61) * 24 * d; k = z + .1 * d }
+      s.root.style.filter = bl > .5 ? `blur(${bl.toFixed(1)}px)` : 'none';
+      return `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${k.toFixed(4)})`
+    }
     function render(t) {
       shots.forEach(s => {
         const on = t >= s.a && t < s.b; s.root.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
-        const z = 1 + s.k * (1 - out(pr(t, s.a, s.kd))); s.root.style.transform = s.a ? `scale(${z})` : 'none'; s.draw(t)
+        s.root.style.transform = s.fx === 'none' ? 'none' : enter(s, t); s.draw(t)
       });
-      let f = 0, col = '#fff'; FLASH.forEach(([at, k, c]) => { const a = t - at; if (a >= 0 && a < .25) { const v = k * (1 - a / .25); if (v > f) { f = v; col = c } } }); $('flash').style.opacity = f; $('flash').style.background = col;
+      let f = 0, col = '#fff'; FLASH.forEach(([at, k, c]) => { const a = t - at; if (a >= 0 && a < .22) { const v = k * (1 - a / .22); if (v > f) { f = v; col = c } } }); $('flash').style.opacity = f; $('flash').style.background = col;
       drawSub(t);
-      if (document.body.classList.contains('cal')) { const si = S.filter(v => t >= v).length; $('hud').textContent = `t=${t.toFixed(2)}  جملة ${si}/9  [${TLMODE}]\nS=${S.map(v => v.toFixed(2)).join(' ')}\nPIV=${PIV && PIV.toFixed(2)} SUB_AT=${SUB_AT}` }
+      if (document.body.classList.contains('cal')) $('hud').textContent = `t=${t.toFixed(2)}  لقطة ${CUTS.filter(c => t >= c[0]).length}/${CUTS.length}`
     }
 
     /* ───── مؤثرات خفيفة متولدة (من غير ملفات): هادية، ومفيش هزل ───── */
@@ -671,7 +710,7 @@
     let playing = false, raf = 0, fired = new Set(), tailFrom = 0, clock = 0;
     function loop(now) {
       if (!playing) return;
-      if (voice.ended) { if (!tailFrom) tailFrom = now; clock = END + (now - tailFrom) / 1000 }
+      if (voice.ended) { if (!tailFrom) tailFrom = now; clock = END + (now - tailFrom) / 1000 * SPEED }
       else clock = voice.currentTime;
       SFX.forEach(([at, fn], i) => { if (!fired.has(i) && clock >= at) { fired.add(i); if (clock - at < .3) fn() } });
       render(Math.min(clock, TEND));
@@ -681,7 +720,7 @@
     async function start() {
       if (playing) return;
       try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); await AC.resume() } catch (e) { }
-      $('gate').classList.add('hide'); fired = new Set(); tailFrom = 0; voice.currentTime = 0; voice.muted = mute; render(0);
+      $('gate').classList.add('hide'); fired = new Set(); tailFrom = 0; voice.currentTime = 0; voice.muted = mute; voice.preservesPitch = true; voice.playbackRate = SPEED; render(0);
       try { await voice.play(); playing = true; raf = requestAnimationFrame(loop) } catch (e) { reset(); $('status').textContent = 'الصوت ما اشتغلش — اتأكد إن scene06.wav جنب الملف' }
     }
     function reset() { playing = false; cancelAnimationFrame(raf); voice.pause(); voice.currentTime = 0; render(0); $('gate').classList.remove('hide') }
@@ -701,15 +740,18 @@
     (async () => {
       try { const h = await (await fetch(FONT_SRC)).text(), m = h.match(/@font-face\s*\{[^}]*\}/g); if (m) $('fontcss').textContent = m.join('\n') } catch (e) { }
       try { await document.fonts.load("900 40px 'Cairo'", 'صلاح 257') } catch (e) { }
-      const list = [['tears', '2018-salah-tears-kyiv.jpg', 1100], ['ramos', '2018-salah-ramos-challenge.jpg', 1500], ['injury', '2018-salah-injury-treatment.jpg', 1600], ['defeat', '2018-liverpool-final-defeat.jpg', 1500], ['pen', '2019-salah-penalty-final.jpg', 1500], ['angle', '2019-salah-winning-penalty-angle.jpg', 1500], ['trophy', '2019-salah-lifts-champions-league-trophy.jpg', 1500]];
-      await Promise.all([...list.map(async ([k, f, w]) => { PH[k] = await loadPhoto(f, w) }), analyze()]);
-      TEND = build(); CLICK = SUB_AT + 1.5; BELL = SUB_AT + 2.25;
-      FLASH = [[PIV || A(4, .45), .55, '#ff8a3c'], [S[5], .35, '#ff4a2a'], [S[6], .22, '#ffd27a']];
-      SFX = [[PIV || A(4, .45), () => { tone(70, 28, .9, .34); tone(190, 60, .25, .1, 'triangle') }], [S[5], () => whoosh(.7, .12, 3200, 260)], [A(6, .7) + .35, () => tone(110, 55, .5, .14)], [CLICK, () => { tone(2100, 900, .045, .12, 'square'); tone(1200, 700, .05, .07, 'triangle', .07) }], [BELL, () => { tone(1760, 1750, .5, .06); tone(2637, 2620, .4, .03); tone(1760, 1750, .45, .045, 'sine', .18) }]];
+      const list = [['tears', '2018-salah-tears-kyiv.jpg', 1100], ['ramos', '2018-salah-ramos-challenge.jpg', 1920], ['injury', '2018-salah-injury-treatment.jpg', 3200], ['defeat', '2018-liverpool-final-defeat.jpg', 1500], ['pen', '2019-salah-penalty-final.jpg', 1500], ['angle', '2019-salah-winning-penalty-angle.jpg', 1500], ['trophy', '2019-salah-lifts-champions-league-trophy.jpg', 1500]];
+      await Promise.all(list.map(async ([k, f, w]) => { PH[k] = await loadPhoto(f, w) }));
+      build(); CLICK = SUB_AT + 1.5; BELL = SUB_AT + 2.25;
+      FLASH = [[1.2, .25, '#fff'], [3.55, .6, '#ffd27a'], [5.1, .55, '#fff'], [8.2, .35, '#fff'], [17.55, .5, '#ff2a44'], [25.6, .22, '#fff'], [33.05, .75, '#ff8a3c'], [37.05, .4, '#ffd27a'], [46.81, .65, '#fff'], [49.15, .25, '#ffd27a'], [54.95, .45, '#ffd27a'], [59.9, .35, '#ffd27a']];
+      const hit = () => { tone(80, 30, .55, .3); tone(190, 60, .2, .08, 'triangle') };
+      SFX = [...CUTS.filter(([a, fx]) => a > 0 && fx !== 'none').map(([a, fx]) => [Math.max(0, a - .06), () => fx.startsWith('whip') ? whoosh(.3, .1, 600, 3600) : tone(130, 50, .22, .16)]),
+      ...[2.55, 5.1, 17.55, 25.6, 33.15, 46.81, 59.9].map(a => [a, hit]), [31.9, () => whoosh(1.1, .13, 200, 4200)], [46.55, () => whoosh(.3, .18, 3000, 300)],
+      [CLICK, () => { tone(2100, 900, .045, .12, 'square'); tone(1200, 700, .05, .07, 'triangle', .07) }], [BELL, () => { tone(1760, 1750, .5, .06); tone(2637, 2620, .4, .03); tone(1760, 1750, .45, .045, 'sine', .18) }]];
       fitName();
       const bad = list.filter(([k]) => !PH[k].ok).map(([, f]) => f);
-      $('status').innerHTML = (bad.length ? `ما اتحمّلتش: ${bad.join(' ، ')}` : 'كل الصور جاهزة') + `<br>التوقيت: ${TLMODE} · المدة ${END.toFixed(2)}ث · الاشتراك ${SUB_AT}ث`;
-      window.__TL = { S, PIV, SUB_AT, END, GAPS, TLMODE };
+      $('status').innerHTML = (bad.length ? `ما اتحمّلتش: ${bad.join(' ، ')}` : 'كل الصور جاهزة') + `<br>المدة ${(TEND / SPEED).toFixed(1)}ث · ${CUTS.length} لقطة · السرعة ${SPEED}`;
+      window.__TL = { CUTS, SUB_AT, END, TEND, SPEED };
       const still = q.get('t'); if (still !== null) { $('gate').classList.add('hide'); render(+still) } else render(0);
       $('start').disabled = false; document.body.dataset.ready = '1';
     })();
