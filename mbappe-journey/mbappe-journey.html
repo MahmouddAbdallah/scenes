@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة كيليان مبابي: من بوندي للقمة</title><link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--p:#0e1526;--l:#25304a;--t:#f5f7fc;--m:#99a4bd;--g:#e8c15a;--e:#e8c15a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font-family:Cairo,Tahoma,sans-serif;line-height:1.9}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+h1{font-size:clamp(30px,6vw,56px);line-height:1.3;margin:28px 0 6px;font-weight:900}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.4;margin:6px 0 16px}
+h3{font-size:16px;margin:0 0 4px;color:var(--g);display:flex;justify-content:space-between;gap:8px}
+button{font:inherit;font-size:14px;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:10px;padding:4px 14px;cursor:pointer}
+button:hover,button.on,button:focus-visible{border-color:var(--g)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.card{background:var(--p);border:1px solid var(--l);border-top:3px solid var(--e);border-radius:18px;padding:22px;margin:30px 0;scroll-margin-top:10px}
+[data-e="وجع"]{--e:#ff8173}[data-e="فضول"]{--e:#8db4ff}
+.meta{color:var(--e);font-weight:600}
+.cols{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
+.stage{position:sticky;top:12px;aspect-ratio:9/14;border-radius:14px;overflow:hidden;background:#111b33}
+.stage img{width:100%;height:100%;object-fit:cover}
+.ov{position:absolute;top:12%;inset-inline:10px;text-align:center;font-weight:900;font-size:24px;text-shadow:0 2px 12px #000}
+.cap{position:absolute;bottom:6px;inset-inline:6px;font-size:11px;background:#000b;border-radius:8px;padding:2px 8px}.cap a{color:var(--g)}
+.box{background:var(--bg);border-radius:12px;padding:12px 16px;margin-bottom:10px}.box p{margin:0;white-space:pre-line}
+ol{margin:0;padding-inline-start:20px}
+#tp{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:9}#tp.on{display:flex}
+#tpb{flex:1;overflow:auto;padding:35vh 7vw 70vh;font-size:44px;font-weight:600;white-space:pre-line}
+footer{border-top:1px solid var(--l);color:var(--m);font-size:14px;padding:20px 18px 40px}footer a{color:var(--g);word-break:break-all}
+[hidden]{display:none!important}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.stage{position:relative;top:0;aspect-ratio:4/5}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="wrap"><h1>رحلة كيليان مبابي: من بوندي للقمة</h1>
+<div class="row"><button class="on" data-tab="shorts">Shorts</button><button data-tab="film">الفيلم</button></div></header>
+<main class="wrap" id="shorts"><nav class="row" id="nav"></nav><div id="list"></div></main>
+<main class="wrap" id="film" hidden><div class="card"><h2>قريبًا</h2></div></main>
+<div id="tp"><div class="row wrap"><button id="tpp">ابدأ</button><label>السرعة <input type="range" id="tps" min="1" max="8" value="3"></label><button id="tpx">إغلاق</button></div><div id="tpb"></div></div>
+<footer class="wrap" id="foot"></footer>
+<script>
+const TITLES=["عيّل من ضواحي باريس","أوضة كلها رونالدو","لما قال لريال مدريد: لسه","دقيقتين غيّروا كل حاجة","السنة اللي وقّع فيها باريس من على العرش","180 مليون في عيّل","19 سنة… وهدف في نهائي المونديال","ملك باريس بالأرقام","النهائي اللي فلت","الضربة اللي سكّتت فرنسا","قال لمدريد لأ… تاني","هاتريك وخسر","بطولة بمناخير مكسورة","الحلم اتأخر بس وصل","الرقم اللي خده من ميسي","رقم جديد… ولسه فيه حلم ناقص"];
+/* n:رقم q:بحث الصورة | s: السكريبت بالتاجز (الوسوم بين [] وبتتشال تلقائي من النسخة النضيفة) | cuts: لقطة كل 3 ثواني */
+const S=[
+{y:"1998–2011",e:"فضول",q:"Bondy Seine-Saint-Denis stadium",
+h:"الحتة دي ناس كتير كانت بتخاف منها… وطلع منها واحد العالم كله بيجري وراه.",h2:"تعرف مين العيّل اللي أبوه كان مدربه، وأمه بطلة كورة يد؟",tx:"من هنا؟! 😳",
+s:`[intrigued] الحتة دي ناس كتير كانت بتخاف منها… وطلع منها واحد العالم كله بيجري وراه.
+[calm] اسمها بوندي، في ضواحي باريس. عمارات عالية، وعيال كتير، وأحلام أكبر من المكان.
+هناك كان فيه عيّل مابيفصلش عن الكورة. أبوه مدرب في نادي الحي، وأمه لعيبة كورة يد، يعني الرياضة في البيت قبل الشارع.
+[short pause] بس خد بالك، الموهبة لوحدها ماكانتش كفاية.
+الواد كان بيتمرن، ويرجع يتكلم كورة، وينام يحلم كورة.
+[excited] العيّل ده اسمه كيليان مبابي.
+[warmly] ومن ملعب صغير في بوندي، بدأت حكاية الناس كتير كانت فاكرة إنها مستحيل تطلع من الحتة دي.`,
+v:"ابدأ واطي وغامض، وعلّي الطاقة عند ذكر الاسم.",
+rh:"بس خد بالك، الموهبة لوحدها ماكانتش كفاية.",end:"…من الحتة دي.",pin:"العيّل ده كان مغطي حيطان أوضته بصور لاعب واحد… عارف مين؟ شورت 2 👇",
+cuts:["لقطة واسعة لعمارات بوندي","زووم على ملعب الحي","خريطة: باريس ← بوندي","عيال بيلعبوا","صورة العيلة أو رمز كورة يد","قطع أسود + «بس»","جزمة وكورة قريب","كشف صورة مبابي","ملعب بوندي تاني (يقفل اللوب)"]},
+{y:"2012",e:"فضول",q:"Santiago Bernabeu stadium",
+h:"تخيل تنام كل يوم وصور بطلك حواليك… وفجأة تلاقي نفسك واقف جنبه.",h2:"عنده 14 سنة، والتليفون جاي من زيدان. تعمل إيه؟",tx:"من صورة على الحيطة… لصورة جنبه",
+s:`[dreamy] تخيل تنام كل يوم وصور بطلك حواليك… وفجأة تلاقي نفسك واقف جنبه.
+عيّل فرنساوي، أوضته مليانة صور لاعب واحد. بيقلّده، وبيذاكر حركاته.
+وقبل ما يتم أربعتاشر سنة بأيام، جاله عرض مايترفضش: تعالى زور النادي اللي بطلك بيلعب فيه.
+[short pause] واللي دعاه ماكانش أي حد.
+[excited] زيدان بنفسه كان مهتم بيه، والنادي ريال مدريد، والعيّل مبابي.
+وهناك اتصور جنب كريستيانو رونالدو، صاحب الصور اللي على الحيطة.
+[softly] ساعتها كان مجرد ولد فرحان بصورة. ماحدش كان يعرف إنه هيرجع المكان ده، وصورته هو اللي تتعلق في أوض العيال.`,
+v:"نبرة حلم هادية، وبعدين انبهار عند «زيدان بنفسه».",
+rh:"واللي دعاه ماكانش أي حد.",end:"…تتعلق في أوض العيال، وصورهم حواليهم.",pin:"طب ليه ماوقّعش لريال ساعتها؟ شورت 3 👇",
+cuts:["أوضة فيها بوسترات","زووم على بوستر","إيد عيّل بتلمس الصورة","تذكرة طيران لمدريد","البرنابيو من بره","ظل شخص + علامة استفهام","اسم زيدان كبير","صورة الزيارة (لو مرخصة)","النجيلة من جوه","أوضة عيّل عليها صورة مبابي"]},
+{y:"2011–2013",e:"فضول",q:"Clairefontaine National Football Centre",
+h:"ريال مدريد وتشيلسي عايزينه… وهو عنده 14 سنة اختار حد تاني.",h2:"المكان اللي خرّج تيري هنري… خرّج مين بعده؟",tx:"رفض الكبار؟",
+s:`[confident] ريال مدريد وتشيلسي عايزينه… وهو عنده أربعتاشر سنة اختار حد تاني.
+مبابي دخل كليرفونتين، أشهر أكاديمية في فرنسا، نفس المكان اللي عدّى منه تيري هنري.
+هناك العين بقت عليه. سرعة مش طبيعية، وثقة أكبر من سنه، وأندية كتير واقفة في الطابور.
+[short pause] والسهل إنك تجري ورا أكبر اسم.
+[whispers] بس هو وعيلته ماستعجلوش.
+[calm] سنة 2013 راح موناكو. نادي في بلده، ومعروف إنه بيدّي الصغيرين فرصة يلمعوا، وهنري نفسه طلع منه.
+[excited] وبعد سنتين بس، كان بيكسر رقم هنري… وساعتها الكبار رجعوا يقفوا في الطابور من تاني.`,
+v:"تحدي وثقة، ووشوشة خفيفة قبل الاختيار.",
+rh:"والسهل إنك تجري ورا أكبر اسم.",end:"…الكبار رجعوا يقفوا في الطابور من تاني.",pin:"رقم هنري اتكسر في دقيقتين لعب بس! شورت 4 👇",
+cuts:["شعار ريال وتشيلسي مشطوبين بالمونتاج","بوابة كليرفونتين","ملاعب التدريب","اسم هنري","كورة بسرعة (موشن)","طابور أسماء أندية","مفترق طرق","ملعب موناكو","رقم 16 بيلمع","رجوع لشعارات الكبار"]},
+{y:"2015–2016",e:"انتصار",q:"Stade Louis II Monaco",
+h:"الدقيقة 88. الماتش خلاص بيخلص… ومحدش واخد باله إن التاريخ بيتغير.",h2:"لو مدربك نزّلك دقيقتين بس… تعمل بيهم إيه؟",tx:"الدقيقة 88",
+s:`[tense] الدقيقة تمانية وتمانين. الماتش خلاص بيخلص… ومحدش واخد باله إن التاريخ بيتغير.
+ديسمبر 2015، موناكو وكان، والنتيجة تعادل. المدرب بيبص على الدكة، وينده على ولد رفيع عنده ستاشر سنة.
+نزل، جري شوية، والحكم صفّر. لا هدف، ولا لقطة خرافية.
+[short pause] طب فين التاريخ؟
+[excited] التاريخ في سنه. مبابي بقى أصغر لاعب يلبس تيشيرت موناكو في الفريق الأول.
+والرقم اللي كسره كان بتاع تيري هنري!
+[building] وبعدها بحوالي تلات شهور، سجّل أول جول، وكسر لهنري رقم تاني.
+[softly] وكل ده بدأ من الدقيقة تمانية وتمانين.`,
+v:"توتر معلّق رياضي، وانفجار عند اسم هنري.",
+rh:"طب فين التاريخ؟",end:"وكل ده بدأ من الدقيقة 88.",pin:"السنة اللي بعدها وقّع فريق باريس من على العرش. شورت 5 👇",
+cuts:["ساعة الملعب 88","دكة البدلا","تاريخ 2 ديسمبر 2015","زووم على رقم 16","لوحة التبديل","صفارة حكم","«طب فين التاريخ؟»","16 سنة و347 يوم","اسم هنري يتشطب","لقطة احتفال","ساعة 88 تاني"]},
+{y:"2016–2017",e:"انتصار",q:"AS Monaco 2017 Mbappé",
+h:"17 سنة ونادي باريس أغنى منهم بكتير… ومع ذلك خطفوا منه الدوري.",h2:"ولد في أول موسم كامل ليه… وأوروبا كلها بتسأل: ده جه منين؟",tx:"وقّعوا العملاق 👑",
+s:`[energetic] نادي باريس أغنى منهم بكتير… ومع ذلك خطفوا منه الدوري.
+موسم 2016-17. موناكو فريق مليان شباب، وبيلعب كورة هجومية تخوّف.
+ومعاهم ولد لسه بيبدأ. أول الموسم ماكانش أساسي، وكان مستني دوره.
+[short pause] ولما الدور جه… مارجعش الدكة بسهولة.
+[excited] مبابي سجّل ستة وعشرين هدف في كل البطولات!
+موناكو وصلت نص نهائي دوري الأبطال، وكسبت الدوري الفرنسي بعد سبعتاشر سنة غياب.
+[mischievous] طب العملاق اللي خسر اللقب عمل إيه؟
+[whispers] قرر يشتري الولد اللي وجعه… حتى لو التمن رقم مجنون. أغنى منهم بكتير، فاكر؟`,
+v:"سريع وحماسي كتعليق ماتش، وخبث خفيف في الآخر.",
+rh:"ولما الدور جه… مارجعش الدكة بسهولة.",end:"أغنى منهم بكتير، فاكر؟",pin:"الرقم المجنون: 180 مليون يورو. الحكاية في شورت 6 👇",
+cuts:["شعار باريس vs موناكو","لاعيبة موناكو","«2016-17»","ولد على الدكة","جري سريع","هدف واحتفال","عدّاد 26","دوري الأبطال: نص النهائي","كأس الدوري + «17 سنة»","برج إيفل","رزمة فلوس بالمونتاج"]}
+];
+const $=id=>document.getElementById(id),clean=s=>s.replace(/\[[^\]]*\]\s*/g,"");
+const box=(t,v,c)=>`<div class="box"><h3>${t}${c!=null?`<button data-c="${c}">نسخ</button>`:""}</h3><p>${v}</p></div>`;
+$("nav").innerHTML=TITLES.map((t,i)=>`<button data-go="${i}">${i+1}${S[i]?"":" ⏳"}</button>`).join("");
+$("list").innerHTML=TITLES.map((t,i)=>{const s=S[i];if(!s)return `<article class="card" id="s${i}"><span class="meta">${i+1} من 16 · قيد الكتابة</span><h2>${t}</h2></article>`;
+return `<article class="card" id="s${i}" data-e="${s.e}"><span class="meta">${i+1} من 16 · ${s.y} · ${s.e}</span><h2>${t}</h2><div class="cols">
+<div class="stage"><img data-i="${i}" alt="${t}"><div class="ov">${s.tx}</div><div class="cap">mbappe-${i+1}.jpg</div></div><div>
+${box("الهوك الأساسي (أول 3 ثواني)",s.h)}${box("الهوك البديل A/B",s.h2)}${box("النص على الشاشة من أول فريم",s.tx)}
+${box("السكريبت النضيف",clean(s.s),i+":0")}${box("نسخة Google AI Studio",s.s,i+":1")}${box("الأداء الصوتي",s.v)}
+<div class="box"><h3>المونتاج</h3><ol>${s.cuts.map((c,j)=>`<li>ث ${j*3}–${j*3+3}: ${c}</li>`).join("")}</ol></div>
+${box("إعادة الشد",s.rh)}${box("نهاية بتلف",s.end)}${box("التعليق المثبت",s.pin,i+":2")}
+<button data-tp="${i}">وضع التلقين</button></div></div></article>`}).join("");
+const L=[["Wikipedia: Kylian Mbappé","https://www.Wikipedia.com/wiki/Kylian_Mbappe"],["UEFA: أول ظهور ورقم هنري","https://www.uefa.com/news-media/news/022a-0f8e24064430-2b309e21f4c2-1000--uefa-com-s-weekly-wonderkid-kylian-mbappe"],["Ligue 1: سنين موناكو","https://www.ligue1.com/Articles/LEGENDS/2021/02/18/kylian-mbappe-the-monaco-years-psg"],["ESPN: الطفولة وزيارة مدريد","https://africa.espn.com/football/story/_/id/37491276/kylian-mbappe-world-best-player-20"],["ESPN: أرقام مونديال 2026 (22 هدف)","https://www.espn.com/soccer/story/_/id/49394546/fifa-world-cup-2026-stats-kylian-mbappe-tops-lionel-messi-22-michael-olise-breaks-pele-record-7-jude-bellingham-7-most-ever-england"],["FFF: الكرة الذهبية 2026 (التاني ورا هاري كين)","https://www.fff.fr/article/17656-trois-bleus-dans-le-top-10.html"],["Al Jazeera: رقم ميسي في الأبطال 9/12/2026","https://www.aljazeera.com/sports/2026/12/9/mbappe-breaks-messis-champions-league-record-as-real-madrid-beat-arsenal"]];
+$("foot").innerHTML=`<h3>المصادر</h3><ul>${L.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join("")}</ul>
+<h3>ملاحظات قبل التسجيل</h3><ul><li>رقم ديسمبر 2026: أكتر أهداف في دوري الأبطال قبل سن 28 (78 مقابل 77)، مش الهداف التاريخي للبطولة.</li><li>تفاصيل الأوضة والعيلة وترتيب زيارة مدريد من مصادر صحفية. «زيدان كان مهتم» مؤكدة، وتفاصيل المكالمة في الهوك البديل لشورت 2 صياغة درامية غير مؤكدة، راجعها.</li></ul>`;
+const copy=t=>navigator.clipboard?.writeText(t).catch(()=>fb(t))??fb(t),fb=t=>{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()};
+let run=0,pos=0;const stop=()=>{clearInterval(run);run=0;$("tpp").textContent="ابدأ"};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.tab){["shorts","film"].forEach(x=>$(x).hidden=x!==d.tab);document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b))}
+if(d.go)$("s"+d.go).scrollIntoView();
+if(d.c){const[i,k]=d.c.split(":"),s=S[i];copy([clean(s.s),s.s,s.pin][k]);b.textContent="اتنسخ ✓";setTimeout(()=>b.textContent="نسخ",1400)}
+if(d.tp){$("tpb").textContent=clean(S[d.tp].s);$("tp").classList.add("on");$("tpb").scrollTop=pos=0}
+if(b.id==="tpx"){stop();$("tp").classList.remove("on")}
+if(b.id==="tpp"){if(run)stop();else{b.textContent="وقف";pos=$("tpb").scrollTop;run=setInterval(()=>$("tpb").scrollTop=pos+=+$("tps").value,50)}}});
+/* الصورة: المحلية الأول، ولو مش موجودة Commons */
+const strip=h=>(h||"").replace(/<[^>]*>/g,"").trim();
+document.querySelectorAll("img[data-i]").forEach(im=>{const i=+im.dataset.i,cap=im.parentNode.querySelector(".cap");
+im.onerror=async()=>{im.onerror=()=>im.hidden=true;try{const r=await(await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&gsrsearch="+encodeURIComponent(S[i].q+" filetype:bitmap"))).json();
+const p=Object.values(r.query.pages).sort((a,b)=>a.index-b.index)[0],x=p.imageinfo[0],m=x.extmetadata;im.src=x.thumburl;
+cap.innerHTML=`<a href="${x.descriptionurl}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${strip(m.Artist?.value)} · ${strip(m.LicenseShortName?.value)}`}catch{im.hidden=true;cap.textContent=`حط الصورة: assets/photos/mbappe-${i+1}.jpg`}};
+im.src=`assets/photos/mbappe-${i+1}.jpg`});
+</script></body></html>
