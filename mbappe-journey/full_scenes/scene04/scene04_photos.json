@@ -1,0 +1,223 @@
+{
+  "project": "mbappe-journey",
+  "scene": "scene04",
+  "scene_title": "دقيقتين غيّروا كل حاجة",
+  "audio_file_in_repo": "mbappe-journey/full_scenes/scene04/scene04.wav",
+  "audio_present_in_repo": false,
+  "audio_duration_seconds": 28.4,
+  "timing_basis": "Estimated from the ninth short's exact narration beats in mbappe-journey/mbappe-journey.html. The spoken lines contain approximately 70 whitespace-separated words; using the page's stated pace of 2.5 words per second plus 0.4 seconds for the single [short pause] gives an estimated duration of 28.4 seconds. The scene04 folder and scene04.wav were not present on the repository main branch when this JSON was prepared. These are first-pass timecodes, not waveform-aligned cuts.",
+  "photo_folder": "mbappe-journey/full_scenes/assets/photo/",
+  "image_download_note": "كل العناصر في timeline صور فوتوغرافية فقط؛ لا توجد رسومات أو موشن جرافيك. الصور 02–04 من أرشيف مباراة موناكو وكاين نفسها، لكنها لا تُظهر مبابي؛ استخدمها كلقطات مباراة وسياق فقط ولا تقدّم أي لاعب آخر على أنه مبابي. الصور التي يظهر فيها مبابي من موسم 2015–2016 مناسبة للفترة، لكن ليس كل منها لقطة مؤكدة من مباراة كاين. راجع صفحة المصدر قبل التنزيل، واطلب الترخيص/الإذن من صاحب الحقوق قبل النشر. رابط الصورة المباشر لا يمنح حق الاستخدام.",
+  "timeline": [
+    {
+      "id": "photo_01",
+      "start_sec": 0.0,
+      "end_sec": 3.6,
+      "filename": "01_mbappe_monaco_first_team_debut_2015.jpg",
+      "save_to": "assets/photo/01_mbappe_monaco_first_team_debut_2015.jpg",
+      "narration_cue": "ماتش بيخلص… والمدرب بينزّل عيّل عنده 16 سنة. ليه؟",
+      "visual_direction": "ابدأ بالصورة الأرشيفية لمبابي في قميص موناكو الأحمر والأبيض رقم 33. خلي مبابي هو العنصر الواضح في الكادر، مع زووم بطيء على وجهه والقميص. الصورة مرتبطة بأرشيف ظهوره الأول لدى موناكو؛ لا تضف كتابة أو عناصر تصميمية.",
+      "source_page": "https://www.asmonaco.com/fr/news/kylian-mbappe-fete-ses-cinq-ans-en-pro",
+      "source_credit": "AS Monaco — archive image used in the club's retrospective on Mbappé's first-team debut.",
+      "direct_image_url": "https://www.asmonaco.com/media/2019/12/mbappe-2016-1st-match.jpg",
+      "download_note": "افتح صفحة AS Monaco أولًا للتأكد من سياق الصورة، ثم افتح رابط الصورة المباشر واحفظها.",
+      "rights": "صورة أرشيفية مملوكة للنادي أو لصاحب حقوقه. يلزم الحصول على إذن/ترخيص قبل الاستخدام.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/01_mbappe_monaco_first_team_debut_2015.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/01_mbappe_monaco_first_team_debut_2015.jpg"
+    },
+    {
+      "id": "photo_02",
+      "start_sec": 3.6,
+      "end_sec": 6.4,
+      "filename": "02_monaco_caen_match_action_december_2015.jpg",
+      "save_to": "assets/photo/02_monaco_caen_match_action_december_2015.jpg",
+      "narration_cue": "ديسمبر 2015، وموناكو متعادل 1-1 في الدوري.",
+      "visual_direction": "استخدم لقطة لعب حقيقية من مباراة AS Monaco ضد SM Caen يوم 2 ديسمبر 2015. الصورة تظهر لاعبين من الفريقين في صراع على الكرة، وليست صورة لمبابي؛ استخدمها لتثبيت أجواء المباراة ونتيجتها فقط. قصّ الكادر على اللاعبين والكرة وتجنب المدرجات.",
+      "source_page": "https://www.smcaen.fr/2015-2016/galerie-photos/groupe-pro/l1-j16-monaco-sm-caen-1-1-en-photos",
+      "source_credit": "SM Caen — official photo gallery, AS Monaco v SM Caen, Ligue 1 matchday 16, 2 December 2015.",
+      "direct_image_url": "https://www.smcaen.fr/sites/default/files/styles/1200x1200/public/saison-2015-2016/galerie-photos/l1.j16-monaco/sm-caen-1-1-en-photos/alhadhur_costa_2.jpg?itok=a7JLKcdz",
+      "download_note": "الصورة من ألبوم المباراة الرسمي. راجع الصفحة للتأكد من التسمية والتاريخ قبل الحفظ.",
+      "rights": "صورة مباراة تحريرية مملوكة لـ SM Caen أو المصور. يلزم إذن/ترخيص قبل النشر.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/02_monaco_caen_match_action_december_2015.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/02_monaco_caen_match_action_december_2015.jpg"
+    },
+    {
+      "id": "photo_03",
+      "start_sec": 6.4,
+      "end_sec": 9.2,
+      "filename": "03_leonardo_jardim_caen_monaco_december_2015.jpg",
+      "save_to": "assets/photo/03_leonardo_jardim_caen_monaco_december_2015.jpg",
+      "narration_cue": "المدرب بيبص على الدكة، وبيختار كيليان مبابي.",
+      "visual_direction": "استخدم الصورة التي تجمع ليوناردو جارديم مدرب موناكو مع مدرب كاين في يوم المباراة. قرّب على جارديم باعتباره مدرب موناكو وقتها. تنبيه: الصورة لا توثق لحظة قرار التبديل نفسها، لذلك لا تعرضها على أنها لقطة مباشرة لاختياره مبابي.",
+      "source_page": "https://www.smcaen.fr/2015-2016/galerie-photos/groupe-pro/l1-j16-monaco-sm-caen-1-1-en-photos",
+      "source_credit": "SM Caen — official photo gallery, managers pictured around AS Monaco v SM Caen on 2 December 2015.",
+      "direct_image_url": "https://www.smcaen.fr/sites/default/files/styles/1200x1200/public/saison-2015-2016/galerie-photos/l1.j16-monaco/sm-caen-1-1-en-photos/p_garande_l_jardim.jpg?itok=lS0GzREz",
+      "download_note": "قصّ الكادر على جارديم والمدرب الآخر فقط؛ لا حاجة لإظهار أي أشخاص من خارج أرض الملعب.",
+      "rights": "صورة مباراة تحريرية مملوكة لـ SM Caen أو المصور. يلزم إذن/ترخيص قبل النشر.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/03_leonardo_jardim_caen_monaco_december_2015.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/03_leonardo_jardim_caen_monaco_december_2015.jpg"
+    },
+    {
+      "id": "photo_04",
+      "start_sec": 9.2,
+      "end_sec": 11.2,
+      "filename": "04_fabio_coentrao_caen_monaco_2015.jpg",
+      "save_to": "assets/photo/04_fabio_coentrao_caen_monaco_2015.jpg",
+      "narration_cue": "نزل دقايق، والماتش خلص تعادل.",
+      "visual_direction": "استخدم لقطة فابيو كوينتراو بقميص موناكو في المباراة نفسها؛ هو اللاعب الذي دخل مبابي بدلًا منه. هذه صورة من المباراة وليست صورة لحظة التبديل، لذلك لا توحِ بأن الصورة تُظهر خروج كوينتراو.",
+      "source_page": "https://www.smcaen.fr/2015-2016/galerie-photos/groupe-pro/l1-j16-monaco-sm-caen-1-1-en-photos",
+      "source_credit": "SM Caen — official match gallery; Fabio Coentrão pictured during AS Monaco v SM Caen, 2 December 2015.",
+      "direct_image_url": "https://www.smcaen.fr/sites/default/files/styles/1200x1200/public/saison-2015-2016/galerie-photos/l1.j16-monaco/sm-caen-1-1-en-photos/bazile_coentrao_1.jpg?itok=nIqTRGMi",
+      "download_note": "لقطة كوينتراو في المباراة نفسها؛ استخدمها كصورة سياقية للاعب الذي سبقه في الملعب.",
+      "rights": "صورة مباراة تحريرية مملوكة لـ SM Caen أو المصور. يلزم إذن/ترخيص قبل النشر.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/04_fabio_coentrao_caen_monaco_2015.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/04_fabio_coentrao_caen_monaco_2015.jpg"
+    },
+    {
+      "id": "photo_05",
+      "start_sec": 11.2,
+      "end_sec": 14.4,
+      "filename": "05_young_mbappe_monaco_number_33_2015.jpg",
+      "save_to": "assets/photo/05_young_mbappe_monaco_number_33_2015.jpg",
+      "narration_cue": "طب إيه اللي اتكتب في الدقايق دي؟",
+      "visual_direction": "انتقل إلى صورة أرشيفية مختلفة لمبابي الشاب بقميص موناكو رقم 33. استخدم لقطة قريبة من اللاعب لخلق ترقّب قبل كشف الرقم القياسي؛ لا تضف أرقامًا أو كتابة على الصورة نفسها. الصورة من فترة 2015 وليست موثقة على أنها من نفس مباراة كاين.",
+      "source_page": "https://trivela.com.br/brasil/everton-ribeiro-cruzeiro-champions-league-mbappe/",
+      "source_credit": "Trivela — archive photograph of young Kylian Mbappé in Monaco's number 33 kit, published in a 2024 retrospective.",
+      "direct_image_url": "https://trivela.com.br/app/uploads/2024/09/O-jovem-Kylian-Mbappe.-com-a-camisa-do-Monaco-em-2015-1623x1080.jpg",
+      "download_note": "راجع سياق الصورة في مقال Trivela قبل الحفظ، ولا تستخدمها كدليل على أنها من مباراة كاين.",
+      "rights": "صورة أرشيفية منشورة لدى Trivela؛ يلزم تحديد المصور/صاحب الحقوق والحصول على إذن قبل النشر.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/05_young_mbappe_monaco_number_33_2015.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/05_young_mbappe_monaco_number_33_2015.jpg"
+    },
+    {
+      "id": "photo_06",
+      "start_sec": 14.4,
+      "end_sec": 17.0,
+      "filename": "06_thierry_henry_monaco_1997_archive.jpg",
+      "save_to": "assets/photo/06_thierry_henry_monaco_1997_archive.jpg",
+      "narration_cue": "إنه بقى أصغر لاعب يلعب مع الفريق الأول لموناكو، وكسر رقم تيري هنري.",
+      "visual_direction": "اعرض صورة أرشيفية واضحة لتيري هنري بقميص موناكو من 1997. خلي هنري وحده محور اللقطة، ثم استخدم انتقالًا بصريًا في المونتاج إلى مبابي في الصورة التالية. الصورة تاريخية من مباراة أمام نيوكاسل وليست من نفس موسم مبابي.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/monaco-forward-thierry-henry-in-action-during-a-uefa-cup-news-photo/463756218",
+      "source_credit": "Stu Forster / Allsport / Getty Images — Thierry Henry in action for AS Monaco, 4 March 1997.",
+      "direct_image_url": null,
+      "download_note": "افتح صفحة Getty واختر الترخيص المناسب للصورة؛ الرابط لا يتيح استخدامًا مجانيًا.",
+      "rights": "Getty Images rights-managed editorial photograph. No commercial use without permission/licence from Getty.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/06_thierry_henry_monaco_1997_archive.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/06_thierry_henry_monaco_1997_archive.jpg"
+    },
+    {
+      "id": "photo_07",
+      "start_sec": 17.0,
+      "end_sec": 19.6,
+      "filename": "07_young_mbappe_monaco_debut_era_number_33.jpg",
+      "save_to": "assets/photo/07_young_mbappe_monaco_debut_era_number_33.jpg",
+      "narration_cue": "إنه بقى أصغر لاعب يلعب مع الفريق الأول لموناكو، وكسر رقم تيري هنري.",
+      "visual_direction": "اكشف صورة أخرى لمبابي في قميص موناكو رقم 33 بعد لقطة هنري، مع زووم خفيف على اللاعب. استخدمها كصورة لمبابي في فترة ظهوره الأول مع الفريق الأول، ولا تكتب أنها صورة مؤكدة من مباراة كاين.",
+      "source_page": "https://x.com/houseofsoccerfc/status/1334130195930857474",
+      "source_credit": "House of Soccer on X — 2015 debut-era photograph of Mbappé in Monaco's number 33 kit; original photographer/rights holder not identified in the post.",
+      "direct_image_url": "https://pbs.twimg.com/media/EoPCjHLXIAInG5F.jpg",
+      "download_note": "الصورة منشورة في منشور X تذكاري؛ تحقّق من المصور الأصلي والحقوق قبل التنزيل والنشر.",
+      "rights": "Copyright ownership is not established by the repost. Obtain permission from the original photographer or rights holder.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/07_young_mbappe_monaco_debut_era_number_33.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/07_young_mbappe_monaco_debut_era_number_33.jpg"
+    },
+    {
+      "id": "photo_08",
+      "start_sec": 19.6,
+      "end_sec": 22.0,
+      "filename": "08_mbappe_first_senior_goal_vs_troyes_feb_2016.jpg",
+      "save_to": "assets/photo/08_mbappe_first_senior_goal_vs_troyes_feb_2016.jpg",
+      "narration_cue": "وبعدها بشهرين ونص سجّل أول هدف.",
+      "visual_direction": "استخدم صورة فعلية للحظة تسديد مبابي هدفه الأول أمام تروا يوم 20 فبراير 2016. اختَر لقطة يظهر فيها مبابي والكرة والمرمى قدر الإمكان؛ هذه الصورة مرتبطة بالمباراة والهدف نفسهما، وليست مجرد صورة عامة من الموسم.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/monacos-french-forward-kylian-mbappe-lottin-scores-a-goal-news-photo/511432852",
+      "source_credit": "Valery Hache / AFP via Getty Images — Mbappé scores against Troyes, 20 February 2016.",
+      "direct_image_url": null,
+      "download_note": "افتح صفحة Getty واختر الصورة رقم 511432852؛ الترخيص Rights-managed ومطلوب قبل النشر.",
+      "rights": "Getty Images / AFP rights-managed editorial photograph. Strictly editorial; obtain an appropriate licence.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/08_mbappe_first_senior_goal_vs_troyes_feb_2016.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/08_mbappe_first_senior_goal_vs_troyes_feb_2016.jpg"
+    },
+    {
+      "id": "photo_09",
+      "start_sec": 22.0,
+      "end_sec": 23.6,
+      "filename": "09_mbappe_first_goal_celebration_monaco_2016.jpg",
+      "save_to": "assets/photo/09_mbappe_first_goal_celebration_monaco_2016.jpg",
+      "narration_cue": "وبقى أصغر هداف للنادي.",
+      "visual_direction": "استخدم لقطة الاحتفال الرسمية بمبابي بعد هدفه الأول؛ الصورة قريبة وواضحة وتناسب لحظة إعلان أنه أصبح أصغر هداف في تاريخ موناكو. لا تخلط هذا الرقم مع رقم أصغر لاعب يشارك لأول مرة.",
+      "source_page": "https://www.asmonaco.com/first-goal-le-premier-but-de-kylian-mbappe/",
+      "source_credit": "AS Monaco — retrospective on Kylian Mbappé's first Ligue 1 goal for the club.",
+      "direct_image_url": "https://www.asmonaco.com/wp-content/uploads/2020/10/panoramic-panopsgasm20032016346-2.jpg",
+      "download_note": "افتح صفحة AS Monaco للتأكد من سياق الهدف، ثم نزّل الصورة من الرابط المباشر بعد الحصول على الإذن.",
+      "rights": "Copyrighted AS Monaco editorial/club image. Obtain permission or a suitable licence before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/09_mbappe_first_goal_celebration_monaco_2016.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/09_mbappe_first_goal_celebration_monaco_2016.jpg"
+    },
+    {
+      "id": "photo_10",
+      "start_sec": 23.6,
+      "end_sec": 28.4,
+      "filename": "10_mbappe_monaco_2016_2017_official_portrait.jpg",
+      "save_to": "assets/photo/10_mbappe_monaco_2016_2017_official_portrait.jpg",
+      "narration_cue": "بس تخمّن الموسم اللي بعده سجّل كام هدف؟ الإجابة في الجزء 5.",
+      "visual_direction": "اختم بصورة أرشيفية لمبابي مع موناكو من موسم 2016–2017، الموسم الذي يلمّح له السؤال التالي. الصورة من جلسة التصوير الرسمية للفريق في سبتمبر 2016 وليست لقطة مباراة؛ استخدمها كتمهيد للموسم القادم، مع زووم بطيء على مبابي.",
+      "source_page": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/kylian-mbappe-of-as-monaco-during-official-photo-foto-jornal%C3%ADstica/803382998?slot=36",
+      "source_credit": "AS Monaco / Icon Sport via Getty Images — official AS Monaco photo shoot, 15 September 2016.",
+      "direct_image_url": null,
+      "download_note": "افتح صفحة Getty للصورة رقم 803382998، وتأكد من القيود الإقليمية والترخيص قبل الحفظ.",
+      "rights": "Getty Images rights-managed editorial photograph; restricted editorial rights in France are noted on the listing. Confirm permitted territory/use and obtain a licence.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/10_mbappe_monaco_2016_2017_official_portrait.jpg",
+      "local_path_from_scene04_folder": "../assets/photo/10_mbappe_monaco_2016_2017_official_portrait.jpg"
+    }
+  ],
+  "fact_check": {
+    "debut": "AS Monaco and Mbappé's own career timeline identify 2 December 2015 as his first-team debut against Caen in a 1-1 match. He entered in the 88th minute at age 16 years, 11 months and 12 days, playing approximately two minutes.",
+    "debut_record": "The record broken on the debut was Monaco's youngest first-team player appearance record, previously associated with Thierry Henry. Keep this distinct from the youngest-goalscorer record.",
+    "first_goal": "Mbappé scored his first senior/first-team goal for Monaco against Troyes on 20 February 2016 in a 3-1 win. At 17 years and about two months, he also became Monaco's youngest first-team goalscorer, surpassing Thierry Henry's earlier mark.",
+    "timing_wording": "The script says 'بعدها بشهرين ونص'. The actual interval between 2 December 2015 and 20 February 2016 is about 80 days (roughly two months and 18 days), which is close to that phrasing.",
+    "editorial_note": "Image 08 is the scoring moment; Image 09 is a separate celebratory close-up. Avoid repeating either image. The 2016–2017 photo is only a teaser for the next short, not part of the 2015–2016 story."
+  },
+  "sources": [
+    {
+      "title": "AS Monaco — Kylian Mbappé celebrates five years as a professional",
+      "url": "https://www.asmonaco.com/fr/news/kylian-mbappe-fete-ses-cinq-ans-en-pro",
+      "use": "Official club confirmation of the 2 December 2015 first-team debut, Caen match and two-minute appearance."
+    },
+    {
+      "title": "Kylian Mbappé — 2015–2016 season career timeline",
+      "url": "https://kylianmbappe.com/en/2015-2016-season/",
+      "use": "Player's own career timeline confirms the debut and his first goal against Troyes on 20 February 2016."
+    },
+    {
+      "title": "SM Caen — AS Monaco v SM Caen 1-1 photo gallery",
+      "url": "https://www.smcaen.fr/2015-2016/galerie-photos/groupe-pro/l1-j16-monaco-sm-caen-1-1-en-photos",
+      "use": "Official match gallery for the exact 2 December 2015 fixture; the selected gallery frames do not show Mbappé."
+    },
+    {
+      "title": "L'Équipe — Il fallait essayer Kylian Mbappé (AS Monaco)",
+      "url": "https://www.lequipe.fr/Football/Article/Il-fallait-essayer-kylian-mbappe-as-monaco/646736",
+      "use": "Contemporary reporting on the first goal against Troyes and Monaco's youngest-goalscorer record."
+    },
+    {
+      "title": "Getty Images — Mbappé scores vs Troyes, 20 February 2016",
+      "url": "https://www.gettyimages.co.uk/detail/news-photo/monacos-french-forward-kylian-mbappe-lottin-scores-a-goal-news-photo/511432852",
+      "use": "Exact scoring photograph and licensing information."
+    },
+    {
+      "title": "Getty Images — Thierry Henry for AS Monaco, 4 March 1997",
+      "url": "https://www.gettyimages.co.uk/detail/news-photo/monaco-forward-thierry-henry-in-action-during-a-uefa-cup-news-photo/463756218",
+      "use": "Historical photo of Henry in Monaco colours for the record-holder comparison."
+    }
+  ],
+  "editorial_notes": [
+    "كل عناصر timeline صور فوتوغرافية فقط. لا توجد graphics أو illustrations أو motion graphics.",
+    "الصور 02 و03 و04 من ألبوم مباراة Monaco v Caen بتاريخ 2 ديسمبر 2015، لكنها لا تحتوي على مبابي؛ استخدمها كلقطات سياق للمباراة فقط.",
+    "لا تُظهر الصورة 04 لحظة التبديل؛ هي صورة لفابيو كوينتراو أثناء نفس المباراة. استخدمها فقط كمرجع بصري للاعب الذي دخل مبابي بدلًا منه.",
+    "الصور 01 و05 و07 كلها من فترة مبابي المبكرة مع موناكو، لكن لا تفترض أن الصور 05 و07 من مباراة كاين تحديدًا.",
+    "الفرق بين الرقمين مهم: الظهور الأول جعله أصغر لاعب يشارك مع الفريق الأول لموناكو، وهدف تروا لاحقًا جعله أصغر هداف للنادي. كلاهما مرتبط برقم سابق لتيري هنري، لكنهما رقمان مختلفان.",
+    "صورة 10 من موسم 2016–2017 وتُستخدم فقط للتشويق للجزء التالي.",
+    "روابط الصور المباشرة وسيلة للوصول إلى الأصول؛ لا تعني أن الصورة مجانية أو أن النشر مسموح. احصل على إذن/ترخيص واضح من صاحب كل صورة قبل النشر.",
+    "ملف scene04.wav ومجلد scene04 لم يكونا موجودين على main وقت إعداد هذا الملف؛ أعد محاذاة كل cut مع الصوت الفعلي بعد رفعه.",
+    "التوقيتات تقديرية، ولا تُعتبر مزامنة موجية نهائية."
+  ]
+}
