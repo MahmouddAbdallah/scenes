@@ -1,0 +1,211 @@
+{
+  "project": "mbappe-journey",
+  "scene": "scene03",
+  "scene_title": "لما قال لريال مدريد: لسه",
+  "audio_file_in_repo": null,
+  "audio_duration_seconds": 30.0,
+  "timing_basis": "Estimated from the exact third-short beats in mbappe-journey/mbappe-journey.html. The spoken lines contain approximately 74 whitespace-separated words; using the page's stated pace of 2.5 words per second plus 0.4 seconds for the single [short pause] gives an estimated duration of 30.0 seconds. No scene03 folder or scene03.wav file was present on the main branch when prepared, so these are first-pass timecodes, not waveform-aligned cuts.",
+  "photo_folder": "mbappe-journey/full_scenes/assets/photo/",
+  "image_download_note": "The photos have not been downloaded into the repository. Open the source_page first, check the image and its caption, then download the direct_image_url and save it using the exact filename under mbappe-journey/full_scenes/assets/photo/. Motion graphics are intentionally listed with filename=null and should be created in the edit rather than downloaded.",
+  "timeline": [
+    {
+      "id": "graphic_01",
+      "start_sec": 0.0,
+      "end_sec": 4.0,
+      "asset_type": "original_motion_graphic",
+      "filename": null,
+      "save_to": null,
+      "narration_cue": "ريال مدريد بتطلبه… وهو اختار فريق لسه طالع من التانية.",
+      "visual_direction": "ابدأ بهوك بصري سريع: خلفية داكنة، يظهر شعار/اسم REAL MADRID أولًا، ثم قطع حاد إلى AS MONACO مع سهم اختيار واضح. اعرض عبارة REAL MADRID? ثم MONACO. لا تستخدم صورة حديثة لمبابي بقميص ريال؛ المقارنة هنا بين الناديين في 2013. استخدم الشعارات كتعريف تحريري فقط، من دون إعادة رسمها أو الإيحاء بوجود إعلان رسمي.",
+      "on_screen_text": "REAL MADRID?  →  MONACO",
+      "source_page": "https://www.leparisien.fr/archives/kylian-14-ans-seduit-les-plus-grands-d-europe-16-07-2013-2985597.php",
+      "source_credit": "Original motion graphic based on the documented 2013 choice reported by Le Parisien; no external photograph required.",
+      "direct_image_url": null,
+      "rights": "Create the background, arrows and typography as original graphics. Club names and crests are trademarks; use only as necessary for editorial identification."
+    },
+    {
+      "id": "photo_01",
+      "start_sec": 4.0,
+      "end_sec": 7.2,
+      "asset_type": "archival_editorial_photo",
+      "filename": "01_young_mbappe_monaco_jersey_july_2013.jpg",
+      "save_to": "assets/photo/01_young_mbappe_monaco_jersey_july_2013.jpg",
+      "narration_cue": "سنة 2013، وكيليان مبابي عنده 14 سنة بس.",
+      "visual_direction": "استخدم الصورة الأرشيفية لمبابي وهو في الرابعة عشرة ممسكًا بقميص AS Monaco رقم 7. ابدأ بكادر متوسط ثم قرّب على وجهه والقميص. أظهر 2013 · AGE 14. تعليق الصورة في Le Parisien يربطها بتوقيعه مع موناكو في 3 يوليو 2013؛ لا تعرضها كصورة من مباراة أو تدريب.",
+      "on_screen_text": "2013 · AGE 14",
+      "source_page": "https://www.leparisien.fr/archives/kylian-14-ans-seduit-les-plus-grands-d-europe-16-07-2013-2985597.php",
+      "source_credit": "Le Parisien — archive photograph accompanying the July 2013 report; caption identifies the 3 July Monaco signing and three-year deal. Individual photographer credit is not visible in the retrieved caption.",
+      "direct_image_url": "https://cloudfront-eu-central-1.images.arcpublishing.com/leparisien/W4J2RCLFPPW7ZA44LCOOVDNCUU.jpg",
+      "download_note": "هذه أقوى صورة أرشيفية للمشهد: مبابي الصغير يحمل قميص موناكو. راجع وصف الصورة في صفحة Le Parisien قبل حفظها.",
+      "rights": "Copyrighted editorial/archive photograph. Obtain permission or a suitable licence from Le Parisien / the relevant rights holder before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/01_young_mbappe_monaco_jersey_july_2013.jpg",
+      "local_path_from_scene03_folder": "../assets/photo/01_young_mbappe_monaco_jersey_july_2013.jpg"
+    },
+    {
+      "id": "graphic_02",
+      "start_sec": 7.2,
+      "end_sec": 9.6,
+      "asset_type": "original_motion_graphic",
+      "filename": null,
+      "save_to": null,
+      "narration_cue": "ريال وتشيلسي وليفربول وسيتي، كلهم عايزينه.",
+      "visual_direction": "اعرض أسماء/شعارات الأندية حول صورة ظلية صغيرة لمبابي، مع ظهورها واحدة بعد الأخرى بإيقاع سريع. المصادر المعاصرة التي راجعتها تؤكد اهتمام ريال مدريد وتشيلسي ومانشستر سيتي وباريس سان جيرمان؛ لذلك استخدم هذه الأندية الأربعة بصريًا، ولا تضف شعار ليفربول كحقيقة مؤكدة من دون مصدر إضافي. السكريبت يذكر ليفربول، لكن هذه النقطة موضحة أيضًا في fact_check.",
+      "on_screen_text": "REAL MADRID · CHELSEA · MAN CITY · PSG",
+      "source_page": "https://www.leparisien.fr/archives/kylian-14-ans-seduit-les-plus-grands-d-europe-16-07-2013-2985597.php",
+      "source_credit": "Original club-interest motion graphic based on Le Parisien's July 2013 report.",
+      "direct_image_url": null,
+      "rights": "Create the layout and animation as original graphics. Club crests are trademarks; use only as necessary for editorial identification."
+    },
+    {
+      "id": "photo_02",
+      "start_sec": 9.6,
+      "end_sec": 12.0,
+      "asset_type": "archival_editorial_photo",
+      "filename": "02_mbappe_clairefontaine_training_2012.jpg",
+      "save_to": "assets/photo/02_mbappe_clairefontaine_training_2012.jpg",
+      "narration_cue": "كان في كليرفونتين، أشهر أكاديمية في فرنسا. (بداية الجملة)",
+      "visual_direction": "استخدم صورة مبابي في مركز INF Clairefontaine. الصورة مؤرخة 14 مارس 2012 وتُظهره بعمر 13 سنة؛ هي لقطة أرشيفية من فترة وجوده في الأكاديمية وليست صورة من سنة 2013. حرّك الكادر ببطء ناحية مبابي، وأظهر اسم INF CLAIREFONTAINE من دون تغيير تاريخ الصورة.",
+      "on_screen_text": "INF CLAIREFONTAINE",
+      "source_page": "https://www.lemonde.fr/mondial-2018/article/2018/06/15/coupe-du-monde-2018-la-florissante-pme-mbappe_5315388_5193650.html",
+      "source_credit": "Magali Delporte / Le Monde — Kylian Mbappé, aged 13, at Clairefontaine on 14 March 2012, as identified in the article caption.",
+      "direct_image_url": "https://img.lemde.fr/2018/06/11/522/0/4096/4096/664/0/75/0/b6f48c1_30971-159kuuv.0toa.jpg",
+      "download_note": "الصورة محددة التاريخ والمكان في تعليق Le Monde: 14 مارس 2012 في كليرفونتين. لا تكتب عليها 2013.",
+      "rights": "Copyrighted editorial photograph by Magali Delporte for Le Monde. Obtain permission or a suitable licence before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/02_mbappe_clairefontaine_training_2012.jpg",
+      "local_path_from_scene03_folder": "../assets/photo/02_mbappe_clairefontaine_training_2012.jpg"
+    },
+    {
+      "id": "photo_03",
+      "start_sec": 12.0,
+      "end_sec": 14.4,
+      "asset_type": "archival_editorial_photo",
+      "filename": "03_clairefontaine_promo98_mbappe_2011.jpg",
+      "save_to": "assets/photo/03_clairefontaine_promo98_mbappe_2011.jpg",
+      "narration_cue": "وكل الأندية الكبيرة بتبص عليه.",
+      "visual_direction": "استخدم الصورة الجماعية لدفعة 98 في Clairefontaine في سبتمبر 2011. مبابي موجود في الصف الأول، الرابع من اليسار حسب تعليق Le Monde. اعمل zoom خفيف لتحديده من غير قصّ بقية اللاعبين بالكامل. وضّح أنها صورة 2011، وليست من يوم اختيار موناكو في 2013.",
+      "on_screen_text": "PROMO 98 · CLAIREFONTAINE",
+      "source_page": "https://www.lemonde.fr/football/article/2016/05/05/promo-98-chacun-sa-route_4914452_1616938.html",
+      "source_credit": "Magali Delporte / Le Monde — Clairefontaine Promo 98 group photograph, September 2011; article caption identifies Mbappé in the front row, fourth from the left.",
+      "direct_image_url": "https://img.lemde.fr/2016/05/05/0/0/4368/2912/664/0/75/0/d498105_24700-1sruuqn.jpg",
+      "download_note": "راجع تعليق الصورة في Le Monde لتحديد مبابي في الصف الأول، الرابع من اليسار.",
+      "rights": "Copyrighted editorial photograph by Magali Delporte for Le Monde. Obtain permission or a suitable licence before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/03_clairefontaine_promo98_mbappe_2011.jpg",
+      "local_path_from_scene03_folder": "../assets/photo/03_clairefontaine_promo98_mbappe_2011.jpg"
+    },
+    {
+      "id": "graphic_03",
+      "start_sec": 14.4,
+      "end_sec": 16.8,
+      "asset_type": "original_title_card",
+      "filename": null,
+      "save_to": null,
+      "narration_cue": "طب ليه قال لأ لريال؟",
+      "visual_direction": "اقطع إلى شاشة سوداء بالكامل لمدة قصيرة. أظهر سؤالًا كبيرًا في المنتصف: WHY NOT REAL MADRID? أو «ليه قال لأ؟». يمكن إبقاء ظل خافت لشعار ريال في الخلفية، من غير كشف السبب قبل السطر التالي.",
+      "on_screen_text": "WHY NOT REAL MADRID?",
+      "source_page": null,
+      "source_credit": "Original title card created in the edit; no external photograph required.",
+      "direct_image_url": null,
+      "rights": "Create as an original graphic."
+    },
+    {
+      "id": "photo_04",
+      "start_sec": 16.8,
+      "end_sec": 20.4,
+      "asset_type": "archival_family_photo",
+      "filename": "04_young_mbappe_with_his_father_family_archive.jpg",
+      "save_to": "assets/photo/04_young_mbappe_with_his_father_family_archive.jpg",
+      "narration_cue": "قال إنه ماكانش ينفع يسافر لوحده، وعيلته كانت أهم.",
+      "visual_direction": "استخدم الصورة الأرشيفية لمبابي مع والده كتعبير بصري عن الدعم العائلي. تاريخ الصورة غير محدد في صفحة المصدر، وهي ليست صورة من قرار 2013 أو من زيارة مدريد؛ لا تضف تاريخًا عليها ولا تقدّمها كدليل على أن هذا كان السبب الحرفي لرفض ريال. اعمل push-in هادئًا ثم خفّض الإضاءة في نهاية اللقطة.",
+      "on_screen_text": "FAMILY FIRST",
+      "source_page": "https://www.theplayerstribune.com/br/posts/carta-mbappe-psg-um-recado-aos-jovens-kylians",
+      "source_credit": "The Players' Tribune — childhood photograph of Kylian Mbappé with his father; the retrieved page does not identify the photograph's date or photographer.",
+      "direct_image_url": "https://images2.minutemediacdn.com/image/upload/c_crop%2Cw_750%2Ch_500%2Cx_0%2Cy_0/c_fill%2Cw_720%2Car_3%3A2%2Cf_auto%2Cq_auto%2Cg_auto/images/voltaxMediaLibrary/mmsport/theplayerstribune-br/01fq59ts5jsadacwmcf0.jpg",
+      "download_note": "الصورة مناسبة بصريًا لفكرة قرب مبابي من والده، لكن تاريخها غير ظاهر؛ استخدمها كلقطة عائلية عامة فقط.",
+      "rights": "Copyrighted editorial/personal photograph. Obtain permission or a suitable licence from The Players' Tribune / the relevant rights holder before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/04_young_mbappe_with_his_father_family_archive.jpg",
+      "local_path_from_scene03_folder": "../assets/photo/04_young_mbappe_with_his_father_family_archive.jpg"
+    },
+    {
+      "id": "graphic_04",
+      "start_sec": 20.4,
+      "end_sec": 24.8,
+      "asset_type": "original_motion_graphic",
+      "filename": null,
+      "save_to": null,
+      "narration_cue": "وفي يوليو 2013 وقّع لموناكو، فريق لسه طالع من الدرجة التانية.",
+      "visual_direction": "اصنع لقطة توقيع أصلية: ورقة عقد بثلاث سنوات، قلم يوقّع، ثم يظهر شعار/اسم AS MONACO مع تاريخ 03 JULY 2013. في الخلفية اعرض انتقالًا بسيطًا من LIGUE 2 إلى LIGUE 1 لتوضيح أن النادي كان قد ضمن الصعود في مايو 2013 بعد موسمين في الدرجة الثانية. لا تستخدم صورة عقد مزيفة ولا تكتب أن مبابي وقع عقدًا احترافيًا؛ التقرير يصفها بأنها اتفاق انضمام إلى أكاديمية موناكو لثلاث سنوات.",
+      "on_screen_text": "03 JULY 2013 · AS MONACO · 3-YEAR DEAL",
+      "source_page": "https://www.asmonaco.com/en/club/histoire/la-renaissance",
+      "source_credit": "Original signing graphic based on Le Parisien's report of Mbappé's 3 July 2013 three-year agreement and AS Monaco's official club history confirming its return from Ligue 2 in 2013.",
+      "direct_image_url": null,
+      "rights": "Create the contract, pen animation and typography as original graphics. Use club marks only as editorial identifiers."
+    },
+    {
+      "id": "graphic_05",
+      "start_sec": 24.8,
+      "end_sec": 30.0,
+      "asset_type": "original_motion_graphic",
+      "filename": null,
+      "save_to": null,
+      "narration_cue": "طب أول رقم كسره في موناكو… كان بتاع مين؟ الإجابة في الجزء 4.",
+      "visual_direction": "اختم بقميص موناكو أحمر وأبيض من تصميمك، مع رقم كبير مغطّى أو خارج الفوكس في المنتصف. أظهر كلمة RECORD? ثم حرّك الكاميرا ناحية القميص، واقطع قبل كشف الرقم. لا تستخدم صورة لاعب آخر أو رقمًا حقيقيًا قبل الجزء الرابع.",
+      "on_screen_text": "WHOSE RECORD DID HE BREAK? · PART 4",
+      "source_page": null,
+      "source_credit": "Original teaser graphic created in the edit; no external photograph required.",
+      "direct_image_url": null,
+      "rights": "Create as an original graphic; do not copy a copyrighted shirt photograph."
+    }
+  ],
+  "fact_check": {
+    "age_and_signing": "Le Parisien's 2013 archive says Mbappé was 14 and that AS Monaco reached a three-year agreement with him on 3 July 2013; he was expected to join the Monaco academy in early August. The photo used in photo_01 is captioned in connection with that signing.",
+    "clubs_interested": "The contemporary Le Parisien report names Chelsea, Manchester City and PSG as interested clubs and says Real Madrid made him a recruitment priority. The third-short script also says Liverpool, but the contemporary sources reviewed for this file do not substantiate Liverpool's involvement. The club-logo graphic therefore shows only the clubs supported by the retrieved sources; treat Liverpool as an unverified script detail unless another reliable source is added.",
+    "reason_for_not_choosing_real_madrid": "The exact line that he 'couldn't travel alone' was not supported by the sources reviewed. Le Parisien reports his father's view that the family had fewer points of reference in Madrid and that he planned to move to Monaco to stay near his son; the mother said the Madrid visit was to please Kylian. A later direct explanation attributed to Mbappé says Monaco's project suited him better for sporting, school and personal development. L'Équipe also reported his explanation that the change of country, language, school and culture mattered. The family image in photo_04 is only an illustrative archive image, not proof of the exact reason or a photograph of the 2013 decision.",
+    "monaco_promotion": "AS Monaco's official history says the club returned to Ligue 1 in 2013 after rebuilding in Ligue 2 from 2011 to 2013. It secured promotion in May 2013 and won the Ligue 2 title a week later.",
+    "clairefontaine_photos": "photo_02 is a Le Monde archive dated 14 March 2012 and identifies Mbappé as 13 years old at Clairefontaine. photo_03 is a September 2011 group photograph; Le Monde identifies Mbappé in the front row, fourth from the left. Neither should be presented as a 2013 photograph."
+  },
+  "sources": [
+    {
+      "title": "Le Parisien — En 2013, Mbappé, 14 ans, séduisait déjà les plus grands d’Europe",
+      "url": "https://www.leparisien.fr/archives/kylian-14-ans-seduit-les-plus-grands-d-europe-16-07-2013-2985597.php",
+      "use": "Contemporary 2013 reporting on Mbappé's age, 3 July agreement with Monaco, the three-year deal, rival club interest and his family's comments."
+    },
+    {
+      "title": "Le Monde — Coupe du monde 2018 : la florissante PME Mbappé",
+      "url": "https://www.lemonde.fr/mondial-2018/article/2018/06/15/coupe-du-monde-2018-la-florissante-pme-mbappe_5315388_5193650.html",
+      "use": "Caption identifies the Clairefontaine photograph of Mbappé, aged 13, on 14 March 2012."
+    },
+    {
+      "title": "Le Monde — Football : la nouvelle vie de la promo 98 de Clairefontaine",
+      "url": "https://www.lemonde.fr/football/article/2016/05/05/promo-98-chacun-sa-route_4914452_1616938.html",
+      "use": "Caption identifies the September 2011 Clairefontaine group photograph and Mbappé's position in the front row; article also describes Monaco recruiting him from Clairefontaine."
+    },
+    {
+      "title": "The Players' Tribune — Um Recado aos Jovens Kylians por Kylian Mbappé",
+      "url": "https://www.theplayerstribune.com/br/posts/carta-mbappe-psg-um-recado-aos-jovens-kylians",
+      "use": "Source page for the childhood photograph of Mbappé with his father used only as a general family-support visual."
+    },
+    {
+      "title": "Le Parisien — PSG : pourquoi Mbappé a refusé en 2013",
+      "url": "https://www.leparisien.fr/sports/pourquoi-mbappe-a-refuse-le-psg-27-01-2017-6624732.php",
+      "use": "Mbappé's reported explanation that Monaco's project suited him better for sporting, school and personal development."
+    },
+    {
+      "title": "L'Équipe — Kylian Mbappé, monstre médiatique",
+      "url": "https://www.lequipe.fr/Football/Article/Kylian-mbappe-monstre-mediatique/809859",
+      "use": "Reports Mbappé's explanation that changing country, language, school and culture mattered in his decision not to join Real Madrid at 14."
+    },
+    {
+      "title": "AS Monaco — The rebirth",
+      "url": "https://www.asmonaco.com/en/club/histoire/la-renaissance",
+      "use": "Official club history confirms the 2013 return to Ligue 1 after two seasons in Ligue 2."
+    }
+  ],
+  "editorial_notes": [
+    "This timeline contains four distinct archival photos and five original motion/title graphics. No external photograph is repeated within the scene.",
+    "The Le Parisien photograph of Mbappé with the Monaco number 7 shirt is the key 2013 image; it is the only photograph in this plan directly tied to the signing date.",
+    "The two Clairefontaine images are older archive photographs (2012 and 2011). Keep their dates clear and do not caption them as 2013.",
+    "The family photograph has no confirmed date in the retrieved source. Use it only as a general illustration of family support, not as a photograph from the Real Madrid decision.",
+    "All archival photos listed here are copyrighted editorial/personal images. Obtain permission or a suitable licence before YouTube publication; a direct image URL does not grant usage rights.",
+    "The WAV file was not found because the scene03 folder is not present on the repository's main branch at preparation time. Re-align each cut against the actual audio when it is uploaded."
+  ]
+}
