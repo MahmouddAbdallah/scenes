@@ -1,0 +1,191 @@
+{
+  "project": "mbappe-journey",
+  "scene": "scene02",
+  "scene_title": "أوضة كلها بوسترات",
+  "audio_file_in_repo": null,
+  "audio_duration_seconds": 26.4,
+  "timing_basis": "Estimated from the exact scene02 beats in mbappe-journey/mbappe-journey.html using the page's timing formula: cleaned spoken-word count divided by approximately 2.5 words per second, plus 0.4 seconds for [short pause]. A scene02.wav file was not found at the expected full_scenes/scene02 path, so these are first-pass estimates, not waveform-aligned cuts.",
+  "photo_folder": "mbappe-journey/full_scenes/assets/photo/",
+  "timeline": [
+    {
+      "id": "photo_01",
+      "start_sec": 0.0,
+      "end_sec": 3.6,
+      "asset_type": "editorial_photo",
+      "filename": "01_mbappe_childhood_bedroom_ronaldo_posters.jpg",
+      "save_to": "assets/photo/01_mbappe_childhood_bedroom_ronaldo_posters.jpg",
+      "narration_cue": "أوضته كلها بوسترات لاعب… وفي يوم لقاه واقف جنبه.",
+      "visual_direction": "ابدأ بالصورة الأصلية لمبابي داخل غرفة مليانة صور لاعبي كرة القدم. اعمل push-in بطيء من الحائط إلى مبابي، مع إبراز صور كريستيانو من غير إضافة أسماء أو تواريخ على الصورة. دي لقطة تمهيدية للبوسترات وليست صورة من زيارة مدريد.",
+      "source_page": "https://www.leparisien.fr/sports/football/psg/quand-mbappe-efface-les-photos-de-ronaldo-01-01-2019-7979187.php",
+      "source_credit": "France Football original 2013 photograph, republished by Le Parisien; photographer credit is not shown on the cited page",
+      "direct_image_url": "https://www.leparisien.fr/resizer/qfoncXeI_Mse20xbHv2qhY7HlQA%3D/932x582/filters%3Astrip_icc%28%29/arc-anglerfish-eu-central-1-prod-leparisien.s3.amazonaws.com/public/IMAZ3OPNZW5NZT6ZPQTDRQRUAI.jpg",
+      "download_note": "الصورة منشورة على أنها لقطة من جلسة France Football سنة 2013، وكان مبابي وقتها 14 سنة. استخدمها كصورة توضيحية للبوسترات فقط، ولا تكتب عليها أنها التُقطت في ديسمبر 2012.",
+      "rights": "Copyrighted editorial photograph. Obtain permission or a suitable licence from the rights holder before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/01_mbappe_childhood_bedroom_ronaldo_posters.jpg",
+      "local_path_from_scene02_folder": "../assets/photo/01_mbappe_childhood_bedroom_ronaldo_posters.jpg"
+    },
+    {
+      "id": "photo_02",
+      "start_sec": 3.6,
+      "end_sec": 7.2,
+      "asset_type": "editorial_photo",
+      "filename": "02_young_mbappe_real_madrid_visit_2012.jpg",
+      "save_to": "assets/photo/02_young_mbappe_real_madrid_visit_2012.jpg",
+      "narration_cue": "كيليان مبابي كان عنده تلاتاشر سنة، وبيحب ريال مدريد.",
+      "visual_direction": "استخدم صورة مبابي الصغير وهو يرتدي ملابس ريال مدريد ويمسك بشعار النادي. ابدأ بكادر متوسط ثم قرّب على الشعار عند كلمة «ريال مدريد». الصورة مرتبطة بزيارته إلى فالديبيباس في 2012؛ لا تستخدم صورة حديثة له بقميص الفريق.",
+      "source_page": "https://www.relevo.com/futbol/liga-primera/primeras-palabras-mbappe-madridista-imposible-20240603200528-nt.html",
+      "source_credit": "Relevo — archival image of Mbappé during his December 2012 stay at Valdebebas; individual photographer credit is not visible on the page",
+      "direct_image_url": "https://s1.sportstatics.com/relevo/www/multimedia/202406/03/media/cortadas/kylian-mbappe-pequeno-real-madrid-kogC-U20244781012h3-1200x648%40Relevo.jpg",
+      "download_note": "افتح صفحة Relevo للتأكد من سياق الصورة قبل حفظها. لا تخلط بينها وبين صورة مبابي مع رونالدو؛ دي لقطة مختلفة.",
+      "rights": "Copyrighted editorial photograph. Obtain permission or a suitable licence from Relevo / the relevant photographer before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/02_young_mbappe_real_madrid_visit_2012.jpg",
+      "local_path_from_scene02_folder": "../assets/photo/02_young_mbappe_real_madrid_visit_2012.jpg"
+    },
+    {
+      "id": "graphic_01",
+      "start_sec": 7.2,
+      "end_sec": 10.8,
+      "asset_type": "original_motion_graphic",
+      "filename": null,
+      "save_to": null,
+      "narration_cue": "وفي ديسمبر 2012 ريال دعاه أسبوع كامل في مدريد.",
+      "visual_direction": "لا تستخدم صورة طائرة عشوائية. اصنع خريطة بسيطة تتحرك عليها نقطة من Bondy / Paris إلى Madrid، ثم أظهر DECEMBER 2012 وتذكرة سفر شكلية من تصميمك. ممكن تنهي اللقطة بظهور اسم REAL MADRID. لا تضع رقم رحلة أو موعد سفر غير موثق.",
+      "source_page": "https://as.com/futbol/2017/03/22/primera/1490145102_782022.html",
+      "source_credit": "Original motion graphic based on the documented Madrid visit; no external photograph required",
+      "direct_image_url": null,
+      "download_note": "لقطة جرافيك تتعمل داخل المونتاج، ولا تحتاج تنزيل صورة خارجية.",
+      "rights": "Create the map, route, ticket and typography as original graphics. Use club marks only in accordance with applicable trademark rules."
+    },
+    {
+      "id": "photo_03",
+      "start_sec": 10.8,
+      "end_sec": 12.4,
+      "asset_type": "location_photo",
+      "filename": "03_real_madrid_valdebebas_training_city.jpg",
+      "save_to": "assets/photo/03_real_madrid_valdebebas_training_city.jpg",
+      "narration_cue": "وفي ديسمبر 2012 ريال دعاه أسبوع كامل في مدريد. (تكملة الانتقال إلى مركز التدريب)",
+      "visual_direction": "لقطة تأسيسية واسعة لمدينة ريال مدريد الرياضية في فالديبيباس. استخدم حركة pan أو zoom نحو ملاعب التدريب، ثم انتقل إلى الصورة الأرشيفية التالية. الصورة توضح المكان فقط وليست صورة موثقة من يوم الزيارة في 2012.",
+      "source_page": "https://www.grupo-sanjose.com/english/p_SPORTS-CITY-OF%C2%A0VALDEBEBAS-REAL-MADRID_292",
+      "source_credit": "Grupo SANJOSE — Sports City of Valdebebas, Real Madrid; current/location-identification image",
+      "direct_image_url": "https://www.gruposanjose.biz/data/foto/gran_1723631527_908711967.jpg",
+      "download_note": "استخدمها كلقطة مكانية عامة فقط. لا تضع عليها تاريخ 2012 أو توحِ أنها صورة أرشيفية من زيارة مبابي.",
+      "rights": "Copyright / usage terms are not clearly stated on the cited image page. Obtain permission from Grupo SANJOSE before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/03_real_madrid_valdebebas_training_city.jpg",
+      "local_path_from_scene02_folder": "../assets/photo/03_real_madrid_valdebebas_training_city.jpg"
+    },
+    {
+      "id": "photo_04",
+      "start_sec": 12.4,
+      "end_sec": 14.8,
+      "asset_type": "archival_editorial_photo",
+      "filename": "04_zidane_with_young_mbappe_valdebebas_2012.jpg",
+      "save_to": "assets/photo/04_zidane_with_young_mbappe_valdebebas_2012.jpg",
+      "narration_cue": "زيدان بنفسه استقبله في المطار، وهو ماكانش بيتكلم غير فرنساوي.",
+      "visual_direction": "استخدم لقطة زيدان مع مبابي الصغير أثناء فترة التدريب في فالديبيباس. ابدأ على زيدان ثم اكشف مبابي. تنبيه: الصورة من ملعب/مركز التدريب وليست من داخل المطار؛ لا تجعلها تبدو كأنها صورة استقبال في صالة الوصول. تجنّب كتابة جملة «ماكانش بيتكلم غير فرنساوي» على الصورة لأنها غير مثبتة في المصدر المصوّر.",
+      "source_page": "https://www.relevo.com/futbol/liga-primera/zidane-firma-florentino-madrid-rescata-20240716124742-nt.html",
+      "source_credit": "Relevo / Captura TV — archival video still of Zinedine Zidane with young Mbappé during the 2012 Valdebebas trial period",
+      "direct_image_url": "https://s3.sportstatics.com/relevo/www/multimedia/202407/16/media/cortadas/ZIDANE-MBAPPE-R8hHGOX1X8cdBZsnmWdaNCM-1200x648%40Relevo.jpeg?w=768",
+      "download_note": "الصورة أرشيفية من فيديو عرضه ريال مدريد عام 2024 عن زيارة 2012. لو هتحتفظ بجملة المطار في التعليق الصوتي، استخدم صورة زيدان ومبابي كإشارة للزيارة فقط، وليس كدليل على مكان الاستقبال.",
+      "rights": "Copyrighted broadcast/editorial still. Obtain permission or a suitable licence before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/04_zidane_with_young_mbappe_valdebebas_2012.jpg",
+      "local_path_from_scene02_folder": "../assets/photo/04_zidane_with_young_mbappe_valdebebas_2012.jpg"
+    },
+    {
+      "id": "graphic_02",
+      "start_sec": 14.8,
+      "end_sec": 18.0,
+      "asset_type": "original_title_card",
+      "filename": null,
+      "save_to": null,
+      "narration_cue": "طب مين صاحب البوسترات اللي على الحيطة؟",
+      "visual_direction": "اقطع إلى شاشة سوداء قصيرة، ثم أظهر علامة استفهام كبيرة. ممكن تظهر ظلال بوسترات غير مقروءة في الخلفية، لكن لا تكشف وجه كريستيانو أو اسمه قبل الإجابة. لا تستخدم صورة غرفة البوسترات مرة ثانية؛ خليها لقطة جرافيكية مستقلة.",
+      "source_page": null,
+      "source_credit": "Original edit graphic; no external photograph",
+      "direct_image_url": null,
+      "download_note": "تنفيذ جرافيكي داخل المونتاج فقط.",
+      "rights": "Create as an original graphic; do not copy a copyrighted poster collage."
+    },
+    {
+      "id": "photo_05",
+      "start_sec": 18.0,
+      "end_sec": 21.6,
+      "asset_type": "archival_editorial_photo",
+      "filename": "05_young_mbappe_with_cristiano_ronaldo_2012.jpg",
+      "save_to": "assets/photo/05_young_mbappe_with_cristiano_ronaldo_2012.jpg",
+      "narration_cue": "كريستيانو رونالدو. واتصوّر جنبه، والصورة لسه متشافة لحد النهارده.",
+      "visual_direction": "اكشف الصورة الأيقونية لمبابي الصغير بجوار كريستيانو رونالدو في فالديبيباس. خلي الكشف يحصل عند نطق «كريستيانو رونالدو»، مع zoom-in بطيء على الاثنين. دي الصورة الوحيدة في التسلسل التي تُظهر لقاءهما معًا؛ لا تكررها في مشهد آخر داخل نفس المشهد.",
+      "source_page": "https://www.relevo.com/futbol/liga-primera/mbappe-siempre-kylian-entreno-semana-20240604092922-nt.html",
+      "source_credit": "Instagram / Kylian Mbappé, republished by Relevo; the article identifies the photograph as the 2012 Valdebebas meeting with Cristiano Ronaldo",
+      "direct_image_url": "https://s1.sportstatics.com/relevo/www/multimedia/202406/04/media/cortadas/mbappe-cristiano-3-ROvGR94gU5e5YAr8z4EuRUK-1200x648%40Relevo-ROvGR94gU5e5YAr8z4EuRUK-1200x648%40Relevo.jpg?w=768",
+      "download_note": "افتح صفحة Relevo أولًا ثم احفظ الصورة من الرابط المباشر. الصورة صحفية/أرشيفية محمية بحقوق نشر؛ يلزم إذن أو ترخيص قبل النشر.",
+      "rights": "Copyrighted photograph originally shared by Kylian Mbappé on social media and republished by Relevo. Obtain permission or a suitable licence before publication.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/05_young_mbappe_with_cristiano_ronaldo_2012.jpg",
+      "local_path_from_scene02_folder": "../assets/photo/05_young_mbappe_with_cristiano_ronaldo_2012.jpg"
+    },
+    {
+      "id": "photo_06",
+      "start_sec": 21.6,
+      "end_sec": 26.4,
+      "asset_type": "licensed_photo",
+      "filename": "06_santiago_bernabeu_exterior.jpg",
+      "save_to": "assets/photo/06_santiago_bernabeu_exterior.jpg",
+      "narration_cue": "بس تخمّن ليه بعدها بشهور قال لريال: لأ؟ الإجابة في الجزء 3.",
+      "visual_direction": "انتقل إلى واجهة سانتياغو برنابيو القديمة، ثم خفّض الإضاءة تدريجيًا وأغلق الكادر بانتقال يشبه بابًا بيتقفل عند كلمة «لأ». لا تستخدم هذه الصورة على أنها لقطة من يوم زيارة مبابي؛ هي صورة للملعب التُقطت في 2015 وتُستخدم كصورة رمزية للنادي.",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabeu_Stadium.jpg",
+      "source_credit": "Acruz319 / Wikimedia Commons — Santiago Bernabéu Stadium exterior, photographed 11 January 2015",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Santiago_Bernabeu_Stadium.jpg",
+      "download_note": "الصورة متاحة بترخيص CC BY-SA 4.0. أضف اسم المصور Acruz319 ورابط صفحة الملف ورابط الترخيص، واذكر أي تعديل أجريته. أي نسخة معدّلة أو مشتقة يجب أن تلتزم بشروط ShareAlike.",
+      "rights": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Attribution required; indicate changes; ShareAlike applies to adaptations.",
+      "save_to_repo": "mbappe-journey/full_scenes/assets/photo/06_santiago_bernabeu_exterior.jpg",
+      "local_path_from_scene02_folder": "../assets/photo/06_santiago_bernabeu_exterior.jpg"
+    }
+  ],
+  "fact_check": {
+    "age": "Kylian Mbappé was born on 20 December 1998. Relevo reports that he was 13 during the December 2012 Valdebebas visit and was about to turn 14 on 20 December 2012.",
+    "visit_dates_and_duration": "The exact duration is described differently across reports: AS describes a three-day Madrid visit (14–16 December 2012), while Relevo describes activity between 10 and 16 December and four training days. Prefer the safer narration 'في ديسمبر 2012، ريال مدريد دعاه لزيارة وتدريب في مدريد' instead of insisting on 'أسبوع كامل' unless the script's chosen source is retained.",
+    "zidane_meeting_location": "Mbappé's first-person account, as reproduced by Sporting News, says Zidane met the family in the car park at the training centre after they arrived from the airport, then drove him to the training pitch. Sporting News' introduction summarizes this as Zidane greeting him at the airport. For the most precise narration, use: 'زيدان استقبلهم في مركز التدريب، ووصّله بنفسه لملعب التمرين.'",
+    "language_claim": "The specific claim that Mbappé spoke only French during the visit was not independently confirmed in the sources reviewed. Avoid adding visual text that treats it as an established fact.",
+    "bedroom_photo_date": "Le Parisien identifies the bedroom photograph as a France Football image made in 2013, when Mbappé was 14. It is not a December 2012 photograph, so use it only to illustrate the posters/childhood-idol line without assigning it the 2012 visit date."
+  },
+  "sources": [
+    {
+      "title": "AS — Kylian Mbappé pasó tres días en Madrid: conoció a Cristiano, Valdebebas y el Bernabéu",
+      "url": "https://as.com/futbol/2017/03/22/primera/1490145102_782022.html",
+      "use": "Visit window and the historic Mbappé–Ronaldo photograph."
+    },
+    {
+      "title": "Relevo — La ficha del partidillo que Mbappé jugó con el Madrid",
+      "url": "https://www.relevo.com/futbol/liga-primera/mbappe-siempre-kylian-entreno-semana-20240604092922-nt.html",
+      "use": "Age, December 2012 training activity, and the Ronaldo photograph."
+    },
+    {
+      "title": "Relevo — Zidane firma la paz con Florentino y el Real Madrid rescata unas imágenes inéditas de Zizou con Mbappé",
+      "url": "https://www.relevo.com/futbol/liga-primera/zidane-firma-florentino-madrid-rescata-20240716124742-nt.html",
+      "use": "Archival visual of Zidane with young Mbappé at Valdebebas."
+    },
+    {
+      "title": "Sporting News — 'Zidane would like to see your son!'",
+      "url": "https://www.sportingnews.com/ca/soccer/news/zidane-would-like-to-see-your-son-mbappe-explains-real-madrid-chelsea-trips/pe9wh8exyvtx1olcgfqlzymv1",
+      "use": "Mbappé's first-person account of Zidane greeting the family at the training centre after the airport journey."
+    },
+    {
+      "title": "Le Parisien — Quand Mbappé efface les photos de Ronaldo",
+      "url": "https://www.leparisien.fr/sports/football/psg/quand-mbappe-efface-les-photos-de-ronaldo-01-01-2019-7979187.php",
+      "use": "Original 2013 bedroom photograph and confirmation of the Ronaldo posters."
+    },
+    {
+      "title": "Wikimedia Commons — Santiago Bernabeu Stadium.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabeu_Stadium.jpg",
+      "use": "Bernabéu exterior image under CC BY-SA 4.0."
+    }
+  ],
+  "editorial_notes": [
+    "All actual photographs in this JSON are unique within this scene; the Paris-to-Madrid route and black question card are original edit graphics, not repeated stock photos.",
+    "The bedroom image is from a 2013 France Football photoshoot and shows Mbappé at 14; it must not be presented as a photo from the 2012 Madrid trip.",
+    "The Relevo photo of Zidane with Mbappé is an archival training-centre still, not an airport photograph.",
+    "The visit duration differs across sources. Use a broad December 2012 reference or align the wording with the source chosen for narration.",
+    "Most editorial photographs are copyrighted and require permission/licensing before YouTube publication. Only the Bernabéu photo is identified here with a Creative Commons licence; follow its attribution and ShareAlike terms.",
+    "No images have been downloaded into the repository. Download each selected photo, save it using the listed filename in mbappe-journey/full_scenes/assets/photo/, and keep its credit/licence information with the project.",
+    "Timecodes are calculated from the script pacing formula and must be aligned to scene02.wav when that audio file is available."
+  ]
+}
