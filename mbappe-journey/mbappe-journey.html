@@ -1,406 +1,1266 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رحلة كيليان مبابي: من بوندي للقمة</title><meta name="theme-color" content="#060a14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060a14'/%3E%3Ctext x='16' y='23' font-size='18' font-weight='900' text-anchor='middle' fill='%23e8c15a'%3E10%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#060a14;--p:#0c1430;--p2:#101a3b;--l:#1f2b4d;--t:#f4f6fc;--m:#9aa6c2;--g:#e8c15a;--g2:#f6dd94;--b:#8db4ff;--r:#ff8173;--e:var(--b)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(232,193,90,.13),transparent 70%),radial-gradient(ellipse 60% 50% at 100% 10%,rgba(60,90,200,.18),transparent 70%),var(--bg);background-attachment:fixed;color:var(--t);font-family:Cairo,Tahoma,sans-serif;line-height:1.85}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}
-button{font:inherit;color:var(--t);cursor:pointer}
-:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-header{padding:44px 0 10px;animation:rise .9s ease both}
-.eyebrow{display:inline-block;color:var(--g);font-weight:600;font-size:14px;letter-spacing:.04em;border:1px solid rgba(232,193,90,.4);border-radius:99px;padding:0 14px}
-h1{font-size:clamp(34px,6.4vw,64px);line-height:1.2;margin:14px 0 10px;font-weight:900}
-h1 span{background:linear-gradient(90deg,var(--g2),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--m);max-width:760px;margin:0 0 20px;font-size:17px}
-.mt{display:flex;gap:8px;margin:0 0 18px}
-.mt button{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:6px 20px;font-weight:600}
-.mt button.on{border-color:var(--g);background:var(--p2);color:var(--g2)}
-.rules{background:linear-gradient(180deg,var(--p2),var(--p));border:1px solid var(--l);border-radius:20px;padding:20px 22px;margin:8px 0 22px}
-.rules h2{margin:0 0 10px;font-size:19px;color:var(--g2)}
-.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.rg div{background:rgba(6,10,20,.55);border:1px solid var(--l);border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.75;color:#cfd8ef}
-.rg b{display:block;color:var(--g);font-size:15px}
-.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin:0 0 10px}
-.chip{display:flex;align-items:center;gap:10px;text-align:start;background:var(--p);border:1px solid var(--l);border-inline-start:4px solid var(--e);border-radius:14px;padding:6px 12px;transition:transform .25s,border-color .25s,background .25s}
-.chip:hover,.chip.cur{background:var(--p2);border-color:var(--e);transform:translateY(-2px)}
-.chip i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--e);color:#060a14;display:grid;place-items:center;font-weight:900;font-size:14px}
-.chip b{display:block;font-size:14.5px;line-height:1.5;font-weight:600}
-.chip small{color:var(--e);font-size:12px}
-.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--m);font-size:13px;margin:6px 0 0}
-.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:6px}
-[data-e="فضول"]{--e:#8db4ff}[data-e="وجع"]{--e:#ff8173}[data-e="انتصار"]{--e:#e8c15a}
-.card{position:relative;background:linear-gradient(180deg,var(--p2),var(--p) 40%);border:1px solid var(--l);border-top:4px solid var(--e);border-radius:24px;padding:26px;margin:34px 0;scroll-margin-top:14px;box-shadow:0 22px 60px rgba(0,0,0,.4);transition:box-shadow .5s}
-.card.cur{box-shadow:0 22px 60px rgba(0,0,0,.4),0 0 0 1px var(--e)}
-.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.badge{background:var(--e);color:#060a14;font-weight:600;font-size:13px;border-radius:99px;padding:0 14px}
-.tag{color:var(--e);border:1px solid var(--e);border-radius:99px;font-size:13px;padding:0 12px}
-.yr{margin-inline-start:auto;font-weight:900;font-size:20px;color:var(--e);direction:ltr}
-.card h2{font-size:clamp(25px,3.8vw,38px);line-height:1.3;margin:8px 0 18px;font-weight:900}
-.cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:30px;align-items:start}
-.side{position:sticky;top:14px}
-.phone{position:relative;aspect-ratio:9/16;border-radius:32px;border:6px solid #0a0f22;background:#04070f;overflow:hidden;box-shadow:0 0 0 1px var(--l),0 18px 40px rgba(0,0,0,.55)}
-.phone:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:7px;border-radius:9px;background:#04070f;z-index:5}
-.bg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;background:radial-gradient(circle at 25% 15%,color-mix(in srgb,var(--e) 38%,transparent),transparent 58%),linear-gradient(165deg,#13204a,#070b18 70%)}
-.bgy{font-size:56px;font-weight:900;line-height:1.1;color:transparent;-webkit-text-stroke:1.5px var(--e);direction:ltr;opacity:.85}
-.bgt{font-size:17px;font-weight:600;color:#dfe6f7;max-width:210px}
-.bgm{font-size:11px;color:var(--m);margin-top:10px}
-.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:1}
-.shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(4,7,15,.72),transparent 38%,transparent 62%,rgba(4,7,15,.7));pointer-events:none}
-.ov{position:absolute;inset-inline:14px;top:11%;z-index:3;text-align:center;font-weight:900;font-size:23px;line-height:1.65}
-.ov span{background:var(--g);color:#060a14;padding:2px 12px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.cap{position:absolute;bottom:10px;inset-inline:10px;z-index:3;font-size:10.5px;color:#dbe4fa;background:rgba(4,7,15,.78);border-radius:99px;padding:1px 10px;line-height:1.7;text-align:center}
-.cap:empty{display:none}.cap a{color:var(--g2)}
-.pbtn{display:flex;gap:8px;margin-top:12px}
-.pbtn button,.pbtn label{flex:1;text-align:center;background:var(--p);border:1px solid var(--l);border-radius:12px;padding:3px 10px;font-size:14px;font-weight:600;cursor:pointer}
-.pbtn button:hover,.pbtn label:hover{border-color:var(--g)}
-.pbtn .x{flex:none;color:var(--m)}
-.tabs{display:flex;gap:2px;border-bottom:1px solid var(--l);margin-bottom:16px;overflow-x:auto}
-.tab{background:none;border:0;border-bottom:3px solid transparent;padding:6px 16px;font-weight:600;color:var(--m);white-space:nowrap;transition:color .25s,border-color .25s}
-.tab:hover{color:var(--t)}.tab[aria-selected=true]{color:var(--g2);border-color:var(--g)}
-.panel{animation:fade .35s ease both}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.stats span{background:rgba(6,10,20,.6);border:1px solid var(--l);border-radius:99px;font-size:13.5px;padding:0 14px;color:#cfd8ef}
-.stats b{color:var(--g2)}
-.box{background:rgba(6,10,20,.55);border:1px solid var(--l);border-radius:16px;padding:14px 18px;margin-bottom:14px}
-.box h3{margin:0 0 6px;font-size:16px;color:var(--g);display:flex;align-items:center;gap:10px}
-.box p{margin:0}
-.lab{display:block;font-size:12.5px;color:var(--m);margin:8px 0 0}
-.hk{font-size:22px;font-weight:900;line-height:1.6}
-.cp{margin-inline-start:auto;background:var(--p);border:1px solid var(--l);border-radius:9px;padding:0 14px;font-size:13px}
-.cp:hover{border-color:var(--g)}
-.tl{display:flex;height:9px;border-radius:99px;overflow:hidden;gap:2px;margin:6px 0 6px}
-.tl i{display:block;background:var(--l)}.tl .k0{background:var(--b)}.tl .kr{background:var(--g)}.tl .ka{background:#7be0a4}.tl .ke{background:var(--r)}
-.lg2{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--m);margin-bottom:10px}
-.lg2 span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-inline-end:6px}
-.ln{display:flex;gap:12px;align-items:baseline;padding:7px 12px;border-radius:12px;font-size:18px}
-.ln .tm{flex:none;min-width:58px;font-size:12px;color:var(--m);direction:ltr;text-align:start}
-.ln .bd{flex:none;margin-inline-start:auto;font-size:11.5px;font-weight:600;border-radius:99px;padding:0 10px;background:var(--c);color:#060a14}
-.ln.k0{background:rgba(141,180,255,.1)}.ln.kr{background:rgba(232,193,90,.13)}.ln.ka{background:rgba(123,224,164,.1)}.ln.ke{background:rgba(255,129,115,.1)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
-.btn{background:var(--p);border:1px solid var(--l);border-radius:11px;padding:3px 16px;font-weight:600;font-size:14px}.btn:hover{border-color:var(--g)}
-.btn.gold{background:linear-gradient(90deg,var(--g),var(--g2));color:#060a14;border-color:transparent}
-pre.ai{margin:0;white-space:pre-wrap;font:inherit;font-size:16px;line-height:1.95;color:#dfe6f7}
-.tags{color:var(--m);font-size:13px;margin-top:8px}
-.cut{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--l);align-items:baseline}
-.cut:last-child{border:0}
-.cut .tm{flex:none;min-width:70px;color:var(--g2);font-weight:600;direction:ltr;text-align:start;font-size:14px}
-.cut .ln2{font-size:14px;color:var(--m)}
-.cut .nt{font-size:16px}
-.cut em{font-style:normal;font-size:12px;color:var(--r);margin-inline-start:8px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips a{color:var(--g2);border:1px solid var(--l);border-radius:99px;padding:0 12px;font-size:13px;text-decoration:none;background:var(--p)}
-.chips a:hover{border-color:var(--g)}
-.soon{text-align:center;padding:70px 20px}
-.soon h2{font-size:44px;margin:0;color:var(--g2)}
-#tp{position:fixed;inset:0;z-index:30;background:#000;display:none;flex-direction:column}
-#tp.on{display:flex}
-.tpbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:var(--p);border-bottom:1px solid var(--l);font-size:14px}
-#tpb{flex:1;overflow-y:scroll;padding:40vh 8vw 80vh;font-size:46px;line-height:1.9;font-weight:600}
-#tpb p{margin:0 0 1em}
-footer{border-top:1px solid var(--l);margin-top:40px;padding:26px 0 60px;color:var(--m);font-size:14px}
-footer h3{color:var(--g2);margin:0 0 6px;font-size:17px}footer a{color:var(--g2);word-break:break-all}
-footer ul{padding-inline-start:20px;margin:0 0 20px}
-[hidden]{display:none!important}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@keyframes fade{from{opacity:0}}
-@media(max-width:860px){.cols{grid-template-columns:1fr}.side{position:static;width:min(300px,80vw);margin:0 auto}.card{padding:16px;border-radius:20px}.ln{font-size:16.5px}.hk{font-size:20px}.wrap{padding:0 14px}.ln{flex-wrap:wrap}}
-@media(max-width:520px){.idx{grid-template-columns:1fr 1fr;gap:8px}.chip{padding:4px 8px;gap:7px}.chip b{font-size:13px;line-height:1.4}.chip small{display:none}.chip i{width:26px;height:26px;font-size:13px}.rules{padding:14px}.rg{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
-<header class="wrap">
-<span class="eyebrow">16 شورت · مبابي من بوندي لحد ديسمبر 2026</span>
-<h1>رحلة كيليان مبابي: <span>من بوندي للقمة</span></h1>
-<p class="sub">كل شورت قصة مستقلة بهوك يتفهم من غير أي سياق، ومكتوبة بالعامية كأنك بتحكي لصاحبك. تحت كل شورت: السكريبت، الصوت، المونتاج، والنشر، ومدته محسوبة من عدد الكلمات.</p>
-<div class="mt"><button class="on" data-main="shorts">Shorts</button><button data-main="film">الفيلم</button></div>
-<div class="rules" id="rulesbox"><h2>إزاي تقلّل الـ swipe away في الشورتات</h2><div class="rg">
-<div><b>أول 3 ثواني</b>الهوك منطوق ومكتوب على الشاشة من أول فريم. من غير مقدمة ولا لوجو.</div>
-<div><b>فجوة الفضول</b>الإجابة ماتتقالش قبل نص الشورت، سواء إجابة الهوك أو إجابة سؤال الشورت اللي فات.</div>
-<div><b>إعادة الشد</b>جملة في نص الشورت تجدد الفضول. وغيّر الصورة أو الزووم كل 2-3 ثواني.</div>
-<div><b>سؤال للي بعده</b>آخر جملة سؤال محدد يتخمّن، بالصوت ومكتوب على الشاشة، وبعده «الإجابة في الجزء…». من غير ما يتحرق، ومن غير لوب.</div>
-<div><b>الطول 25-35 ثانية</b>انشر الهوك الأساسي، وجرّب البديل في شورت تاني، وقارن Viewed vs swiped away في YouTube Studio.</div>
-</div></div>
-</header>
-<main class="wrap" id="shorts"><nav class="idx" id="nav" aria-label="فهرس الشورتات"></nav>
-<div class="legend"><span style="--c:#8db4ff">فضول</span><span style="--c:#ff8173">وجع</span><span style="--c:#e8c15a">انتصار</span></div>
-<div id="list"></div></main>
-<main class="wrap" id="film" hidden><div class="card" data-e="انتصار"><div class="soon"><h2>قريبًا</h2></div></div></main>
-<div id="tp"><div class="tpbar"><button class="btn" id="tpp">▶ ابدأ</button><label>السرعة <input type="range" id="tps" min="1" max="12" value="4"></label><label>حجم الخط <input type="range" id="tpf" min="28" max="80" value="46"></label><button class="btn" id="tpx">✕ إغلاق</button></div><div id="tpb"></div></div>
-<footer class="wrap" id="foot"></footer>
-<script>
-/* بيانات الشورتات (دي اللي تعدّل فيها)
- t=العنوان y=السنة e=الإحساس (فضول/وجع/انتصار) tx=نص أول فريم h2=هوك بديل للاختبار v=توجيه الصوت pin=التعليق المثبّت
- a=رقم لقطة الإجابة r=رقم لقطة إعادة الشد (من 0) src=أرقام المصادر q=بحث الصور في Commons
- beats=[[السطر بتاجز الأداء، لقطة المونتاج]]: أول سطر هو الهوك، وآخر سطر سؤال إجابته في الشورت اللي بعده
- ans=[رقم اللقطة، أول كلمة في الإجابة] على سؤال الشورت اللي فات · film=إجابة سؤال شورت 16
- المدة=عدد الكلمات ÷ 2.5 ثانية (+0.4 ثانية لكل [short pause]) والمونتاج بيتقسم على نفس الأسطر */
-const S=[
-{t:"عيّل من ضواحي باريس",y:"2004–2012",e:"فضول",tx:"بوندي · ضواحي باريس",h2:"أبوه مدربه وأمه لعيبة… بس مين العيّل؟",
-v:"ابدأ واطي وغامض، وارفع الطاقة عند ذكر الاسم.",pin:"خمّن: صورة مين كانت مالية أوضته؟ اكتب الاسم، والإجابة في الجزء 2 👇",a:6,r:5,src:[0,4,1,6],
-q:["Mbappé Bondy","Kylian Mbappé youth","Kylian Mbappé"],
-beats:[["[intrigued] عيّل بيلعب قدام عيال أكبر منه بسنتين… تعرف مين؟","لقطة واسعة لعمارات بوندي"],
-["من ضواحي باريس، في حتة اسمها بوندي.","اسم «بوندي» يظهر + زووم على ملعب حي"],
-["أبوه مدربه، وأمه لعيبة كورة يد.","صورة أرشيف أو رسم لأب وأم"],
-["نادي صغير هناك بدأ يلعب فيه وهو عنده 6 سنين.","ملعب صغير وعدّاد 6"],
-["ماكانش بيلعب مع اللي في سنه.","قطع سريع على عيال أكبر بيجروا"],
-["[short pause] بس الموهبة لوحدها ماكانتش هي القصة.","شاشة سودا لحظة + «بس» كبيرة"],
-["[excited] اسمه كيليان مبابي. وبعد سنين، الدنيا كلها هتعرف اسمه.","كشف صورة مبابي مع ضربة صوت"],
-["[mischievous] بس تعرف صورة مين كانت مالية أوضته؟ الإجابة في الجزء 2.","بوسترات متغوّشة من غير ما أي وش يبان"]]},
-{t:"أوضة كلها بوسترات",y:"ديسمبر 2012",e:"فضول",tx:"13 سنة · مدريد",h2:"13 سنة… ووقف جنب البطل اللي على حيطته.",
-v:"نبرة حلم هادية، وبعدها انبهار عند اسم رونالدو.",pin:"خمّن: ليه قال لريال مدريد «لأ» وهو لسه 14 سنة؟ الإجابة في الجزء 3 👇",a:5,r:4,src:[4,5,7,16],
-q:["Mbappé Real Madrid 2012","Kylian Mbappé Real Madrid"],
-ans:[5,"كريستيانو"],
-beats:[["[dreamy] أوضته كلها بوسترات لاعب… وفي يوم لقاه واقف جنبه.","بوسترات على حيطة (الوشوش متغوّشة) وزووم بطيء"],
-["كيليان مبابي كان عنده تلاتاشر سنة، وبيحب ريال مدريد.","إيد عيّل بتلمس صورة متغوّشة + لقطات ريال من غير رونالدو"],
-["وفي ديسمبر 2012 ريال دعاه أسبوع كامل في مدريد.","تذكرة طيران وخريطة باريس ← مدريد"],
-["زيدان بنفسه استقبله في المطار، وهو ماكانش بيتكلم غير فرنساوي.","اسم «زيدان» كبير على الشاشة"],
-["[short pause] طب مين صاحب البوسترات اللي على الحيطة؟","قطع أسود وعلامة استفهام"],
-["[excited] كريستيانو رونالدو. واتصوّر جنبه، والصورة لسه متشافة لحد النهارده.","الصورة الشهيرة لو مرخصة، أو رسم بنفس الكادر"],
-["[intrigued] بس تخمّن ليه بعدها بشهور قال لريال: لأ؟ الإجابة في الجزء 3.","البرنابيو وبعده باب بيتقفل"]]},
-{t:"لما قال لريال مدريد: لسه",y:"2013",e:"فضول",tx:"14 سنة · قرار كبير",h2:"عنده 14 سنة، وريال مدريد بتناديه… وهو بيقولها: لسه.",
-v:"تحدي وثقة، ووشوشة خفيفة قبل الاختيار.",pin:"خمّن: أول رقم كسره في موناكو كان بتاع مين؟ الإجابة في الجزء 4 👇",a:5,r:4,src:[0,2,7],
-q:["Mbappé Clairefontaine","Mbappé Monaco 2014","Kylian Mbappé Monaco"],
-ans:[5,"ماكانش"],
-beats:[["[confident] ريال مدريد بتطلبه… وهو اختار فريق لسه طالع من التانية.","شعار ريال ثم شعار موناكو"],
-["سنة 2013، وكيليان مبابي عنده 14 سنة بس.","لقطة ملعب أكاديمية"],
-["ريال وتشيلسي وليفربول وسيتي، كلهم عايزينه.","طابور شعارات أندية"],
-["كان في كليرفونتين، أشهر أكاديمية في فرنسا، وكل الأندية الكبيرة بتبص عليه.","بوابة الأكاديمية وملاعب تدريب"],
-["[short pause] طب ليه قال لأ لريال؟","شاشة سودا وسؤال كبير"],
-["[whispers] قال إنه ماكانش ينفع يسافر لوحده، وعيلته كانت أهم.","وشوشة وصورة عيلة أو رمز بيت"],
-["[calm] وفي يوليو 2013 وقّع لموناكو، فريق لسه طالع من الدرجة التانية.","عقد وقلم + شعار موناكو"],
-["[intrigued] طب أول رقم كسره في موناكو… كان بتاع مين؟ الإجابة في الجزء 4.","ملعب موناكو ورقم متغطّي"]]},
-{t:"دقيقتين غيّروا كل حاجة",y:"2015–2016",e:"انتصار",tx:"ديسمبر 2015 · 1-1",h2:"نزل ماتش لدقايق… وطلع في كتب التاريخ.",
-v:"توتر معلّق رياضي، وانفجار عند اسم هنري.",pin:"خمّن: في الموسم اللي بعده سجّل كام هدف؟ اكتب رقمك، والإجابة في الجزء 5 👇",a:5,r:4,src:[3,1,2],
-q:["Mbappé Monaco 2016","Kylian Mbappé AS Monaco","Kylian Mbappé 2016"],
-ans:[5,"تيري"],
-beats:[["[tense] ماتش بيخلص… والمدرب بينزّل عيّل عنده 16 سنة. ليه؟","ساعة الملعب 88 وصفارة"],
-["ديسمبر 2015، وموناكو متعادل 1-1 في الدوري.","لوحة النتيجة 1-1"],
-["المدرب بيبص على الدكة، وبيختار كيليان مبابي.","دكة البدلا ولوحة التبديل"],
-["نزل دقايق، والماتش خلص تعادل.","لقطة جري وصفارة النهاية"],
-["[short pause] طب إيه اللي اتكتب في الدقايق دي؟","شاشة سودا و«إيه اللي اتكتب؟»"],
-["[excited] إنه بقى أصغر لاعب يلعب مع الفريق الأول لموناكو، وكسر رقم تيري هنري.","اسم هنري يتشطب ويظهر مبابي"],
-["وبعدها بشهرين ونص سجّل أول هدف.","لقطة احتفال"],
-["وبقى أصغر هداف للنادي.","رقمين جنب بعض وشطب هنري"],
-["[mischievous] بس تخمّن الموسم اللي بعده سجّل كام هدف؟ الإجابة في الجزء 5.","عدّاد أهداف بيلف من غير ما يقف"]]},
-{t:"السنة اللي وقّع فيها باريس من على العرش",y:"2016–2017",e:"انتصار",tx:"موناكو ضد الكل 👑",h2:"مين الولد اللي وقّف سيطرة باريس بعد 4 سنين؟",
-v:"سريع وحماسي كتعليق ماتش، وخبث خفيف في الآخر.",pin:"خمّن: أول هدف ليه مع باريس جه بعد كام ماتش؟ الإجابة في الجزء 6 👇",a:6,r:5,src:[22,0],
-q:["Mbappé Monaco 2017","Mbappé Monaco Dortmund","Kylian Mbappé Monaco"],
-ans:[6,"26"],
-beats:[["[energetic] باريس كسبت الدوري 4 سنين ورا بعض… لحد ماطلعلها عيّل.","شعار باريس قدام شعار موناكو"],
-["موسم 2016-17، وموناكو بتنافس باريس.","أرقام 4 سنين: 2013 لـ2016"],
-["في ديسمبر سجّل هاتريك في كأس الدوري، قبل عيد ميلاده الـ18 بأيام.","لقطات أهداف سريعة وعدّاد 3"],
-["وفي فبراير هاتريك في الدوري.","عدّاد 3 تاني"],
-["وفي دوري الأبطال سجّل لدورتموند ذهاب وإياب.","شعار دورتموند وإيد بتعدّ"],
-["[short pause] طب مين العيّل ده؟","شاشة سودا وعلامة استفهام"],
-["[excited] كيليان مبابي. سجّل 26 هدف في الموسم.","عدّاد 26"],
-["وهو اللي سجّل هدف التتويج، وموناكو كسبت الدوري لأول مرة من 17 سنة.","احتفال التتويج"],
-["[intrigued] طب لما راح باريس… أول هدف أخد منه كام ماتش؟ الإجابة في الجزء 6.","شبكة مرمى فاضية"]]},
-{t:"180 مليون في عيّل",y:"2017–2019",e:"فضول",tx:"أغلى مراهق في التاريخ",h2:"أغلى مراهق في تاريخ الكورة… كان يستاهل؟",
-v:"جدّي وواثق، وابتسامة في الإجابة الأخيرة.",pin:"خمّن: وهو 19 سنة كرّر رقم أنهي أسطورة؟ الإجابة في الجزء 7 👇",a:7,r:4,src:[0,8],
-q:["Mbappé PSG 2017","Kylian Mbappé Paris Saint-Germain","Kylian Mbappé 2018"],
-ans:[5,"أول ماتش"],
-beats:[["[excited] عيّل عنده 18 سنة… وعليه 180 مليون يورو. هيستحمل؟","رقم 180 كبير وعملة يورو"],
-["آخر أغسطس 2017، باريس ضمّت مبابي من موناكو إعارة.","شعار موناكو ← شعار باريس"],
-["وبعقد شراء إجباري بالرقم ده.","عقد وقلم"],
-["كان أغلى مراهق في التاريخ، والتاني في الأغلى بعد زميله نيمار.","ترتيب أرقام وصورة نيمار لو مرخصة"],
-["وكل الناس مستنية: هيثبت ولا الضغط هيكسّره؟","زووم على وش مبابي وموسيقى توتر"],
-["[short pause] ومن أول ماتش سجّل.","لقطة هدفه الأول"],
-["بس الإجابة الحقيقية كانت في موسمه التاني.","قطع أسود وكلمة «التاني»"],
-["[excited] 33 هدف في 29 ماتش دوري، وبقى هداف الدوري.","عدّاد 33 ولقطات أهداف"],
-["[intrigued] بس تخمّن وهو 19 سنة كرّر رقم أنهي أسطورة؟ الإجابة في الجزء 7.","ضلّ لاعب من غير ملامح ماسك كأس"]]},
-{t:"19 سنة… وهدف في نهائي المونديال",y:"2018",e:"انتصار",tx:"19 سنة · موسكو",h2:"مراهق قدام العالم كله في النهائي… هيخاف ولا هيسجّل؟",
-v:"توتر معلّق رياضي، وانفجار عند «كيليان مبابي».",pin:"خمّن: مين كان الهداف التاريخي لباريس قبله؟ الإجابة في الجزء 8 👇",a:6,r:3,src:[0],
-q:["Mbappé World Cup 2018 final","Mbappé France Croatia 2018","Kylian Mbappé 2018"],
-ans:[6,"بيليه"],
-beats:[["[tense] مين مراهق سجّل في نهائي المونديال بعد 60 سنة؟","كأس العالم وعدّاد 60"],
-["يوليو 2018، موسكو، فرنسا قدام كرواتيا في النهائي.","لقطة واسعة للاستاد"],
-["وقبلها بأسبوعين سجّل اتنين قدام الأرجنتين، والماتش خلص 4-3.","هدفين وسكور 4-3"],
-["الكل كان بيسأل: هيعملها في النهائي؟","شاشة سودا وسؤال"],
-["فرنسا كانت ماسكة الماتش، وجت له الكورة.","كورة جاية ببطء"],
-["[short pause] وسجّل الهدف الرابع!","هدف بالبطيء"],
-["[excited] كيليان مبابي، 19 سنة. تاني مراهق يسجّل في نهائي المونديال بعد بيليه.","اسم بيليه جنب اسم مبابي"],
-["وخرج بأربع أهداف، وجايزة أحسن لاعب شاب.","كأس وأرقام 4"],
-["[mischievous] طب في باريس، خطف لقب الهداف التاريخي من مين؟ الإجابة في الجزء 8.","ملعب باريس واسم متغطّي"]]},
-{t:"ملك باريس بالأرقام",y:"2017–2024",e:"انتصار",tx:"ملك باريس 👑",h2:"256 هدف في 308 ماتش… لعيب مين؟",
-v:"ثقة وأرقام واضحة، وإبراز نبرة الدهشة عند «ببلاش».",pin:"خمّن: مين الحارس اللي وقف قدامه في أول نهائي أبطال ليه؟ الإجابة في الجزء 9 👇",a:5,r:4,src:[0,9,10],
-q:["Mbappé PSG 2019","Mbappé PSG 2023","Kylian Mbappé Paris Saint-Germain"],
-ans:[5,"كافاني"],
-beats:[["[confident] 256 هدف في نادي واحد… وساب ببلاش. ليه؟","عدّاد بيطلع لحد 256"],
-["مبابي جاب الأهداف دي في 308 ماتش بس.","عدّاد 308"],
-["ست مرات هداف الدوري، وخمس مرات أحسن لاعب فيه.","أرقام 6 و5 بتظهر بالتتابع"],
-["وست دوريات وأربع كؤوس فرنسا.","كؤوس بتتراص"],
-["[short pause] وفي الطريق عدّى أسطورة… مين؟","ضلّ لاعب من غير اسم"],
-["[excited] كافاني! هدفه رقم 201 في مارس 2023 خلّاه الهداف التاريخي للنادي.","اسم كافاني ثم رقم 201 ولقطة هدف"],
-["وفي 2024 راح ريال مدريد.","شعار باريس يبعد وريال يقرّب"],
-["وباريس ماخدتش ولا يورو.","يورو بيتشطب"],
-["[intrigued] بس مين الحارس اللي وقف قدامه في أول نهائي أبطال؟ الإجابة في الجزء 9.","حارس من ضهره"]]},
-{t:"النهائي اللي فلت",y:"2020",e:"وجع",tx:"لشبونة 2020",h2:"أول نهائي أبطال لباريس… وفرصة صريحة قدام مبابي.",
-v:"ابدأ بتوتر، واخفض الصوت وقت الفرصة، وبعدها نبرة خسارة هادية.",pin:"خمّن: مين ضيّع ضربة الجزاء اللي طلّعت فرنسا من اليورو؟ الإجابة في الجزء 10 👇",a:6,r:5,src:[11,9],
-q:["Mbappé Bayern PSG 2020","Mbappé Champions League 2020","Kylian Mbappé 2020"],
-ans:[6,"مانويل"],
-beats:[["[tense] هو والحارس بس، ونهائي دوري الأبطال 0-0… إيه اللي حصل؟","لوحة 0-0 وساعة الشوط"],
-["أغسطس 2020، لشبونة، وباريس في أول نهائي أبطال في تاريخها.","شعارات وكأس الأبطال"],
-["وقدامها بايرن ميونخ، ومبابي راجع من إصابة.","لقطة تسخين"],
-["قبل الاستراحة بثواني، غلطة من ألابا، والكورة توصل لمبابي.","إعادة بالبطيء لتمريرة ألابا"],
-["حوالي 12 ياردة بس، ومفيش غير الحارس قدامه.","زووم على المرمى من غير ما وش الحارس يبان"],
-["[short pause] هيعملها؟","قطع أسود وصمت"],
-["[excited] سدّدها على طول في الحارس… مانويل نوير!","لقطة الصدّ واسم «نوير» وصمت لحظة"],
-["وفي الدقيقة 59، كومان يسجّل برأسية، وبايرن يكسب 1-0.","هدف كومان وفرحة بايرن"],
-["[intrigued] طب بعدها بـ10 شهور… مين ضيّع الضربة اللي طلّعت فرنسا من اليورو؟ الإجابة في الجزء 10.","كورة على نقطة الجزاء من غير لاعب"]]},
-{t:"الضربة اللي سكّتت فرنسا",y:"2021",e:"وجع",tx:"بوخارست · 2021",h2:"ضربة جزاء واحدة بتطلّع فرنسا من يورو 2020… مين ضربها؟",
-v:"تصاعد توتر، وبعدين هدوء حزين عند الضربة الأخيرة.",pin:"خمّن: ليلة ما جدّد مع باريس سجّل كام جول؟ الإجابة في الجزء 11 👇",a:6,r:5,src:[12],
-q:["Mbappé Euro 2020","Mbappé France Switzerland","Kylian Mbappé 2021"],
-ans:[6,"مبابي"],
-beats:[["[tense] فرنسا كسبانة 3-1 وفاضل ربع ساعة… إزاي خرجت؟","لوحة النتيجة 3-1"],
-["يونيو 2021، دور الستاشر في يورو 2020، قدام سويسرا.","لقطة واسعة للاستاد"],
-["بس سويسرا ساوتها 3-3 في الدقيقة 90.","3-3 على الشاشة"],
-["والماتش راح لركلات الترجيح.","أرقام الركلات"],
-["أول 9 ضربات اتسجلت كلها.","تسع علامات صح"],
-["[short pause] وفاضل ضربة فرنسا الخامسة… مين هيضربها؟","علامة استفهام على نقطة الجزاء"],
-["[excited] مبابي. وياني سومر، حارس سويسرا، يصدها.","الصدّ بالبطيء وصمت"],
-["وفرنسا تخرج، وسويسرا توصل للدور اللي بعده لأول مرة من 1954.","فرحة سويسرا ووش مبابي"],
-["[softly] وبيليه وقف جنبه بعدها.","وقفة صامتة"],
-["[mischievous] بس تخمّن ليلة ما جدّد مع باريس سجّل كام جول؟ الإجابة في الجزء 11.","قميص باريس وعدّاد متغطّي"]]},
-{t:"قال لمدريد لأ… تاني",y:"2021–2022",e:"فضول",tx:"السبت 21 مايو",h2:"مدريد انتظرته سنين… وفي آخر لحظة باريس خطفته.",
-v:"تشويق صحفي وبعدين مفاجأة عند «وقّع».",pin:"خمّن: في نهائي مونديال 2022 رجّع فرنسا من 0-2 في كام دقيقة؟ الإجابة في الجزء 12 👇",a:6,r:5,src:[13,0],
-q:["Mbappé PSG 2022","Mbappé Parc des Princes 2022","Kylian Mbappé 2022"],
-ans:[6,"تلات أجوال"],
-beats:[["[tense] الكل قال: رايح ريال… وبعدين وقّع مع باريس. إزاي؟","عناوين أخبار بتتغير"],
-["أغسطس 2021، ريال عرضت 180 مليون يورو في مبابي.","رقم 180 وملعب باريس"],
-["وباريس رفضته، وعقده فاضل له سنة.","رقم 180 عليه X"],
-["وقعد الموسم كله، وبقى هداف الدوري وأكتر واحد صنع أهداف.","لقطات أهداف وتمريرات"],
-["ومايو 2022 الأخبار بتقول إنه اتفق مع ريال.","شعار ريال ومؤشر موافقة"],
-["[short pause] بس يوم السبت، قبل ماتش ميتز، وقف قدام الجمهور.","كاميرا من وراه وهو داخل الملعب"],
-["[excited] ووقّع تلات سنين جداد مع باريس، وسجّل تلات أجوال في الماتش نفسه!","قميص باريس وعدّاد 3"],
-["[intrigued] طب في نهائي مونديال 2022، رجّع فرنسا من 0-2 في كام دقيقة؟ الإجابة في الجزء 12.","لوحة 0-2 وساعة من غير عقارب"]]},
-{t:"هاتريك وخسر",y:"2022",e:"وجع",tx:"قطر 2022 · النهائي",h2:"فاضل 10 دقايق في نهائي كأس العالم… وبعدين حصل ده.",
-v:"هدوء قبل العاصفة، وبعدين تسارع ووجع، وفي الآخر سؤال بتشويق.",pin:"خمّن: بعد ما مناخيره اتكسرت رجع يلعب بعد كام يوم؟ الإجابة في الجزء 13 👇",a:5,r:4,src:[0],
-q:["Mbappé World Cup 2022 final","Mbappé Argentina France 2022","Kylian Mbappé 2022 World Cup"],
-ans:[5,"دقيقتين"],
-beats:[["[tense] 0-2 في نهائي كأس العالم… وفاضل 10 دقايق. مين هينقذها؟","لوحة 0-2 وعدّاد الوقت"],
-["ديسمبر 2022، قطر، والأرجنتين متقدمة بهدف ميسي وهدف دي ماريا.","لقطة واسعة للاستاد ثم هدفين الأرجنتين"],
-["ومبابي عنده 23 سنة، ولسه ماسجلش.","وش مبابي ثابت"],
-["والكل كان فاكر إن الماتش خلص.","شاشة سودا قصيرة"],
-["[short pause] بس الدقايق اللي بعد كده كانت جنون.","موسيقى تتصاعد"],
-["[excited] سجّل مرتين في دقيقتين، وبقت 2-2!","الهدفين وعدّاد 2-2"],
-["وفي الوقت الإضافي، ضربة جزاء، 3-3.","عدّاد 3-3"],
-["هاتريك في النهائي، ماحدش عملها قبله غير جيف هيرست.","اسم هيرست وسنة 1966"],
-["[softly] بس الأرجنتين كسبت بالترجيح.","لقطة هادية"],
-["[intrigued] طب لما مناخيره اتكسرت في يورو 2024… رجع بعد كام يوم؟ الإجابة في الجزء 13.","ماسك ورزنامة من غير أرقام"]]},
-{t:"بطولة بمناخير مكسورة",y:"2024",e:"وجع",tx:"يورو 2024 · الكابتن",h2:"كابتن فرنسا في يورو 2024… ووشه مغطّى بماسك.",
-v:"جدّي، ووجع هادئ عند «وصف أداءه بالفشل».",pin:"خمّن: كام ألف استنّوه في البرنابيو؟ اكتب رقمك، والإجابة في الجزء 14 👇",a:6,r:5,src:[14,15,0],
-q:["Mbappé Euro 2024","Mbappé mask Euro 2024","Kylian Mbappé France 2024"],
-ans:[5,"8 أيام"],
-beats:[["[tense] مناخيره اتكسرت في أول ماتش… وكمّل بماسك على وشه. هيسجّل؟","ماسك على الوش ولقطة قريبة"],
-["يونيو 2024، يورو ألمانيا، ومبابي كابتن فرنسا.","شارة الكابتن"],
-["قدام النمسا، وشه خبط في كتف مدافع.","الاصطدام بالبطيء"],
-["وخرج من الاستاد بالإسعاف.","لقطة الإسعاف"],
-["ماحتاجش عملية، بس الماسك بيحجب جزء من نظره.","POV من ورا الماسك"],
-["[short pause] ورجع بعد 8 أيام قدام بولندا.","عدّاد 8 أيام"],
-["[excited] وسجّل ضربة جزاء. وده كان هدفه الوحيد في البطولة.","هدف جزاء وشيل الماسك للاحتفال"],
-["وفرنسا خسرت نص النهائي قدام إسبانيا 2-1.","صافرة النهاية"],
-["وهو وصف أداءه بإنه فشل.","وش مبابي"],
-["[mischievous] طب بعد اليورو بأيام… كام ألف استنّوه في البرنابيو؟ الإجابة في الجزء 14.","مدرجات البرنابيو من غير أي رقم"]]},
-{t:"الحلم اتأخر بس وصل",y:"2024",e:"انتصار",tx:"من غير مقابل 🤍",h2:"نادي أحلامه… ووقّع فيه ببلاش.",
-v:"نبرة حلم، وفرحة هادئة عند الأرقام.",pin:"خمّن: بعد مونديال 2026 بقى عنده كام هدف في كأس العالم؟ الإجابة في الجزء 15 👇",a:4,r:3,src:[0,16],
-q:["Mbappé Real Madrid 2024","Mbappé presentation Bernabéu","Kylian Mbappé Real Madrid"],
-ans:[7,"80"],
-beats:[["[dreamy] 7 سنين ريال بيحاول يضمه… وإيه اللي وقّفه كل مرة؟","عدّاد 7 سنين وشعار ريال"],
-["من 2017 والريال بيحاول يضم مبابي، وكل مرة الحكاية بتقف.","رزنامة بتقلّب سنين"],
-["وعقده مع باريس كان بيقفل الباب.","باب بيتقفل"],
-["[short pause] طب إيه اللي اتغيّر؟","شاشة سودا"],
-["عقده مع باريس خلص، وبقى حرّ.","عقد بيتقطّع"],
-["وفي 3 يونيو 2024، مدريد أعلنت إنه وقّع خمس سنين.","إعلان التوقيع"],
-["وقال إن حلمه اتحقق.","وشه وهو بيتكلم"],
-["وفي 16 يوليو، وقف قدام 80 ألف في البرنابيو.","لقطة واسعة للمدرجات"],
-["[excited] وسجّل في أول ماتش رسمي، وخلّص موسمه الأول بـ44 هدف.","هدف السوبر وعدّاد 44"],
-["[intrigued] بس تخمّن بعد مونديال 2026 بقى عنده كام هدف في كأس العالم؟ الإجابة في الجزء 15.","كأس العالم وعدّاد متغطّي"]]},
-{t:"الرقم اللي خده من ميسي",y:"2026",e:"انتصار",tx:"20 قدام 21",h2:"ماتش مالوش كأس… ورقم ميسي على المحك.",
-v:"خيبة أمل أولاً، وبعدين فخر هادئ عند 22.",pin:"خمّن: جه تاني في الكرة الذهبية 2026 ورا مين؟ الإجابة في الجزء 16 👇",a:6,r:5,src:[17,18],
-q:["Mbappé World Cup 2026","Mbappé France 2026","Kylian Mbappé 2025"],
-ans:[6,"22"],
-beats:[["[tense] ماتش المركز التالت… وهو بيطارد رقم ميسي. هيوصله؟","لقطة حزينة وبعدها رقم"],
-["يوليو 2026، فرنسا خسرت نص النهائي قدام إسبانيا.","شعار نص النهائي"],
-["فاضل ماتش المركز التالت قدام إنجلترا.","شعار الماتش"],
-["مبابي داخله ومعاه 20 هدف في كأس العالم.","عدّاد 20"],
-["وميسي ماسك 21.","20 جنب 21"],
-["[short pause] يعني ناقصه هدفين بس… في ماتش مالوش كأس.","عدّاد 2"],
-["[excited] وسجّل اتنين! وبقى 22 هدف، أكتر هداف في تاريخ كأس العالم.","الهدفين ثم 22 كبير"],
-["بس إنجلترا كسبت 6-4.","النتيجة 6-4"],
-["[softly] وقال إنه كان يفضّل يلعب النهائي بدل الرقم.","وشه"],
-["[mischievous] طب في نفس السنة جه تاني في الكرة الذهبية… تخمّن ورا مين؟ الإجابة في الجزء 16.","الكرة الذهبية وضلّ من غير ملامح"]]},
-{t:"رقم جديد… ولسه فيه حلم ناقص",y:"ديسمبر 2026",e:"فضول",tx:"قبل عيد ميلاده الـ28",h2:"آخر فرصة لمبابي يكسر رقم ميسي قبل عيد ميلاده.",
-v:"حماس في الأرقام، وهدوء حزين عند الحلم الناقص.",pin:"خمّن: مكافأة كأس العالم اللي كسبها سنة 2018 راحت فين؟ الإجابة في الفيلم الكامل، قريبًا 👇",a:6,r:5,src:[20,21,19,23],
-q:["Mbappé Real Madrid 2026","Mbappé Real Madrid Arsenal","Kylian Mbappé Real Madrid 2025"],
-ans:[8,"هاري"],
-film:"اتبرّع بكل مكافآته من مونديال 2018 لجمعية Premiers de Cordée، اللي بتقدّم رياضة لأطفال في المستشفيات وذوي إعاقة.",
-beats:[["[intrigued] ميسي 77 هدف… ومبابي 76. فاضل له 11 يوم. هيلحق؟","76 جنب 77 ورزنامة 20 ديسمبر"],
-["ده رقم ميسي في دوري الأبطال… قبل سن 28.","رقم ميسي"],
-["ومبابي هيكمل 28 يوم 20 ديسمبر.","عدّاد 11 يوم"],
-["يعني دي آخر فرصة.","قطع أسود"],
-["9 ديسمبر، لندن، وريال قدام آرسنال.","ملعب الإمارات"],
-["[short pause] هدف بعد 88 ثانية… بس الرقم لسه ناقص.","هدف سريع وعدّاد ثواني"],
-["[excited] وهدف تاني في الدقيقة 19… وبقى 78!","رقم 78 يعدّي 77"],
-["ومدريد كسبت 4-2.","النتيجة 4-2"],
-["وفي أكتوبر جه تاني في الكرة الذهبية، ورا هاري كين بـ28 نقطة.","ترتيب الكرة الذهبية"],
-["[calm] ولسه ماكسبش مع مدريد لا الدوري ولا الأبطال.","كأس الأبطال بعيد وفاضي"],
-["[intrigued] بس تخمّن مكافأة كأس العالم اللي كسبها… راحت فين؟ الإجابة في الفيلم الكامل.","كأس العالم وكارت «الفيلم الكامل قريبًا»"]]}
-];
-const L=[["Wikipedia: Kylian Mbappé","https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"],
-["UEFA: Weekly Wonderkid (ديسمبر 2015)","https://www.uefa.com/news-media/news/022a-0f8e24064430-2b309e21f4c2-1000--uefa-com-s-weekly-wonderkid-kylian-mbappe"],
-["Ligue 1: سنين موناكو (2013 وأول هدف)","https://www.ligue1.com/Articles/LEGENDS/2021/02/18/kylian-mbappe-the-monaco-years-psg"],
-["Ligue 1: أرقامه في الدوري (الدقيقة 88)","https://www.ligue1.com/Articles/News/2024/05/23/kylian-mbappe-38-ligue-1-by-numbers"],
-["ESPN: الطفولة وبوسترات رونالدو","https://africa.espn.com/football/story/_/id/37491276/kylian-mbappe-world-best-player-20"],
-["AP عبر Deccan Herald: زيارة مدريد ديسمبر 2012","https://www.deccanherald.com/sports/football/mbappe-to-madrid-bond-stretches-back-years-2-3154029"],
-["FourFourTwo: جوليان لورون عن مبابي","https://www.fourfourtwo.com/person/player/kylian-mbappe-was-something-new-for-french-football-and-hes-already-an-all-time-great-clairefontaine-pressure-and-pressing-espn-journalist-julien-laurens-on-how-frances-captain-reached-the-top"],
-["Goal: مبابي عن زيدان وفالديبيباس","https://www.goal.com/en-sg/lists/kylian-mbappe-reveals-idols-cristiano-ronaldo-zinedine-zidane-inspired-dream-real-madrid-move-explains-spanish-giants/blt449fcaedf8a90ee9"],
-["UEFA: انتقاله لباريس إعارة","https://uefa.com/uefachampionsleague/news/0257-0df0061abe10-936b1f6a50e1-1000--why-paris-made-their-move-for-kylian-mbappe"],
-["ESPN: حصاده مع باريس","https://global.espn.com/football/story/_/id/40251891/au-revoir-kylian-mbappe-how-judge-psg-legacy"],
-["beIN: هدفه رقم 201 مع باريس","https://www.beinsports.com/en-us/soccer/ligue-1/articles-video/ligue-1-where-does-mbapp%C3%A9-stand-in-history-2024-05-10"],
-["Sky Sports: نهائي الأبطال 2020","https://www.skysports.com/football/psg-vs-bay-munich/report/426071"],
-["UEFA: فرنسا 3-3 سويسرا","https://www.uefa.com/uefaeuro/history/news/026a-12a17a65fa6e-fa079c658607-1000--france-33-switzerland-pens-45-sommer-save-seals-natis-progress/"],
-["AP: تجديده مع باريس مايو 2022","https://www.ksat.com/sports/2022/05/21/ap-source-mbappe-to-stay-at-psg-after-rejecting-real-madrid/"],
-["ESPN: كسر الأنف قدام النمسا","https://global.espn.com/football/story/_/id/40372790/mbappe-injury-france-win-austria"],
-["AP: هدفه قدام بولندا بالماسك","https://www.ksat.com/sports/2024/06/25/kylian-mbappe-scores-on-return-from-broken-nose-and-france-draws-1-1-with-poland-at-euro-2024/"],
-["Guardian عبر Yahoo: تقديمه في البرنابيو","https://uk.sports.yahoo.com/news/kylian-mbapp-fulfils-real-madrid-160752587.html"],
-["ESPN: أرقام مونديال 2026 (22 هدف)","https://www.espn.com/soccer/story/_/id/49394546/fifa-world-cup-2026-stats-kylian-mbappe-tops-lionel-messi-22-michael-olise-breaks-pele-record-7-jude-bellingham-7-most-ever-england"],
-["Fox Sports: ختام مونديال 2026","https://www.foxsports.com/stories/soccer/where-find-kylian-mbappe-frances-stars-after-2026-world-cup"],
-["ESPN: الكرة الذهبية 2026 (كين قدام مبابي)","https://www.espn.com/story/_/id/50330001"],
-["Al Jazeera: رقم ميسي في الأبطال 9/12/2026","https://www.aljazeera.com/sports/2026/12/9/mbappe-breaks-messis-champions-league-record-as-real-madrid-beat-arsenal"],
-["ESPN: مدريد 4-2 آرسنال والأرقام القياسية","https://www.espn.com/story/_/id/50734545"],
-["FourFourTwo: موناكو تنهي سيطرة باريس","https://www.fourfourtwo.com/news/monaco-end-psg-dominance-win-ligue-1-title"],
-["Sports Illustrated: تبرّعه بمكافآت مونديال 2018","https://vault.si.com/vault/2018/12/17/gift-gifted"]];
-const $=id=>document.getElementById(id);
-const FE={"فضول":"#8db4ff","وجع":"#ff8173","انتصار":"#e8c15a"};
-const clean=s=>s.replace(/\[[^\]]*\]\s*/g,"").trim();
-const wc=s=>clean(s).split(/\s+/).filter(w=>/[0-9A-Za-z\u0600-\u06FF]/.test(w)).length;
-const bd=b=>wc(b[0])/2.5+(b[0].match(/\[short pause\]/g)||[]).length*0.4;
-S.forEach(s=>{let t=0;s.tm=s.beats.map(b=>{const d=bd(b),o={a:t,b:t+d};t+=d;return o});s.T=Math.round(t);s.W=s.beats.reduce((n,b)=>n+wc(b[0]),0);s.cl=s.beats.map(b=>clean(b[0]));s.full=s.beats.map(b=>b[0]);s.tot=t;s.hw=wc(s.beats[0][0]);
-s.ap=Math.round(s.tm[s.a].a/t*100)});
-const R=x=>Math.round(x);
-const lastLn=s=>s.cl[s.cl.length-1];
-const ask=s=>lastLn(s).split(" الإجابة في ")[0];
-const part=i=>i<S.length-1?`الإجابة في الجزء ${i+2}`:"الإجابة في الفيلم الكامل";
-const ansAt=s=>{const [k,w]=s.ans;return s.tm[k].a+(s.full[k].match(/\[short pause\]/g)||[]).length*0.4+wc(s.cl[k].slice(0,s.cl[k].indexOf(w)))/2.5};
-const link=i=>{const s=S[i],n=S[i+1];return n?n.cl[n.ans[0]]:s.film};
-const kls=(s,k)=>k===0?"k0":k===s.r?"kr":k===s.a?"ka":k===s.beats.length-1?"ke":"";
-const LAB={k0:["هوك","#8db4ff"],kr:["إعادة شد","#e8c15a"],ka:["الإجابة","#7be0a4"],ke:["سؤال للي بعده","#ff8173"]};
-const TABS=[["s","السكريبت"],["v","الصوت"],["m","المونتاج"],["p","النشر"]];
-$("nav").innerHTML=S.map((s,i)=>`<button class="chip" data-go="${i}" data-e="${s.e}"><i>${i+1}</i><span><b>${s.t}</b><small>${s.e} · ${s.y}</small></span></button>`).join("");
-function card(s,i){
-const nx=S[i+1];
-const lines=s.beats.map((b,k)=>{const c=kls(s,k),l=LAB[c];const lb=l&&c==="ke"&&!nx?"سؤال الفيلم":l&&l[0];return `<div class="ln ${c}"><span class="tm">${R(s.tm[k].a)}–${R(s.tm[k].b)}s</span><span>${s.cl[k]}</span>${l?`<span class="bd" style="--c:${l[1]}">${lb}</span>`:""}</div>`}).join("");
-const tl=s.beats.map((b,k)=>`<i class="${kls(s,k)?"k"+(kls(s,k)==="k0"?"0":kls(s,k)==="kr"?"r":kls(s,k)==="ka"?"a":"e"):""}" style="flex:${(s.tm[k].b-s.tm[k].a).toFixed(2)}"></i>`).join("");
-const cuts=s.beats.map((b,k)=>{const d=s.tm[k].b-s.tm[k].a;return `<div class="cut"><span class="tm">${R(s.tm[k].a)}–${R(s.tm[k].b)}s</span><div><div class="nt">${k===s.beats.length-1?`مكتوب على الشاشة: «${ask(s)}» وتحته «${part(i)}» · الخلفية: `:""}${b[1]}${d>5.5?"<em>لقطة طويلة: قسّمها لقطتين</em>":""}</div><div class="ln2">${s.cl[k]}</div></div></div>`}).join("");
-const src=s.src.map(n=>`<a href="${L[n][1]}" target="_blank" rel="noopener">${L[n][0]}</a>`).join("");
-return `<article class="card" id="s${i}" data-e="${s.e}" data-i="${i}">
-<div class="top"><span class="badge">Short ${i+1} من ${S.length}</span><span class="tag">${s.e}</span><span class="yr">${s.y}</span></div>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>رحلة كيليان مبابي: من بوندي للقمة</title>
+    <meta name="theme-color" content="#060a14">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060a14'/%3E%3Ctext x='16' y='23' font-size='18' font-weight='900' text-anchor='middle' fill='%23e8c15a'%3E10%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #060a14;
+            --p: #0c1430;
+            --p2: #101a3b;
+            --l: #1f2b4d;
+            --t: #f4f6fc;
+            --m: #9aa6c2;
+            --g: #e8c15a;
+            --g2: #f6dd94;
+            --b: #8db4ff;
+            --r: #ff8173;
+            --e: var(--b)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse 70% 40% at 50% -5%, rgba(232, 193, 90, .13), transparent 70%), radial-gradient(ellipse 60% 50% at 100% 10%, rgba(60, 90, 200, .18), transparent 70%), var(--bg);
+            background-attachment: fixed;
+            color: var(--t);
+            font-family: Cairo, Tahoma, sans-serif;
+            line-height: 1.85
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: auto;
+            padding: 0 20px
+        }
+
+        button {
+            font: inherit;
+            color: var(--t);
+            cursor: pointer
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--g);
+            outline-offset: 2px
+        }
+
+        header {
+            padding: 44px 0 10px;
+            animation: rise .9s ease both
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--g);
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: .04em;
+            border: 1px solid rgba(232, 193, 90, .4);
+            border-radius: 99px;
+            padding: 0 14px
+        }
+
+        h1 {
+            font-size: clamp(34px, 6.4vw, 64px);
+            line-height: 1.2;
+            margin: 14px 0 10px;
+            font-weight: 900
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, var(--g2), var(--g));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .sub {
+            color: var(--m);
+            max-width: 760px;
+            margin: 0 0 20px;
+            font-size: 17px
+        }
+
+        .mt {
+            display: flex;
+            gap: 8px;
+            margin: 0 0 18px
+        }
+
+        .mt button {
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-radius: 12px;
+            padding: 6px 20px;
+            font-weight: 600
+        }
+
+        .mt button.on {
+            border-color: var(--g);
+            background: var(--p2);
+            color: var(--g2)
+        }
+
+        .rules {
+            background: linear-gradient(180deg, var(--p2), var(--p));
+            border: 1px solid var(--l);
+            border-radius: 20px;
+            padding: 20px 22px;
+            margin: 8px 0 22px
+        }
+
+        .rules h2 {
+            margin: 0 0 10px;
+            font-size: 19px;
+            color: var(--g2)
+        }
+
+        .rg {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px
+        }
+
+        .rg div {
+            background: rgba(6, 10, 20, .55);
+            border: 1px solid var(--l);
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: #cfd8ef
+        }
+
+        .rg b {
+            display: block;
+            color: var(--g);
+            font-size: 15px
+        }
+
+        .idx {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 10px;
+            margin: 0 0 10px
+        }
+
+        .chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: start;
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-inline-start: 4px solid var(--e);
+            border-radius: 14px;
+            padding: 6px 12px;
+            transition: transform .25s, border-color .25s, background .25s
+        }
+
+        .chip:hover,
+        .chip.cur {
+            background: var(--p2);
+            border-color: var(--e);
+            transform: translateY(-2px)
+        }
+
+        .chip i {
+            font-style: normal;
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--e);
+            color: #060a14;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 14px
+        }
+
+        .chip b {
+            display: block;
+            font-size: 14.5px;
+            line-height: 1.5;
+            font-weight: 600
+        }
+
+        .chip small {
+            color: var(--e);
+            font-size: 12px
+        }
+
+        .legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: var(--m);
+            font-size: 13px;
+            margin: 6px 0 0
+        }
+
+        .legend span:before {
+            content: "";
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--c);
+            margin-inline-end: 6px
+        }
+
+        [data-e="فضول"] {
+            --e: #8db4ff
+        }
+
+        [data-e="وجع"] {
+            --e: #ff8173
+        }
+
+        [data-e="انتصار"] {
+            --e: #e8c15a
+        }
+
+        .card {
+            position: relative;
+            background: linear-gradient(180deg, var(--p2), var(--p) 40%);
+            border: 1px solid var(--l);
+            border-top: 4px solid var(--e);
+            border-radius: 24px;
+            padding: 26px;
+            margin: 34px 0;
+            scroll-margin-top: 14px;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, .4);
+            transition: box-shadow .5s
+        }
+
+        .card.cur {
+            box-shadow: 0 22px 60px rgba(0, 0, 0, .4), 0 0 0 1px var(--e)
+        }
+
+        .top {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .badge {
+            background: var(--e);
+            color: #060a14;
+            font-weight: 600;
+            font-size: 13px;
+            border-radius: 99px;
+            padding: 0 14px
+        }
+
+        .tag {
+            color: var(--e);
+            border: 1px solid var(--e);
+            border-radius: 99px;
+            font-size: 13px;
+            padding: 0 12px
+        }
+
+        .yr {
+            margin-inline-start: auto;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--e);
+            direction: ltr
+        }
+
+        .card h2 {
+            font-size: clamp(25px, 3.8vw, 38px);
+            line-height: 1.3;
+            margin: 8px 0 18px;
+            font-weight: 900
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            gap: 30px;
+            align-items: start
+        }
+
+        .side {
+            position: sticky;
+            top: 14px
+        }
+
+        .phone {
+            position: relative;
+            aspect-ratio: 9/16;
+            border-radius: 32px;
+            border: 6px solid #0a0f22;
+            background: #04070f;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px var(--l), 0 18px 40px rgba(0, 0, 0, .55)
+        }
+
+        .phone:before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 7px;
+            border-radius: 9px;
+            background: #04070f;
+            z-index: 5
+        }
+
+        .bg {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at 25% 15%, color-mix(in srgb, var(--e) 38%, transparent), transparent 58%), linear-gradient(165deg, #13204a, #070b18 70%)
+        }
+
+        .bgy {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--e);
+            direction: ltr;
+            opacity: .85
+        }
+
+        .bgt {
+            font-size: 17px;
+            font-weight: 600;
+            color: #dfe6f7;
+            max-width: 210px
+        }
+
+        .bgm {
+            font-size: 11px;
+            color: var(--m);
+            margin-top: 10px
+        }
+
+        .pic {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 28%;
+            z-index: 1
+        }
+
+        .shade {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(4, 7, 15, .72), transparent 38%, transparent 62%, rgba(4, 7, 15, .7));
+            pointer-events: none
+        }
+
+        .ov {
+            position: absolute;
+            inset-inline: 14px;
+            top: 11%;
+            z-index: 3;
+            text-align: center;
+            font-weight: 900;
+            font-size: 23px;
+            line-height: 1.65
+        }
+
+        .ov span {
+            background: var(--g);
+            color: #060a14;
+            padding: 2px 12px;
+            border-radius: 8px;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone
+        }
+
+        .cap {
+            position: absolute;
+            bottom: 10px;
+            inset-inline: 10px;
+            z-index: 3;
+            font-size: 10.5px;
+            color: #dbe4fa;
+            background: rgba(4, 7, 15, .78);
+            border-radius: 99px;
+            padding: 1px 10px;
+            line-height: 1.7;
+            text-align: center
+        }
+
+        .cap:empty {
+            display: none
+        }
+
+        .cap a {
+            color: var(--g2)
+        }
+
+        .pbtn {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .pbtn button,
+        .pbtn label {
+            flex: 1;
+            text-align: center;
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-radius: 12px;
+            padding: 3px 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .pbtn button:hover,
+        .pbtn label:hover {
+            border-color: var(--g)
+        }
+
+        .pbtn .x {
+            flex: none;
+            color: var(--m)
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2px;
+            border-bottom: 1px solid var(--l);
+            margin-bottom: 16px;
+            overflow-x: auto
+        }
+
+        .tab {
+            background: none;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            padding: 6px 16px;
+            font-weight: 600;
+            color: var(--m);
+            white-space: nowrap;
+            transition: color .25s, border-color .25s
+        }
+
+        .tab:hover {
+            color: var(--t)
+        }
+
+        .tab[aria-selected=true] {
+            color: var(--g2);
+            border-color: var(--g)
+        }
+
+        .panel {
+            animation: fade .35s ease both
+        }
+
+        .stats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 0 14px
+        }
+
+        .stats span {
+            background: rgba(6, 10, 20, .6);
+            border: 1px solid var(--l);
+            border-radius: 99px;
+            font-size: 13.5px;
+            padding: 0 14px;
+            color: #cfd8ef
+        }
+
+        .stats b {
+            color: var(--g2)
+        }
+
+        .box {
+            background: rgba(6, 10, 20, .55);
+            border: 1px solid var(--l);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 14px
+        }
+
+        .box h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: var(--g);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .box p {
+            margin: 0
+        }
+
+        .lab {
+            display: block;
+            font-size: 12.5px;
+            color: var(--m);
+            margin: 8px 0 0
+        }
+
+        .hk {
+            font-size: 22px;
+            font-weight: 900;
+            line-height: 1.6
+        }
+
+        .cp {
+            margin-inline-start: auto;
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-radius: 9px;
+            padding: 0 14px;
+            font-size: 13px
+        }
+
+        .cp:hover {
+            border-color: var(--g)
+        }
+
+        .tl {
+            display: flex;
+            height: 9px;
+            border-radius: 99px;
+            overflow: hidden;
+            gap: 2px;
+            margin: 6px 0 6px
+        }
+
+        .tl i {
+            display: block;
+            background: var(--l)
+        }
+
+        .tl .k0 {
+            background: var(--b)
+        }
+
+        .tl .kr {
+            background: var(--g)
+        }
+
+        .tl .ka {
+            background: #7be0a4
+        }
+
+        .tl .ke {
+            background: var(--r)
+        }
+
+        .lg2 {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 12.5px;
+            color: var(--m);
+            margin-bottom: 10px
+        }
+
+        .lg2 span:before {
+            content: "";
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 3px;
+            background: var(--c);
+            margin-inline-end: 6px
+        }
+
+        .ln {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            padding: 7px 12px;
+            border-radius: 12px;
+            font-size: 18px
+        }
+
+        .ln .tm {
+            flex: none;
+            min-width: 58px;
+            font-size: 12px;
+            color: var(--m);
+            direction: ltr;
+            text-align: start
+        }
+
+        .ln .bd {
+            flex: none;
+            margin-inline-start: auto;
+            font-size: 11.5px;
+            font-weight: 600;
+            border-radius: 99px;
+            padding: 0 10px;
+            background: var(--c);
+            color: #060a14
+        }
+
+        .ln.k0 {
+            background: rgba(141, 180, 255, .1)
+        }
+
+        .ln.kr {
+            background: rgba(232, 193, 90, .13)
+        }
+
+        .ln.ka {
+            background: rgba(123, 224, 164, .1)
+        }
+
+        .ln.ke {
+            background: rgba(255, 129, 115, .1)
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 12px 0 0
+        }
+
+        .btn {
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-radius: 11px;
+            padding: 3px 16px;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        .btn:hover {
+            border-color: var(--g)
+        }
+
+        .btn.gold {
+            background: linear-gradient(90deg, var(--g), var(--g2));
+            color: #060a14;
+            border-color: transparent
+        }
+
+        pre.ai {
+            margin: 0;
+            white-space: pre-wrap;
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.95;
+            color: #dfe6f7
+        }
+
+        .tags {
+            color: var(--m);
+            font-size: 13px;
+            margin-top: 8px
+        }
+
+        .cut {
+            display: flex;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--l);
+            align-items: baseline
+        }
+
+        .cut:last-child {
+            border: 0
+        }
+
+        .cut .tm {
+            flex: none;
+            min-width: 70px;
+            color: var(--g2);
+            font-weight: 600;
+            direction: ltr;
+            text-align: start;
+            font-size: 14px
+        }
+
+        .cut .ln2 {
+            font-size: 14px;
+            color: var(--m)
+        }
+
+        .cut .nt {
+            font-size: 16px
+        }
+
+        .cut em {
+            font-style: normal;
+            font-size: 12px;
+            color: var(--r);
+            margin-inline-start: 8px
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .chips a {
+            color: var(--g2);
+            border: 1px solid var(--l);
+            border-radius: 99px;
+            padding: 0 12px;
+            font-size: 13px;
+            text-decoration: none;
+            background: var(--p)
+        }
+
+        .chips a:hover {
+            border-color: var(--g)
+        }
+
+        .soon {
+            text-align: center;
+            padding: 70px 20px
+        }
+
+        .soon h2 {
+            font-size: 44px;
+            margin: 0;
+            color: var(--g2)
+        }
+
+        #tp {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            background: #000;
+            display: none;
+            flex-direction: column
+        }
+
+        #tp.on {
+            display: flex
+        }
+
+        .tpbar {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 10px 18px;
+            background: var(--p);
+            border-bottom: 1px solid var(--l);
+            font-size: 14px
+        }
+
+        #tpb {
+            flex: 1;
+            overflow-y: scroll;
+            padding: 40vh 8vw 80vh;
+            font-size: 46px;
+            line-height: 1.9;
+            font-weight: 600
+        }
+
+        #tpb p {
+            margin: 0 0 1em
+        }
+
+        footer {
+            border-top: 1px solid var(--l);
+            margin-top: 40px;
+            padding: 26px 0 60px;
+            color: var(--m);
+            font-size: 14px
+        }
+
+        footer h3 {
+            color: var(--g2);
+            margin: 0 0 6px;
+            font-size: 17px
+        }
+
+        footer a {
+            color: var(--g2);
+            word-break: break-all
+        }
+
+        footer ul {
+            padding-inline-start: 20px;
+            margin: 0 0 20px
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0
+            }
+        }
+
+        @media(max-width:860px) {
+            .cols {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                position: static;
+                width: min(300px, 80vw);
+                margin: 0 auto
+            }
+
+            .card {
+                padding: 16px;
+                border-radius: 20px
+            }
+
+            .ln {
+                font-size: 16.5px
+            }
+
+            .hk {
+                font-size: 20px
+            }
+
+            .wrap {
+                padding: 0 14px
+            }
+
+            .ln {
+                flex-wrap: wrap
+            }
+        }
+
+        @media(max-width:520px) {
+            .idx {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px
+            }
+
+            .chip {
+                padding: 4px 8px;
+                gap: 7px
+            }
+
+            .chip b {
+                font-size: 13px;
+                line-height: 1.4
+            }
+
+            .chip small {
+                display: none
+            }
+
+            .chip i {
+                width: 26px;
+                height: 26px;
+                font-size: 13px
+            }
+
+            .rules {
+                padding: 14px
+            }
+
+            .rg {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="wrap">
+        <span class="eyebrow">16 شورت · مبابي من بوندي لحد ديسمبر 2026</span>
+        <h1>رحلة كيليان مبابي: <span>من بوندي للقمة</span></h1>
+        <p class="sub">كل شورت قصة مستقلة بهوك يتفهم من غير أي سياق، ومكتوبة بالعامية كأنك بتحكي لصاحبك. تحت كل شورت:
+            السكريبت، الصوت، المونتاج، والنشر، ومدته محسوبة من عدد الكلمات.</p>
+        <div class="mt"><button class="on" data-main="shorts">Shorts</button><button data-main="film">الفيلم</button>
+        </div>
+        <div class="rules" id="rulesbox">
+            <h2>إزاي تقلّل الـ swipe away في الشورتات</h2>
+            <div class="rg">
+                <div><b>أول 3 ثواني</b>الهوك منطوق ومكتوب على الشاشة من أول فريم. من غير مقدمة ولا لوجو.</div>
+                <div><b>فجوة الفضول</b>الإجابة ماتتقالش قبل نص الشورت، سواء إجابة الهوك أو إجابة سؤال الشورت اللي فات.
+                </div>
+                <div><b>إعادة الشد</b>جملة في نص الشورت تجدد الفضول. وغيّر الصورة أو الزووم كل 2-3 ثواني.</div>
+                <div><b>سؤال للي بعده</b>آخر جملة سؤال محدد يتخمّن، بالصوت ومكتوب على الشاشة، وبعده «الإجابة في الجزء…».
+                    من غير ما يتحرق، ومن غير لوب.</div>
+                <div><b>الطول 25-35 ثانية</b>انشر الهوك الأساسي، وجرّب البديل في شورت تاني، وقارن Viewed vs swiped away
+                    في YouTube Studio.</div>
+            </div>
+        </div>
+    </header>
+    <main class="wrap" id="shorts">
+        <nav class="idx" id="nav" aria-label="فهرس الشورتات"></nav>
+        <div class="legend"><span style="--c:#8db4ff">فضول</span><span style="--c:#ff8173">وجع</span><span
+                style="--c:#e8c15a">انتصار</span></div>
+        <div id="list"></div>
+    </main>
+    <main class="wrap" id="film" hidden>
+        <div class="card" data-e="انتصار">
+            <div class="soon">
+                <h2>قريبًا</h2>
+            </div>
+        </div>
+    </main>
+    <div id="tp">
+        <div class="tpbar"><button class="btn" id="tpp">▶ ابدأ</button><label>السرعة <input type="range" id="tps"
+                    min="1" max="12" value="4"></label><label>حجم الخط <input type="range" id="tpf" min="28" max="80"
+                    value="46"></label><button class="btn" id="tpx">✕ إغلاق</button></div>
+        <div id="tpb"></div>
+    </div>
+    <footer class="wrap" id="foot"></footer>
+    <script>
+        /* بيانات الشورتات (دي اللي تعدّل فيها)
+         t=العنوان y=السنة e=الإحساس (فضول/وجع/انتصار) tx=نص أول فريم h2=هوك بديل للاختبار v=توجيه الصوت pin=التعليق المثبّت
+         a=رقم لقطة الإجابة r=رقم لقطة إعادة الشد (من 0) src=أرقام المصادر q=بحث الصور في Commons
+         beats=[[السطر بتاجز الأداء، لقطة المونتاج]]: أول سطر هو الهوك، وآخر سطر سؤال إجابته في الشورت اللي بعده
+         ans=[رقم اللقطة، أول كلمة في الإجابة] على سؤال الشورت اللي فات · film=إجابة سؤال شورت 16
+         المدة=عدد الكلمات ÷ 2.5 ثانية (+0.4 ثانية لكل [short pause]) والمونتاج بيتقسم على نفس الأسطر */
+        const S = [
+            {
+                t: "عيّل من ضواحي باريس", y: "2004–2012", e: "فضول", tx: "بوندي · ضواحي باريس", h2: "أبوه مدربه وأمه لعيبة… بس مين العيّل؟",
+                v: "ابدأ واطي وغامض، وارفع الطاقة عند ذكر الاسم.", pin: "خمّن: صورة مين كانت مالية أوضته؟ اكتب الاسم، والإجابة في الجزء 2 👇", a: 6, r: 5, src: [0, 4, 1, 6],
+                q: ["Mbappé Bondy", "Kylian Mbappé youth", "Kylian Mbappé"],
+                beats: [["[intrigued] عيّل بيلعب قدام عيال أكبر منه بسنتين… تعرف مين؟", "لقطة واسعة لعمارات بوندي"],
+                ["من ضواحي باريس، في حتة اسمها بوندي.", "اسم «بوندي» يظهر + زووم على ملعب حي"],
+                ["أبوه مدربه، وأمه لعيبة كورة يد.", "صورة أرشيف أو رسم لأب وأم"],
+                ["نادي صغير هناك بدأ يلعب فيه وهو عنده 6 سنين.", "ملعب صغير وعدّاد 6"],
+                ["ماكانش بيلعب مع اللي في سنه.", "قطع سريع على عيال أكبر بيجروا"],
+                ["[short pause] بس الموهبة لوحدها ماكانتش هي القصة.", "شاشة سودا لحظة + «بس» كبيرة"],
+                ["[excited] اسمه كيليان مبابي. وبعد سنين، الدنيا كلها هتعرف اسمه.", "كشف صورة مبابي مع ضربة صوت"],
+                ["[mischievous] بس تعرف صورة مين كانت مالية أوضته؟ الإجابة في الجزء 2.", "بوسترات متغوّشة من غير ما أي وش يبان"]]
+            },
+            {
+                t: "أوضة كلها بوسترات", y: "ديسمبر 2012", e: "فضول", tx: "13 سنة · مدريد", h2: "13 سنة… ووقف جنب البطل اللي على حيطته.",
+                v: "نبرة حلم هادية، وبعدها انبهار عند اسم رونالدو.", pin: "خمّن: ليه قال لريال مدريد «لأ» وهو لسه 14 سنة؟ الإجابة في الجزء 3 👇", a: 5, r: 4, src: [4, 5, 7, 16],
+                q: ["Mbappé Real Madrid 2012", "Kylian Mbappé Real Madrid"],
+                ans: [5, "كريستيانو"],
+                beats: [["[dreamy] أوضته كلها بوسترات لاعب… وفي يوم لقاه واقف جنبه.", "بوسترات على حيطة (الوشوش متغوّشة) وزووم بطيء"],
+                ["كيليان مبابي كان عنده تلاتاشر سنة، وبيحب ريال مدريد.", "إيد عيّل بتلمس صورة متغوّشة + لقطات ريال من غير رونالدو"],
+                ["وفي ديسمبر 2012 ريال دعاه أسبوع كامل في مدريد.", "تذكرة طيران وخريطة باريس ← مدريد"],
+                ["زيدان بنفسه استقبله في المطار، وهو ماكانش بيتكلم غير فرنساوي.", "اسم «زيدان» كبير على الشاشة"],
+                ["[short pause] طب مين صاحب البوسترات اللي على الحيطة؟", "قطع أسود وعلامة استفهام"],
+                ["[excited] كريستيانو رونالدو. واتصوّر جنبه، والصورة لسه متشافة لحد النهارده.", "الصورة الشهيرة لو مرخصة، أو رسم بنفس الكادر"],
+                ["[intrigued] بس تخمّن ليه بعدها بشهور قال لريال: لأ؟ الإجابة في الجزء 3 .", "البرنابيو وبعده باب بيتقفل"]]
+            },
+            {
+                t: "لما قال لريال مدريد: لسه", y: "2013", e: "فضول", tx: "14 سنة · قرار كبير", h2: "عنده 14 سنة، وريال مدريد بتناديه… وهو بيقولها: لسه.",
+                v: "تحدي وثقة، ووشوشة خفيفة قبل الاختيار.", pin: "خمّن: أول رقم كسره في موناكو كان بتاع مين؟ الإجابة في الجزء 4 👇", a: 5, r: 4, src: [0, 2, 7],
+                q: ["Mbappé Clairefontaine", "Mbappé Monaco 2014", "Kylian Mbappé Monaco"],
+                ans: [5, "ماكانش"],
+                beats: [["[confident] ريال مدريد بتطلبه… وهو اختار فريق لسه طالع من التانية.", "شعار ريال ثم شعار موناكو"],
+                ["سنة 2013، وكيليان مبابي عنده 14 سنة بس.", "لقطة ملعب أكاديمية"],
+                ["ريال وتشيلسي وليفربول وسيتي، كلهم عايزينه.", "طابور شعارات أندية"],
+                ["كان في كليرفونتين، أشهر أكاديمية في فرنسا، وكل الأندية الكبيرة بتبص عليه.", "بوابة الأكاديمية وملاعب تدريب"],
+                ["[short pause] طب ليه قال لأ لريال؟", "شاشة سودا وسؤال كبير"],
+                ["[whispers] قال إنه ماكانش ينفع يسافر لوحده، وعيلته كانت أهم.", "وشوشة وصورة عيلة أو رمز بيت"],
+                ["[calm] وفي يوليو 2013 وقّع لموناكو، فريق لسه طالع من الدرجة التانية.", "عقد وقلم + شعار موناكو"],
+                ["[intrigued] طب أول رقم كسره في موناكو… كان بتاع مين؟ الإجابة في الجزء 4.", "ملعب موناكو ورقم متغطّي"]]
+            },
+            {
+                t: "دقيقتين غيّروا كل حاجة", y: "2015–2016", e: "انتصار", tx: "ديسمبر 2015 · 1-1", h2: "نزل ماتش لدقايق… وطلع في كتب التاريخ.",
+                v: "توتر معلّق رياضي، وانفجار عند اسم هنري.", pin: "خمّن: في الموسم اللي بعده سجّل كام هدف؟ اكتب رقمك، والإجابة في الجزء 5 👇", a: 5, r: 4, src: [3, 1, 2],
+                q: ["Mbappé Monaco 2016", "Kylian Mbappé AS Monaco", "Kylian Mbappé 2016"],
+                ans: [5, "تيري"],
+                beats: [["[tense] ماتش بيخلص… والمدرب بينزّل عيّل عنده 16 سنة. ليه؟", "ساعة الملعب 88 وصفارة"],
+                ["ديسمبر 2015، وموناكو متعادل 1-1 في الدوري.", "لوحة النتيجة 1-1"],
+                ["المدرب بيبص على الدكة، وبيختار كيليان مبابي.", "دكة البدلا ولوحة التبديل"],
+                ["نزل دقايق، والماتش خلص تعادل.", "لقطة جري وصفارة النهاية"],
+                ["[short pause] طب إيه اللي اتكتب في الدقايق دي؟", "شاشة سودا و«إيه اللي اتكتب؟»"],
+                ["[excited] إنه بقى أصغر لاعب يلعب مع الفريق الأول لموناكو، وكسر رقم تيري هنري.", "اسم هنري يتشطب ويظهر مبابي"],
+                ["وبعدها بشهرين ونص سجّل أول هدف.", "لقطة احتفال"],
+                ["وبقى أصغر هداف للنادي.", "رقمين جنب بعض وشطب هنري"],
+                ["[mischievous] بس تخمّن الموسم اللي بعده سجّل كام هدف؟ الإجابة في الجزء 5 اشترك عشان تشوفه أول ما ينزل..", "عدّاد أهداف بيلف من غير ما يقف"]]
+            },
+            {
+                t: "السنة اللي وقّع فيها باريس من على العرش", y: "2016–2017", e: "انتصار", tx: "موناكو ضد الكل 👑", h2: "مين الولد اللي وقّف سيطرة باريس بعد 4 سنين؟",
+                v: "سريع وحماسي كتعليق ماتش، وخبث خفيف في الآخر.", pin: "خمّن: أول هدف ليه مع باريس جه بعد كام ماتش؟ الإجابة في الجزء 6 👇", a: 6, r: 5, src: [22, 0],
+                q: ["Mbappé Monaco 2017", "Mbappé Monaco Dortmund", "Kylian Mbappé Monaco"],
+                ans: [6, "26"],
+                beats: [["[energetic] باريس كسبت الدوري 4 سنين ورا بعض… لحد ماطلعلها عيّل.", "شعار باريس قدام شعار موناكو"],
+                ["موسم 2016-17، وموناكو بتنافس باريس.", "أرقام 4 سنين: 2013 لـ2016"],
+                ["في ديسمبر سجّل هاتريك في كأس الدوري، قبل عيد ميلاده الـ18 بأيام.", "لقطات أهداف سريعة وعدّاد 3"],
+                ["وفي فبراير هاتريك في الدوري.", "عدّاد 3 تاني"],
+                ["وفي دوري الأبطال سجّل لدورتموند ذهاب وإياب.", "شعار دورتموند وإيد بتعدّ"],
+                ["[short pause] طب مين العيّل ده؟", "شاشة سودا وعلامة استفهام"],
+                ["[excited] كيليان مبابي. سجّل 26 هدف في الموسم.", "عدّاد 26"],
+                ["وهو اللي سجّل هدف التتويج، وموناكو كسبت الدوري لأول مرة من 17 سنة.", "احتفال التتويج"],
+                ["[intrigued] طب لما راح باريس… أول هدف أخد منه كام ماتش؟ الإجابة في الجزء 6 اشترك عشان تشوفه أول ما ينزل.", "شبكة مرمى فاضية"]]
+            },
+            {
+                t: "180 مليون في عيّل", y: "2017–2019", e: "فضول", tx: "أغلى مراهق في التاريخ", h2: "أغلى مراهق في تاريخ الكورة… كان يستاهل؟",
+                v: "جدّي وواثق، وابتسامة في الإجابة الأخيرة.", pin: "خمّن: وهو 19 سنة كرّر رقم أنهي أسطورة؟ الإجابة في الجزء 7 👇", a: 7, r: 4, src: [0, 8],
+                q: ["Mbappé PSG 2017", "Kylian Mbappé Paris Saint-Germain", "Kylian Mbappé 2018"],
+                ans: [5, "أول ماتش"],
+                beats: [["[excited] عيّل عنده 18 سنة… وعليه 180 مليون يورو. هيستحمل؟", "رقم 180 كبير وعملة يورو"],
+                ["آخر أغسطس 2017، باريس ضمّت مبابي من موناكو إعارة.", "شعار موناكو ← شعار باريس"],
+                ["وبعقد شراء إجباري بالرقم ده.", "عقد وقلم"],
+                ["كان أغلى مراهق في التاريخ، والتاني في الأغلى بعد زميله نيمار.", "ترتيب أرقام وصورة نيمار لو مرخصة"],
+                ["وكل الناس مستنية: هيثبت ولا الضغط هيكسّره؟", "زووم على وش مبابي وموسيقى توتر"],
+                ["[short pause] ومن أول ماتش سجّل.", "لقطة هدفه الأول"],
+                ["بس الإجابة الحقيقية كانت في موسمه التاني.", "قطع أسود وكلمة «التاني»"],
+                ["[excited] 33 هدف في 29 ماتش دوري، وبقى هداف الدوري.", "عدّاد 33 ولقطات أهداف"],
+                ["[intrigued] بس تخمّن وهو 19 سنة كرّر رقم أنهي أسطورة؟ الإجابة في الجزء 7 اشترك عشان تشوفه أول ما ينزل.", "ضلّ لاعب من غير ملامح ماسك كأس"]]
+            },
+            {
+                t: "19 سنة… وهدف في نهائي المونديال", y: "2018", e: "انتصار", tx: "19 سنة · موسكو", h2: "مراهق قدام العالم كله في النهائي… هيخاف ولا هيسجّل؟",
+                v: "توتر معلّق رياضي، وانفجار عند «كيليان مبابي».", pin: "خمّن: مين كان الهداف التاريخي لباريس قبله؟ الإجابة في الجزء 8 👇", a: 6, r: 3, src: [0],
+                q: ["Mbappé World Cup 2018 final", "Mbappé France Croatia 2018", "Kylian Mbappé 2018"],
+                ans: [6, "بيليه"],
+                beats: [["[tense] مين مراهق سجّل في نهائي المونديال بعد 60 سنة؟", "كأس العالم وعدّاد 60"],
+                ["يوليو 2018، موسكو، فرنسا قدام كرواتيا في النهائي.", "لقطة واسعة للاستاد"],
+                ["وقبلها بأسبوعين سجّل اتنين قدام الأرجنتين، والماتش خلص 4-3.", "هدفين وسكور 4-3"],
+                ["الكل كان بيسأل: هيعملها في النهائي؟", "شاشة سودا وسؤال"],
+                ["فرنسا كانت ماسكة الماتش، وجت له الكورة.", "كورة جاية ببطء"],
+                ["[short pause] وسجّل الهدف الرابع!", "هدف بالبطيء"],
+                ["[excited] كيليان مبابي، 19 سنة. تاني مراهق يسجّل في نهائي المونديال بعد بيليه.", "اسم بيليه جنب اسم مبابي"],
+                ["وخرج بأربع أهداف، وجايزة أحسن لاعب شاب.", "كأس وأرقام 4"],
+                ["[mischievous] طب في باريس، خطف لقب الهداف التاريخي من مين؟ الإجابة في الجزء 8 اشترك عشان تشوفه أول ما ينزل.", "ملعب باريس واسم متغطّي"]]
+            },
+            {
+                t: "ملك باريس بالأرقام", y: "2017–2024", e: "انتصار", tx: "ملك باريس 👑", h2: "256 هدف في 308 ماتش… لعيب مين؟",
+                v: "ثقة وأرقام واضحة، وإبراز نبرة الدهشة عند «ببلاش».", pin: "خمّن: مين الحارس اللي وقف قدامه في أول نهائي أبطال ليه؟ الإجابة في الجزء 9 👇", a: 5, r: 4, src: [0, 9, 10],
+                q: ["Mbappé PSG 2019", "Mbappé PSG 2023", "Kylian Mbappé Paris Saint-Germain"],
+                ans: [5, "كافاني"],
+                beats: [["[confident] 256 هدف في نادي واحد… وساب ببلاش. ليه؟", "عدّاد بيطلع لحد 256"],
+                ["مبابي جاب الأهداف دي في 308 ماتش بس.", "عدّاد 308"],
+                ["ست مرات هداف الدوري، وخمس مرات أحسن لاعب فيه.", "أرقام 6 و5 بتظهر بالتتابع"],
+                ["وست دوريات وأربع كؤوس فرنسا.", "كؤوس بتتراص"],
+                ["[short pause] وفي الطريق عدّى أسطورة… مين؟", "ضلّ لاعب من غير اسم"],
+                ["[excited] كافاني! هدفه رقم 201 في مارس 2023 خلّاه الهداف التاريخي للنادي.", "اسم كافاني ثم رقم 201 ولقطة هدف"],
+                ["وفي 2024 راح ريال مدريد.", "شعار باريس يبعد وريال يقرّب"],
+                ["وباريس ماخدتش ولا يورو.", "يورو بيتشطب"],
+                ["[intrigued] بس مين الحارس اللي وقف قدامه في أول نهائي أبطال؟ الإجابة في الجزء 9 اشترك عشان تشوفه أول ما ينزل.", "حارس من ضهره"]]
+            },
+            {
+                t: "النهائي اللي فلت", y: "2020", e: "وجع", tx: "لشبونة 2020", h2: "أول نهائي أبطال لباريس… وفرصة صريحة قدام مبابي.",
+                v: "ابدأ بتوتر، واخفض الصوت وقت الفرصة، وبعدها نبرة خسارة هادية.", pin: "خمّن: مين ضيّع ضربة الجزاء اللي طلّعت فرنسا من اليورو؟ الإجابة في الجزء 10 👇", a: 6, r: 5, src: [11, 9],
+                q: ["Mbappé Bayern PSG 2020", "Mbappé Champions League 2020", "Kylian Mbappé 2020"],
+                ans: [6, "مانويل"],
+                beats: [["[tense] هو والحارس بس، ونهائي دوري الأبطال 0-0… إيه اللي حصل؟", "لوحة 0-0 وساعة الشوط"],
+                ["أغسطس 2020، لشبونة، وباريس في أول نهائي أبطال في تاريخها.", "شعارات وكأس الأبطال"],
+                ["وقدامها بايرن ميونخ، ومبابي راجع من إصابة.", "لقطة تسخين"],
+                ["قبل الاستراحة بثواني، غلطة من ألابا، والكورة توصل لمبابي.", "إعادة بالبطيء لتمريرة ألابا"],
+                ["حوالي 12 ياردة بس، ومفيش غير الحارس قدامه.", "زووم على المرمى من غير ما وش الحارس يبان"],
+                ["[short pause] هيعملها؟", "قطع أسود وصمت"],
+                ["[excited] سدّدها على طول في الحارس… مانويل نوير!", "لقطة الصدّ واسم «نوير» وصمت لحظة"],
+                ["وفي الدقيقة 59، كومان يسجّل برأسية، وبايرن يكسب 1-0.", "هدف كومان وفرحة بايرن"],
+                ["[intrigued] طب بعدها بـ10 شهور… مين ضيّع الضربة اللي طلّعت فرنسا من اليورو؟ الإجابة في الجزء 10 اشترك عشان تشوفه أول ما ينزل.", "كورة على نقطة الجزاء من غير لاعب"]]
+            },
+            {
+                t: "الضربة اللي سكّتت فرنسا", y: "2021", e: "وجع", tx: "بوخارست · 2021", h2: "ضربة جزاء واحدة بتطلّع فرنسا من يورو 2020… مين ضربها؟",
+                v: "تصاعد توتر، وبعدين هدوء حزين عند الضربة الأخيرة.", pin: "خمّن: ليلة ما جدّد مع باريس سجّل كام جول؟ الإجابة في الجزء 11 👇", a: 6, r: 5, src: [12],
+                q: ["Mbappé Euro 2020", "Mbappé France Switzerland", "Kylian Mbappé 2021"],
+                ans: [6, "مبابي"],
+                beats: [["[tense] فرنسا كسبانة 3-1 وفاضل ربع ساعة… إزاي خرجت؟", "لوحة النتيجة 3-1"],
+                ["يونيو 2021، دور الستاشر في يورو 2020، قدام سويسرا.", "لقطة واسعة للاستاد"],
+                ["بس سويسرا ساوتها 3-3 في الدقيقة 90.", "3-3 على الشاشة"],
+                ["والماتش راح لركلات الترجيح.", "أرقام الركلات"],
+                ["أول 9 ضربات اتسجلت كلها.", "تسع علامات صح"],
+                ["[short pause] وفاضل ضربة فرنسا الخامسة… مين هيضربها؟", "علامة استفهام على نقطة الجزاء"],
+                ["[excited] مبابي. وياني سومر، حارس سويسرا، يصدها.", "الصدّ بالبطيء وصمت"],
+                ["وفرنسا تخرج، وسويسرا توصل للدور اللي بعده لأول مرة من 1954.", "فرحة سويسرا ووش مبابي"],
+                ["[softly] وبيليه وقف جنبه بعدها.", "وقفة صامتة"],
+                ["[mischievous] بس تخمّن ليلة ما جدّد مع باريس سجّل كام جول؟ الإجابة في الجزء 11 اشترك عشان تشوفه أول ما ينزل.", "قميص باريس وعدّاد متغطّي"]]
+            },
+            {
+                t: "قال لمدريد لأ… تاني", y: "2021–2022", e: "فضول", tx: "السبت 21 مايو", h2: "مدريد انتظرته سنين… وفي آخر لحظة باريس خطفته.",
+                v: "تشويق صحفي وبعدين مفاجأة عند «وقّع».", pin: "خمّن: في نهائي مونديال 2022 رجّع فرنسا من 0-2 في كام دقيقة؟ الإجابة في الجزء 12 👇", a: 6, r: 5, src: [13, 0],
+                q: ["Mbappé PSG 2022", "Mbappé Parc des Princes 2022", "Kylian Mbappé 2022"],
+                ans: [6, "تلات أجوال"],
+                beats: [["[tense] الكل قال: رايح ريال… وبعدين وقّع مع باريس. إزاي؟", "عناوين أخبار بتتغير"],
+                ["أغسطس 2021، ريال عرضت 180 مليون يورو في مبابي.", "رقم 180 وملعب باريس"],
+                ["وباريس رفضته، وعقده فاضل له سنة.", "رقم 180 عليه X"],
+                ["وقعد الموسم كله، وبقى هداف الدوري وأكتر واحد صنع أهداف.", "لقطات أهداف وتمريرات"],
+                ["ومايو 2022 الأخبار بتقول إنه اتفق مع ريال.", "شعار ريال ومؤشر موافقة"],
+                ["[short pause] بس يوم السبت، قبل ماتش ميتز، وقف قدام الجمهور.", "كاميرا من وراه وهو داخل الملعب"],
+                ["[excited] ووقّع تلات سنين جداد مع باريس، وسجّل تلات أجوال في الماتش نفسه!", "قميص باريس وعدّاد 3"],
+                ["[intrigued] طب في نهائي مونديال 2022، رجّع فرنسا من 0-2 في كام دقيقة？ الإجابة في الجزء 12 اشترك عشان تشوفه أول ما ينزل.", "لوحة 0-2 وساعة من غير عقارب"]]
+            },
+            {
+                t: "هاتريك وخسر", y: "2022", e: "وجع", tx: "قطر 2022 · النهائي", h2: "فاضل 10 دقايق في نهائي كأس العالم… وبعدين حصل ده.",
+                v: "هدوء قبل العاصفة، وبعدين تسارع ووجع، وفي الآخر سؤال بتشويق.", pin: "خمّن: بعد ما مناخيره اتكسرت رجع يلعب بعد كام يوم؟ الإجابة في الجزء 13 👇", a: 5, r: 4, src: [0],
+                q: ["Mbappé World Cup 2022 final", "Mbappé Argentina France 2022", "Kylian Mbappé 2022 World Cup"],
+                ans: [5, "دقيقتين"],
+                beats: [["[tense] 0-2 في نهائي كأس العالم… وفاضل 10 دقايق. مين هينقذها؟", "لوحة 0-2 وعدّاد الوقت"],
+                ["ديسمبر 2022، قطر، والأرجنتين متقدمة بهدف ميسي وهدف دي ماريا.", "لقطة واسعة للاستاد ثم هدفين الأرجنتين"],
+                ["ومبابي عنده 23 سنة، ولسه ماسجلش.", "وش مبابي ثابت"],
+                ["والكل كان فاكر إن الماتش خلص.", "شاشة سودا قصيرة"],
+                ["[short pause] بس الدقايق اللي بعد كده كانت جنون.", "موسيقى تتصاعد"],
+                ["[excited] سجّل مرتين في دقيقتين، وبقت 2-2!", "الهدفين وعدّاد 2-2"],
+                ["وفي الوقت الإضافي، ضربة جزاء، 3-3.", "عدّاد 3-3"],
+                ["هاتريك في النهائي، ماحدش عملها قبله غير جيف هيرست.", "اسم هيرست وسنة 1966"],
+                ["[softly] بس الأرجنتين كسبت بالترجيح.", "لقطة هادية"],
+                ["[intrigued] طب لما مناخيره اتكسرت في يورو 2024… رجع بعد كام يوم؟ الإجابة في الجزء 13 اشترك عشان تشوفه أول ما ينزل.", "ماسك ورزنامة من غير أرقام"]]
+            },
+            {
+                t: "بطولة بمناخير مكسورة", y: "2024", e: "وجع", tx: "يورو 2024 · الكابتن", h2: "كابتن فرنسا في يورو 2024… ووشه مغطّى بماسك.",
+                v: "جدّي، ووجع هادئ عند «وصف أداءه بالفشل».", pin: "خمّن: كام ألف استنّوه في البرنابيو؟ اكتب رقمك، والإجابة في الجزء 14 👇", a: 6, r: 5, src: [14, 15, 0],
+                q: ["Mbappé Euro 2024", "Mbappé mask Euro 2024", "Kylian Mbappé France 2024"],
+                ans: [5, "8 أيام"],
+                beats: [["[tense] مناخيره اتكسرت في أول ماتش… وكمّل بماسك على وشه. هيسجّل؟", "ماسك على الوش ولقطة قريبة"],
+                ["يونيو 2024، يورو ألمانيا، ومبابي كابتن فرنسا.", "شارة الكابتن"],
+                ["قدام النمسا، وشه خبط في كتف مدافع.", "الاصطدام بالبطيء"],
+                ["وخرج من الاستاد بالإسعاف.", "لقطة الإسعاف"],
+                ["ماحتاجش عملية، بس الماسك بيحجب جزء من نظره.", "POV من ورا الماسك"],
+                ["[short pause] ورجع بعد 8 أيام قدام بولندا.", "عدّاد 8 أيام"],
+                ["[excited] وسجّل ضربة جزاء. وده كان هدفه الوحيد في البطولة.", "هدف جزاء وشيل الماسك للاحتفال"],
+                ["وفرنسا خسرت نص النهائي قدام إسبانيا 2-1.", "صافرة النهاية"],
+                ["وهو وصف أداءه بإنه فشل.", "وش مبابي"],
+                ["[mischievous] طب بعد اليورو بأيام… كام ألف استنّوه في البرنابيو؟ الإجابة في الجزء 14 اشترك عشان تشوفه أول ما ينزل.", "مدرجات البرنابيو من غير أي رقم"]]
+            },
+            {
+                t: "الحلم اتأخر بس وصل", y: "2024", e: "انتصار", tx: "من غير مقابل 🤍", h2: "نادي أحلامه… ووقّع فيه ببلاش.",
+                v: "نبرة حلم، وفرحة هادئة عند الأرقام.", pin: "خمّن: بعد مونديال 2026 بقى عنده كام هدف في كأس العالم؟ الإجابة في الجزء 15 👇", a: 4, r: 3, src: [0, 16],
+                q: ["Mbappé Real Madrid 2024", "Mbappé presentation Bernabéu", "Kylian Mbappé Real Madrid"],
+                ans: [7, "80"],
+                beats: [["[dreamy] 7 سنين ريال بيحاول يضمه… وإيه اللي وقّفه كل مرة؟", "عدّاد 7 سنين وشعار ريال"],
+                ["من 2017 والريال بيحاول يضم مبابي، وكل مرة الحكاية بتقف.", "رزنامة بتقلّب سنين"],
+                ["وعقده مع باريس كان بيقفل الباب.", "باب بيتقفل"],
+                ["[short pause] طب إيه اللي اتغيّر؟", "شاشة سودا"],
+                ["عقده مع باريس خلص، وبقى حرّ.", "عقد بيتقطّع"],
+                ["وفي 3 يونيو 2024، مدريد أعلنت إنه وقّع خمس سنين.", "إعلان التوقيع"],
+                ["وقال إن حلمه اتحقق.", "وشه وهو بيتكلم"],
+                ["وفي 16 يوليو، وقف قدام 80 ألف في البرنابيو.", "لقطة واسعة للمدرجات"],
+                ["[excited] وسجّل في أول ماتش رسمي، وخلّص موسمه الأول بـ44 هدف.", "هدف السوبر وعدّاد 44"],
+                ["[intrigued] بس تخمّن بعد مونديال 2026 بقى عنده كام هدف في كأس العالم؟ الإجابة في الجزء 15 اشترك عشان تشوفه أول ما ينزل.", "كأس العالم وعدّاد متغطّي"]]
+            },
+            {
+                t: "الرقم اللي خده من ميسي", y: "2026", e: "انتصار", tx: "20 قدام 21", h2: "ماتش مالوش كأس… ورقم ميسي على المحك.",
+                v: "خيبة أمل أولاً، وبعدين فخر هادئ عند 22.", pin: "خمّن: جه تاني في الكرة الذهبية 2026 ورا مين؟ الإجابة في الجزء 16 👇", a: 6, r: 5, src: [17, 18],
+                q: ["Mbappé World Cup 2026", "Mbappé France 2026", "Kylian Mbappé 2025"],
+                ans: [6, "22"],
+                beats: [["[tense] ماتش المركز التالت… وهو بيطارد رقم ميسي. هيوصله؟", "لقطة حزينة وبعدها رقم"],
+                ["يوليو 2026، فرنسا خسرت نص النهائي قدام إسبانيا.", "شعار نص النهائي"],
+                ["فاضل ماتش المركز التالت قدام إنجلترا.", "شعار الماتش"],
+                ["مبابي داخله ومعاه 20 هدف في كأس العالم.", "عدّاد 20"],
+                ["وميسي ماسك 21.", "20 جنب 21"],
+                ["[short pause] يعني ناقصه هدفين بس… في ماتش مالوش كأس.", "عدّاد 2"],
+                ["[excited] وسجّل اتنين! وبقى 22 هدف، أكتر هداف في تاريخ كأس العالم.", "الهدفين ثم 22 كبير"],
+                ["بس إنجلترا كسبت 6-4.", "النتيجة 6-4"],
+                ["[softly] وقال إنه كان يفضّل يلعب النهائي بدل الرقم.", "وشه"],
+                ["[mischievous] طب في نفس السنة جه تاني في الكرة الذهبية… تخمّن ورا مين؟ الإجابة في الجزء 16 اشترك عشان تشوفه أول ما ينزل.", "الكرة الذهبية وضلّ من غير ملامح"]]
+            },
+            {
+                t: "رقم جديد… ولسه فيه حلم ناقص", y: "ديسمبر 2026", e: "فضول", tx: "قبل عيد ميلاده الـ28", h2: "آخر فرصة لمبابي يكسر رقم ميسي قبل عيد ميلاده.",
+                v: "حماس في الأرقام، وهدوء حزين عند الحلم الناقص.", pin: "خمّن: مكافأة كأس العالم اللي كسبها سنة 2018 راحت فين؟ الإجابة في الفيلم الكامل، قريبًا 👇", a: 6, r: 5, src: [20, 21, 19, 23],
+                q: ["Mbappé Real Madrid 2026", "Mbappé Real Madrid Arsenal", "Kylian Mbappé Real Madrid 2025"],
+                ans: [8, "هاري"],
+                film: "اتبرّع بكل مكافآته من مونديال 2018 لجمعية Premiers de Cordée، اللي بتقدّم رياضة لأطفال في المستشفيات وذوي إعاقة.",
+                beats: [["[intrigued] ميسي 77 هدف… ومبابي 76. فاضل له 11 يوم. هيلحق؟", "76 جنب 77 ورزنامة 20 ديسمبر"],
+                ["ده رقم ميسي في دوري الأبطال… قبل سن 28.", "رقم ميسي"],
+                ["ومبابي هيكمل 28 يوم 20 ديسمبر.", "عدّاد 11 يوم"],
+                ["يعني دي آخر فرصة.", "قطع أسود"],
+                ["9 ديسمبر، لندن، وريال قدام آرسنال.", "ملعب الإمارات"],
+                ["[short pause] هدف بعد 88 ثانية… بس الرقم لسه ناقص.", "هدف سريع وعدّاد ثواني"],
+                ["[excited] وهدف تاني في الدقيقة 19… وبقى 78!", "رقم 78 يعدّي 77"],
+                ["ومدريد كسبت 4-2.", "النتيجة 4-2"],
+                ["وفي أكتوبر جه تاني في الكرة الذهبية، ورا هاري كين بـ28 نقطة.", "ترتيب الكرة الذهبية"],
+                ["[calm] ولسه ماكسبش مع مدريد لا الدوري ولا الأبطال.", "كأس الأبطال بعيد وفاضي"],
+                ["[intrigued] بس تخمّن مكافأة كأس العالم اللي كسبها… راحت فين؟ الإجابة في الفيلم الكامل.", "كأس العالم وكارت «الفيلم الكامل قريبًا»"]]
+            }
+        ];
+        const L = [["Wikipedia: Kylian Mbappé", "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"],
+        ["UEFA: Weekly Wonderkid (ديسمبر 2015)", "https://www.uefa.com/news-media/news/022a-0f8e24064430-2b309e21f4c2-1000--uefa-com-s-weekly-wonderkid-kylian-mbappe"],
+        ["Ligue 1: سنين موناكو (2013 وأول هدف)", "https://www.ligue1.com/Articles/LEGENDS/2021/02/18/kylian-mbappe-the-monaco-years-psg"],
+        ["Ligue 1: أرقامه في الدوري (الدقيقة 88)", "https://www.ligue1.com/Articles/News/2024/05/23/kylian-mbappe-38-ligue-1-by-numbers"],
+        ["ESPN: الطفولة وبوسترات رونالدو", "https://africa.espn.com/football/story/_/id/37491276/kylian-mbappe-world-best-player-20"],
+        ["AP عبر Deccan Herald: زيارة مدريد ديسمبر 2012", "https://www.deccanherald.com/sports/football/mbappe-to-madrid-bond-stretches-back-years-2-3154029"],
+        ["FourFourTwo: جوليان لورون عن مبابي", "https://www.fourfourtwo.com/person/player/kylian-mbappe-was-something-new-for-french-football-and-hes-already-an-all-time-great-clairefontaine-pressure-and-pressing-espn-journalist-julien-laurens-on-how-frances-captain-reached-the-top"],
+        ["Goal: مبابي عن زيدان وفالديبيباس", "https://www.goal.com/en-sg/lists/kylian-mbappe-reveals-idols-cristiano-ronaldo-zinedine-zidane-inspired-dream-real-madrid-move-explains-spanish-giants/blt449fcaedf8a90ee9"],
+        ["UEFA: انتقاله لباريس إعارة", "https://uefa.com/uefachampionsleague/news/0257-0df0061abe10-936b1f6a50e1-1000--why-paris-made-their-move-for-kylian-mbappe"],
+        ["ESPN: حصاده مع باريس", "https://global.espn.com/football/story/_/id/40251891/au-revoir-kylian-mbappe-how-judge-psg-legacy"],
+        ["beIN: هدفه رقم 201 مع باريس", "https://www.beinsports.com/en-us/soccer/ligue-1/articles-video/ligue-1-where-does-mbapp%C3%A9-stand-in-history-2024-05-10"],
+        ["Sky Sports: نهائي الأبطال 2020", "https://www.skysports.com/football/psg-vs-bay-munich/report/426071"],
+        ["UEFA: فرنسا 3-3 سويسرا", "https://www.uefa.com/uefaeuro/history/news/026a-12a17a65fa6e-fa079c658607-1000--france-33-switzerland-pens-45-sommer-save-seals-natis-progress/"],
+        ["AP: تجديده مع باريس مايو 2022", "https://www.ksat.com/sports/2022/05/21/ap-source-mbappe-to-stay-at-psg-after-rejecting-real-madrid/"],
+        ["ESPN: كسر الأنف قدام النمسا", "https://global.espn.com/football/story/_/id/40372790/mbappe-injury-france-win-austria"],
+        ["AP: هدفه قدام بولندا بالماسك", "https://www.ksat.com/sports/2024/06/25/kylian-mbappe-scores-on-return-from-broken-nose-and-france-draws-1-1-with-poland-at-euro-2024/"],
+        ["Guardian عبر Yahoo: تقديمه في البرنابيو", "https://uk.sports.yahoo.com/news/kylian-mbapp-fulfils-real-madrid-160752587.html"],
+        ["ESPN: أرقام مونديال 2026 (22 هدف)", "https://www.espn.com/soccer/story/_/id/49394546/fifa-world-cup-2026-stats-kylian-mbappe-tops-lionel-messi-22-michael-olise-breaks-pele-record-7-jude-bellingham-7-most-ever-england"],
+        ["Fox Sports: ختام مونديال 2026", "https://www.foxsports.com/stories/soccer/where-find-kylian-mbappe-frances-stars-after-2026-world-cup"],
+        ["ESPN: الكرة الذهبية 2026 (كين قدام مبابي)", "https://www.espn.com/story/_/id/50330001"],
+        ["Al Jazeera: رقم ميسي في الأبطال 9/12/2026", "https://www.aljazeera.com/sports/2026/12/9/mbappe-breaks-messis-champions-league-record-as-real-madrid-beat-arsenal"],
+        ["ESPN: مدريد 4-2 آرسنال والأرقام القياسية", "https://www.espn.com/story/_/id/50734545"],
+        ["FourFourTwo: موناكو تنهي سيطرة باريس", "https://www.fourfourtwo.com/news/monaco-end-psg-dominance-win-ligue-1-title"],
+        ["Sports Illustrated: تبرّعه بمكافآت مونديال 2018", "https://vault.si.com/vault/2018/12/17/gift-gifted"]];
+        const $ = id => document.getElementById(id);
+        const FE = { "فضول": "#8db4ff", "وجع": "#ff8173", "انتصار": "#e8c15a" };
+        const clean = s => s.replace(/\[[^\]]*\]\s*/g, "").trim();
+        const wc = s => clean(s).split(/\s+/).filter(w => /[0-9A-Za-z\u0600-\u06FF]/.test(w)).length;
+        const bd = b => wc(b[0]) / 2.5 + (b[0].match(/\[short pause\]/g) || []).length * 0.4;
+        S.forEach(s => {
+            let t = 0; s.tm = s.beats.map(b => { const d = bd(b), o = { a: t, b: t + d }; t += d; return o }); s.T = Math.round(t); s.W = s.beats.reduce((n, b) => n + wc(b[0]), 0); s.cl = s.beats.map(b => clean(b[0])); s.full = s.beats.map(b => b[0]); s.tot = t; s.hw = wc(s.beats[0][0]);
+            s.ap = Math.round(s.tm[s.a].a / t * 100)
+        });
+        const R = x => Math.round(x);
+        const lastLn = s => s.cl[s.cl.length - 1];
+        const ask = s => lastLn(s).split(" الإجابة في ")[0];
+        const part = i => i < S.length - 1 ? `الإجابة في الجزء ${i + 2}` : "الإجابة في الفيلم الكامل";
+        const ansAt = s => { const [k, w] = s.ans; return s.tm[k].a + (s.full[k].match(/\[short pause\]/g) || []).length * 0.4 + wc(s.cl[k].slice(0, s.cl[k].indexOf(w))) / 2.5 };
+        const link = i => { const s = S[i], n = S[i + 1]; return n ? n.cl[n.ans[0]] : s.film };
+        const kls = (s, k) => k === 0 ? "k0" : k === s.r ? "kr" : k === s.a ? "ka" : k === s.beats.length - 1 ? "ke" : "";
+        const LAB = { k0: ["هوك", "#8db4ff"], kr: ["إعادة شد", "#e8c15a"], ka: ["الإجابة", "#7be0a4"], ke: ["سؤال للي بعده", "#ff8173"] };
+        const TABS = [["s", "السكريبت"], ["v", "الصوت"], ["m", "المونتاج"], ["p", "النشر"]];
+        $("nav").innerHTML = S.map((s, i) => `<button class="chip" data-go="${i}" data-e="${s.e}"><i>${i + 1}</i><span><b>${s.t}</b><small>${s.e} · ${s.y}</small></span></button>`).join("");
+        function card(s, i) {
+            const nx = S[i + 1];
+            const lines = s.beats.map((b, k) => { const c = kls(s, k), l = LAB[c]; const lb = l && c === "ke" && !nx ? "سؤال الفيلم" : l && l[0]; return `<div class="ln ${c}"><span class="tm">${R(s.tm[k].a)}–${R(s.tm[k].b)}s</span><span>${s.cl[k]}</span>${l ? `<span class="bd" style="--c:${l[1]}">${lb}</span>` : ""}</div>` }).join("");
+            const tl = s.beats.map((b, k) => `<i class="${kls(s, k) ? "k" + (kls(s, k) === "k0" ? "0" : kls(s, k) === "kr" ? "r" : kls(s, k) === "ka" ? "a" : "e") : ""}" style="flex:${(s.tm[k].b - s.tm[k].a).toFixed(2)}"></i>`).join("");
+            const cuts = s.beats.map((b, k) => { const d = s.tm[k].b - s.tm[k].a; return `<div class="cut"><span class="tm">${R(s.tm[k].a)}–${R(s.tm[k].b)}s</span><div><div class="nt">${k === s.beats.length - 1 ? `مكتوب على الشاشة: «${ask(s)}» وتحته «${part(i)}» · الخلفية: ` : ""}${b[1]}${d > 5.5 ? "<em>لقطة طويلة: قسّمها لقطتين</em>" : ""}</div><div class="ln2">${s.cl[k]}</div></div></div>` }).join("");
+            const src = s.src.map(n => `<a href="${L[n][1]}" target="_blank" rel="noopener">${L[n][0]}</a>`).join("");
+            return `<article class="card" id="s${i}" data-e="${s.e}" data-i="${i}">
+<div class="top"><span class="badge">Short ${i + 1} من ${S.length}</span><span class="tag">${s.e}</span><span class="yr">${s.y}</span></div>
 <h2>${s.t}</h2>
-<div class="cols"><div class="side"><div class="phone"><div class="bg"><div class="bgy">${s.y.replace(/^.*?(\d{4}).*$/,"$1")}</div><div class="bgt">${s.t}</div><div class="bgm">9:16 · حط صورتك بزرار «غيّر الصورة»</div></div><img class="pic" alt="" hidden><div class="shade"></div><div class="ov"><span>${s.tx}</span></div><div class="cap"></div></div>
+<div class="cols"><div class="side"><div class="phone"><div class="bg"><div class="bgy">${s.y.replace(/^.*?(\d{4}).*$/, "$1")}</div><div class="bgt">${s.t}</div><div class="bgm">9:16 · حط صورتك بزرار «غيّر الصورة»</div></div><img class="pic" alt="" hidden><div class="shade"></div><div class="ov"><span>${s.tx}</span></div><div class="cap"></div></div>
 <div class="pbtn"><label>📷 غيّر الصورة<input type="file" accept="image/*" data-file="${i}" hidden></label><button class="x" data-rm="${i}" hidden>إزالة</button></div></div>
-<div class="main"><div class="tabs" role="tablist">${TABS.map((t,k)=>`<button class="tab" role="tab" id="t${i}${t[0]}" aria-selected="${k===0}" aria-controls="p${i}${t[0]}" data-tab="${i}:${t[0]}">${t[1]}</button>`).join("")}</div>
+<div class="main"><div class="tabs" role="tablist">${TABS.map((t, k) => `<button class="tab" role="tab" id="t${i}${t[0]}" aria-selected="${k === 0}" aria-controls="p${i}${t[0]}" data-tab="${i}:${t[0]}">${t[1]}</button>`).join("")}</div>
 <section class="panel" role="tabpanel" id="p${i}s" aria-labelledby="t${i}s">
 <div class="stats"><span>⏱ المدة <b>${s.T} ثانية</b></span><span>📝 <b>${s.W}</b> كلمة</span><span>الهوك <b>${s.hw}</b> كلمة</span><span>الإجابة عند <b>${s.ap}%</b></span></div>
 <div class="box"><h3>الهوك الأساسي (أول 3 ثواني)</h3><p class="hk">${s.cl[0]}</p><span class="lab">بديل للاختبار (A/B)</span><p>${s.h2}</p><span class="lab">النص على الشاشة من أول فريم</span><p>${s.tx}</p></div>
@@ -408,17 +1268,17 @@ return `<article class="card" id="s${i}" data-e="${s.e}" data-i="${i}">
 <div class="tl" aria-hidden="true">${tl}</div><div class="lg2"><span style="--c:#8db4ff">هوك</span><span style="--c:#e8c15a">إعادة شد</span><span style="--c:#7be0a4">الإجابة</span><span style="--c:#ff8173">سؤال في الآخر</span></div>
 ${lines}<span class="lab">مكتوب على الشاشة في آخر لقطة</span><p>${ask(s)}<br><b style="color:var(--g2)">${part(i)}</b></p><div class="row"><button class="btn gold" data-tp="${i}">▶ وضع التلقين</button></div></div></section>
 <section class="panel" role="tabpanel" id="p${i}v" aria-labelledby="t${i}v" hidden>
-<div class="box"><h3>الأداء الصوتي</h3><p>${s.v}</p><span class="lab">الإيقاع: حوالي ${(s.W/s.T).toFixed(1)} كلمة في الثانية، والمدة ${s.T} ثانية</span></div>
+<div class="box"><h3>الأداء الصوتي</h3><p>${s.v}</p><span class="lab">الإيقاع: حوالي ${(s.W / s.T).toFixed(1)} كلمة في الثانية، والمدة ${s.T} ثانية</span></div>
 <div class="box"><h3>نسخة Google AI Studio (بالتاجز)<button class="cp" data-c="${i}:ai">نسخ</button></h3><pre class="ai">${s.full.join("\n")}</pre><div class="tags">التاجز بين [ ] بتتشال تلقائي من النسخة النضيفة. [short pause] بتزوّد 0.4 ثانية على المدة.</div></div></section>
 <section class="panel" role="tabpanel" id="p${i}m" aria-labelledby="t${i}m" hidden>
 <div class="box"><h3>خطة المونتاج (${s.beats.length} لقطات على ${s.T} ثانية)</h3>${cuts}<span class="lab">التوقيت محسوب من عدد كلمات كل سطر. غيّر الصورة أو الزووم كل 2-3 ثواني حتى جوه اللقطة الواحدة.</span></div></section>
 <section class="panel" role="tabpanel" id="p${i}p" aria-labelledby="t${i}p" hidden>
-<div class="box"><h3>التعليق المثبّت<button class="cp" data-c="${i}:pin">نسخ</button></h3><p>${s.pin}</p><span class="lab">${nx?`بيشوّق للشورت ${i+2}: «${nx.t}» من غير ما يحرق إجابته`:"آخر شورت: بيفتح النقاش وبيشوّق للفيلم الكامل"}</span></div>
-<div class="box"><h3>فحص الوصلة<button class="cp" data-c="${i}:link">نسخ</button></h3><span class="lab">السؤال في آخر شورت ${i+1}</span><p><b style="color:var(--r)">${ask(s)}</b></p><span class="lab">${nx?`الإجابة في شورت ${i+2}`:"الإجابة اللي لازم تتقال في الفيلم"}</span><p><b style="color:var(--b)">${link(i)}</b></p><span class="lab">${nx?`بتتقال عند الثانية ${R(ansAt(nx))} من ${nx.T}، يعني بعد ${Math.floor(ansAt(nx)/nx.tot*100)}% من الشورت.`:"الفيلم لسه ماتعملش، فخلّي الإجابة دي في نصه التاني."}</span></div>
+<div class="box"><h3>التعليق المثبّت<button class="cp" data-c="${i}:pin">نسخ</button></h3><p>${s.pin}</p><span class="lab">${nx ? `بيشوّق للشورت ${i + 2}: «${nx.t}» من غير ما يحرق إجابته` : "آخر شورت: بيفتح النقاش وبيشوّق للفيلم الكامل"}</span></div>
+<div class="box"><h3>فحص الوصلة<button class="cp" data-c="${i}:link">نسخ</button></h3><span class="lab">السؤال في آخر شورت ${i + 1}</span><p><b style="color:var(--r)">${ask(s)}</b></p><span class="lab">${nx ? `الإجابة في شورت ${i + 2}` : "الإجابة اللي لازم تتقال في الفيلم"}</span><p><b style="color:var(--b)">${link(i)}</b></p><span class="lab">${nx ? `بتتقال عند الثانية ${R(ansAt(nx))} من ${nx.T}، يعني بعد ${Math.floor(ansAt(nx) / nx.tot * 100)}% من الشورت.` : "الفيلم لسه ماتعملش، فخلّي الإجابة دي في نصه التاني."}</span></div>
 <div class="box"><h3>مصادر الشورت</h3><div class="chips">${src}</div></div></section>
 </div></div></article>`}
-$("list").innerHTML=S.map(card).join("");
-$("foot").innerHTML=`<h3>المصادر (كلها اتفتحت واتراجعت)</h3><ul>${L.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join("")}</ul>
+        $("list").innerHTML = S.map(card).join("");
+        $("foot").innerHTML = `<h3>المصادر (كلها اتفتحت واتراجعت)</h3><ul>${L.map(l => `<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join("")}</ul>
 <h3>ملاحظات قبل التسجيل</h3><ul>
 <li>أرقام 2026 (22 هدف في كأس العالم و10 في بطولة 2026، 78 هدف في الأبطال قبل سن 28، المركز التاني في الكرة الذهبية بفارق 28 نقطة) من ESPN وAP وAl Jazeera وFox Sports، وممكن تتحدّث. 22 = 4 في 2018 + 8 في 2022 + 10 في 2026.</li>
 <li>مصدر واحد اتكلم عن 9 أهداف في مونديال 2026 قبل ماتش المركز التالت. الرقم النهائي 10 بإجماع باقي المصادر.</li>
@@ -426,48 +1286,65 @@ $("foot").innerHTML=`<h3>المصادر (كلها اتفتحت واتراجعت)
 <li>كلام مبابي بعد ماتش المركز التالت وعن حلم مدريد اتنقل بمعناه، مش حرفيًا. وفي يورو 2024 لبس الماسك في أغلب الماتشات مش كلها.</li>
 <li>إجابة سؤال شورت 16: مبابي اتبرّع بمكافآته من مونديال 2018 (حوالي 500 ألف دولار حسب Sports Illustrated) لجمعية Premiers de Cordée. لازم الفيلم يجاوب عليها.</li>
 <li>تفاصيل «ماسك بيحجب جزء من نظره» من تصريحاته ومن AP. الصور بتتحمّل تلقائي من Wikimedia Commons بشرط إن اسم الصورة أو وصفها فيه Mbappé، ومن غير تكرار. ولو مفيش صورة مناسبة بتظهر خلفية بالسنة والعنوان، وتقدر تحط صورتك بزرار «غيّر الصورة».</li></ul>`;
-/* النسخ */
-const get=(i,k)=>({cl:S[i].cl.join("\n"),ai:S[i].full.join("\n"),pin:S[i].pin,link:ask(S[i])+"\n"+link(i)})[k];
-function fb(t){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok}
-async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return fb(t)}}
-/* الأحداث */
-function setTab(i,k){TABS.forEach(t=>{const on=t[0]===k;$("t"+i+t[0]).setAttribute("aria-selected",on);$("p"+i+t[0]).hidden=!on})}
-document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-if(d.main){["shorts","film"].forEach(x=>$(x).hidden=x!==d.main);$("rulesbox").hidden=d.main!=="shorts";document.querySelectorAll("[data-main]").forEach(x=>x.classList.toggle("on",x===b))}
-if(d.go!==undefined)$("s"+d.go).scrollIntoView();
-if(d.tab){const p=d.tab.split(":");setTab(p[0],p[1])}
-if(d.c){const p=d.c.split(":"),ok=await copy(get(p[0],p[1]));b.textContent=ok?"اتنسخ ✓":"تعذر النسخ";setTimeout(()=>b.textContent="نسخ",1500)}
-if(d.tp!==undefined){tb.innerHTML=S[d.tp].cl.map(x=>`<p>${x}</p>`).join("");$("tp").classList.add("on");tb.scrollTop=pos=0}
-if(d.rm!==undefined){try{localStorage.removeItem("mbj"+d.rm)}catch(x){}custom.delete(+d.rm);b.hidden=true;resetPic(+d.rm);loadAuto(+d.rm)}
-if(b.id==="tpx")closeTp();
-if(b.id==="tpp"){if(pr)stop();else{b.textContent="⏸ وقف";pos=tb.scrollTop;run()}}});
-/* التلقين */
-const tb=$("tpb");let pr=0,pos=0;
-function run(){pos+=+$("tps").value/6;tb.scrollTop=pos;pr=requestAnimationFrame(run)}
-function stop(){cancelAnimationFrame(pr);pr=0;$("tpp").textContent="▶ ابدأ"}
-function closeTp(){stop();$("tp").classList.remove("on")}
-$("tpf").oninput=e=>tb.style.fontSize=e.target.value+"px";
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("tp").classList.contains("on"))closeTp()});
-/* الصور */
-const custom=new Set(),used=new Set();
-const card_=i=>$("s"+i),pic=i=>card_(i).querySelector(".pic"),cap=i=>card_(i).querySelector(".cap");
-function resetPic(i){const im=pic(i);im.hidden=true;im.removeAttribute("src");cap(i).textContent=""}
-function showPic(i,src,html){const im=pic(i);im.onload=()=>{im.hidden=false};im.onerror=()=>{im.hidden=true;cap(i).textContent=""};im.src=src;cap(i).innerHTML=html||""}
-const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const strip=h=>(h||"").replace(/<[^>]*>/g,"").trim();
-async function api(q){const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch="+encodeURIComponent(q));const j=await r.json();
-return Object.values((j.query||{}).pages||{}).filter(p=>p.imageinfo&&p.imageinfo[0]).sort((a,b)=>(a.index||0)-(b.index||0))}
-function okp(p){const x=p.imageinfo[0],m=x.extmetadata||{},txt=norm(p.title+" "+strip((m.ImageDescription||{}).value)+" "+strip((m.ObjectName||{}).value));
-return /mbapp/.test(txt)&&/\.(jpe?g|png|webp)$/i.test(p.title)&&!used.has(p.title)}
-async function findImg(i){for(const q of S[i].q){let r;try{r=(await api(q)).find(okp)}catch(e){return null}if(r){used.add(r.title);return r}}return null}
-async function loadAuto(i){if(custom.has(i))return;const p=await findImg(i);if(!p||custom.has(i))return;const x=p.imageinfo[0],m=x.extmetadata||{};
-showPic(i,x.thumburl||x.url,`<a href="${x.descriptionurl}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${strip((m.Artist||{}).value).slice(0,40)} · ${strip((m.LicenseShortName||{}).value)}`)}
-function userPic(i,url,save){custom.add(i);showPic(i,url,"صورتك");card_(i).querySelector("[data-rm]").hidden=false;if(save){try{localStorage.setItem("mbj"+i,url)}catch(e){}}}
-document.addEventListener("change",e=>{const f=e.target.dataset.file;if(f===undefined||!e.target.files[0])return;const i=+f,fr=new FileReader();
-fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);userPic(i,c.toDataURL("image/jpeg",.82),true)};im.src=fr.result};fr.readAsDataURL(e.target.files[0]);e.target.value=""});
-(async()=>{for(let i=0;i<S.length;i++){let u=null;try{u=localStorage.getItem("mbj"+i)}catch(e){}if(u)userPic(i,u,false)}
-for(let i=0;i<S.length;i++)await loadAuto(i)})();
-/* الفهرس: الكارت الحالي */
-if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=en.target.dataset.i;document.querySelectorAll(".card.cur,.chip.cur").forEach(x=>x.classList.remove("cur"));en.target.classList.add("cur");const c=document.querySelector(`.chip[data-go="${i}"]`);if(c)c.classList.add("cur")}}),{rootMargin:"-35% 0px -55% 0px"});
-document.querySelectorAll("#list .card").forEach(c=>io.observe(c))}
-</script></body></html>
+        /* النسخ */
+        const get = (i, k) => ({ cl: S[i].cl.join("\n"), ai: S[i].full.join("\n"), pin: S[i].pin, link: ask(S[i]) + "\n" + link(i) })[k];
+        function fb(t) { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand("copy") } catch (e) { } a.remove(); return ok }
+        async function copy(t) { try { await navigator.clipboard.writeText(t); return true } catch (e) { return fb(t) } }
+        /* الأحداث */
+        function setTab(i, k) { TABS.forEach(t => { const on = t[0] === k; $("t" + i + t[0]).setAttribute("aria-selected", on); $("p" + i + t[0]).hidden = !on }) }
+        document.addEventListener("click", async e => {
+            const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+            if (d.main) { ["shorts", "film"].forEach(x => $(x).hidden = x !== d.main); $("rulesbox").hidden = d.main !== "shorts"; document.querySelectorAll("[data-main]").forEach(x => x.classList.toggle("on", x === b)) }
+            if (d.go !== undefined) $("s" + d.go).scrollIntoView();
+            if (d.tab) { const p = d.tab.split(":"); setTab(p[0], p[1]) }
+            if (d.c) { const p = d.c.split(":"), ok = await copy(get(p[0], p[1])); b.textContent = ok ? "اتنسخ ✓" : "تعذر النسخ"; setTimeout(() => b.textContent = "نسخ", 1500) }
+            if (d.tp !== undefined) { tb.innerHTML = S[d.tp].cl.map(x => `<p>${x}</p>`).join(""); $("tp").classList.add("on"); tb.scrollTop = pos = 0 }
+            if (d.rm !== undefined) { try { localStorage.removeItem("mbj" + d.rm) } catch (x) { } custom.delete(+d.rm); b.hidden = true; resetPic(+d.rm); loadAuto(+d.rm) }
+            if (b.id === "tpx") closeTp();
+            if (b.id === "tpp") { if (pr) stop(); else { b.textContent = "⏸ وقف"; pos = tb.scrollTop; run() } }
+        });
+        /* التلقين */
+        const tb = $("tpb"); let pr = 0, pos = 0;
+        function run() { pos += +$("tps").value / 6; tb.scrollTop = pos; pr = requestAnimationFrame(run) }
+        function stop() { cancelAnimationFrame(pr); pr = 0; $("tpp").textContent = "▶ ابدأ" }
+        function closeTp() { stop(); $("tp").classList.remove("on") }
+        $("tpf").oninput = e => tb.style.fontSize = e.target.value + "px";
+        document.addEventListener("keydown", e => { if (e.key === "Escape" && $("tp").classList.contains("on")) closeTp() });
+        /* الصور */
+        const custom = new Set(), used = new Set();
+        const card_ = i => $("s" + i), pic = i => card_(i).querySelector(".pic"), cap = i => card_(i).querySelector(".cap");
+        function resetPic(i) { const im = pic(i); im.hidden = true; im.removeAttribute("src"); cap(i).textContent = "" }
+        function showPic(i, src, html) { const im = pic(i); im.onload = () => { im.hidden = false }; im.onerror = () => { im.hidden = true; cap(i).textContent = "" }; im.src = src; cap(i).innerHTML = html || "" }
+        const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        const strip = h => (h || "").replace(/<[^>]*>/g, "").trim();
+        async function api(q) {
+            const r = await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=" + encodeURIComponent(q)); const j = await r.json();
+            return Object.values((j.query || {}).pages || {}).filter(p => p.imageinfo && p.imageinfo[0]).sort((a, b) => (a.index || 0) - (b.index || 0))
+        }
+        function okp(p) {
+            const x = p.imageinfo[0], m = x.extmetadata || {}, txt = norm(p.title + " " + strip((m.ImageDescription || {}).value) + " " + strip((m.ObjectName || {}).value));
+            return /mbapp/.test(txt) && /\.(jpe?g|png|webp)$/i.test(p.title) && !used.has(p.title)
+        }
+        async function findImg(i) { for (const q of S[i].q) { let r; try { r = (await api(q)).find(okp) } catch (e) { return null } if (r) { used.add(r.title); return r } } return null }
+        async function loadAuto(i) {
+            if (custom.has(i)) return; const p = await findImg(i); if (!p || custom.has(i)) return; const x = p.imageinfo[0], m = x.extmetadata || {};
+            showPic(i, x.thumburl || x.url, `<a href="${x.descriptionurl}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${strip((m.Artist || {}).value).slice(0, 40)} · ${strip((m.LicenseShortName || {}).value)}`)
+        }
+        function userPic(i, url, save) { custom.add(i); showPic(i, url, "صورتك"); card_(i).querySelector("[data-rm]").hidden = false; if (save) { try { localStorage.setItem("mbj" + i, url) } catch (e) { } } }
+        document.addEventListener("change", e => {
+            const f = e.target.dataset.file; if (f === undefined || !e.target.files[0]) return; const i = +f, fr = new FileReader();
+            fr.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); userPic(i, c.toDataURL("image/jpeg", .82), true) }; im.src = fr.result }; fr.readAsDataURL(e.target.files[0]); e.target.value = ""
+        });
+        (async () => {
+            for (let i = 0; i < S.length; i++) { let u = null; try { u = localStorage.getItem("mbj" + i) } catch (e) { } if (u) userPic(i, u, false) }
+            for (let i = 0; i < S.length; i++)await loadAuto(i)
+        })();
+        /* الفهرس: الكارت الحالي */
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const i = en.target.dataset.i; document.querySelectorAll(".card.cur,.chip.cur").forEach(x => x.classList.remove("cur")); en.target.classList.add("cur"); const c = document.querySelector(`.chip[data-go="${i}"]`); if (c) c.classList.add("cur") } }), { rootMargin: "-35% 0px -55% 0px" });
+            document.querySelectorAll("#list .card").forEach(c => io.observe(c))
+        }
+    </script>
+</body>
+
+</html>
