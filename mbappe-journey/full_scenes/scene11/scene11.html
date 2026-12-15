@@ -346,10 +346,10 @@ const flag=(r,k,x,y,w,h)=>box(r,x,y,w,h,`border-radius:22px;overflow:hidden;bord
 shot('hook','#060a14','none',r=>{
   const A=bgA(r,'#13244f','#060a14','40%');
   const mk=(txt,col,fn)=>{ const c=box(r,110,520,860,440,`border-radius:34px;background:${IVORY};color:${col};box-shadow:0 34px 90px rgba(0,0,0,.7);overflow:hidden;direction:rtl`,
-    `<div style="position:absolute;right:0;top:0;background:${RED};color:#fff;font-size:44px;line-height:1.7;padding:0 38px;border-radius:0 0 0 24px">عاجل</div><div style="position:absolute;left:0;right:0;top:110px;text-align:center;font-size:130px;line-height:1.35;white-space:nowrap">${txt}</div>`); fn(c); return c };
+    `<div style="position:absolute;right:0;top:0;background:${RED};color:#fff;font-size:44px;line-height:1.7;padding:0 38px;border-radius:0 0 0 24px">عاجل</div><div style="position:absolute;left:0;right:0;top:118px;text-align:center;font-size:116px;line-height:1.35;white-space:nowrap">${txt}</div>`); fn(c); return c };
   const c1=mk('رايح ريال؟','#0b1226',c=>crest(c,'real-madrid.png',380,300,100)), c2=mk('وقّع مع باريس؟','#004170',c=>badge(c,'psg',385,298,90));
-  const st=T2(r,'وقّع',250,640,580,190,140,`color:${RED};border:14px solid ${RED};border-radius:26px;background:rgba(244,236,220,.1);text-shadow:none`);
-  const q=tx(r,'إزاي؟',1040,250,`color:${GOLD}`);
+  const st=T2(r,'وقّع',120,828,340,116,80,`color:${RED};border:9px solid ${RED};border-radius:20px;background:rgba(244,236,220,.1);text-shadow:none`);
+  const q=tx(r,'إزاي؟',1000,220,`color:${GOLD}`);
   return t=>{ A(t); fl(c1,t,.12,T.hk2); fl(c2,t,T.hk2+.26,99);
     const p=pr(t,T.sign,.3); set(st,clamp(p*3),lerp(2.2,1,out(p)),shake(t,T.sign,10,.3),0,-12);
     pop(q,t,T.q,1.8); q.style.transform+=` translateX(${shake(t,T.q,14)}px)` }
