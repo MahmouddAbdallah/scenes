@@ -1,0 +1,220 @@
+{
+  "project": "mbappe-journey",
+  "scene": "scene07",
+  "scene_title": "19 سنة… وهدف في نهائي المونديال",
+  "audio_file_in_repo": "mbappe-journey/full_scenes/scene07/scene07.wav",
+  "audio_present_in_repo": false,
+  "audio_duration_seconds": 32.4,
+  "timing_basis": "Calculated from the seventh short (S[6]) in mbappe-journey/mbappe-journey.html, using the same timing rule as the previous Mbappé scene JSON: spoken words ÷ 2.5, plus 0.4 seconds for the single [short pause]. The nine narration beats contain 80 spoken words and total 32.4 seconds (the project UI rounds this to 32 seconds). The scene07 folder and scene07.wav are not present on the main branch at the time this file was prepared, so these are script-based editorial timecodes, not waveform-aligned cuts. Re-check and fine-tune the cuts against scene07.wav after it is uploaded.",
+  "photo_folder": "mbappe-journey/full_scenes/assets/photos/",
+  "image_download_note": "كل عناصر الـ timeline صور فوتوغرافية حقيقية فقط: لا توجد رسومات أو صور مولّدة أو موشن جرافيك أو بطاقات إحصائية. احفظ كل صورة باسم filename داخل full_scenes/assets/photos. direct_image_url هو رابط الصورة المباشر عند توفره؛ لو قيمته null افتح source_page ونزّل الصورة من صفحة المصدر بعد التأكد من الترخيص. صور Getty ووكالات الأنباء قد تتطلب طلب نسخة مرخّصة بدل التنزيل المباشر.",
+  "rights_note": "وجود رابط مباشر للصورة لا يمنح حق إعادة استخدامها. صور Getty / AFP / Reuters / Sport Photo Gallery / World Press Photo غالبًا تتطلب ترخيصًا أو إذنًا من صاحب الحقوق، خصوصًا على YouTube أو في الاستخدام التجاري. صور Wikimedia Commons المحددة هنا لها تراخيص Creative Commons؛ التزم بنسبة العمل للمصور، ورابط الترخيص، وأي شرط ShareAlike عند الاقتضاء. راجع صفحة كل صورة قبل النشر لأن شروط الترخيص والاعتماد تخص الصورة نفسها.",
+  "timeline": [
+    {
+      "id": "photo_01",
+      "start_sec": 0.0,
+      "end_sec": 3.6,
+      "filename": "scene07_01_mbappe_2018_world_cup_final_celebration_tasnim.jpg",
+      "narration_cue": "مين مراهق سجّل في نهائي المونديال بعد 60 سنة؟",
+      "visual_direction": "افتح بصورة فوتوغرافية حقيقية لمبابي في أرض الملعب خلال نهائي فرنسا وكرواتيا 2018. اختَر الكادر الذي يبرز مبابي وحده أو بوضوح في المقدمة. استخدم الصورة كاملة مع زووم بسيط فقط؛ لا تضف رقم 60 أو عنوانًا أو أي عنصر مرسوم فوقها.",
+      "source_page": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_2018_Final_43_Tasnim.jpg",
+      "source_credit": "Meghdad Madadi / Tasnim News Agency — France v Croatia, 2018 FIFA World Cup Final, 15 July 2018.",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/FIFA_World_Cup_2018_Final_43_Tasnim.jpg",
+      "download_note": "رابط مباشر من Wikimedia Commons. حمّل النسخة الأصلية من صفحة الملف، واحتفظ باسم المصور والوكالة ورابط الترخيص عند كتابة الاعتماد.",
+      "rights": "Creative Commons Attribution 4.0 International (CC BY 4.0), as listed on the Commons file page. Credit the photographer and Tasnim, link the licence, and indicate if you made edits.",
+      "accuracy_note": "الصورة من نهائي فرنسا وكرواتيا يوم 15 يوليو 2018. استخدمها كافتتاح بصري للسؤال، وليس كإثبات وحدها على لحظة تسجيل الهدف."
+    },
+    {
+      "id": "photo_02",
+      "start_sec": 3.6,
+      "end_sec": 6.8,
+      "filename": "scene07_02_mbappe_france_croatia_world_cup_final_2018_getty.jpg",
+      "narration_cue": "يوليو 2018، موسكو، فرنسا قدام كرواتيا في النهائي.",
+      "visual_direction": "استخدم صورة صحفية مختلفة لمبابي بقميص فرنسا أثناء نهائي كأس العالم أمام كرواتيا. اختَر لقطة ملعب واضحة يظهر فيها مبابي ولاعبو المباراة فقط؛ لا تستخدم صورة احتفال الكأس نفسها مرة ثانية. حركة زووم بطيئة كافية.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-during-the-2018-fifa-world-cup-russia-final-news-photo/999533762",
+      "source_credit": "Foto Olimpik / NurPhoto via Getty Images — Kylian Mbappé during the 2018 FIFA World Cup Final, 15 July 2018.",
+      "direct_image_url": null,
+      "download_note": "افتح صفحة Getty Images لعرض الصورة وطلب النسخة المرخّصة. لم أضع رابط تنزيل مباشر غير موثوق.",
+      "rights": "Getty Images / NurPhoto rights-managed editorial photograph. Obtain the appropriate licence or permission before publication.",
+      "accuracy_note": "الصورة من النهائي نفسه في موسكو يوم 15 يوليو 2018، وليست من مباراة الأرجنتين أو من احتفال ما بعد التتويج."
+    },
+    {
+      "id": "photo_03",
+      "start_sec": 6.8,
+      "end_sec": 10.4,
+      "filename": "scene07_03_mbappe_france_argentina_2018_round_of_16.jpg",
+      "narration_cue": "وقبلها بأسبوعين سجّل اتنين قدام الأرجنتين، والماتش خلص 4-3.",
+      "visual_direction": "استخدم الصورة الأرشيفية من مباراة فرنسا والأرجنتين في دور الـ16، يظهر فيها مبابي يحتفل أو يتحرك بعد إحدى هجماته. يفضل كادر مبابي ولاعبي المنتخب داخل الملعب من دون صور جماهير أو احتفالات مختلطة. لا تضف نتيجة 4-3 كجرافيك؛ الصورة وحدها هي المطلوبة.",
+      "source_page": "https://www.eluniverso.com/deportes/2018/07/01/nota/6836936/francia-4-argentina-3-partido-mundial/",
+      "source_credit": "AFP photo published by El Universo — France v Argentina, 30 June 2018.",
+      "direct_image_url": "https://cloudfront-us-east-1.images.arcpublishing.com/eluniverso/VFQNJZ3SMVF3TA5BFHCHWS6HS4.jpg",
+      "download_note": "الرابط المباشر للصورة المنشورة مع تقرير المباراة. راجع اعتماد AFP في صفحة المقال واطلب الإذن من صاحب الحقوق قبل إعادة الاستخدام.",
+      "rights": "AFP editorial photograph republished by El Universo. Copyright/licence not confirmed for reuse; obtain permission from the rights holder.",
+      "accuracy_note": "فرنسا فازت على الأرجنتين 4-3 يوم 30 يونيو 2018، وسجل مبابي هدفين. استخدم الصورة لهذه المباراة تحديدًا، لا للنهائي."
+    },
+    {
+      "id": "photo_04",
+      "start_sec": 10.4,
+      "end_sec": 12.8,
+      "filename": "scene07_04_mbappe_croatia_defender_duel_2018_final.jpg",
+      "narration_cue": "الكل كان بيسأل: هيعملها في النهائي؟",
+      "visual_direction": "اقطع إلى لقطة فعلية لمبابي وهو يواجه مدافع كرواتي في نهائي 2018، ويفضل الصورة التي يظهر فيها دوماغوي فيدا وهو يحاول إيقافه. اللقطة فيها توتر المباراة وتخدم السؤال من غير الحاجة إلى شاشة سوداء أو علامة استفهام مرسومة.",
+      "source_page": "https://www.sportphotogallery.com/football/kylian-mbappe-france-action-v-croatia-world-cup-final-2018-30124/",
+      "source_credit": "Laurence Griffiths / Getty Images via Sport Photo Gallery — Kylian Mbappé in action v Croatia, 2018 World Cup Final.",
+      "direct_image_url": "https://www.sportphotogallery.com/content/images/cmsfiles/product/30124/30750-list.jpg",
+      "download_note": "الرابط المباشر للمعاينة منشور على Sport Photo Gallery. راجع صفحة المصدر لطلب ترخيص الصورة الأصلية قبل الاستخدام.",
+      "rights": "Getty Images rights-managed editorial photograph. Licence/permission required; a preview URL is not a reuse licence.",
+      "accuracy_note": "الصورة من نهائي 2018 أمام كرواتيا. لا تقدّمها باعتبارها لقطة الهدف نفسه؛ هي لقطة مواجهة داخل المباراة."
+    },
+    {
+      "id": "photo_05",
+      "start_sec": 12.8,
+      "end_sec": 15.6,
+      "filename": "scene07_05_mbappe_controls_ball_france_croatia_final_2018.jpg",
+      "narration_cue": "فرنسا كانت ماسكة الماتش، وجت له الكورة.",
+      "visual_direction": "استخدم لقطة مختلفة لمبابي وهو يسيطر على الكرة خلال نهائي 2018. الأفضل أن تظهر الكرة ومبابي بوضوح، وأن يكون الكادر أثناء اللعب لا أثناء رفع الكأس. اعمل زووم بطيئًا باتجاه الكرة فقط، من غير تحريك مصطنع أو إضافة عناصر.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-of-france-controls-the-ball-during-the-2018-news-photo/1000198590",
+      "source_credit": "Ian MacNicol / Getty Images — Kylian Mbappé controls the ball during the 2018 FIFA World Cup Final, 15 July 2018.",
+      "direct_image_url": null,
+      "download_note": "افتح صفحة Getty Images لعرض الصورة وطلب الترخيص. لا يوجد رابط مباشر مجاني موثوق.",
+      "rights": "Getty Images rights-managed editorial photograph. Obtain a suitable licence or permission before publication.",
+      "accuracy_note": "الصورة من مباراة النهائي وتدعم لحظة وصول الكرة لمبابي بصريًا، لكنها ليست بالضرورة الإطار السابق مباشرة للهدف."
+    },
+    {
+      "id": "photo_06",
+      "start_sec": 15.6,
+      "end_sec": 17.2,
+      "filename": "scene07_06_mbappe_scores_fourth_goal_2018_world_cup_final.jpg",
+      "narration_cue": "[short pause] وسجّل الهدف الرابع!",
+      "visual_direction": "هذه أهم لقطة في المشهد: استخدم صورة AFP/Getty التي توثق تسديدة مبابي وهدف فرنسا الرابع أمام كرواتيا. ابدأ مع كلمة «وسجّل» واتركها على الشاشة حتى نهاية الجملة. لا تستخدم صورة احتفال عامة بدل صورة الهدف إذا كانت النسخة المرخّصة متاحة.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/frances-forward-kylian-mbappe-scores-a-goal-during-the-news-photo/999532812",
+      "source_credit": "Gabriel Bouys / AFP via Getty Images — Kylian Mbappé scores during the 2018 FIFA World Cup Final, 15 July 2018.",
+      "direct_image_url": null,
+      "download_note": "افتح صفحة Getty Images واطلب النسخة الأصلية أو ترخيصها؛ لا يوجد رابط تنزيل مباشر موثوق.",
+      "rights": "AFP / Getty Images rights-managed editorial photograph. Permission/licence required before use.",
+      "accuracy_note": "مبابي سجّل هدف فرنسا الرابع في الدقيقة 65 من النهائي، لتنتهي المباراة بفوز فرنسا 4-2. هذه صورة موصوفة بأنها لحظة تسجيله، وليست مجرد صورة احتفال لاحقة."
+    },
+    {
+      "id": "photo_07",
+      "start_sec": 17.2,
+      "end_sec": 19.6,
+      "filename": "scene07_07_pele_1958_world_cup_final_historic_record.jpg",
+      "narration_cue": "كيليان مبابي، 19 سنة. تاني مراهق يسجّل في نهائي المونديال بعد بيليه.",
+      "visual_direction": "عند ذكر «بعد بيليه»، اعرض الصورة الأرشيفية الحقيقية لبيليه بعد نهائي كأس العالم 1958. الكادر الشهير يظهر بيليه الشاب متأثرًا بعد الفوز، مع زملائه الرجال. استخدمها لمدة قصيرة ثم انتقل إلى صورة مبابي التالية؛ لا تضف مقارنة مرسومة أو صورة مركبة.",
+      "source_page": "https://www.worldpressphoto.org/collection/photo-contest/1959/gunnar-tingsvall/1",
+      "source_credit": "Gunnar Tingsvall — Pelé after Brazil's 1958 World Cup Final victory, 29 June 1958; World Press Photo collection.",
+      "direct_image_url": "https://www.worldpressphoto.org/getmedia/b53b5bb9-7f98-4730-af47-3cfd4b56b71d/Low-res-Gunnar-Tingsvall-1959.jpg?maxsidesize=900&resizemode=force",
+      "download_note": "الصورة متاحة للعرض عبر صفحة World Press Photo، لكن الحصول على ملف صالح لإعادة النشر قد يتطلب شراء نسخة أو طلب ترخيص. راجع حقوق الصورة قبل الاستخدام.",
+      "rights": "World Press Photo collection photograph by Gunnar Tingsvall. Copyright/licensing applies; obtain permission or a publication licence. Not a Creative Commons image.",
+      "accuracy_note": "الصورة من نهائي 1958، حين كان بيليه في السابعة عشرة. استخدمها كمرجع تاريخي للسجل الذي عاد مبابي لمعادلة فكرته بعد 60 سنة، لا باعتبارها صورة من مونديال 2018."
+    },
+    {
+      "id": "photo_08",
+      "start_sec": 19.6,
+      "end_sec": 22.0,
+      "filename": "scene07_08_mbappe_holds_world_cup_trophy_2018.jpg",
+      "narration_cue": "كيليان مبابي، 19 سنة. تاني مراهق يسجّل في نهائي المونديال بعد بيليه.",
+      "visual_direction": "ارجع من صورة بيليه إلى صورة فوتوغرافية لمبابي مع كأس العالم بعد فوز فرنسا. اختَر لقطة يظهر فيها مبابي والكأس بوضوح، مع لاعبي المنتخب الرجال في الخلفية فقط. استخدمها كتكملة للجزء الذي يثبت أن مبابي هو صاحب الإنجاز.",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_with_the_2018_Soccer_World_Cup_trophy.jpg",
+      "source_credit": "Edgar Breschanov / soccer.ru — Kylian Mbappé with the 2018 FIFA World Cup trophy, 15 July 2018.",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Kylian_Mbapp%C3%A9_with_the_2018_Soccer_World_Cup_trophy.jpg",
+      "download_note": "رابط مباشر من Wikimedia Commons. احتفظ باسم المصور والمصدر، وضع رابط ترخيص Creative Commons BY-SA في الاعتماد.",
+      "rights": "Creative Commons Attribution-ShareAlike (CC BY-SA 3.0 as listed on the Commons file page). Provide attribution, link the licence, and share adaptations under the same terms where applicable.",
+      "accuracy_note": "الصورة من احتفال فرنسا بالتتويج في 15 يوليو 2018. هي لقطة ما بعد النهائي وليست لقطة تسجيل الهدف."
+    },
+    {
+      "id": "photo_09",
+      "start_sec": 22.0,
+      "end_sec": 24.8,
+      "filename": "scene07_09_mbappe_modric_young_player_award_2018.jpg",
+      "narration_cue": "وخرج بأربع أهداف، وجايزة أحسن لاعب شاب.",
+      "visual_direction": "استخدم صورة حفل الجوائز التي يظهر فيها مبابي مع لوكا مودريتش، حاملًا جائزة أفضل لاعب شاب، بينما يحمل مودريتش جائزة أفضل لاعب. الصورة توثق الجائزة الحقيقية وتُظهر اللاعبين الاثنين فقط في الكادر المقصوص؛ لا تستخدم صورة منصة أخرى يظهر فيها مسؤولون أو نساء.",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_and_Luka_Modri%C4%87_receive_the_award_for_the_best_young_player_and_best_player_in_the_2018_World_Cup_respectively_(cropped).jpg",
+      "source_credit": "Edgar Breschanov / soccer.ru — Kylian Mbappé and Luka Modrić receiving their 2018 FIFA World Cup individual awards, 15 July 2018 (cropped file).",
+      "direct_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Kylian_Mbapp%C3%A9_and_Luka_Modri%C4%87_receive_the_award_for_the_best_young_player_and_best_player_in_the_2018_World_Cup_respectively_%28cropped%29.jpg",
+      "download_note": "رابط مباشر لنسخة مقصوصة من Wikimedia Commons. استخدم النسخة المقصوصة التي تُظهر مبابي ومودريتش فقط، واتبع اعتماد المصور والترخيص الظاهرين في صفحة الملف.",
+      "rights": "Creative Commons Attribution-ShareAlike (see the Commons file page for the exact licence and attribution). Credit Edgar Breschanov / soccer.ru, link the licence, and comply with ShareAlike where applicable.",
+      "accuracy_note": "تُظهر الصورة مبابي مع جائزة أفضل لاعب شاب في مونديال 2018، ومودريتش مع جائزة أفضل لاعب. لا تخلط بين الجائزة الفردية وبين لقب البطولة الجماعي."
+    },
+    {
+      "id": "photo_10",
+      "start_sec": 24.8,
+      "end_sec": 32.4,
+      "filename": "scene07_10_mbappe_cavani_neymar_psg_2018_record_teaser.jpg",
+      "narration_cue": "طب في باريس، خطف لقب الهداف التاريخي من مين؟ الإجابة في الجزء 8 اشترك عشان تشوفه أول ما ينزل.",
+      "visual_direction": "اختم بصورة صحفية حقيقية لمبابي مع إدينسون كافاني ونيمار بقميص باريس سان جيرمان. الأفضل لقطة احتفال هدف يظهر فيها اللاعبون الثلاثة معًا؛ وجود كافاني مهم لأنه يمهّد لسؤال الهداف التاريخي. ثبّت الصورة أو استخدم زووم بطيئًا فقط، من دون أرقام أو ترتيب مرسوم.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-of-psg-celebrates-his-goal-between-edinson-news-photo/1023306796",
+      "source_credit": "Jean Catuffe / Getty Images Sport — Kylian Mbappé celebrates between Edinson Cavani and Neymar, PSG v Angers, 25 August 2018.",
+      "direct_image_url": null,
+      "download_note": "افتح صفحة Getty Images لعرض الصورة وطلب النسخة المرخّصة. لا يوجد رابط تنزيل مباشر مجاني موثوق.",
+      "rights": "Getty Images Sport rights-managed editorial photograph. Obtain the proper licence or written permission before publication.",
+      "accuracy_note": "الصورة من مباراة باريس أمام أنجيه في 25 أغسطس 2018، وتُستخدم فقط كتمهيد لسؤال الجزء التالي عن رقم كافاني؛ ليست صورة لحظة تحطيم مبابي الرقم القياسي."
+    }
+  ],
+  "verified_story_facts": {
+    "scene_subject": "Kylian Mbappé at the 2018 FIFA World Cup",
+    "final_match": "France 4-2 Croatia, 15 July 2018, Moscow",
+    "mbappe_age_at_final": "19 years old (19 years and 207 days)",
+    "mbappe_final_goal": "Mbappé scored France's fourth goal in the 65th minute.",
+    "argentina_match": "France 4-3 Argentina, 30 June 2018; Mbappé scored twice.",
+    "pele_record": "Pelé scored in the 1958 FIFA World Cup Final aged 17; Mbappé became the second teenager to score in a World Cup final, 60 years later.",
+    "tournament_goals": 4,
+    "individual_award": "FIFA Young Player Award at the 2018 World Cup.",
+    "next_scene_teaser": "Paris Saint-Germain's all-time top scorer record; Edinson Cavani held the record before Mbappé surpassed him."
+  },
+  "sources": [
+    {
+      "title": "FIFA — Kylian Mbappé: quotes, records and World Cup story",
+      "url": "https://www.fifa.com/en/articles/kylian-mbappe-france-quotes-records",
+      "use": "Official context for Mbappé's 2018 World Cup goals, the final and his Young Player Award."
+    },
+    {
+      "title": "FIFA — Teenagers who made World Cup history",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/teenagers-world-cup-stars",
+      "use": "Confirms the teenage-final scoring comparison involving Pelé and Mbappé."
+    },
+    {
+      "title": "El Universo / AFP — France 4-3 Argentina",
+      "url": "https://www.eluniverso.com/deportes/2018/07/01/nota/6836936/francia-4-argentina-3-partido-mundial/",
+      "use": "Match context and photo source for the 30 June 2018 round-of-16 match."
+    },
+    {
+      "title": "Getty Images / AFP — Mbappé scores in the 2018 World Cup Final",
+      "url": "https://www.gettyimages.co.uk/detail/news-photo/frances-forward-kylian-mbappe-scores-a-goal-during-the-news-photo/999532812",
+      "use": "Photo source for Mbappé's goal in the final; verify the exact image credit and licensing terms on the page."
+    },
+    {
+      "title": "World Press Photo — Gunnar Tingsvall, Pelé after the 1958 Final",
+      "url": "https://www.worldpressphoto.org/collection/photo-contest/1959/gunnar-tingsvall/1",
+      "use": "Archival photograph and provenance for Pelé's 1958 World Cup Final reference."
+    },
+    {
+      "title": "Wikimedia Commons — Mbappé with the 2018 World Cup trophy",
+      "url": "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_with_the_2018_Soccer_World_Cup_trophy.jpg",
+      "use": "Photo source and Creative Commons licence information for the trophy image."
+    },
+    {
+      "title": "Wikimedia Commons — Mbappé and Modrić receive their 2018 awards",
+      "url": "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_and_Luka_Modri%C4%87_receive_the_award_for_the_best_young_player_and_best_player_in_the_2018_World_Cup_respectively_(cropped).jpg",
+      "use": "Photo source and Creative Commons licence information for the Young Player Award beat."
+    },
+    {
+      "title": "Getty Images — Mbappé celebrates between Cavani and Neymar",
+      "url": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-of-psg-celebrates-his-goal-between-edinson-news-photo/1023306796",
+      "use": "Photo source for the PSG/Cavani teaser at the end of the scene."
+    }
+  ],
+  "editorial_notes": [
+    "الـ timeline يحتوي على 10 صور فوتوغرافية حقيقية فقط؛ لا توجد graphics أو illustrations أو صور مولّدة أو بطاقات إحصائية.",
+    "اختيارات الصور الرئيسية تُظهر مبابي وبيليه ولاعبي كرة قدم ومدربين رجالًا. تجنّبت صور المنصات أو الاحتفالات التي يظهر فيها نساء بوضوح كموضوع للصورة. قد تظهر جماهير بعيدة وغير واضحة في بعض صور الملاعب؛ افحص النسخة الكاملة قبل اعتمادها لو كان شرطك يستبعد أي امرأة حتى في خلفية الجمهور.",
+    "الصورة 01 من Wikimedia Commons بترخيص CC BY 4.0؛ والصورتان 08 و09 لهما تراخيص Creative Commons مذكورة في صفحتيهما. التزم بنسب الصور للمصورين وبشروط الترخيص بدقة.",
+    "الصور 02 و04 و05 و06 و10 من مصادر صور صحفية أو Getty؛ لا تعتبر روابط المعاينة تصريحًا بإعادة النشر، واطلب الإذن/الترخيص قبل الاستخدام.",
+    "الصورة 03 من مباراة فرنسا والأرجنتين يوم 30 يونيو 2018، والصور 02 و04 و05 و06 من نهائي فرنسا وكرواتيا يوم 15 يوليو 2018. لا تخلط بين المباراتين في المونتاج.",
+    "الصورة 06 مخصصة لجملة تسجيل الهدف الرابع، أما الصورة 01 فهي افتتاحية من أجواء النهائي وليست بديلًا عن لقطة الهدف.",
+    "الصورة 07 لبيليه من نهائي 1958؛ والصورة 08 لمبابي بعد تتويج فرنسا في 2018. استخدمهما بالتتابع لصناعة المقارنة من دون دمج الصورتين في جرافيك.",
+    "الصورة 09 هي لقطة الجائزة الفردية لمبابي إلى جانب مودريتش. استخدم الملف المقصوص المشار إليه، لا صورة أخرى قد تُظهر مسؤولين أو نساء في الخلفية.",
+    "الصورة 10 من مباراة باريس أمام أنجيه في أغسطس 2018، وتعمل كتمهيد للسؤال التالي عن كافاني. لا توحِ أنها صورة لحظة كسر الرقم القياسي.",
+    "مجلد scene07 وملف scene07.wav غير موجودين على main وقت إعداد الملف؛ التوقيتات محسوبة من السكريبت الموجود في mbappe-journey.html، ويجب ضبطها على ملف الصوت الفعلي عند رفعه.",
+    "المسار المستخدم للصور هو full_scenes/assets/photos (بالجمع)، وهو نفس مسار الأصول المستخدم في JSON الخاص بالمشهد السابق."
+  ]
+}
