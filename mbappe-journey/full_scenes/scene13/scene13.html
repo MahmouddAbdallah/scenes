@@ -126,6 +126,7 @@ const TIMING = [
 ];
 const T = Object.fromEntries(TIMING);
 T.run0=16.95; T.run1=17.85;
+T.mv0=13.6; /* صورة الاصطدام 12.15 ← 13.65 ثم الحركة البطيئة */
 const T6={run0:23.0,run1:24.4};
 const SPEECH = [
   ['s0a','s0b',"مناخيره اتكسرت في أول ماتش… وكمّل بماسك على وشه. هيسجّل؟"],
@@ -168,9 +169,11 @@ const GOLD='#e8c15a', BLUE='#8db4ff', IVORY='#f4ecdc', NAVY='#060a14', RED='#e32
 
 
 
-/* الصور النضيفة بس (01 و02 و03 و09 و12 و13): ../assets/photos/scene13_NN_* + أبعادها الأصلية */
-const F = { p1:'scene13_01_mbappe_nose_injury_closeup.jpg', p2:'scene13_02_mbappe_black_protective_mask_closeup.jpg', p3:'scene13_03_mbappe_france_captain_euro_2024.jpg', p9:'scene13_09_mbappe_penalty_celebration_mask_off.jpg', p12:'scene13_12_empty_bernabeu_interior_wide.jpg', p13:'scene13_13_empty_bernabeu_second_wide.jpg' };
-const DIM = { p1:[1500,1000], p2:[1920,1320], p3:[1200,920], p9:[4839,3226], p12:[1920,1280], p13:[1280,670] };
+/* كل الصور الـ13 بقت مستخدمة: ../assets/photos/scene13_NN_* + أبعادها الأصلية.
+   04 و05 و06 و07 و08 و10 و11 معاينات Getty صغيرة (1024px) عليها علامة مائية: بتتعرض كاملة من غير قص ولا إخفاء للعلامة (fph).
+   لما تجيب النسخ الأصلية المرخّصة بدّل الملفات بنفس الأسماء، والأبعاد دي بتستخدم للنسبة بس (حدّثها لو النسبة اختلفت). */
+const F = { p1:'scene13_01_mbappe_nose_injury_closeup.jpg', p2:'scene13_02_mbappe_black_protective_mask_closeup.jpg', p3:'scene13_03_mbappe_france_captain_euro_2024.jpg', p4:'scene13_04_mbappe_collision_with_kevin_danso.jpg', p5:'scene13_05_mbappe_leaves_pitch_with_fofana.jpg', p6:'scene13_06_mbappe_mask_warmup_netherlands.jpg', p7:'scene13_07_mbappe_comeback_poland_mask_action.jpg', p8:'scene13_08_mbappe_penalty_goal_poland.jpg', p9:'scene13_09_mbappe_penalty_celebration_mask_off.jpg', p10:'scene13_10_mbappe_missed_chance_spain_semifinal.jpg', p11:'scene13_11_mbappe_dejected_after_spain_loss.jpg', p12:'scene13_12_empty_bernabeu_interior_wide.jpg', p13:'scene13_13_empty_bernabeu_second_wide.jpg' };
+const DIM = { p1:[1500,1000], p2:[1920,1320], p3:[1200,920], p4:[1024,683], p5:[1024,696], p6:[1024,682], p7:[1024,683], p8:[1024,682], p9:[4839,3226], p10:[1024,682], p11:[1024,705], p12:[1920,1280], p13:[1280,670] };
 
 const NS='http://www.w3.org/2000/svg';
 const sv = (p,tag,a={},text) => { const n=document.createElementNS(NS,tag); for(const k in a) n.setAttribute(k,a[k]); if(text!==undefined) n.textContent=text; p.appendChild(n); return n };
@@ -314,6 +317,12 @@ function penaltyPitch(parent){ const g=sv(parent,'g'), L={fill:'none',stroke:IVO
 function bowed(parent){ const g=sv(parent,'g'); sv(g,'path',{d:'M-190 420Q-180 120 -64 70L70 70Q190 120 200 420Z',fill:'#0a0f1f',stroke:'#27355f','stroke-width':4});
   sv(g,'path',{d:'M-34 64Q10 118 52 64',fill:'#05070f'}); sv(g,'circle',{cx:14,cy:-6,r:84,fill:'#05070f',stroke:'#27355f','stroke-width':4}); return g }
 
+/* صورة صحفية كاملة بإطار دهبي: من غير قص ولا تكبير فوق الأصل (العلامة المائية فاضلة ظاهرة). */
+function fph(root,key,x,y,w,css=''){ const [W,H]=DIM[key], h=Math.round((w-12)*H/W+12);
+  const c=box(root,x,y,w,h,`${FRAME};overflow:hidden;background:#000;opacity:0;${css}`), i=document.createElement('img'); i.src=P+F[key];
+  i.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;transform-origin:50% 50%'; c.appendChild(i); return {c,i,h} }
+/* دخول pop من a، خروج fade عند b (لو b=0 تفضل لحد آخر اللقطة)، وكاميرا بطيئة 1 ← 1.05 */
+function showPh(m,t,a,b,z0=1,z1=1.05,fo=.2){ const p=pr(t,a,.3), o=b?1-pr(t,b,fo):1; set(m.c,clamp(p*3)*o,lerp(1.12,1,out(p)),0,0,0); kb(m.i,t,a,b||a+3,z0,z1) }
 const ORDER = ['hook','cap','imp','amb','msk','ret','goal','spa','fail','fin'];
 const DUS=PJ(6.73,51.26), DOR=PJ(7.45,51.49), MUC=PJ(11.62,48.22), MAD=PJ(-3.69,40.45), GER=PJ(10.2,51.0);
 const mid2=(a,b,k=.5)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
@@ -362,17 +371,17 @@ shot('imp','#050b10','none',r=>{
   sv(dF,'circle',{r:34,fill:'#1b3470',stroke:IVORY,'stroke-width':6}); sv(dF,'text',{y:12,'text-anchor':'middle','font-size':34,fill:IVORY},'10'); const tF=sv(dF,'text',{y:-52,'text-anchor':'middle','font-size':38,fill:IVORY},'مبابي');
   sv(dA,'circle',{r:34,fill:RED,stroke:IVORY,'stroke-width':6}); const tA=sv(dA,'text',{y:-52,'text-anchor':'middle','font-size':38,fill:IVORY},'مدافع النمسا');
   const ring=sv(g,'circle',{fill:'none',stroke:GOLD,'stroke-width':10}), rays=sv(g,'path',{fill:'none',stroke:GOLD,'stroke-width':8,'stroke-linecap':'round'});
-  const red=box(r,0,0,1080,1920,`background:${RED};opacity:0;z-index:6;pointer-events:none`);
+  const red=box(r,0,0,1080,1920,`background:${RED};opacity:0;z-index:6;pointer-events:none`), p4=fph(r,'p4',140,600,800);
   return t=>{ A(t); const tc=T.tc, p=pr(t,T.mv0,tc-T.mv0), e=1-Math.pow(1-p,2.2), rc=(1-Math.exp(-Math.max(0,t-tc)*8))*40;
     const dx=EF[0]-EA[0], dy=EF[1]-EA[1], dl=Math.hypot(dx,dy);
     const fx=lerp(SF[0],EF[0],e)+dx/dl*rc, fy=lerp(SF[1],EF[1],e)+dy/dl*rc, ax=lerp(SA[0],EA[0],e)-dx/dl*rc, ay=lerp(SA[1],EA[1],e)-dy/dl*rc;
     dF.setAttribute('transform',`translate(${fx} ${fy})`); dA.setAttribute('transform',`translate(${ax} ${ay})`);
     p1.setAttribute('d',`M${SF[0]} ${SF[1]}L${fx} ${fy}`); p2.setAttribute('d',`M${SA[0]} ${SA[1]}L${ax} ${ay}`);
-    const o=pr(t,T.imp+.15,.3); dF.setAttribute('opacity',o); dA.setAttribute('opacity',o); p1.setAttribute('opacity',o); p2.setAttribute('opacity',o);
+    const o=pr(t,T.mv0-.15,.3); dF.setAttribute('opacity',o); dA.setAttribute('opacity',o); p1.setAttribute('opacity',o); p2.setAttribute('opacity',o);
     const x=t-tc; if(x>=0&&x<.9){ ring.setAttribute('cx',(fx+ax)/2); ring.setAttribute('cy',(fy+ay)/2); ring.setAttribute('r',20+x*520); ring.setAttribute('opacity',1-x/.9);
       let d=''; for(let i=0;i<12;i++){ const a=i*Math.PI/6, r1=60+x*300, r2=r1+60+x*80, cx=(fx+ax)/2, cy=(fy+ay)/2; d+=`M${cx+Math.cos(a)*r1} ${cy+Math.sin(a)*r1}L${cx+Math.cos(a)*r2} ${cy+Math.sin(a)*r2}` } rays.setAttribute('d',d); rays.setAttribute('opacity',1-x/.9) } else { ring.setAttribute('opacity',0); rays.setAttribute('opacity',0) }
     g.setAttribute('transform',`translate(${shake(t,tc,26,.7)} ${shake(t,tc+.04,20,.7)*.7})`); red.style.opacity=x>=0&&x<.25?.35*(1-x/.25):0;
-    chp(dt,t,T.dt); chp(tg,t,T.tg2,T.amb-.1) }
+    showPh(p4,t,T.imp+.05,T.mv0+.05,1,1.06); chp(dt,t,T.dt); chp(tg,t,T.tg2,T.amb-.1) }
 });
 
 /* ═════ 4 · الإسعاف: خريطة ألمانيا بحدود حقيقية ← دوسلدورف ← إسعاف لمستشفى ═════ */
@@ -381,14 +390,14 @@ shot('amb',NAVY,'whipUp',r=>{
   const HOS=[DUS[0]+14,DUS[1]-9], C=[(DUS[0]+HOS[0])/2,(DUS[1]+HOS[1])/2-8];
   const rg=box(r,0,0,300,300,`border:6px solid ${RED};border-radius:50%`), pD=pinEl(r,GOLD), lD=labEl(r,'دوسلدورف',84,GOLD), cD=labEl(r,'51.26°N · 6.73°E',34,BLUE);
   const hs=hosEl(r), am=ambEl(r), lab=chip(r,'اتنقل لمستشفى في دوسلدورف',1185,48), ln=sv(M.cam,'path',{fill:'none',stroke:RED,'stroke-width':5,'stroke-dasharray':'3 12','stroke-linecap':'round'});
-  const st=mid2(GER,DUS,.55);
+  const st=mid2(GER,DUS,.55), dm=box(r,0,0,1080,1920,'background:rgba(4,8,18,.8);opacity:0'), p5=fph(r,'p5',140,500,800);
   return t=>{ const e=out(pr(t,T.amb,1.5)), s=Zf(4.4,13,e), cx=lerp(st[0],DUS[0],e)+8*0, cy=lerp(st[1],DUS[1],e);
     M.setCam(cx+(HOS[0]-DUS[0])*.35*e,cy+(HOS[1]-DUS[1])*.35*e,s);
     const dp=pr(t,T.pin,.3); M.place(pD,DUS,dp); M.place(lD,DUS,dp,0,60); M.place(cD,DUS,dp,0,125); ringPulse(rg,M,DUS,dp*(1-pr(t,T.run0,.3)),t);
     const u=inOut(pr(t,T.run0,T.run1-T.run0)); const hp=pr(t,T.run0-.2,.3); M.place(hs,HOS,hp);
     pathTo(ln,ln,DUS,C,HOS,u);
     const q=quad(DUS,C,HOS,u), sc=M.scr(q); am.style.left=sc[0]+'px'; am.style.top=(sc[1]-30)+'px'; am.style.opacity=t>=T.run0&&t<T.run1+.9?1:0; am.style.transform=`translateY(${Math.sin(t*30)*2}px) scale(${1+.04*Math.sin(t*18)})`;
-    chp(lab,t,T.lab); hs.style.transform=`scale(${1+.15*pr(t,T.run1,.2)*(1-pr(t,T.run1+.3,.3))})` }
+    { const pe=1-pr(t,T.run0,.2); dm.style.opacity=clamp(pr(t,T.amb+.05,.2)*pe); showPh(p5,t,T.amb+.05,T.run0,1,1.05) } chp(lab,t,T.lab); hs.style.transform=`scale(${1+.15*pr(t,T.run1,.2)*(1-pr(t,T.run1+.3,.3))})` }
 });
 
 /* ═════ 5 · الماسك: silhouette من الضهر ← POV من ورا ماسك أسود بيحجب جزء من النظر ═════ */
@@ -408,9 +417,10 @@ shot('msk','#03060d','none',r=>{
   sv(pov,'path',{fill:'#02040a','fill-rule':'evenodd',d:'M0 0H1080V1920H0Z M120 900a200 230 0 1 0 400 0a200 230 0 1 0 -400 0Z M560 900a200 230 0 1 0 400 0a200 230 0 1 0 -400 0Z'});
   const rimL=sv(pov,'rect',{x:100,y:1130,width:440,height:200,'clip-path':'url(#ap1)',fill:'#02040a'}), rimR=sv(pov,'rect',{x:540,y:1130,width:440,height:200,'clip-path':'url(#ap2)',fill:'#02040a'});
   const hl=sv(pov,'path',{fill:'none',stroke:RED,'stroke-width':6,'stroke-dasharray':'14 12'});
-  const c1=chip(r,'من غير عملية فورية',430,56), c2=chip(r,'جزء من النظر محجوب',1175,50,RED,IVORY,40);
+  const p6=fph(r,'p6',140,590,800), c1=chip(r,'من غير عملية فورية',430,56), c2=chip(r,'جزء من النظر محجوب',1175,50,RED,IVORY,40);
   return t=>{ A(t); const pp=out(pr(t,T.pov,.5)), povp=clamp((t-T.pov-.15)/.5), sw=Math.sin(t*1.4)*4;
-    const k=lerp(1,5.5,pp); sg.setAttribute('transform',`translate(540 ${lerp(800,500,pp)}) scale(${k}) translate(0 ${-80*pp})`); sg.setAttribute('opacity',1-pr(t,T.pov+.2,.3));
+    const k=lerp(1,5.5,pp); sg.setAttribute('transform',`translate(540 ${lerp(800,500,pp)}) scale(${k}) translate(0 ${-80*pp})`); sg.setAttribute('opacity',0);
+    showPh(p6,t,T.msk+.05,T.pov-.15,1,1.05,.25); p6.c.style.transform+=` scale(${1+.8*out(pr(t,T.pov-.2,.6))})`;
     fld.setAttribute('opacity',1-pr(t,T.pov+.2,.3)); crowd.setAttribute('opacity',1-pr(t,T.pov+.2,.3)); lights.setAttribute('opacity',1-pr(t,T.pov+.2,.3));
     pov.setAttribute('opacity',povp); pov.setAttribute('transform',`translate(540 960) scale(${lerp(1.5,1,out(povp))}) translate(-540 -960)`);
     const bp=pr(t,T.msk+.2,.5); chp(c1,t,T.mtxt); vw.setAttribute('transform',`translate(${sw} 0)`);
@@ -425,9 +435,9 @@ shot('ret',NAVY,'none',r=>{
   const glow=sv(M.cam,'path',{fill:'none',stroke:GOLD,'stroke-width':22,'stroke-opacity':.25,'stroke-linecap':'round'}), line=sv(M.cam,'path',{fill:'none',stroke:GOLD,'stroke-width':6,'stroke-linecap':'round','stroke-dasharray':'3 12'});
   const pD=pinEl(r,IVORY), lD=labEl(r,'دوسلدورف · 17 يونيو',50,IVORY), pT=pinEl(r,GOLD), lT=labEl(r,'دورتموند',80,GOLD), cT=labEl(r,'51.49°N · 7.45°E',34,BLUE), pf=flag(r,'pl',0,0,160,107), lp=labEl(r,'بولندا',58,IVORY), dot=dotEl(r), rg=box(r,0,0,300,300,`border:6px solid ${GOLD};border-radius:50%`);
   const cn=box(r,140,215,800,230,CARD+';overflow:hidden;direction:rtl'), cnum=T2(cn,'0',20,6,300,210,150,`color:${GOLD};direction:ltr`), clb=T2(cn,'أيام',320,6,460,210,100,`color:${IVORY}`);
-  const cal=box(r,140,1060,800,250,CARD+';overflow:hidden;direction:rtl'); T2(cal,'يونيو 2024',0,8,788,60,44,`color:${GOLD}`); const cells=[];
+  const p7=fph(r,'p7',140,500,800), cal=box(r,140,1060,800,250,CARD+';overflow:hidden;direction:rtl'); T2(cal,'يونيو 2024',0,8,788,60,44,`color:${GOLD}`); const cells=[];
   for(let i=0;i<9;i++){ const cell=box(cal,788-(i+1)*86+2,84,80,130,'border-radius:16px;background:rgba(244,236,220,.1);border:3px solid rgba(141,180,255,.35)'); T2(cell,String(17+i),0,0,74,124,50,`color:${IVORY}`); cells.push(cell) }
-  return t=>{ const e=inOut(pr(t,T.ret,1.7)), s=lerp(7,9.6,e); const cc=[lerp(DUS[0],MID[0],e),lerp(DUS[1],MID[1],e)-40*e/s*0]; M.setCam(cc[0],cc[1]+(330*Math.min(1,e*3+.1))/s,s);
+  return t=>{ showPh(p7,t,T.flg,0,1,1.05); const e=inOut(pr(t,T.ret,1.7)), s=lerp(7,9.6,e); const cc=[lerp(DUS[0],MID[0],e),lerp(DUS[1],MID[1],e)-40*e/s*0]; M.setCam(cc[0],cc[1]+(330*Math.min(1,e*3+.1))/s,s);
     const u=inOut(pr(t,T6.run0,T6.run1-T6.run0)); pathTo(line,glow,DUS,C,DOR,u); const q=quad(DUS,C,DOR,u); const sc=M.scr(q); dot.style.left=sc[0]+'px'; dot.style.top=sc[1]+'px'; dot.style.opacity=t>=T6.run0-.1?1:0;
     M.place(pD,DUS,1); M.place(lD,DUS,1,0,60); const tp=pr(t,T6.run1-.25,.3); M.place(pT,DOR,tp); M.place(lT,DOR,tp,0,60); M.place(cT,DOR,tp,0,125); ringPulse(rg,M,DOR,tp,t);
     const fp=pr(t,T.flg,.3); M.place(pf,DOR,fp,-80,-330); M.place(lp,DOR,fp,0,-190);
@@ -442,7 +452,7 @@ shot('goal','#060a14','whip',r=>{
   const ball=ballG(S,24), kp=sv(S,'g'), kk=sv(S,'g');
   sv(kp,'circle',{r:30,fill:'#1b3470',stroke:IVORY,'stroke-width':5}); sv(kk,'path',{d:'M-34 -10Q0 -42 34 -10L24 30Q0 46 -24 30Z',fill:'#05070f',stroke:'#27355f','stroke-width':4}); sv(kk,'circle',{cy:-34,r:18,fill:'#05070f',stroke:'#27355f','stroke-width':4});
   const pk=chip(r,'ضربة جزاء',1250,70), gl=chip(r,'هدف!',1250,90), flS=box(r,0,0,1080,1920,'background:#fff;opacity:0;z-index:6;pointer-events:none');
-  const ph=crop2(r,'p9',140,400,800,760,1,.42,.45,.5,.5,FRAME);
+  const p8=fph(r,'p8',140,470,800), ph=crop2(r,'p9',140,400,800,760,1,.42,.45,.5,.5,FRAME);
   const netD=(off,x0)=>{ let d=''; for(let i=0;i<=8;i++){ const x=468+i*18, o=off*Math.sin(i*.9+1); d+=`M${x} 470Q${x+o} 495 ${x} 520` } for(let j=0;j<=2;j++){ const y=470+j*25; d+=`M468 ${y}Q540 ${y+off*1.5} 612 ${y}` } return d };
   return t=>{ A(t); const pin=pr(t,T.gp,.4), po=1-pr(t,T.pout,.25); S.style.opacity=pin*po; pt.setAttribute('transform',`translate(0 ${(1-out(pin))*120})`);
     const rp=inOut(pr(t,T.k0,T.k1-T.k0-.1)); gset(kp,lerp(650,566,rp),lerp(1030,880,rp),1,pin*po,0);
@@ -452,7 +462,7 @@ shot('goal','#060a14','whip',r=>{
     const x=t-T.gl; net.setAttribute('d',netD(x>=0&&x<1?18*Math.exp(-x*3.5)*Math.sin(x*38):0)); flS.style.opacity=x>=0&&x<.2?.5*(1-x/.2):0;
     chp(pk,t,T.gp+.1,T.gl); chp(gl,t,T.gl,T.pout);
     const gp=pr(t,T.gcard,.3); set(gc.c,clamp(gp*3),lerp(1.4,1,out(gp)),0,(1-out(gp))*-80); gc.n.textContent=t>=T.gl?1:0; gc.n.style.transform=`scale(${1+(t>=T.gl?.5*Math.exp(-(t-T.gl)*5):0)})`; gc.n.style.textShadow=t>=T.gl?`0 0 ${30*Math.exp(-(t-T.gl)*2)+8}px rgba(232,193,90,.9)`:'none';
-    up(ph.c,t,T.ph9,120); kb(ph.i,t,T.ph9,T.spa,1,1.07) }
+    showPh(p8,t,T.gl+.02,T.ph9+.1,1,1.05,.25); up(ph.c,t,T.ph9,120); kb(ph.i,t,T.ph9,T.spa,1,1.07) }
 });
 
 /* ═════ 8 · إسبانيا: الكاميرا تطير لميونخ (48.22°N · 11.62°E) + «إسبانيا 2 – 1 فرنسا» + «9 يوليو 2024» ═════ */
@@ -460,7 +470,7 @@ shot('spa',NAVY,'whipUp',r=>{
   const M=makeMap(r,{Germany:'#27468c',Austria:'#1b3470',Poland:'#1b3470',France:'#1b3470',Spain:'#1b3470'}), st=mid2(DOR,MUC,.2), C=[(DOR[0]+MUC[0])/2+60,(DOR[1]+MUC[1])/2-60];
   const glow=sv(M.cam,'path',{fill:'none',stroke:GOLD,'stroke-width':22,'stroke-opacity':.25,'stroke-linecap':'round'}), line=sv(M.cam,'path',{fill:'none',stroke:GOLD,'stroke-width':6,'stroke-linecap':'round','stroke-dasharray':'3 12'});
   const rg=box(r,0,0,300,300,`border:6px solid ${GOLD};border-radius:50%`), pM=pinEl(r,GOLD), lM=labEl(r,'ميونخ',84,GOLD), cM=labEl(r,'48.22°N · 11.62°E',34,BLUE), plane=planeEl(r);
-  const h1=chip(r,'نصف نهائي يورو 2024',212,56), h2=chip(r,'9 يوليو 2024',330,84), bd=scoreBoard(r,1020,'es','fr','2 – 1'), nL=T2(r,'إسبانيا',134,950,200,60,44,`color:${IVORY}`), nR=T2(r,'فرنسا',732,950,200,60,44,`color:${IVORY}`), wh=chip(r,'🔔 صافرة النهاية',860,52,RED,IVORY,40);
+  const p10=fph(r,'p10',260,478,560), h1=chip(r,'نصف نهائي يورو 2024',212,56), h2=chip(r,'9 يوليو 2024',330,84), bd=scoreBoard(r,1020,'es','fr','2 – 1'), nL=T2(r,'إسبانيا',134,950,200,60,44,`color:${IVORY}`), nR=T2(r,'فرنسا',732,950,200,60,44,`color:${IVORY}`), wh=chip(r,'🔔 صافرة النهاية',860,52,RED,IVORY,40);
   return t=>{ const fu=inOut(pr(t,T.f0,T.f1-T.f0)); let cx,cy,s;
     if(t<T.f0){ s=10; cx=DOR[0]; cy=DOR[1] } else { const q=quad(DOR,C,MUC,fu); cx=q[0]; cy=q[1]; s=Zf(10,8.4,fu)*Math.pow(.2,Math.sin(Math.PI*fu)); if(t>=T.f1) s*=1+.08*pr(t,T.f1,2.2) }
     cy+=300/s*fu; M.setCam(cx,cy,s);
@@ -468,16 +478,16 @@ shot('spa',NAVY,'whipUp',r=>{
     const dp=pr(t,T.pinS,.3); M.place(pM,MUC,dp); M.place(lM,MUC,dp,0,60); M.place(cM,MUC,dp,0,125); ringPulse(rg,M,MUC,dp,t);
     chp(h1,t,T.spa+.2); chp(h2,t,T.d2);
     const bp=pr(t,T.sbd,.3); up(bd.bd,t,T.sbd,90); set(nL,pr(t,T.sbd+.1,.2),1); set(nR,pr(t,T.sbd+.1,.2),1);
-    bd.sc.style.transform=`scale(${1+(t>=T.sc21?.18*Math.exp(-(t-T.sc21)*8):0)}) translateX(${shake(t,T.sc21,10,.35)}px)`; void bp; chp(wh,t,T.wh) }
+    bd.sc.style.transform=`scale(${1+(t>=T.sc21?.18*Math.exp(-(t-T.sc21)*8):0)}) translateX(${shake(t,T.sc21,10,.35)}px)`; void bp; showPh(p10,t,T.sbd,0,1,1.05); chp(wh,t,T.wh) }
 });
 
 /* ═════ 9 · «فشل»: وش مبابي silhouette في الضلمة + «بطولة فاشلة بالنسبة لي» (بالمعنى، من غير علامات اقتباس) ═════ */
 shot('fail','#02040a','none',r=>{
-  bgG(r,'#0c1530','#02040a','45%'); const A=strp(r), S=svg(r), sg=sv(S,'g'), cone=sv(sg,'path',{d:'M540 120L250 1500H830Z',fill:'#8db4ff',opacity:0}), hs=bowed(sg);
+  bgG(r,'#0c1530','#02040a','45%'); const A=strp(r), S=svg(r), sg=sv(S,'g'), cone=sv(sg,'path',{d:'M540 120L250 1500H830Z',fill:'#8db4ff',opacity:0}), hs=bowed(sg), p11=fph(r,'p11',140,470,800);
   const tg=chip(r,'كلامه بعد البطولة، بالمعنى',212,40,'rgba(6,10,20,.85)',IVORY,34);
   const qt=T2(r,'بطولة <span id="fk" style="color:#e3243b">فاشلة</span> بالنسبة لي',140,1160,800,140,62,`color:${IVORY};text-shadow:0 8px 34px rgba(0,0,0,.9)`);
   const dk=box(r,0,0,1080,1920,'background:#000;opacity:0;pointer-events:none');
-  return t=>{ A(t*.35); const sp=out(pr(t,T.hs,.9)); cone.setAttribute('opacity',.1*sp); gset(hs,540,1000+(1-sp)*40+Math.sin(t*1.2)*3,1.1,sp,0);
+  return t=>{ A(t*.35); const sp=out(pr(t,T.hs,.9)); cone.setAttribute('opacity',.1*sp); gset(hs,540,1000,1.1,0,0); showPh(p11,t,T.fail+.12,0,1,1.06);
     chp(tg,t,T.tg); const qp=pr(t,T.txt,.5); qt.style.opacity=qp; qt.style.transform=`translateY(${(1-out(qp))*30}px)`; const fk=qt.querySelector('#fk'); if(fk) fk.style.textShadow=t>=T.key?`0 0 ${24*Math.exp(-(t-T.key)*1.5)+4}px rgba(227,36,59,.9)`:'none';
     dk.style.opacity=.35*pr(t,T.key,1.4) }
 });
@@ -585,6 +595,7 @@ const SFX=[
   [T.spa,()=>whoosh(.4,.1,2600,400)], [T.f0,()=>whoosh(1.2,.13,300,3000)], [T.pinS,ding], [T.sbd,()=>{thud(); ding()}], [T.sc21,()=>{hit(); ding()}], [T.wh,()=>whistle(.7)],
   [T.fail,()=>{whoosh(.6,.06,2600,300); pad(220,2.8,.05)}], [T.hs,()=>tone(110,60,1.0,.05,'sine')], [T.txt,()=>tone(160,60,.8,.06,'triangle')], [T.key,()=>{hit(); heart()}],
   [T.fin,()=>whoosh(.4,.1,2600,400)], [T.g0,()=>whoosh(1.2,.13,300,3000)],[T.pinF,()=>{thud(); ding()}], [T.ph12,()=>{shutter(); thud()}], [T.ph13,shutter], [T.cn,ding], [T.ans,ding],
+  [T.imp+.08,shutter], [T.amb+.08,shutter], [T.msk+.08,shutter], [T.flg+.02,shutter], [T.gl+.05,shutter], [T.sbd+.05,shutter], [T.fail+.15,shutter],
   ...SUBS.flatMap(s=>[[s.a,()=>whoosh(.35,.08,600,2600)],[s.click,click],[s.bell,bell]])
 ].sort((a,b)=>a[0]-b[0]);
 
