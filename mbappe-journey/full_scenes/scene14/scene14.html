@@ -284,18 +284,19 @@ const GR='#d7d7d7';
 const white=(r,html,top,size)=>chip(r,html,top,size,'#fff','#000');
 
 const wr=h=>`<div>${h}</div>`;
+const lockEl=(r,x,y,w)=>{ const e=box(r,x,y,w,w*1.25,'',`<svg viewBox="0 0 240 300" width="${w}" height="${w*1.25}" style="overflow:visible"><path d="M55 140V90a65 65 0 0 1 130 0v50" fill="none" stroke="#c9c9c9" stroke-width="30" stroke-linecap="round"/><rect x="15" y="130" width="210" height="165" rx="26" fill="${GOLD}"/><circle cx="120" cy="195" r="24" fill="${NAVY}"/><path d="M108 205h24l8 55h-40z" fill="${NAVY}"/></svg>`); return {e,sh:e.querySelector('path')} };
 const pic=(r,k,y,h,fx,fy,z=1.04,ay=.35)=>crop2(r,k,140,y,800,h,z,fx,fy,.5,ay,FRAME);
 const badge=(r,name,c1,c2,x,y)=>T2(r,name,x,y,210,100,42,`border-radius:24px;background:${c1};border:5px solid ${c2};color:#fff;direction:rtl`);
 const crest=(r,x,y,w)=>{ const i=el(r,'img','',`left:${x}px;top:${y}px;width:${w}px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.7))`); i.src='../assets/crests/real-madrid.png'; return i };
 const warm=r=>bgA(r,'#3a2c12','#060a14');
 
 shot('hook','#060a14','none',r=>{ warm(r);
-  const ph=pic(r,'p1',600,600,.46,.23,1.05), n=T2(r,'',140,190,800,250,200,`color:${GOLD};direction:rtl`), mb=badge(r,'موناكو','#c8102e','#fff',160,490);
-  const door=box(r,700,440,200,150,'background:#4a3418;border:6px solid #e8c15a;border-radius:90px 90px 8px 8px'), c=crest(r,420,440,130);
-  const q=chip(r,'وإيه اللي وقّفه؟',1240,66);
+  const ph=pic(r,'p1',600,600,.46,.23,1.05), n=T2(r,'',140,190,800,250,200,`color:${GOLD};direction:rtl`), mb=badge(r,'موناكو','#c8102e','#fff',170,1090);
+  const L=lockEl(r,650,420,130), c=crest(r,300,420,140);
+  const q=chip(r,'؟',1220,100);
   return t=>{ const k=Math.max(1,ctr(t,.1,2.2,7)); n.innerHTML=wr(k+' <small style="font-size:90px">سنين</small>'); kb(ph.i,t,0,5.7,1,1.12);
-    up(mb,t,.3); const a=out(pr(t,T.hit-.5,.5)), back=t>T.hit?Math.sin(Math.PI*pr(t,T.hit,.5))*90:0; set(c,pr(t,T.hit-.5,.2),1,lerp(-420,190,a)-back,0,-back*.2);
-    set(door,1,1,shake(t,T.hit,18)); pop(q,t,T.q) } });
+    up(mb,t,.3); const a=out(pr(t,T.hit-.5,.5)), back=t>T.hit?Math.sin(Math.PI*pr(t,T.hit,.5))*110:0; set(c,pr(t,T.hit-.5,.2),1,lerp(-300,200,a)-back,0,-back*.2);
+    set(L.e,pr(t,.6,.3),1+.25*Math.sin(Math.PI*pr(t,T.hit,.35)),shake(t,T.hit,18)); pop(q,t,T.q) } });
 
 shot('cal','#060a14','whip',r=>{ warm(r);
   const ph=pic(r,'p2',220,560,.57,.12,1.05,.2), cal=box(r,290,840,500,400,CARD+';background:#f4ecdc');
@@ -306,34 +307,35 @@ shot('cal','#060a14','whip',r=>{ warm(r);
 
 shot('door','#060a14','zoom',r=>{ bgG(r,'#1b2445','#030509');
   const mk=(x,dir)=>box(r,x,330,400,940,`background:repeating-linear-gradient(90deg,#3b2a14 0 96px,#4d381b 96px 100px);border:10px solid #8a6b28;border-radius:${dir<0?'200px 0 0 0':'0 200px 0 0'}`);
-  const L=mk(140,-1), R=mk(540,1), tag=T2(r,wr('عقد باريس · 2025<br><small style="font-size:36px">السنة التالتة اختيارية</small>'),200,560,680,220,66,CARD+';direction:rtl');
+  const L=mk(140,-1), R=mk(540,1), tag=T2(r,wr('تجديد مايو 2022<br><small style="font-size:38px">عقد لحد 2024 + سنة اختيارية</small>'),200,560,680,220,66,CARD+';direction:rtl');
   const lock=box(r,420,820,240,300,'',`<svg viewBox="0 0 240 300" width="240" height="300"><path d="M55 140V90a65 65 0 0 1 130 0v50" fill="none" stroke="#c9c9c9" stroke-width="30"/><rect x="15" y="130" width="210" height="165" rx="26" fill="#e8c15a"/><circle cx="120" cy="195" r="24" fill="#060a14"/><path d="M108 205h24l8 55h-40z" fill="#060a14"/></svg>`);
   const b=badge(r,'باريس','#0a1f5c','#e3243b',435,190);
   return t=>{ const p=inOut(clamp((t-T.door)/(T.shut-T.door))); set(L,1,1,-330*(1-p)); set(R,1,1,330*(1-p)); up(tag,t,T.shut-.3); up(b,t,T.door+.2);
     const d=pr(t,T.lock,.35); set(lock,d*3,1,shake(t,T.lock+.35,14),-260*(1-d*d)) } });
 
-shot('what','#000','none',r=>{ const q=T2(r,'؟',140,560,800,600,520,`color:${GOLD}`);
-  return t=>set(q,pr(t,T.what,.5),lerp(.8,1.08,clamp((t-T.what)/2.8))) });
+shot('what','#060a14','none',r=>{ bgG(r,'#1b2445','#030509'); const q=T2(r,'؟',140,300,800,420,360,`color:${GOLD}`), L=lockEl(r,390,780,300);
+  return t=>{ set(q,pr(t,T.what,.4),lerp(.8,1.08,clamp((t-T.what)/2.8))); const o=out(pr(t,T.what+1.5,.4));
+    set(L.e,pr(t,T.what,.3),1,shake(t,T.what+1.05,16)); L.sh.style.transform=`translateY(${-55*o}px)` } });
 
 shot('free','#060a14','zoom',r=>{ amb(r,'p4'); const h=chip(r,'آخر ماتش في بارك دي برانس · مايو 2024',410,36);
   const ph=sph(r,'p4',540,800,false);
-  const paper=d=>box(r,340,1120,400,230,`background:#f4ecdc;color:#060a14;direction:rtl;text-align:center;font-size:52px;line-height:230px;border-radius:14px;clip-path:polygon(${d})`,'عقد باريس');
+  const paper=d=>box(r,340,1100,400,200,`background:#f4ecdc;color:#060a14;direction:rtl;text-align:center;font-size:52px;line-height:200px;border-radius:14px;clip-path:polygon(${d})`,'عقد باريس');
   const L=paper('0 0,55% 0,45% 35%,56% 65%,48% 100%,0 100%'), R=paper('55% 0,100% 0,100% 100%,48% 100%,56% 65%,45% 35%');
   const f=chip(r,'انتهى العقد 30 يونيو 2024',1270,44,'#fff');
   return t=>{ up(h,t,T.free+.2); up(ph.c,t,T.free); const p=out(pr(t,T.tear,.8)), o=1-pr(t,T.fin0,.4);
-    set(L,o,1,-150*p,90*p,-14*p); set(R,o,1,150*p,90*p,14*p); pop(f,t,T.fin0) } });
+    set(L,o,1,-150*p,25*p,-10*p); set(R,o,1,150*p,25*p,10*p); pop(f,t,T.fin0) } });
 
 shot('map','#060a14','whip',r=>{ const M=makeMap(r,{France:'#1d3a7a',Spain:'#6b5320'}), MAD=PJ(-3.69,40.45), C=[PAR[0]-260,PAR[1]+120];
   const S=svg(r), line=sv(S,'path',{fill:'none',stroke:GOLD,'stroke-width':9,'stroke-dasharray':'24 14','stroke-linecap':'round'});
   const plane=planeEl(r), a=labEl(r,'باريس',52,IVORY), b=labEl(r,'مدريد · البرنابيو',52,GOLD), pin=pinEl(r,GOLD), c=crest(r,450,450,180);
   const card=T2(r,wr(`3 يونيو 2024<br><span style="color:${GOLD}">إعلان ريال مدريد · 5 سنين</span>`),140,1120,800,230,52,CARD+';direction:rtl');
-  const ph=pic(r,'p5',520,700,.48,.34,1.02,.34), cap=chip(r,'مراسم التوقيع · 16 يوليو 2024',1250,44,'#fff');
+  const dim=box(r,0,0,1080,1920,'background:rgba(6,10,20,.78)'), ph=pic(r,'p5',520,700,.48,.34,1.02,.34), cap=chip(r,'مراسم التوقيع · 16 يوليو 2024',1250,44,'#fff');
   return t=>{ const u=inOut(clamp((t-T.fly0)/(T.fly1-T.fly0))), q=quad(PAR,C,MAD,u), z=out(pr(t,T.fly1,3));
     M.setCam(q[0],q[1],lerp(2,1.15,Math.sin(Math.PI*u/2))*(1+.35*z)); flyPlane(M,plane,PAR,C,MAD,u,u>0&&u<1);
     let d=''; for(let i=0;i<=40;i++){ const s=M.scr(quad(PAR,C,MAD,u*i/40)); d+=(i?'L':'M')+s[0]+' '+s[1] } line.setAttribute('d',d);
-    M.place(a,PAR,1,0,46); M.place(b,MAD,pr(t,T.fly1-.3),0,46); M.place(pin,MAD,pr(t,T.fly1));
+    M.place(a,PAR,1-pr(t,T.fly1,.4),0,46); M.place(b,MAD,pr(t,T.fly1-.3),0,46); M.place(pin,MAD,pr(t,T.fly1));
     const k=pr(t,T.crest,.5); set(c,k*3,1,0,(backOut(k)-1)*300); up(card,t,T.card);
-    const o=pr(t,T.sign,.35); if(o>0){ card.style.opacity=1-o; c.style.opacity=1-o } set(ph.c,o,lerp(1.15,1,out(o))); set(cap,o); kb(ph.i,t,T.sign,T.dream,1,1.08) } });
+    const o=pr(t,T.sign,.35); if(o>0){ card.style.opacity=1-o; c.style.opacity=1-o } dim.style.opacity=o; set(ph.c,o,lerp(1.15,1,out(o))); set(cap,o); kb(ph.i,t,T.sign,T.dream,1,1.08) } });
 
 shot('dream','#060a14','zoom',r=>{ amb(r,'p6'); const ph=pic(r,'p6',300,900,.48,.17,1.05,.24), w=chip(r,'حلمي اتحقق',1240,80);
   return t=>{ kb(ph.i,t,T.dream,T.bern,1,1.28); up(w,t,T.said) } });
@@ -349,19 +351,20 @@ shot('nums','#060a14','whip',r=>{ const M=makeMap(r,{Spain:'#6b5320',Poland:'#7a
   const S=svg(r), line=sv(S,'path',{fill:'none',stroke:GOLD,'stroke-width':9,'stroke-dasharray':'24 14'}), plane=planeEl(r), a=labEl(r,'مدريد',52,IVORY), b=labEl(r,'وارسو',52,GOLD);
   const back=bgG(r,'#3a2c12','#060a14'), h=chip(r,'السوبر الأوروبي · أمام أتالانتا',300,46,'#fff'), ph=pic(r,'p8',430,660,.48,.14,1.04,.22);
   const n=T2(r,'',140,1110,800,230,130,`color:${GOLD};direction:rtl`);
+  const first=chip(r,'أول هدف رسمي ليه',1160,60);
   const g=pic(r,'p9',430,780,.515,.18,1.22,.22), gc=chip(r,'الحذاء الذهبي',1250,56);
   return t=>{ const u=inOut(clamp((t-T.nums)/(T.war-T.nums))), q=quad(MAD,C,WAR,u);
     M.setCam(q[0],q[1],lerp(1.1,.62,Math.sin(Math.PI*u))); flyPlane(M,plane,MAD,C,WAR,u,u<1);
     let d=''; for(let i=0;i<=40;i++){ const s=M.scr(quad(MAD,C,WAR,u*i/40)); d+=(i?'L':'M')+s[0]+' '+s[1] } line.setAttribute('d',d);
     M.place(a,MAD,1,0,46); M.place(b,WAR,pr(t,T.war-.4),0,46);
     const o=pr(t,T.goal,.35), o2=pr(t,T.boot,.35); back.style.opacity=o; set(h,o*(1-o2)); set(ph.c,o*(1-o2)); kb(ph.i,t,T.goal,T.boot,1,1.12);
-    n.innerHTML=wr(ctr(t,T.n0,T.n1,44)+' <small style="font-size:70px">هدف</small>'); set(n,pr(t,T.n0,.2)*(1-o2),1+.08*Math.sin(Math.PI*pr(t,T.n1,.4)));
+    set(first,pr(t,T.goal+.2,.3)*(1-pr(t,T.n0-.2,.2))); n.innerHTML=`<div>${ctr(t,T.n0,T.n1,44)} <small style="font-size:70px">هدف</small><div style="font-size:50px;color:${IVORY}">في موسمه الأول</div></div>`; set(n,pr(t,T.n0,.2)*(1-o2),1+.08*Math.sin(Math.PI*pr(t,T.n1,.4)));
     set(g.c,o2,lerp(1.12,1,out(o2))); set(gc,o2); kb(g.i,t,T.boot,T.end0,1,1.08) } });
 
 shot('fin','#060a14','zoom',r=>{ amb(r,'p10'); const ph=pic(r,'p10',420,560,.57,.15,1.05,.2);
-  const S=svg(r), ball=ballG(S,62), q=T2(r,'؟',340,1000,400,200,150,CARD+`;color:${GOLD}`), a=chip(r,'الإجابة في الجزء 15',1240,60);
+  const q=T2(r,wr(`<div style="font-size:46px;color:${IVORY}">أهدافه في كأس العالم بعد 2026</div><div style="font-size:110px">؟</div>`),140,1005,800,220,46,CARD+`;color:${GOLD};direction:rtl`), S=svg(r), ball=ballG(S,48), a=chip(r,'الإجابة في الجزء 15',1240,60);
   return t=>{ ph.c.style.filter=`brightness(${lerp(.25,1,out(pr(t,T.fin,3)))})`; kb(ph.i,t,T.fin,T.end,1,1.14);
-    gset(ball,230,1100+Math.sin(t*3)*14,1,pr(t,T.fin+.4),t*70); pop(q,t,T.hide); up(a,t,T.ans) } });
+    gset(ball,260,1150+Math.sin(t*3)*8,1,pr(t,T.hide+.2),t*70); pop(q,t,T.hide); up(a,t,T.ans) } });
 
 const LINES=[];
 const wtOf=w=>{ const c=w.replace(/[،.؟…,!]/g,''); return /^\d+$/.test(c)?Math.max(5,c.length*3.7):c.length+1.2 };
@@ -377,7 +380,7 @@ function drawCap(t){
   const b=$('cap');
   if(idx!==capLine){ capLine=idx; b.innerHTML=''; if(idx>=0){const d=document.createElement('div'); d.className='cl'; LINES[idx].words.forEach(w=>{const s=document.createElement('span'); s.textContent=w.w; d.appendChild(s)}); b.appendChild(d); d.style.transform=`scale(${800/Math.max(800,d.scrollWidth)})`} }
   if(idx<0) return;
-  const d=b.firstChild; LINES[idx].words.forEach((w,i)=>{const s=d.children[i], on=t>=w.s&&t<w.e+.06; s.style.visibility=t>=w.s-.02?'visible':'hidden'; s.classList.toggle('on',on); s.style.transform=on?`scale(${1+.13*Math.exp(-(t-w.s)*14)})`:'none'})
+  const d=b.firstChild; LINES[idx].words.forEach((w,i)=>{const s=d.children[i], on=t>=w.s&&t<w.e+.06; s.style.opacity=t>=w.s-.02?1:.35; s.classList.toggle('on',on); s.style.transform=on?`scale(${1+.13*Math.exp(-(t-w.s)*14)})`:'none'})
 }
 
 /* ───── كارت الاشتراك: ارتداد ← أفاتار يلف ← دوسة ← تم الاشتراك ← جرس ← خروج ───── */
@@ -439,7 +442,7 @@ const pad=(f,d,g)=>{ tone(f,f*.995,d,g,'sine'); tone(f*1.5,f*1.49,d,g*.6,'sine')
 const goalFx=()=>{ boom(); hit(); whoosh(.5,.18,600,4000) };
 const SFX=[
   [.02,()=>whoosh(.35,.1,500,2800)],...ticks(.2,2.2,7),[T.hit,()=>{thud();hit()}],[T.q,ding],...ticks(T.cal0,T.cal1,7),
-  [T.door,()=>whoosh(.8,.08,900,200)],[T.shut,boom],[T.lock+.35,()=>{thud();click()}],[T.what,()=>tone(160,80,1.2,.05)],
+  [T.door,()=>whoosh(.8,.08,900,200)],[T.shut,boom],[T.lock+.35,()=>{thud();click()}],[T.what,()=>tone(160,80,1.2,.05)],[T.what+1.5,click],
   [T.tear,()=>whoosh(.5,.16,4000,900)],[T.fly0,()=>whoosh(1.5,.12,300,3000)],[T.crest,thud],[T.card,ding],[T.sign,shutter],
   [T.said,()=>pad(330,1.6,.05)],[T.bern,()=>whoosh(.4,.1,500,2600)],...ticks(T.c80a,T.c80b,12),[T.c80b,ding],
   [T.nums,()=>whoosh(1.1,.1,300,2600)],[T.goal,shutter],...ticks(T.n0,T.n1,11),[T.n1,ding],[T.boot,shutter],[T.hide,thud],[T.ans,ding],
