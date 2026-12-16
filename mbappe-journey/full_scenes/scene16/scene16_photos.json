@@ -1,0 +1,205 @@
+{
+  "project": "mbappe-journey",
+  "scene": "scene16",
+  "scene_title": "رقم جديد… ولسه فيه حلم ناقص",
+  "audio_file_in_repo": "mbappe-journey/full_scenes/scene16/scene16.wav",
+  "audio_present_in_repo": true,
+  "audio_duration_seconds": 22.4,
+  "estimated_script_duration_seconds": 34.8,
+  "timing_basis": "تم التحقق من مدة ملف WAV من ترويسة PCM: 24,000 Hz، قناة واحدة، 16-bit، ومدة صوت فعلية 22.4 ثانية. تقسيم الجمل في HTML يعطي 34.8 ثانية وفق قاعدة المشروع (عدد الكلمات ÷ 2.5، مع إضافة 0.4 ثانية للوقفة). لذلك جرى ضغط حدود اللقطات بنسبة 22.4/34.8 للحفاظ على نسب beats وترتيبها. هذا توزيع زمني تقديري متناسب مع الصوت، وليس محاذاة كلمة بكلمة؛ راجع نقاط القطع أثناء المونتاج مع تشغيل WAV.",
+  "photo_folder": "mbappe-journey/full_scenes/assets/photos/",
+  "image_download_note": "احفظ الصور داخل assets/photos بالأسماء المحددة في filename. افتح source_page لكل صورة للحصول على النسخة الأصلية أو طلب الترخيص. عند وجود direct_image_url فهو رابط معاينة/ملف ناشر وقد لا يكون النسخة الأصلية عالية الدقة. لا تعتبر إتاحة الصورة على الإنترنت تصريحًا بإعادة نشرها.",
+  "rights_note": "صور Getty وReuters وAP صور تحريرية محمية بحقوق نشر، وبعضها Rights-Managed أو Editorial Use Only؛ يلزم شراء/طلب ترخيص مناسب للفيديو المنشور قبل الاستخدام. رابط المصدر وبيانات المصور موجودة لتسهيل طلب الإذن. صورة Pexels تخضع لشروط Pexels؛ راجع صفحة الترخيص وقت التنزيل. لا تزل العلامات المائية ولا تعتمد نسخة معاينة منخفضة الدقة كأصل نهائي.",
+  "visual_safety_requirements": [
+    "صور فوتوغرافية حقيقية فقط؛ ممنوع الرسومات والجرافيك والإنفوجرافيك والبوسترات المصممة والصور المولّدة.",
+    "ممنوع العري أو المحتوى الجنسي، وممنوع ظهور النساء داخل القصّة النهائية حتى في خلفية الصورة.",
+    "في صور المباريات والاحتفالات، قصّ الكادر على اللاعبين الرجال المذكورين واستبعد المدرجات والجمهور بالكامل قدر الإمكان.",
+    "افحص النسخة الأصلية عالية الدقة قبل اعتماد أي صورة؛ إذا بقيت امرأة ظاهرة في القصّة بعد القصّ، استبدل الصورة ولا تستخدمها.",
+    "لا تضف أرقامًا أو نتائج أو شعارات أو عدّادات أو عناوين مرسومة فوق الصور. الأرقام المذكورة في السكريبت تظل في التعليق الصوتي فقط.",
+    "لا تستخدم صورة مصغرة أو صورة من نتيجة بحث على أنها ملف نهائي مرخّص. نزّل النسخة المرخّصة من صفحة المصدر.",
+    "صورة الجمعية في آخر لقطة من فعالية لاحقة؛ هي تلميح بصري لارتباط مبابي بـ Premiers de Cordée وليست صورة لحظة تحويل مكافأة 2018."
+  ],
+  "fact_check_notes": [
+    {
+      "claim": "مبابي سجل هدفين أمام آرسنال يوم 9 ديسمبر 2026، ورفع رصيده إلى 78 هدفًا في دوري الأبطال قبل بلوغ 28 عامًا، متجاوزًا رقم ميسي البالغ 77.",
+      "source_pages": [
+        "https://www.aljazeera.com/sports/2026/12/9/mbappe-breaks-messis-champions-league-record-as-real-madrid-beat-arsenal",
+        "https://theanalyst.com/articles/arsenal-vs-real-madrid-stats-champions-league-december-2026",
+        "https://www.reuters.com/sports/soccer/mbappe-double-helps-real-madrid-beat-arsenal-seal-last-16-place-2026-12-09/"
+      ]
+    },
+    {
+      "claim": "هاري كين فاز بالكرة الذهبية للرجال 2026، ومبابي حل ثانيًا بفارق 28 نقطة.",
+      "source_pages": [
+        "https://ballondor.com/news/posts/2026-mens-ballon-dor-the-full-ranking-and-the-28-points-that-kept-mbappe-from-the-trophy",
+        "https://www.uefa.com/uefachampionsleague/news/02aa-21ec47378e70-b29defb43769-1000--harry-kane-wins-2026-mens-ballon-dor/"
+      ]
+    },
+    {
+      "claim": "ريال مدريد أنهى موسم 2025-26 دون الفوز بالدوري الإسباني أو دوري الأبطال؛ أنهى الدوري ثانيًا وخرج من دوري الأبطال في ربع النهائي.",
+      "source_pages": [
+        "https://fbref.com/en/squads/53a2f082/2025-2026/",
+        "https://www.reuters.com/sports/soccer/real-madrid-turn-mourinho-bid-bring-stability-end-trophy-drought-2026-06-11/"
+      ]
+    },
+    {
+      "claim": "مبابي تبرع بمكافأة كأس العالم 2018 إلى جمعية Premiers de Cordée.",
+      "source_pages": [
+        "https://www.lequipe.fr/Football/Actualites/Kylian-mbappe-je-gagne-assez-d-argent/948817",
+        "https://www.rtl.fr/sport/football/kylian-mbappe-a-bien-offert-ses-primes-de-coupe-du-monde-a-une-association-7795150784"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "photo_01",
+      "start_sec": 0.0,
+      "end_sec": 2.57,
+      "filename": "scene16_01_mbappe_real_madrid_official_media_day.jpg",
+      "narration_cue": "ميسي 77 هدف… ومبابي 76. فاضل له 11 يوم. هيلحق؟",
+      "visual_direction": "ابدأ بصورة فوتوغرافية رأسية لمبابي وحده في يوم التصوير الرسمي لريال مدريد. اختَر كادرًا واضحًا للوجه والجزء العلوي من الجسم؛ لا تستخدم صورة جماعية ولا تضف مقارنة أرقام على الصورة.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-player-of-real-madrid-poses-for-a-portrait-news-photo/2300001843",
+      "source_name": "Getty Images / Real Madrid Official Media Day",
+      "source_credit": "David S. Bustamante / Real Madrid via Getty Images",
+      "direct_image_url": null,
+      "download_note": "اطلب النسخة الأصلية من Getty Images. الصورة عمودية وتُظهر مبابي في بورتريه فردي.",
+      "rights": "Getty Images؛ Rights-Managed؛ Strictly Editorial Use Only. يلزم ترخيص قبل النشر.",
+      "accuracy_note": "بورتريه رسمي لمبابي في ريال مدريد بتاريخ 13 أكتوبر 2026؛ يصلح لافتتاح سؤال الرقم دون إضافة جرافيك."
+    },
+    {
+      "id": "photo_02",
+      "start_sec": 2.57,
+      "end_sec": 4.89,
+      "filename": "scene16_02_lionel_messi_barcelona_champions_league_action.jpg",
+      "narration_cue": "ده رقم ميسي في دوري الأبطال… قبل سن 28.",
+      "visual_direction": "انتقل إلى صورة أرشيفية حقيقية لميسي بقميص برشلونة في مباراة دوري أبطال أوروبا. فضّل لقطة فردية أثناء اللعب، مع الكرة وميسي في مركز الكادر؛ قصّ الخلفية والمدرجات بحيث لا تبقى أي وجوه أو أشخاص غير مطلوبين ظاهرين.",
+      "source_page": "https://www.planetfootball.com/nostalgia/remembering-the-night-lionel-messi-announced-himself-to-the-champions-league-with-barcelona",
+      "source_name": "Planet Football / Barcelona Champions League archive",
+      "source_credit": "راجع اعتماد المصور/الوكالة على صفحة المصدر قبل طلب النسخة الأصلية.",
+      "direct_image_url": "https://d3nfwcxd527z59.cloudfront.net/content/uploads/2022/03/06083131/Lionel-Messi-Barcelona-v-Panathinaikos.jpg",
+      "download_note": "الرابط المباشر معاينة منشورة داخل المقال؛ راجع المصدر لتحديد صاحب الحقوق واطلب نسخة مرخّصة عند الحاجة.",
+      "rights": "حقوق الصورة لا تنتقل بمجرد وجود رابط مباشر؛ تحقق من صاحب الحق وشروط إعادة الاستخدام.",
+      "accuracy_note": "صورة أرشيفية لميسي مع برشلونة في سياق دوري الأبطال؛ لا توحِ بأنها صورة من موسم أو مباراة مبابي."
+    },
+    {
+      "id": "photo_03",
+      "start_sec": 4.89,
+      "end_sec": 7.47,
+      "filename": "scene16_03_mbappe_uefa_champions_league_portrait_2026.jpg",
+      "narration_cue": "ومبابي هيكمل 28 يوم 20 ديسمبر. يعني دي آخر فرصة.",
+      "visual_direction": "استخدم بورتريهًا فوتوغرافيًا منفردًا لمبابي بزي ريال مدريد من جلسة صور دوري أبطال أوروبا 2026/27. لقطة رأسية قريبة، مبابي وحده، من غير أي نص أو عدّاد أو تصميم.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbapp%C3%A9-of-real-madrid-poses-during-the-official-uefa-news-photo/2290533411",
+      "source_name": "Getty Images / UEFA Champions League Portraits 2026/27",
+      "source_credit": "Angel Martinez - UEFA / UEFA via Getty Images",
+      "direct_image_url": null,
+      "download_note": "اطلب ملف Getty الأصلي؛ الصفحة تعرض رقم الصورة 2290533411 ومقاسًا أصليًا كبيرًا.",
+      "rights": "Getty Images؛ Rights-Managed؛ Strictly Editorial Use Only.",
+      "accuracy_note": "جلسة بورتريه رسمية بتاريخ 13 أغسطس 2026، وليست صورة من مباراة آرسنال."
+    },
+    {
+      "id": "photo_04",
+      "start_sec": 7.47,
+      "end_sec": 9.01,
+      "filename": "scene16_04_emirates_stadium_empty_pitch.jpg",
+      "narration_cue": "9 ديسمبر، لندن، وريال قدام آرسنال.",
+      "visual_direction": "لقطة فوتوغرافية واسعة لملعب الإمارات في لندن وهو خالٍ من اللاعبين والجمهور. اترك العشب والمدرجات فقط في الكادر؛ لا تضف تاريخ المباراة أو أسماء الفريقين على الصورة.",
+      "source_page": "https://www.pexels.com/photo/arsenal-emirates-stadium-in-london-17160690/",
+      "source_name": "Pexels",
+      "source_credit": "Huy Phan / Pexels",
+      "direct_image_url": null,
+      "download_note": "نزّل الملف الأصلي من صفحة Pexels بعد مراجعة الترخيص. الصفحة تصف الصورة بأنها ملعب الإمارات الخالي.",
+      "rights": "Pexels License؛ راجع شروط الترخيص الحالية عند التنزيل.",
+      "accuracy_note": "صورة مكانية للملعب قبل المباراة؛ ليست صورة من مواجهة 9 ديسمبر 2026."
+    },
+    {
+      "id": "photo_05",
+      "start_sec": 9.01,
+      "end_sec": 11.33,
+      "filename": "scene16_05_mbappe_first_goal_vs_arsenal_88_seconds.jpg",
+      "narration_cue": "هدف بعد 88 ثانية… بس الرقم لسه ناقص.",
+      "visual_direction": "استخدم الصورة الصحفية لمبابي وهو يحتفل بهدفه الأول أمام آرسنال مع زميله أردا غولر. قصّ قريب على مبابي وغولر فقط، واستبعد المدرجات والخلفية تمامًا لضمان عدم ظهور نساء.",
+      "source_page": "https://www.reutersconnect.com/item/uefa-champions-league-arsenal-v-real-madrid/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1VQMUVNQzkxSlVKODA",
+      "source_name": "Reuters Connect / Action Images",
+      "source_credit": "Matthew Childs / Action Images via Reuters",
+      "direct_image_url": null,
+      "download_note": "الصفحة تصف لقطة احتفال مبابي بهدفه الأول، وتعرض نسخة أصلية 4737×3225. اطلب الترخيص من Reuters Connect.",
+      "rights": "Reuters Connect؛ صورة قابلة للترخيص وليست مجانية لإعادة النشر.",
+      "accuracy_note": "الصورة من مباراة آرسنال وريال مدريد يوم 9 ديسمبر 2026؛ الهدف الأول جاء بعد 88 ثانية."
+    },
+    {
+      "id": "photo_06",
+      "start_sec": 11.33,
+      "end_sec": 13.90,
+      "filename": "scene16_06_mbappe_second_goal_breaks_messi_record.jpg",
+      "narration_cue": "وهدف تاني في الدقيقة 19… وبقى 78! ومدريد كسبت 4-2.",
+      "visual_direction": "صورة فوتوغرافية لمبابي وهو يحتفل بعد تسجيل الهدف الثاني الذي جعله يصل إلى 78 هدفًا في دوري الأبطال قبل سن 28. استخدم قصّة ضيقة على مبابي، ويمكن إبقاء جود بيلينغهام إذا كان ظاهرًا؛ لا تُظهر الجمهور ولا تضف نتيجة 4-2 ككتابة.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-centre-forward-of-real-madrid-and-france-news-photo/2308490292",
+      "source_name": "Getty Images / Anadolu",
+      "source_credit": "Jose Hernandez / Anadolu via Getty Images",
+      "direct_image_url": null,
+      "download_note": "اطلب النسخة الأصلية المرخّصة من Getty. الصفحة تصفها صراحة بأنها احتفال مبابي بعد تسجيل الهدف الثاني أمام آرسنال.",
+      "rights": "Getty Images؛ Rights-Managed؛ No commercial uses without permission.",
+      "accuracy_note": "لقطة الهدف الثاني بتاريخ 9 ديسمبر 2026. مددتها أيضًا على جملة النتيجة 4-2 لأن جملة النتيجة قصيرة جدًا ولا تحتاج قطعًا بصريًا منفصلًا."
+    },
+    {
+      "id": "photo_07",
+      "start_sec": 13.90,
+      "end_sec": 16.99,
+      "filename": "scene16_07_harry_kane_2026_mens_ballon_dor_trophy.jpg",
+      "narration_cue": "وفي أكتوبر جه تاني في الكرة الذهبية، ورا هاري كين بـ28 نقطة.",
+      "visual_direction": "اعرض صورة فوتوغرافية عمودية لهاري كين وحده على المسرح ممسكًا بجائزة الكرة الذهبية للرجال لعام 2026. اختر الصورة الفردية التي يظهر فيها كين والكأس فقط؛ لا تستخدم صورة وصوله برفقة أي امرأة أو صورة جماعية.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/england-and-bayern-munich-forward-harry-kane-poses-with-his-news-photo/2301750567",
+      "source_name": "Getty Images / AFP / 2026 Ballon d'Or",
+      "source_credit": "Franck Fife / AFP via Getty Images",
+      "direct_image_url": null,
+      "download_note": "الصفحة تصف صورة فردية لكين مع الكأس على المسرح في لندن يوم 26 أكتوبر 2026. اطلب نسخة مرخّصة؛ لا تستخدم معاينة Getty.",
+      "rights": "Getty Images / AFP؛ Rights-Managed؛ Editorial use only.",
+      "accuracy_note": "كين فاز بجائزة الرجال لعام 2026، ومبابي جاء ثانيًا بفارق 28 نقطة وفق الترتيب المنشور."
+    },
+    {
+      "id": "photo_08",
+      "start_sec": 16.99,
+      "end_sec": 19.05,
+      "filename": "scene16_08_mbappe_real_madrid_training_2026.jpg",
+      "narration_cue": "ولسه ماكسبش مع مدريد لا الدوري ولا الأبطال.",
+      "visual_direction": "لقطة فوتوغرافية لمبابي في تدريب ريال مدريد عام 2026، ويفضل أن يكون وحده أثناء التمرين أو في كادر قريب. تجنب صور الكؤوس أو الاحتفالات؛ المطلوب لحظة تدريب واقعية، من دون أي كتابة على الصورة.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-of-real-madrid-in-action-during-a-training-news-photo/2299199568",
+      "source_name": "Getty Images / Real Madrid Training",
+      "source_credit": "Maria Jimenez / Real Madrid via Getty Images",
+      "direct_image_url": null,
+      "download_note": "اطلب الصورة الأصلية والترخيص من Getty. افحص التكوين قبل الاعتماد، وقصّ المدرجات أو الأشخاص الإضافيين إن لزم.",
+      "rights": "Getty Images؛ Rights-Managed؛ يلزم ترخيص مناسب للنشر.",
+      "accuracy_note": "صورة تدريبية من أكتوبر 2026. انتهى ريال مدريد موسم 2025-26 ثانيًا في الدوري وخرج من دوري الأبطال في ربع النهائي؛ لذا لا تُظهر الكادر وكأن مبابي يرفع كأسًا مع مدريد."
+    },
+    {
+      "id": "photo_09",
+      "start_sec": 19.05,
+      "end_sec": 20.73,
+      "filename": "scene16_09_mbappe_world_cup_trophy_2018.jpg",
+      "narration_cue": "بس تخمّن مكافأة كأس العالم اللي كسبها…",
+      "visual_direction": "صورة فوتوغرافية أرشيفية لمبابي وحده أو في قصّة ضيقة وهو يحتفل بكأس العالم 2018 ويحمل الكأس. ركّز على مبابي والكأس، واقطع اللاعبين الآخرين والمدرجات بحيث لا تظهر أي امرأة في الصورة النهائية.",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-of-france-celebrates-with-the-trophy-after-news-photo/999724186",
+      "source_name": "Getty Images Sport / France v Croatia 2018 World Cup Final",
+      "source_credit": "Quality Sport Images / Getty Images",
+      "direct_image_url": null,
+      "download_note": "اطلب النسخة الأصلية من Getty. راجع قيود FIFA المذكورة في صفحة الصورة؛ بعض الصور لا تسمح بالتنزيلات أو استخدامات معينة دون موافقة مسبقة.",
+      "rights": "Getty Images؛ Rights-Managed؛ لا استخدام تجاري دون إذن، وقد تطبق قيود FIFA إضافية.",
+      "accuracy_note": "الصورة من احتفال مبابي بكأس العالم بعد نهائي فرنسا وكرواتيا يوم 15 يوليو 2018."
+    },
+    {
+      "id": "photo_10",
+      "start_sec": 20.73,
+      "end_sec": 22.40,
+      "filename": "scene16_10_mbappe_premiers_de_cordee_charity_activity.jpg",
+      "narration_cue": "راحت فين؟ الإجابة في الفيلم الكامل.",
+      "visual_direction": "اختم بصورة فوتوغرافية حقيقية لمبابي وهو يحمل طفلًا ذكرًا خلال نشاط تابع لجمعية Premiers de Cordée. استخدم قصّة محكمة تضم مبابي والطفل فقط، واستبعد كل الأشخاص في الخلفية؛ إذا ظهر أي وجه أو جزء من امرأة داخل القصّة النهائية فاستبدل الصورة. لا تضف شعار الجمعية أو نصًا فوق الصورة.",
+      "source_page": "https://www.lequipe.fr/Football/Actualites/Kylian-mbappe-psg-s-investit-aupres-des-enfants-malades-et-handicapes/1391088",
+      "source_name": "L'Équipe / Premiers de Cordée activity",
+      "source_credit": "L'Équipe photo; verify the original photographer credit on the source page before publication.",
+      "direct_image_url": "https://medias.lequipe.fr/img-photo-jpg/kylian-mbappe-porte-un-enfant-qui-a-du-mal-a-se-deplacer-sur-le-terrain-s-boue-l-equipe/1500000001772791/0%3A0%2C1332%3A1332-1200-1200-75/8e8a6.jpg",
+      "download_note": "الرابط معاينة منشورة من L'Équipe؛ اطلب النسخة الأصلية أو الإذن من الناشر/صاحب الصورة. القصّ المقترح يركز على مبابي والطفل ذي القميص البرتقالي.",
+      "rights": "L'Équipe / صاحب الصورة؛ لا تفترض أن رابط المعاينة يمنح حق إعادة النشر.",
+      "accuracy_note": "هذه لقطة نشاط خيري لاحق لمبابي مع Premiers de Cordée، وليست صورة لحظة التبرع بمكافأة مونديال 2018. التبرع نفسه موثق في مقابلة مبابي المنشورة في L'Équipe بتاريخ 12 أكتوبر 2018."
+    }
+  ]
+}
