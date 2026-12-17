@@ -1,0 +1,247 @@
+{
+  "scene_id": "scene01",
+  "file_name": "scene01_photos.json",
+  "scene_title": "الرضيع اللي حمّمه ميسي",
+  "project": "Yamal Journey",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 58,
+  "timing_note": "التوقيتات محسوبة من beats الخاصة بالشورت الأول في yamal-journey.html، حسب نظام الملف: عدد الكلمات ÷ 2.5 ثانية، مع إضافة 0.4 ثانية لكل [short pause].",
+  "visual_restrictions": {
+    "women": "ممنوع ظهور نساء في أي صورة أو لقطة.",
+    "nudity": "ممنوع العري. صورة الرضيع المختارة يظهر فيها ملفوفًا بالكامل بغطاء برشلونة.",
+    "graphics": "الجرافيك محدود في خريطة بسيطة وتذكرة قرعة وكولاج هواتف فقط.",
+    "duplicates": "إعادة استخدام صورة ميسي والرضيع مسموحة فقط كـ crop/transition لخدمة نفس القصة، وليست صورة مختلفة."
+  },
+  "rights_note": "روابط الصور للتجهيز والمعاينة فقط. حقوق النشر والترخيص غير مؤكدة هنا؛ تواصل مع صاحب الصورة/الموقع وخذ الإذن قبل النشر، خصوصًا صور الصحافة وGetty/AP.",
+  "assets": [
+    {
+      "id": "p01",
+      "type": "photo",
+      "suggested_filename": "scene01_photo01_messi_baby_wrapped.jpg",
+      "description": "ميسي يحمل رضيعًا ملفوفًا بالكامل بغطاء ألوان برشلونة؛ لا تظهر امرأة في الكادر ولا يوجد عري.",
+      "image_url": "https://pbs.twimg.com/media/HIo3D-FWYAAAR4i.jpg",
+      "source_page": "https://x.com/Trachta10",
+      "credit": "المصدر الظاهر: حساب Trachta10 على X؛ المصور الأصلي غير مؤكد من نتيجة الصورة.",
+      "rights_status": "غير متحقق — اطلب الإذن وتأكد من نسبة الصورة قبل النشر.",
+      "edit_note": "للهوك استخدم الصورة كاملة مع تعتيم خفيف وعلامة استفهام فوق وجه الرضيع. في لقطة 25–28 ثانية اعمل crop على الرضيع والغطاء فقط، بدون إضافة أي شخص."
+    },
+    {
+      "id": "p02",
+      "type": "photo",
+      "suggested_filename": "scene01_photo02_camp_nou_aerial.jpg",
+      "description": "صورة جوية حقيقية لملعب كامب نو في برشلونة، ملتقطة عام 2009.",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Camp_Nou_aerial.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Camp_Nou_aerial.jpg",
+      "credit": "Oh-Barcelona.com من برشلونة، عبر Flickr / Wikimedia Commons.",
+      "rights_status": "Creative Commons Attribution 2.0 (CC BY 2.0): يلزم ذكر اسم صاحب الصورة، ووضع رابط الرخصة، والإشارة إلى أي تعديل أجريته.",
+      "edit_note": "زووم بطيء على الاستاد، واكتب Camp Nou · 2007. الصورة نفسها ملتقطة عام 2009، لكنها توضح الملعب الصحيح؛ لا تعرضها على أنها لقطة من يوم التصوير."
+    },
+    {
+      "id": "p03",
+      "type": "photo",
+      "suggested_filename": "scene01_photo03_rocafonda_aerial.jpg",
+      "description": "منظر علوي لحي روكافوندا في ماتارو، مناسب لإظهار موقع الحي وطابعه العمراني.",
+      "image_url": "https://estaticos-cdn.elperiodico.com/clip/ecb53f87-f03a-48f4-9025-144745c0bdca_alta-libre-aspect-ratio_default_0.jpg",
+      "source_page": "https://www.elperiodico.com/es/fotos/deportes/rocafonda-barrio-vio-crecer-yamal-mataro-lamine-lamine-yamal-fotos-91832792",
+      "credit": "El Periódico.",
+      "rights_status": "حقوق صحفية/غير متحقق — اطلب الإذن قبل الاستخدام.",
+      "edit_note": "أضف Pin على Rocafonda ثم خطًا بسيطًا باتجاه Barcelona؛ لا تحتاج لخريطة مزدحمة."
+    },
+    {
+      "id": "p04",
+      "type": "photo",
+      "suggested_filename": "scene01_photo04_messi_2007_barcelona.jpg",
+      "description": "بورتريه لليونيل ميسي بقميص برشلونة موسم 2007، يظهر وحده.",
+      "image_url": "https://s10.tvp.pl/images2/0/2/a/uid_02ad9b0873c1aa0f920e5b9b8a948bf11587225193488_width_1200_play_0_pos_0_gs_0_height_678_leo-messi-w-2007-roku-fot-getty-images.jpg",
+      "source_page": "https://sport.tvp.pl/47630071/leo-messi-i-najladniejszy-18-kwietnia-2008-drybling-w-stylu-diego-maradony-z-getafe",
+      "credit": "الصورة منشورة لدى TVP مع إشارة إلى Getty Images.",
+      "rights_status": "Getty/editorial — الترخيص غير متحقق؛ اطلب الإذن أو اشترِ الترخيص المناسب.",
+      "edit_note": "استخدمها من 17 إلى 25 ثانية: بداية متوسطة، ثم crop أضيق على وجه ميسي عند جملة إنه كان عنده 20 سنة وإنه كان مترددًا."
+    },
+    {
+      "id": "p05",
+      "type": "photo",
+      "suggested_filename": "scene01_photo05_yamal_barcelona_action.jpg",
+      "description": "لامين يامال بقميص برشلونة أثناء اللعب؛ لقطة منفردة مناسبة لكشف الاسم.",
+      "image_url": "https://www.sofoot.com/convert/LzIwMjQvMDkvMTUxNzAyNTAvODY0MDc1Ny0xNDAweDkzMy5qcGc/900/barcelone-poursuit-son-sans-faute.jpg",
+      "source_page": "https://www.sofoot.com/breves/liga-cinquieme-journee-barcelone-bat-gerone-et-poursuit-son-sans-faute-double-de-lamine-yamal",
+      "credit": "So Foot؛ راجع صفحة المصدر لمعرفة المصور والحقوق.",
+      "rights_status": "حقوق صحفية/غير متحقق — اطلب الإذن قبل النشر.",
+      "edit_note": "لحظة كشف الاسم عند 32 ثانية: Freeze frame قصير ثم اكتب LAMINE YAMAL. تجنب استخدام صورة من مباراة أخرى على أنها نهائي 2026."
+    },
+    {
+      "id": "p06",
+      "type": "photo",
+      "suggested_filename": "scene01_photo06_morocco_equatorial_guinea_flags.jpg",
+      "description": "علم المغرب وعلم غينيا الاستوائية جنبًا إلى جنب، من دون أشخاص.",
+      "image_url": "https://pictures.tribuna.com/image/14838d32-ec3d-4807-9059-9042b947d662?quality=70&width=1920",
+      "source_page": "https://tribuna.com/en/blogs/2024-12-31-10-things-you-didnt-know-about-lamine-yamal/",
+      "credit": "Tribuna.com؛ تحقق من مصدر الصورة الأصلي.",
+      "rights_status": "غير متحقق — اطلب الإذن قبل الاستخدام.",
+      "edit_note": "اعرض العلمين جنبًا إلى جنب، واكتب Morocco / Equatorial Guinea. لا تضف صور أشخاص."
+    },
+    {
+      "id": "p07",
+      "type": "photo",
+      "suggested_filename": "scene01_photo07_rocafonda_concrete_pitch.jpg",
+      "description": "ملعب خرسانة في روكافوندا مع مجموعة شباب رجال يلعبون كرة؛ لا تظهر نساء في اللقطة.",
+      "image_url": "https://www.sofoot.com/convert/LzIwMjYvMDcvMTgxNjUzNTcvV2hhdHNBcHAtSW1hZ2UtMjAyNi0wNy0xOC1hdC0xNi40NS4yMS5qcGVn/image/la-dalle-betonnee-qui-a-vu-les-premiers-pas-de-footballeur-de-lamine-yamal-dans-son-quartier-de-rocafonda.jpg",
+      "source_page": "https://www.sofoot.com/articles/mondial-2026-a-rocafonda-avant-la-finale-entre-lespagne-et-largentine-la-figure-de-lamine-yamal-est-partout-et-fait-la-fierte-des-habitants-du-quartier",
+      "credit": "So Foot؛ راجع صفحة المصدر لمعرفة المصور والحقوق.",
+      "rights_status": "حقوق صحفية/غير متحقق — اطلب الإذن قبل النشر.",
+      "edit_note": "لقطة واسعة أولًا ثم قصّة على أرضية الخرسانة والكرة؛ استخدمها مع جملة ملعبه أسفلت."
+    },
+    {
+      "id": "p08",
+      "type": "photo",
+      "suggested_filename": "scene01_photo08_yamal_304_celebration.jpg",
+      "description": "يامال يؤدي إشارة 304 بيديه بعد التسجيل، مع زملاء رجال في الخلفية.",
+      "image_url": "https://capgros.elnacional.cat/uploads/s1/14/42/87/9/vo240516a30757cfcbarcelona-autor-dani-aznar.jpeg",
+      "source_page": "https://capgros.elnacional.cat/ca/mataro/lamine-yamal-nomes-demano-gent-rocafonda-tingui-oportunitats-vaig-tenir-jo_815053_102.html",
+      "credit": "Capgròs؛ راجع المصدر للتأكد من المصور.",
+      "rights_status": "حقوق صحفية/غير متحقق — اطلب الإذن قبل النشر.",
+      "edit_note": "استخدم crop واضح لليدين، لكن لا تقص أصابع الإشارة. اترك مساحة لإظهار الرقم 304 بجانبها."
+    },
+    {
+      "id": "p09",
+      "type": "photo",
+      "suggested_filename": "scene01_photo09_rocafonda_304_mural.jpg",
+      "description": "جدارية لامين يامال في روكافوندا مع إشارة 304؛ لا تظهر نساء.",
+      "image_url": "https://img.3cat.cat/multimedia/jpg/8/1/1742311825818.jpg",
+      "source_page": "https://www.3cat.cat/esport3/revolucio-304-lamine-yamal-i-la-reivindicacio-duna-nova-generacio/noticia/3340798/",
+      "credit": "3Cat / Esport3.",
+      "rights_status": "حقوق صحفية/غير متحقق — اطلب الإذن قبل الاستخدام.",
+      "edit_note": "لقطة ختامية: زووم على 304 ثم غطِّ الرقم جزئيًا بعلامة استفهام لفتح سؤال الجزء الثاني."
+    },
+    {
+      "id": "g01",
+      "type": "graphic",
+      "suggested_filename": "scene01_graphic01_rocafonda_to_barcelona.png",
+      "description": "خريطة مصغرة توضح روكافوندا داخل ماتارو، ثم برشلونة جنوب غربها.",
+      "image_url": null,
+      "source_page": null,
+      "rights_status": "تصميم أصلي يُنفذ في المونتاج.",
+      "edit_note": "خريطة نظيفة جدًا: Mataró / Rocafonda / Barcelona مع خط واحد ونقطة موقع. يمكن استخدام الصورة p03 كخلفية خفيفة."
+    },
+    {
+      "id": "g02",
+      "type": "graphic",
+      "suggested_filename": "scene01_graphic02_unicef_raffle_ticket.png",
+      "description": "تذكرة قرعة قديمة بسيطة مع عنوان UNICEF × FC Barcelona وعبارة 2007؛ بدون صور أشخاص.",
+      "image_url": null,
+      "source_page": null,
+      "rights_status": "تصميم أصلي يُنفذ في المونتاج؛ استخدم أسماء الجهات كنص فقط ولا تقلّد شعارًا رسميًا.",
+      "edit_note": "تظهر التذكرة على خلفية ورقية، ثم ختم WINNER، وبعدها قطع سريع إلى ميسي."
+    },
+    {
+      "id": "g03",
+      "type": "graphic",
+      "suggested_filename": "scene01_graphic03_photo_spread_mobile_screens.png",
+      "description": "كولاج بسيط لشاشة هاتفين تعرضان صورتَي ميسي والرضيع ويامال الحالي؛ لا تضف أي أشخاص آخرين.",
+      "image_url": null,
+      "source_page": null,
+      "rights_status": "تصميم أصلي يُنفذ في المونتاج باستخدام p01 وp05 بعد الحصول على الإذن.",
+      "edit_note": "استخدم 2–3 شاشات فقط، من غير واجهات منصات أو أسماء حسابات مختلقة."
+    }
+  ],
+  "timeline": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 4,
+      "asset_id": "p01",
+      "script": "رضيع عنده كام شهر… وميسي بنفسه بيحمّمه! تعرف الرضيع ده مين؟",
+      "edit_note": "Hook: الصورة كاملة مع تعتيم بسيط وعلامة استفهام على الرضيع؛ لا تستخدم صورة الحمّام التي يظهر فيها شخص آخر."
+    },
+    {
+      "start_seconds": 4,
+      "end_seconds": 8,
+      "asset_id": "p02",
+      "script": "الصورة اتاخدت في كامب نو، ضمن حملة خيرية لليونيسف.",
+      "edit_note": "زووم بطيء على الاستاد، واكتب Camp Nou · 2007."
+    },
+    {
+      "start_seconds": 8,
+      "end_seconds": 12,
+      "asset_id": "p03",
+      "script": "اليونيسف عملت قرعة في حي شعبي اسمه روكافوندا، قريب من برشلونة.",
+      "edit_note": "أظهر الحي ثم أضف تحديدًا بسيطًا لموقعه بالنسبة لبرشلونة."
+    },
+    {
+      "start_seconds": 12,
+      "end_seconds": 17,
+      "asset_id": "g02",
+      "script": "وأهل الرضيع اشتركوا في القرعة، وكسبوا صورة مع لاعب من برشلونة.",
+      "edit_note": "تذكرة القرعة ثم ختم WINNER؛ تجنب أي صورة عائلية فيها نساء."
+    },
+    {
+      "start_seconds": 17,
+      "end_seconds": 21,
+      "asset_id": "p04",
+      "script": "والقرعة جابتلهم ميسي… وكان لسه عنده 20 سنة بس.",
+      "edit_note": "اظهر بورتريه ميسي 2007 مع كتابة AGE 20."
+    },
+    {
+      "start_seconds": 21,
+      "end_seconds": 25,
+      "asset_id": "p04",
+      "script": "المصور قال إن ميسي كان مكسوف، وماكانش عارف يمسكه في الأول.",
+      "edit_note": "استمر على نفس الصورة لكن اعمل crop أضيق على وجه ميسي، من غير تكرار صورة مستقلة."
+    },
+    {
+      "start_seconds": 25,
+      "end_seconds": 28,
+      "asset_id": "p01",
+      "script": "ومامة الرضيع نفسها هي اللي ساعدته يحمّمه.",
+      "edit_note": "استخدم crop على الرضيع الملفوف والغطاء فقط؛ لا تظهر الأم ولا تضف امرأة."
+    },
+    {
+      "start_seconds": 28,
+      "end_seconds": 32,
+      "asset_id": "p01",
+      "script": "الصورة فضلت ذكرى حلوة وخلاص… لحد ما الرضيع كبر.",
+      "edit_note": "حوّل نفس الصورة تدريجيًا إلى sepia ثم fade؛ هذه إعادة مقصودة للصورة نفسها كذكرى، وليست صورة جديدة."
+    },
+    {
+      "start_seconds": 32,
+      "end_seconds": 37,
+      "asset_id": "p05",
+      "script": "اسمه لامين يامال… وبعد 19 سنة هيواجه ميسي في نهائي كأس العالم!",
+      "edit_note": "كشف الاسم بضربة صوت؛ لا تستخدم هذه الصورة على أنها من النهائي، فهي لقطة مباراة برشلونة."
+    },
+    {
+      "start_seconds": 37,
+      "end_seconds": 42,
+      "asset_id": "p06",
+      "script": "وأبوه مغربي، وأمه من غينيا الاستوائية، واسمه بالعربي يعني «الأمين الجميل» تقريبًا.",
+      "edit_note": "أظهر علم المغرب وعلم غينيا الاستوائية فقط مع كتابة الاسم؛ لا تظهر أفراد العائلة."
+    },
+    {
+      "start_seconds": 42,
+      "end_seconds": 46,
+      "asset_id": "g03",
+      "script": "والصورة دي بقت من أشهر صور الكورة، وبتتشير لحد النهارده.",
+      "edit_note": "كولاج هواتف بسيط يعرض الصورة القديمة وصورة يامال الحالية؛ لا تكرر صورًا لأشخاص آخرين."
+    },
+    {
+      "start_seconds": 46,
+      "end_seconds": 50,
+      "asset_id": "p07",
+      "script": "اتولد سنة 2007، وكبر في روكافوندا… حي شعبي بسيط، ملعبه أسفلت.",
+      "edit_note": "لقطة الملعب الخرساني ثم قصّة على الأرض والكرة؛ الأشخاص الظاهرون رجال فقط."
+    },
+    {
+      "start_seconds": 50,
+      "end_seconds": 54,
+      "asset_id": "p08",
+      "script": "ومن الحي ده طلع رقم بيعمله بصوابعه في كل جون.",
+      "edit_note": "زووم تدريجي على إشارة اليدين 304."
+    },
+    {
+      "start_seconds": 54,
+      "end_seconds": 58,
+      "asset_id": "p09",
+      "script": "تخمّن الرقم 304 ده معناه إيه؟ الإجابة في الجزء 2.",
+      "edit_note": "استخدم الجدارية وغطِّ الرقم جزئيًا بعلامة استفهام؛ اترك السؤال واضحًا في آخر فريم."
+    }
+  ]
+}
