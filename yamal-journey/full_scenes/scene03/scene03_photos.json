@@ -1,0 +1,298 @@
+{
+  "scene_id": "scene03",
+  "file_name": "scene03_photos.json",
+  "scene_title": "أصغر هداف في تاريخ إسبانيا",
+  "project": "Yamal Journey",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 59,
+  "timing_note": "التوقيتات محسوبة من beats الخاصة بالشورت الثالث في yamal-journey.html بنفس دالة المشروع: عدد كلمات السطر النظيف ÷ 2.5، مع إضافة 0.4 ثانية لكل [short pause]. مجموع التوقيتات 59.2 ثانية، والمدة المعروضة في واجهة المشروع بعد التقريب 59 ثانية.",
+  "visual_restrictions": {
+    "women": "ممنوع ظهور نساء أو فتيات في أي صورة أو لقطة. في صور المباريات التي تحتوي مدرجات، استخدم قصّة رأسية ضيقة على أرض الملعب واللاعبين الرجال فقط، واستبعد المدرجات والخلفيات غير الواضحة.",
+    "nudity": "ممنوع العري أو أي محتوى غير مناسب.",
+    "review": "افحص الصورة بعد تنزيل النسخة الأصلية وقبل اعتمادها في المونتاج. لا تعتمد أي صورة إذا ظهرت امرأة في أطراف الكادر أو في الخلفية؛ وسّع القص أو استبدلها.",
+    "graphics": "الاعتماد على الصور الفوتوغرافية الحقيقية فقط. مسموح إضافة نصوص بسيطة مثل العمر والنتيجة ورقم القميص فوق الصورة، من دون استبدال الصور برسوم أو لوحات جرافيك.",
+    "duplicates": "لا تكرر رابط الصورة نفسه في الخط الزمني. كل لقطة لها صورة مختلفة."
+  },
+  "rights_note": "روابط الصور للتجهيز والمعاينة فقط. أغلب الصور صحفية أو رسمية ومحفوظة الحقوق؛ وجود رابط مباشر لا يمنح حق إعادة النشر. اطلب إذنًا مكتوبًا أو ترخيصًا مناسبًا من صاحب الحقوق قبل النشر، واحتفظ بنسبة المصور والناشر كما يطلب الترخيص.",
+  "editorial_checks": [
+    "افتتاحية برشلونة كانت يوم 29 أبريل 2023 أمام ريال بيتيس، وكان عمر يامال 15 سنة و9 أشهر و16 يومًا. الأدق تحريرياً وصفه بأنه أصغر لاعب يشارك مع برشلونة في مباراة بالدوري الإسباني في ذلك الوقت، وليس إطلاق وصف «أصغر لاعب في كل تاريخ النادي» بلا قيد.",
+    "في بطولة أوروبا تحت 17 سنة 2023 سجّل يامال أربعة أهداف وأنهى البطولة ضمن أربعة لاعبين في صدارة الهدافين بالتساوي. إسبانيا خرجت من نصف النهائي أمام فرنسا.",
+    "استُدعي يامال لمنتخب إسبانيا الأول في أغسطس 2023، ثم سجل في ظهوره الأول أمام جورجيا يوم 8 سبتمبر 2023، بعمر 16 سنة و57 يومًا. انتهت المباراة 7-1 لإسبانيا.",
+    "الصورة الخاصة بالقميص رقم 27 من موسم 2023، بينما لقطة معسكر يورو 2024 والصورة الخاصة بعيد الميلاد تخصان يوليو 2024؛ لا تخلط بين هذه الفترات في الترتيب أو التعليقات.",
+    "صورة ملعب برلين صورة للمعلَم نفسه وليست صورة من نهائي يورو 2024. استخدمها كلقطة مكانية تشويقية فقط، ولا تضع عليها تاريخًا يوحي بأنها ملتقطة يوم النهائي."
+  ],
+  "assets": [
+    {
+      "id": "p01",
+      "type": "photo",
+      "suggested_filename": "scene03_photo01_yamal_spain_record_hook.jpg",
+      "description": "لامين يامال بقميص منتخب إسبانيا رقم 19 في لقطة احتفال بعد التسجيل؛ لقطة منفردة تصلح لافتتاح سؤال أصغر هداف في تاريخ المنتخب.",
+      "image_url": "https://i.eurosport.com/2024/09/08/image-31979a91-9134-438d-9170-91aa7a17fe3d-85-2560-1440.jpeg",
+      "source_page": "https://www.eurosport.es/futbol/uefa-nations-league/2024-2025/un-ano-debut-lamine-yamal-georgia-espana-records-gol_sto20035483/story.shtml",
+      "credit": "Eurosport؛ الصفحة تنسب الصورة إلى Getty Images.",
+      "rights_status": "Getty / حقوق صحفية محفوظة؛ يلزم ترخيص أو إذن قبل النشر.",
+      "edit_note": "للهوك استخدم قصّة رأسية على يامال فقط، مع تعتيم خفيف ورقم عمر مخفي بعلامة استفهام. لا تكشف 16 سنة و57 يومًا قبل الجملة المخصصة لها."
+    },
+    {
+      "id": "p02",
+      "type": "photo",
+      "suggested_filename": "scene03_photo02_barcelona_debut_betis_action.jpg",
+      "description": "يامال أثناء ظهوره الأول مع الفريق الأول لبرشلونة أمام ريال بيتيس في كامب نو يوم 29 أبريل 2023؛ لقطة لعب حقيقية من المباراة.",
+      "image_url": "https://img.rtve.es/i/?crop=yes&i=1682855916302.jpg&w=800",
+      "source_page": "https://www.rtve.es/fotogalerias/barcelona-lamine-yamal-debut-15-anos/235635/",
+      "credit": "RTVE؛ راجع صفحة الصورة لمعرفة بيانات المصور الكاملة.",
+      "rights_status": "حقوق RTVE / المصور محفوظة أو غير متحققة هنا؛ اطلب الإذن قبل الاستخدام.",
+      "edit_note": "استخدمها مع جملة أبريل 2023. قصّ الصورة على أرض الملعب ويامال واللاعبين الرجال فقط، واستبعد المدرجات من أعلى الكادر."
+    },
+    {
+      "id": "p03",
+      "type": "photo",
+      "suggested_filename": "scene03_photo03_yamal_first_barca_appearance.jpg",
+      "description": "صورة ليامال بقميص برشلونة رقم 41 أثناء ظهوره الأول أمام ريال بيتيس؛ صورة منفصلة عن لقطة RTVE وتوضح سنه الصغير وقتها.",
+      "image_url": "https://media0.faz.net/image/b91f68f3eb75/w1995h1995x503y0/202304/1.8859710/lamine-yamal-war-gerade-15.webp",
+      "source_page": "https://www.faz.net/aktuell/sport/fussball/lamine-yamal-mit-debuet-fuer-fc-barcelona-im-alter-von-15-jahren-18859711.html",
+      "credit": "Frankfurter Allgemeine Zeitung؛ راجع صفحة المصدر لتفاصيل المصور.",
+      "rights_status": "حقوق صحفية محفوظة / غير متحقق؛ اطلب الإذن قبل النشر.",
+      "edit_note": "اعمل crop قريبًا على يامال والقميص، واكتب 15 YEARS OLD. لا تستخدم الصورة كأنها لقطة من مباراة أخرى."
+    },
+    {
+      "id": "p04",
+      "type": "photo",
+      "suggested_filename": "scene03_photo04_yamal_la_masia_after_debut.jpg",
+      "description": "بورتريه رسمي ليامال وحده أمام علامة لا ماسيا بعد ظهوره الأول مع برشلونة؛ مناسب لجملة أنه لم يكن يتوقع الوصول للفريق الأول بهذه السرعة.",
+      "image_url": "https://www.fcbarcelona.com/fcbarcelona/photo/2023/04/30/705a842c-5e0f-4a0a-ab17-02c3e19c8c2c/mini_LamineYamal_Masia-003.JPG",
+      "source_page": "https://www.fcbarcelona.com/en/football/first-team/news/3246999/lamine-yamal-delighted-with-record-and-hoping-to-break-more/featured",
+      "credit": "FC Barcelona.",
+      "rights_status": "صورة رسمية للنادي؛ حقوق إعادة النشر محفوظة. اطلب الإذن من FC Barcelona قبل الاستخدام.",
+      "edit_note": "لقطة هادئة على وجه يامال ثم زووم بسيط على لافتة La Masia. الصورة بورتريه بعد الظهور الأول وليست صورة من لحظة دخوله الملعب."
+    },
+    {
+      "id": "p05",
+      "type": "photo",
+      "suggested_filename": "scene03_photo05_yamal_spain_u17_euro_action.jpg",
+      "description": "لامين يامال بقميص إسبانيا رقم 10 في لقطة لعب خلال بطولة أوروبا تحت 17 سنة 2023؛ تظهر معه منافسة من لاعبين رجال فقط في أرض الملعب.",
+      "image_url": "https://livesport-ott-images.ssl.cdn.cra.cz/r900xfq60/2417685c-ae5f-4b5c-8982-c56966a8317e.jpeg",
+      "source_page": "https://www.flashscore.com.mx/noticias/futbol-campeonato-de-europa-sub-17-lamine-yamal-brilla-en-el-europeo-sub-17-y-lidera-el-pase-de-espana-a-cuartos/EFoHEvlR/",
+      "credit": "الصورة منشورة لدى Flashscore مع إسنادها إلى RFEF في صفحة المصدر.",
+      "rights_status": "حقوق الاتحاد الإسباني / الناشر؛ الترخيص غير مؤكد. اطلب الإذن قبل النشر.",
+      "edit_note": "استخدمها مع جملة الأربعة أهداف في بطولة تحت 17. حافظ على يامال والكرة والمدافع في الكادر، واستبعد أي خلفية غير ضرورية."
+    },
+    {
+      "id": "p06",
+      "type": "photo",
+      "suggested_filename": "scene03_photo06_spain_u17_top_scorers_tournament.jpg",
+      "description": "لقطة احتفال للاعبي إسبانيا في بطولة أوروبا تحت 17 سنة 2023؛ صورة أجواء للمنتخب والبطولة، وليست بورتريهًا مؤكدًا ليامال.",
+      "image_url": "https://editorial.uefa.com/resources/0282-182982e9b8e0-4270b1ed697d-1000/spain_v_slovenia_-_uefa_european_under-17_championship_finals_2023.jpeg",
+      "source_page": "https://www.uefa.com/under17/news/0281-180c7c9f5b3a-1c2b2785d1e8-1000--2023-under-17-euro-top-scorers/",
+      "credit": "UEFA؛ صورة من بطولة أوروبا تحت 17 سنة 2023.",
+      "rights_status": "UEFA / حقوق صورة صحفية محفوظة؛ يلزم إذن أو ترخيص.",
+      "edit_note": "استخدمها كصورة سياقية للبطولة مع كتابة JOINT TOP SCORER · 4 GOALS. لا تنسب اللاعب الظاهر في مقدمة الصورة إلى يامال؛ الصورة لتوضيح أجواء البطولة فقط."
+    },
+    {
+      "id": "p07",
+      "type": "photo",
+      "suggested_filename": "scene03_photo07_yamal_u17_semifinal_vs_france.jpg",
+      "description": "يامال في مواجهة لاعب من فرنسا خلال نصف نهائي يورو تحت 17 سنة 2023؛ لقطة فعلية من المباراة التي خرجت منها إسبانيا.",
+      "image_url": "https://imagenes.20minutos.es/uploads/imagenes/2023/05/31/yamal-en-una-disputa-ante-francia-1.jpeg",
+      "source_page": "https://www.20minutos.es/deportes/noticia/5133261/0/asi-fue-el-impresionante-gol-de-lamine-yamal-la-nueva-joya-del-barca-con-la-seleccion-espanola-sub-17/",
+      "credit": "20minutos؛ راجع صفحة المصدر لتفاصيل المصور.",
+      "rights_status": "حقوق صحفية محفوظة / غير متحقق؛ اطلب الإذن قبل النشر.",
+      "edit_note": "استخدم لقطة يامال وهو يسدد، ثم أضف نصًا صغيرًا يوضح أن إسبانيا خسرت نصف النهائي 1-3. لا توحِ بأن الصورة احتفال بالفوز."
+    },
+    {
+      "id": "p08",
+      "type": "photo",
+      "suggested_filename": "scene03_photo08_yamal_barcelona_number_27.jpg",
+      "description": "يامال من الخلف بقميص برشلونة ورقم 27 في موسم 2023؛ الاسم والرقم ظاهران بوضوح.",
+      "image_url": "https://s3.sportstatics.com/relevo/www/multimedia/202312/23/media/cortadas/lamine-yamal-RwF1XWFdVEq7dGN4lIyGWbO-1200x648%40Relevo.jpg",
+      "source_page": "https://www.relevo.com/futbol/liga-primera/podio-masia-2023-20231223132436-nt.html",
+      "credit": "AFP / Relevo بحسب إسناد الصورة في صفحة المصدر.",
+      "rights_status": "AFP / حقوق صحفية محفوظة؛ اطلب الإذن أو الترخيص قبل الاستخدام.",
+      "edit_note": "ابدأ من ظهر القميص، ثم زووم على الرقم 27 والاسم. لا تقلب الصورة أفقيًا حتى لا ينعكس الرقم والاسم."
+    },
+    {
+      "id": "p09",
+      "type": "photo",
+      "suggested_filename": "scene03_photo09_yamal_spain_senior_training.jpg",
+      "description": "يامال في تدريب منتخب إسبانيا بقميص التدريب؛ لقطة فردية تصلح لتمثيل انتقاله إلى المنتخب الأول. ليست صورة إعلان الاستدعاء نفسه.",
+      "image_url": "https://images2.minutemediacdn.com/image/upload/c_crop%2Cw_2871%2Ch_1614%2Cx_0%2Cy_0/c_fill%2Cw_1200%2Car_16%3A9%2Cf_auto%2Cq_auto%2Cg_auto/images/GettyImages/mmsport/90min_es_international_web/01ha2ahs9pgg6epy7c7y.jpg",
+      "source_page": "https://www.90min.com/es/posts/los-futbolistas-mas-jovenes-de-la-historia-en-debutar-con-su-seleccion",
+      "credit": "Pierre-Philippe Marcou / Getty Images بحسب مسار الصورة وصفحة المصدر.",
+      "rights_status": "Getty Images / حقوق صحفية محفوظة؛ يلزم ترخيص أو إذن.",
+      "edit_note": "استخدم الصورة عند ذكر استدعائه للمنتخب الأول بعد أربعة أشهر. قصّ على يامال والكرة فقط، ولا تقدّمها باعتبارها صورة يوم إعلان القائمة."
+    },
+    {
+      "id": "p10",
+      "type": "photo",
+      "suggested_filename": "scene03_photo10_yamal_georgia_spain_goal_action.jpg",
+      "description": "يامال رقم 19 في لقطة تسديد/تسجيل أمام جورجيا خلال مباراة 8 سبتمبر 2023؛ المدافع الظاهر لاعب رجل.",
+      "image_url": "https://cdn2.mediotiempo.com/uploads/media/2023/09/08/lamine-yamal-anota-gol-espana.jpg",
+      "source_page": "https://www.mediotiempo.com/futbol/lamine-yamal-se-convierte-en-el-jugador-mas-joven-en-marcar-gol-en-la-seleccion-de-espana",
+      "credit": "Mediotiempo؛ راجع صفحة المصدر لمعرفة المصور الأصلي.",
+      "rights_status": "حقوق الناشر / المصور محفوظة أو غير متحققة؛ اطلب الإذن قبل النشر.",
+      "edit_note": "استخدمها مع كشف عمر 16 سنة و57 يومًا، واكتب GEORGIA · 08 SEP 2023. قصّ ضيقًا على يامال والمدافع والكرة لإبعاد المدرجات."
+    },
+    {
+      "id": "p11",
+      "type": "photo",
+      "suggested_filename": "scene03_photo11_yamal_nico_williams_7_1_celebration.jpg",
+      "description": "يامال يحتفل مع نيكو ويليامز بعد تسجيل الهدف السابع لإسبانيا أمام جورجيا؛ يظهر لاعبان رجلان في لحظة الاحتفال.",
+      "image_url": "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2023/09/1280/1280/yamal1.jpg?tl=1&ve=1",
+      "source_page": "https://www.foxsports.com/stories/soccer/lamine-yamal-becomes-youngest-player-to-score-for-spain-in-7-1-rout-of-georgia",
+      "credit": "FOX Sports؛ راجع الصفحة لمعرفة المصور وبيانات الحقوق.",
+      "rights_status": "حقوق صحفية / مصور غير متحقق؛ اطلب الإذن قبل الاستخدام.",
+      "edit_note": "استخدمها مع جملة نتيجة 7-1. قصّ على يامال ونيكو فقط، واكتب النتيجة كنص صغير فوق الصورة."
+    },
+    {
+      "id": "p12",
+      "type": "photo",
+      "suggested_filename": "scene03_photo12_yamal_barcelona_2023_action.jpg",
+      "description": "يامال بقميص برشلونة في لقطة لعب خلال موسم 2023-24؛ صورة انتقالية توضح بداية مرحلة جديدة بعد رقمه القياسي مع إسبانيا.",
+      "image_url": "https://www.fcbarcelona.com/photo-resources/2023/08/20/08444189-a3af-45d9-b104-bffbe020b36a/_SGB9923_1.jpg?height=750&width=1200",
+      "source_page": "https://www.fcbarcelona.com/en/football/first-team/news/3644506/lamine-yamal-youngest-fc-barcelona-starter-ever",
+      "credit": "FC Barcelona.",
+      "rights_status": "صورة رسمية للنادي؛ حقوق إعادة النشر محفوظة. اطلب الإذن قبل الاستخدام.",
+      "edit_note": "استخدمها على جملة «بداية قصة أكبر». لا تقدّمها على أنها من مباراة جورجيا أو من يوم ظهوره الأول."
+    },
+    {
+      "id": "p13",
+      "type": "photo",
+      "suggested_filename": "scene03_photo13_yamal_spain_euro_2024_training.jpg",
+      "description": "يامال في تدريب منتخب إسبانيا قبل يورو 2024، بقميص التدريب الفاتح؛ تظهر معه مجموعة من اللاعبين الرجال في الخلفية.",
+      "image_url": "https://s3.abcstatics.com/abc/www/multimedia/deportes/2024/07/12/Lamine-R3txxqgJmnQV6cq1YPWWdMK-1200x840%40diario_abc.JPG",
+      "source_page": "https://www.abc.es/deportes/futbol/eurocopa/lamine-yamal-cumple-cuiden-nino-prodigio-20240712041149-nt.html",
+      "credit": "ABC؛ راجع صفحة المصدر لبيانات المصور.",
+      "rights_status": "حقوق صحفية محفوظة / غير متحقق؛ اطلب الإذن قبل النشر.",
+      "edit_note": "استخدمها مع جملة دخوله قائمة إسبانيا لليورو. قصّ على يامال واللاعبين الرجال فقط، وتجنب أي شخص غير واضح بالخلفية."
+    },
+    {
+      "id": "p14",
+      "type": "photo",
+      "suggested_filename": "scene03_photo14_yamal_17th_birthday_cake.jpg",
+      "description": "يامال وحده أمام كعكة عيد ميلاده السابع عشر يوم 13 يوليو 2024، مع شمعة الرقم 17 ظاهرة.",
+      "image_url": "https://www.aljazeera.net/wp-content/uploads/2024/07/17208022238290-1720876467.jpeg?quality=80&resize=1920%2C1280",
+      "source_page": "https://www.aljazeera.net/sport/2024/7/13/lamine-yamal-england-vs-spain",
+      "credit": "Al Jazeera؛ راجع بيانات الصورة في صفحة المصدر للتأكد من صاحبها الأصلي.",
+      "rights_status": "حقوق صحفية محفوظة / مصدر الصورة الأصلي يحتاج مراجعة؛ اطلب الإذن قبل الاستخدام.",
+      "edit_note": "لقطة قصيرة هادئة على الكعكة والرقم 17 ثم وجه يامال. لا تضف أي شخص آخر إلى الكادر."
+    },
+    {
+      "id": "p15",
+      "type": "photo",
+      "suggested_filename": "scene03_photo15_berlin_olympiastadion_empty.jpg",
+      "description": "صورة واسعة للملعب الأولمبي في برلين من الداخل، والمدرجات فارغة؛ لا يظهر أي أشخاص.",
+      "image_url": "https://cdn.regionalheute.de/images/2026/2/1000/cf7ef68b9cce4e31b17ae27a5c401405.jpg",
+      "source_page": "https://regionalheute.de/dfb-pokalfinale-bleibt-bis-2030-in-berlin-1770290462/",
+      "credit": "RegionalHeute؛ راجع صفحة المصدر لبيانات المصور.",
+      "rights_status": "حقوق الناشر / المصور غير متحققة؛ اطلب الإذن قبل النشر.",
+      "edit_note": "استخدمها كصورة مكانية للملعب الأولمبي في برلين مع زووم بطيء، واكتب BERLIN. هذه صورة للملعب وليست صورة موثقة من نهائي يورو 2024."
+    }
+  ],
+  "timeline": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 4.8,
+      "asset_id": "p01",
+      "script": "أصغر هداف في تاريخ منتخب إسبانيا… كان عنده كام سنة وهو بيسجّل؟",
+      "edit_note": "Hook: لقطة يامال بقميص إسبانيا مع تعتيم بسيط، واخْفِ العمر بعلامة استفهام حتى كشف الإجابة."
+    },
+    {
+      "start_seconds": 4.8,
+      "end_seconds": 8.8,
+      "asset_id": "p02",
+      "script": "الأول نرجع لأبريل 2023، لما نزل مع الفريق الأول لبرشلونة.",
+      "edit_note": "أظهر صورة الظهور الأول أمام بيتيس، واكتب APRIL 2023. قصّ المدرجات خارج الكادر."
+    },
+    {
+      "start_seconds": 8.8,
+      "end_seconds": 12.8,
+      "asset_id": "p03",
+      "script": "وبكده بقى أصغر لاعب في تاريخ برشلونة يلعب ماتش رسمي.",
+      "edit_note": "زووم على يامال بقميص برشلونة رقم 41. استخدم عنوانًا أدق مثل YOUNGEST LA LIGA DEBUTANT، وتجنب تعميمًا تاريخيًا غير مقيد."
+    },
+    {
+      "start_seconds": 12.8,
+      "end_seconds": 17.2,
+      "asset_id": "p04",
+      "script": "وهو نفسه قال إنه ماكانش متوقع يلعب للفريق الأول بالسرعة دي.",
+      "edit_note": "بورتريه لا ماسيا: حركة push-in هادئة على يامال ثم على لافتة الأكاديمية."
+    },
+    {
+      "start_seconds": 17.2,
+      "end_seconds": 22.0,
+      "asset_id": "p05",
+      "script": "وبعدها بكام أسبوع، سجّل 4 أهداف مع إسبانيا في يورو تحت 17.",
+      "edit_note": "لقطة يامال في بطولة تحت 17، مع عدّاد 4 GOALS. لا تعرض الصورة كأنها من مباراة برشلونة."
+    },
+    {
+      "start_seconds": 22.0,
+      "end_seconds": 25.6,
+      "asset_id": "p06",
+      "script": "واتساوى مع 3 لاعيبة في لقب هداف البطولة المشترك.",
+      "edit_note": "لقطة من نفس البطولة مع كتابة JOINT TOP SCORER. لا تنسب اللاعب الظاهر في المقدمة إلى يامال؛ النص هو الذي يشرح إنجاز يامال."
+    },
+    {
+      "start_seconds": 25.6,
+      "end_seconds": 28.0,
+      "asset_id": "p07",
+      "script": "وإسبانيا وصلت لنصف النهائي، وخرجت منه.",
+      "edit_note": "اعرض يامال في مواجهة فرنسا، ثم أضف 1-3 / SEMIFINAL EXIT كنص بسيط."
+    },
+    {
+      "start_seconds": 28.0,
+      "end_seconds": 32.4,
+      "asset_id": "p08",
+      "script": "وفي برشلونة لبس قميص رقم 27، رقم عادي لعيّل مش عادي.",
+      "edit_note": "زووم على اسم YAMAL ورقم 27 على ظهر القميص."
+    },
+    {
+      "start_seconds": 32.4,
+      "end_seconds": 37.2,
+      "asset_id": "p09",
+      "script": "وبعد 4 شهور من ماتشه الأول، منتخب إسبانيا الأول نده عليه.",
+      "edit_note": "استخدم صورة التدريب مع إسبانيا، واكتب FIRST SENIOR CALL-UP. وضّح بصريًا أنها لقطة تدريب وليست صورة إعلان القائمة."
+    },
+    {
+      "start_seconds": 37.2,
+      "end_seconds": 40.8,
+      "asset_id": "p10",
+      "script": "16 سنة و57 يوم! ضد جورجيا في سبتمبر 2023.",
+      "edit_note": "كشف العمر والتاريخ: 16 YEARS · 57 DAYS / 08 SEP 2023."
+    },
+    {
+      "start_seconds": 40.8,
+      "end_seconds": 44.0,
+      "asset_id": "p11",
+      "script": "وإسبانيا كسبت 7-1 في جورجيا، وهو دخل التاريخ.",
+      "edit_note": "لقطة احتفال يامال مع نيكو ويليامز، مع ظهور النتيجة 7-1 في زاوية الشاشة."
+    },
+    {
+      "start_seconds": 44.0,
+      "end_seconds": 48.4,
+      "asset_id": "p12",
+      "script": "ودي مش مجرد أرقام قياسية، دي كانت بداية قصة أكبر بكتير.",
+      "edit_note": "لقطة لعب حديثة نسبيًا بقميص برشلونة، مع انتقال سريع يفتح المرحلة التالية من القصة."
+    },
+    {
+      "start_seconds": 48.4,
+      "end_seconds": 52.0,
+      "asset_id": "p13",
+      "script": "وبعد أقل من سنة، كان في قايمة إسبانيا لليورو.",
+      "edit_note": "لقطة معسكر إسبانيا قبل يورو 2024، واكتب EURO 2024 SQUAD. لا تجعل الصورة تبدو كأنها صورة إعلان القائمة الرسمي."
+    },
+    {
+      "start_seconds": 52.0,
+      "end_seconds": 54.8,
+      "asset_id": "p14",
+      "script": "وفي 13 يوليو 2024 كمّل 17 سنة.",
+      "edit_note": "أظهر كعكة عيد الميلاد والرقم 17 بوضوح، ثم زووم قصير على يامال."
+    },
+    {
+      "start_seconds": 54.8,
+      "end_seconds": 59.2,
+      "asset_id": "p15",
+      "script": "تخمّن تاني يوم عيد ميلاده كان فين؟ الإجابة في الجزء 4.",
+      "edit_note": "كشف تدريجي للملعب الأولمبي في برلين، مع إبقاء السؤال مفتوحًا حتى آخر فريم. لا تكشف الإجابة نصًا قبل نهاية الصوت."
+    }
+  ]
+}
