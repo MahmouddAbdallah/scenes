@@ -1,0 +1,255 @@
+{
+  "scene_id": "scene02",
+  "file_name": "scene02_photos.json",
+  "scene_title": "304: كود بريد حيّ كامل",
+  "project": "Yamal Journey",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 58,
+  "timing_note": "التوقيتات محسوبة من beats الخاصة بالشورت الثاني في yamal-journey.html وفق دالة المشروع: عدد كلمات السطر النظيف ÷ 2.5، مع إضافة 0.4 ثانية لكل [short pause]. الأوقات مقربة إلى عُشر الثانية؛ المجموع 58 ثانية.",
+  "visual_restrictions": {
+    "women": "ممنوع ظهور نساء أو فتيات في أي صورة أو لقطة أو كادر خلفية. الصور المختارة تُظهر رجالًا/أولادًا فقط أو مباني/جرافيك دون أشخاص.",
+    "nudity": "ممنوع العري أو أي صورة ذات إيحاء غير مناسب.",
+    "review": "راجع الصور بالحجم الكامل قبل اعتمادها، خاصة أطراف الكادر والخلفيات. عند وجود أي امرأة أو شخص غير واضح، استخدم crop أضيق أو استبدل الصورة بالجرافيك الأصلي.",
+    "graphics": "الاعتماد على الصور الفوتوغرافية الحقيقية فقط؛ يُسمح بالنصوص والعناوين البسيطة فوق الصورة، لكن لا تُنشأ لوحات/جرافيك مستقلة بدل الصور."
+  },
+  "rights_note": "روابط الصور للمعاينة والتجهيز. أغلبها صور صحفية/رسمية محمية، والترخيص غير مؤكد في هذا الملف. قبل النشر، اطلب إذنًا مكتوبًا أو ترخيصًا من صاحب الحقوق، واحتفظ بنسبة المصور/المصدر كما تنص شروط الاستخدام. لا يكفي ذكر المصدر وحده للحصول على حق إعادة النشر.",
+  "editorial_checks": [
+    "راجع جملة beat الرابع قبل التسجيل: النص يقول «وجدته من ناحية أبوه سابت طنجة»، لكن بعض التغطيات تصف الجدة من ناحية الأب بأنها انتقلت/استقرت في روكافوندا قبل أكثر من 30 سنة، وليس الجد. تأكد من صلة القرابة والمدينة من المصدر الأصلي حتى لا يتحول المشهد إلى معلومة خاطئة.",
+    "صورة يامال الطفل من El Español مناسبة بصريًا للسن الصغيرة، لكن لا تضع عليها سنة محددة إلا بعد التأكد من تاريخ الصورة.",
+    "صورة غرفة La Masia في هذا الملف جرافيك تمثيلي وليست صورة أرشيفية؛ لا تقدمها على أنها غرفة يامال الحقيقية."
+  ],
+  "assets": [
+    {
+      "id": "p01",
+      "type": "photo",
+      "suggested_filename": "scene02_photo01_rocafonda_304_mural.jpg",
+      "description": "جدارية حقيقية في روكافوندا تُظهر لامين يامال وإشارة 304 مرسومة على الحائط؛ لا تظهر نساء أو عري.",
+      "image_url": "https://img.3cat.cat/multimedia/jpg/8/1/1742311825818.jpg",
+      "source_page": "https://www.3cat.cat/esport3/revolucio-304-lamine-yamal-i-la-reivindicacio-duna-nova-generacio/noticia/3340798/",
+      "credit": "3Cat / Esport3؛ بيانات المصور والترخيص تُراجع في صفحة المصدر.",
+      "rights_status": "حقوق ناشر/صورة صحفية؛ الترخيص غير مؤكد. اطلب الإذن من 3Cat أو صاحب الحقوق قبل النشر.",
+      "edit_note": "للهوك، استخدم لقطة واسعة للجدارية مع تغطية رقم 304 جزئيًا بإيد/طبقة جرافيك. عند لقطة الحيطة لاحقًا، ارجع لنفس الصورة بزووم مختلف على الرقم؛ التكرار هنا مقصود كـ crop وليس صورة جديدة."
+    },
+    {
+      "id": "p02",
+      "type": "photo",
+      "suggested_filename": "scene02_photo02_rocafonda_concrete_pitch.jpg",
+      "description": "ملعب كرة خرسانـي في روكافوندا مع أولاد/شباب ذكور يلعبون؛ اختير الكادر الذي لا تظهر فيه نساء.",
+      "image_url": "https://www.lequipe.fr/_medias/img-photo-jpg/sur-le-terrain-en-ciment-du-polideportivo-de-rocafonda-ou-lamine-a-touche-ses-premiers-ballons-les-jeunes-du-quartier-revent-d-un-destin-identique-roberto-frankenberg-l-equipe/1500000002035196/45%3A62%2C1873%3A1281-1200-800-75/80ddb",
+      "source_page": "https://www.lequipe.fr/Football/Article/Sur-les-traces-de-lamine-yamal-le-prodige-espagnol-a-mataro-et-granollers/1501288",
+      "credit": "Roberto Frankenberg / L'Équipe (بحسب تسمية الصورة في صفحة المصدر).",
+      "rights_status": "حقوق صحفية محفوظة؛ اطلب الإذن من L'Équipe أو صاحب الصورة قبل الاستخدام.",
+      "edit_note": "ابدأ بلقطة واسعة للملعب ثم push-in خفيف على أرضية الإسفلت/الخرسانة والكرة. راجع الصورة بالحجم الكامل قبل القص حتى لا يدخل أي شخص خارج الكادر المحدد."
+    },
+    {
+      "id": "p03",
+      "type": "photo",
+      "suggested_filename": "scene02_photo03_tangier_panorama.jpg",
+      "description": "منظر بانورامي لمدينة طنجة من أعلى، دون أشخاص ظاهرين؛ صورة مكانية لتمثيل ذكر طنجة فقط.",
+      "image_url": "https://content-viajes.nationalgeographic.com.es/medio/2023/12/27/dji-0276_d2f584ec_231227102711_1280x853.jpg",
+      "source_page": "https://viajes.nationalgeographic.com.es/a/nido-espias-marroqui-que-acabo-siendo-destino-bohemio_19960",
+      "credit": "National Geographic Viajes؛ اسم المصور وشروط الترخيص في صفحة المصدر.",
+      "rights_status": "حقوق نشر محفوظة/غير متحقق؛ اطلب الإذن من الناشر أو المصور قبل النشر.",
+      "edit_note": "استخدمها كـ establishing shot قصير لطنجة، ثم انتقل إلى خريطة أصلية (g01) بخط يصل طنجة بماتارو/روكافوندا. لا تقدّم الصورة كأنها صورة من زمن هجرة العائلة."
+    },
+    {
+      "id": "p04",
+      "type": "photo",
+      "suggested_filename": "scene02_photo04_yamal_child_barcelona.jpg",
+      "description": "صورة أرشيفية للامين يامال وهو طفل صغير يرتدي قميص برشلونة في ملعب تدريب؛ لا تظهر نساء في الكادر الظاهر.",
+      "image_url": "https://s2.elespanol.com/2024/07/13/deportes/futbol/eurocopa/870173052_247751493_1706x960.jpg",
+      "source_page": "https://www.elespanol.com/deportes/futbol/eurocopa/20240713/jugaba-futbol-lamine-yamal-solo-anos-fichar-barca/870163018_0.html",
+      "credit": "El Español؛ راجع صفحة المصدر لمعرفة المصور وشروط الاستخدام.",
+      "rights_status": "حقوق صحفية محفوظة/غير متحقق؛ اطلب الإذن قبل النشر.",
+      "edit_note": "تُستخدم مع جملة اكتشافه وهو صغير، ويفضّل crop رأسي من منتصف الصورة يحافظ على وجهه والقميص. لا تضف تاريخًا دقيقًا على الصورة إلا بعد التحقق من أرشيفها."
+    },
+    {
+      "id": "p05",
+      "type": "photo",
+      "suggested_filename": "scene02_photo05_la_masia_building.jpg",
+      "description": "المبنى الخارجي لأكاديمية لا ماسيا التابعة لبرشلونة، دون أشخاص في الكادر.",
+      "image_url": "https://www.fcbarcelona.com/photo-resources/2019/11/01/59125a83-2e9e-418e-a688-f695159b16f6/LA-MASIA.jpg?height=750&width=1200",
+      "source_page": "https://www.fcbarcelona.com/en/news/783458/all-about-la-masia",
+      "credit": "FC Barcelona؛ حقوق الصورة للنادي أو المصور المعتمد.",
+      "rights_status": "صورة رسمية للنادي؛ الترخيص التجاري/إعادة النشر غير مؤكد. اطلب الإذن قبل الاستخدام.",
+      "edit_note": "استخدمها كقطع ثانٍ سريع بعد صورة يامال الطفل p04، مع كتابة La Masia. لا توحِ بأن الصورة ملتقطة في سنة انضمامه."
+    },
+    {
+      "id": "p06",
+      "type": "photo",
+      "suggested_filename": "scene02_photo06_lamine_yamal_solo_portrait.jpg",
+      "description": "بورتريه منفرد حديث للامين يامال بقميص برشلونة، بخلفية بسيطة؛ لا تظهر نساء.",
+      "image_url": "https://assets.laliga.com/squad/2025/t178/p593109/2048x2225/p593109_t178_2025_1_001_000.png",
+      "source_page": "https://www.laliga.com/en-GB/player/lamine-yamal",
+      "credit": "LALIGA؛ حقوق الصورة بحسب بيانات صفحة اللاعب.",
+      "rights_status": "صورة رسمية/حقوق محفوظة؛ اطلب الإذن قبل النشر.",
+      "edit_note": "لقطة رمزية لامين وحده أثناء جملة كلامه عن طفولته وأمه؛ لا تدّعِ أنها صورة طفولته أو صورة مع أمه، ولا تضف امرأة إلى التصميم."
+    },
+    {
+      "id": "p07",
+      "type": "photo",
+      "suggested_filename": "scene02_photo07_rocafonda_street_football.jpg",
+      "description": "أولاد/شباب ذكور يلعبون كرة في شارع/ملعب روكافوندا؛ الكادر المختار لا يظهر نساء.",
+      "image_url": "https://estaticos-cdn.prensaiberica.es/clip/40e3302a-72a3-4f04-8e4d-1b81f314982f_alta-libre-aspect-ratio_default_0.jpg",
+      "source_page": "https://www.sport.es/es/noticias/barca/rocafonda-territorio-lamine-yamal-91524114",
+      "credit": "Sport؛ راجع صفحة المصدر للتأكد من المصور وشروط الاستخدام.",
+      "rights_status": "حقوق صحفية محفوظة/غير متحقق؛ اطلب الإذن من الناشر أو المصور.",
+      "edit_note": "حركة pan قصيرة على اللعب في الشارع، ثم freeze-frame على الكرة/الملعب عند جملة أن الشوارع علمته الجرأة. تحقق من جميع أطراف الصورة قبل اعتماد القص النهائي."
+    },
+    {
+      "id": "p08",
+      "type": "photo",
+      "suggested_filename": "scene02_photo08_bar_familia_ly304_sign.jpg",
+      "description": "لافتة Bar Familia L Y 304 في روكافوندا؛ صورة للافتة والواجهة فقط، دون أشخاص.",
+      "image_url": "https://d2wdgodjgr1nuq.cloudfront.net/pre-mataro/images/a0909ce2-c43a-4101-a769-62f605916a45/0b7912ca-a77a-4db1-981d-f2b590668b59_medium.jpg",
+      "source_page": "https://www.tvmataro.cat/esports/la-familia-de-lamine-yamal-obre-un-bar-tematic-sobre-la-jove-estrella-mundial",
+      "credit": "TVMataró؛ تحقق من المصور وحقوق إعادة النشر لدى الناشر.",
+      "rights_status": "حقوق الناشر/التغطية الصحفية غير متحققة؛ اطلب الإذن قبل الاستخدام.",
+      "edit_note": "اعرض اللافتة كاملة بما يظهر LY 304، ثم zoom على الرقم 304. لا تستخدم صور الزبائن أو الصور المعلقة داخل الكافيه بدل صورة اللافتة."
+    },
+    {
+      "id": "p09",
+      "type": "photo",
+      "suggested_filename": "scene02_photo09_rocafonda_more_yamal_less_evictions.jpg",
+      "description": "جدارية/كتابة في ملعب روكافوندا تحمل رسالة «More Lamine Yamals and fewer evictions»؛ يظهر فتى يلعب في الملعب، ولا تظهر نساء في الكادر المختار.",
+      "image_url": "https://www.aljazeera.com/wp-content/uploads/2025/05/MAT00141-copia-1748177683.jpg?quality=80&resize=770%2C513&w=770",
+      "source_page": "https://www.aljazeera.com/sports/2025/5/25/lamine-yamal-barcelona-football-star-inspires-youth-in-hometown-rocafonda",
+      "credit": "Joan Mateu Parra / Al Jazeera.",
+      "rights_status": "حقوق صحفية محفوظة؛ اطلب الإذن من Al Jazeera أو المصور قبل النشر.",
+      "edit_note": "خلي الجدارية/الكتابة هي نقطة التركيز مع إظهار الفتى في الملعب. استخدم ترجمة عربية صغيرة للعبارة، ولا تضف أي وجوه أو صور نساء."
+    },
+    {
+      "id": "p10",
+      "type": "photo",
+      "suggested_filename": "scene02_photo10_yamal_304_goal_celebration.jpg",
+      "description": "صورة للامين يامال وهو يؤدي إشارة 304 بيديه بعد هدف؛ لقطة منفردة تقريبًا، دون نساء ظاهرات في الكادر المختار.",
+      "image_url": "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/GettyImages/mmsport/german_site_de_international_web/01jrtg5qazc76xsetvgw.jpg",
+      "source_page": "https://www.90min.de/was-bedeutet-der-torjubel-von-lamine-yamal-304",
+      "credit": "الصورة مستضافة لدى 90min/Minute Media ويظهر مسارها أنها من Getty Images؛ تحقق من المصور والحقوق في صفحة المصدر.",
+      "rights_status": "Getty/editorial على الأرجح؛ الترخيص غير مؤكد. لا تستخدمها قبل الحصول على ترخيص/إذن مناسب.",
+      "edit_note": "استخدم crop دقيقًا على اليدين والجزء العلوي من يامال لإظهار إشارة 304، مع تجنب الخلفية إن ظهر فيها أشخاص غير مرغوب فيهم."
+    },
+    {
+      "id": "p11",
+      "type": "photo",
+      "suggested_filename": "scene02_photo11_rocafonda_neighborhood_aerial.jpg",
+      "description": "منظر علوي للمباني السكنية في حي روكافوندا بماتارو؛ لا تظهر نساء أو أشخاص بوضوح.",
+      "image_url": "https://estaticos-cdn.elperiodico.com/clip/ecb53f87-f03a-48f4-9025-144745c0bdca_alta-libre-aspect-ratio_default_0.jpg",
+      "source_page": "https://www.elperiodico.com/es/fotos/deportes/rocafonda-barrio-vio-crecer-yamal-mataro-lamine-lamine-yamal-fotos-91832792",
+      "credit": "El Periódico؛ بيانات المصور وشروط إعادة النشر في صفحة المصدر.",
+      "rights_status": "حقوق صحفية محفوظة/غير متحقق؛ اطلب الإذن قبل النشر.",
+      "edit_note": "لقطة هادئة للحي مع زووم بطيء للخارج؛ يمكن كتابة Rocafonda · Mataró. لا تستخدمها كصورة موثقة لشارع أو بيت بعينه."
+    },
+    {
+      "id": "p12",
+      "type": "photo",
+      "suggested_filename": "scene02_photo12_yamal_spain_national_team.jpg",
+      "description": "بورتريه للامين يامال منفردًا بقميص منتخب إسبانيا؛ خلفية بسيطة ولا تظهر نساء.",
+      "image_url": "https://cdn.al-ain.com/lg/images/2024/6/11/124-185320-lamine-yamal-spain-student-euro-2024-2.jpeg",
+      "source_page": "https://al-ain.com/article/lamine-yamal-spain-student-euro-2024",
+      "credit": "العين الإخبارية؛ راجع بيانات المصور وحقوق الصورة لدى الناشر.",
+      "rights_status": "حقوق نشر محفوظة/غير متحقق؛ اطلب الإذن قبل النشر.",
+      "edit_note": "في اللقطة الأخيرة استخدم crop رأسي ضيق على يامال، مع علم إسبانيا ورقم العمر مخفيًا بعلامة استفهام. لا توحِ بأن الصورة من لحظة تحطيم الرقم القياسي."
+    }
+  ],
+  "timeline": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 4.8,
+      "asset_id": "p01",
+      "script": "304… رقم مرسوم على حيطة في حتة، ولامين بيرفعه بصوابعه. إيه ده؟",
+      "edit_note": "Hook: اعرض الجدارية كاملة ثم غطِّ جزءًا من رقم 304 بعلامة استفهام حتى نهاية السؤال."
+    },
+    {
+      "start_seconds": 4.8,
+      "end_seconds": 8.8,
+      "asset_id": "p02",
+      "script": "كل يوم بعد المدرسة، كان بينزل ملعب أسفلت في روكافوندا.",
+      "edit_note": "لقطة واسعة للملعب الخرساني، ثم zoom على أرضية الملعب والكرة. تحقق من الكادر بالحجم الكامل للتأكد من عدم وجود امرأة في الأطراف."
+    },
+    {
+      "start_seconds": 8.8,
+      "end_seconds": 12.0,
+      "asset_id": "p01",
+      "script": "وعلى حيطة الملعب، مرسوم الرقم ده بالبنط العريض.",
+      "edit_note": "ارجع إلى الجدارية نفسها لكن بcrop قريب على 304؛ هذا تكرار مقصود من زاوية/تكبير مختلف لتأكيد المعلومة."
+    },
+    {
+      "start_seconds": 12.0,
+      "end_seconds": 16.4,
+      "asset_id": "p03",
+      "script": "وجدته من ناحية أبوه سابت طنجة من أكتر من 30 سنة.",
+      "edit_note": "ابدأ بمنظر طنجة، ثم أدخل الخريطة الأصلية g01 باتجاه ماتارو/روكافوندا. تنبيه: راجع صياغة السكريبت عن «الجد» قبل التسجيل؛ بعض المصادر تذكر الجدة من ناحية الأب لا الجد."
+    },
+    {
+      "start_seconds": 16.4,
+      "end_seconds": 20.8,
+      "asset_id": "p04",
+      "script": "واتشافوه وهو عنده 6 سنين، ودخل لاماسيا، أكاديمية برشلونة، وعنده 7.",
+      "edit_note": "ابدأ بصورة يامال وهو طفل، ثم اعمل قطعًا سريعًا إلى المبنى p05 أو استخدمه كصورة صغيرة داخل الكادر مع كتابة La Masia. لا تضع صورة لاعب آخر."
+    },
+    {
+      "start_seconds": 20.8,
+      "end_seconds": 24.4,
+      "asset_id": "p05",
+      "script": "[short pause] ولما بقى عنده 12 سنة، سكن جوه لاماسيا.",
+      "edit_note": "استخدم صورة مبنى لا ماسيا مع كتابة AGE 12. لا تستبدلها بصورة غرفة جاهزة أو صورة غير موثقة، ولا تقدّم المبنى على أنه صورة داخلية."
+    },
+    {
+      "start_seconds": 24.4,
+      "end_seconds": 28.8,
+      "asset_id": "p06",
+      "script": "قال إن طفولته ماكانتش الأحسن، بس أمه خلّته يشوف الحلو بس.",
+      "edit_note": "صورة رمزية لامين وحده؛ لا تظهر الأم أو أي امرأة، ولا تدّعِ أن هذه صورة من طفولته أو من منزله."
+    },
+    {
+      "start_seconds": 28.8,
+      "end_seconds": 32.4,
+      "asset_id": "p07",
+      "script": "[short pause] وأصحابه بيقولوا إن شوارع الحي علّمته يلعب بجرأة.",
+      "edit_note": "اعرض لعب الشارع، ثم freeze-frame على الكرة/المراوغة. لا تستخدم لقطة يظهر فيها لاعب أو مشجع امرأة."
+    },
+    {
+      "start_seconds": 32.4,
+      "end_seconds": 36.4,
+      "asset_id": "p01",
+      "script": "[excited] الكود البريدي بتاع روكافوندا 08304، وهو بيرفع آخره بصوابعه: 304!",
+      "edit_note": "اعرض الرقم 304 الفعلي على الجدارية، واكتب 08304 كنص فوق الصورة ثم ظلّل آخر ثلاثة أرقام 304. لا تحتاج إلى لوحة جرافيك مستقلة."
+    },
+    {
+      "start_seconds": 36.4,
+      "end_seconds": 40.4,
+      "asset_id": "p08",
+      "script": "وعمه عنده كافيه في الحي، اسمه «فاميليا إل واي 304».",
+      "edit_note": "استخدم اللافتة فقط؛ zoom تدريجي على LY 304. لا تعرض زبائن أو صور عائلية داخل الكافيه."
+    },
+    {
+      "start_seconds": 40.4,
+      "end_seconds": 45.2,
+      "asset_id": "p09",
+      "script": "ولسه عيال الحي بتلعب هناك، وعلى الحيطة: «لامين يامال أكتر، وإخلاءات أقل».",
+      "edit_note": "اعرض الجرافيتي مع الفتى في الملعب، وأضف ترجمة عربية صغيرة للعبارة. الصورة الصحفية لا تُعد دليلًا أن كل أطفال الحي رجال؛ استخدم فقط الكادر المحدد بعد المراجعة."
+    },
+    {
+      "start_seconds": 45.2,
+      "end_seconds": 49.2,
+      "asset_id": "p10",
+      "script": "وعشان كده، كل جون بيجيبه بيهديه للحي اللي كبر فيه.",
+      "edit_note": "لقطة احتفال 304؛ crop على يامال ويديه، وحافظ على الإشارة كاملة. يمكن إضافة كلمة ROC A FONDA أو 304 كنص فقط."
+    },
+    {
+      "start_seconds": 49.2,
+      "end_seconds": 53.2,
+      "asset_id": "p11",
+      "script": "وكل ده حصل قبل ما حد برا الحي يعرف اسمه.",
+      "edit_note": "لقطة جوية هادئة لروكافوندا مع تقليل التشبع تدريجيًا، ثم قطع أسود عند نهاية الجملة."
+    },
+    {
+      "start_seconds": 53.2,
+      "end_seconds": 58.0,
+      "asset_id": "p12",
+      "script": "[intrigued] تخمّن سنه كام لما بقى أصغر هداف لإسبانيا؟ الإجابة في الجزء 3.",
+      "edit_note": "صورة يامال بقميص إسبانيا، علم إسبانيا صغير ورقم العمر مغطى بعلامة استفهام. اترك آخر نصف ثانية للسؤال والقطع."
+    }
+  ]
+}
