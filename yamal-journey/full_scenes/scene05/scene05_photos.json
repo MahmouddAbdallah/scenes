@@ -1,0 +1,302 @@
+{
+  "scene_id": "scene05",
+  "file_name": "scene05_photos.json",
+  "scene_title": "تاني… ورا ديمبلي",
+  "project": "Yamal Journey",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 59,
+  "timing_note": "التوقيتات محسوبة من beats الخاصة بالشورت الخامس في yamal-journey.html وفق دالة المشروع: عدد كلمات السطر بعد حذف تاجز الأداء ÷ 2.5، مع إضافة 0.4 ثانية لكل [short pause]. المدة الدقيقة 58.8 ثانية، وتظهر في الواجهة 59 ثانية بعد التقريب.",
+  "visual_restrictions": {
+    "women": "ممنوع ظهور نساء أو فتيات في أي صورة أو لقطة، بما في ذلك المدرجات أو الخلفيات أو أطراف الكادر. فضّل الصور الفردية أو صور اللاعبين الرجال فقط، واستخدم قصّة رأسية ضيقة على أرض الملعب عند الحاجة.",
+    "nudity": "ممنوع العري أو أي محتوى غير مناسب.",
+    "review": "افحص النسخة الأصلية كاملة قبل اعتماد كل صورة، وليس المعاينة المصغرة فقط. إذا ظهرت امرأة أو فتاة في أي جزء من الكادر، استبدل الصورة بصورة أخرى؛ لا تعتمد على القص وحده إذا تعذّر استبعادها بالكامل.",
+    "graphics": "استخدم صورًا فوتوغرافية حقيقية فقط. مسموح إضافة أرقام بسيطة مثل 8 و55 و18 و291 و7-6 فوق الصور، من دون استبدال الصور برسوم أو لوحات جرافيك.",
+    "duplicates": "لا تكرر رابط الصورة نفسه في الخط الزمني. كل لقطة لها صورة مختلفة.",
+    "spoilers": "في اللقطتين الأخيرتين، أخفِ رقم القميص واسم صاحبه تمامًا؛ لا تكشف الرقم 10 أو اسم أنسو فاتي قبل الجزء السادس."
+  },
+  "rights_note": "روابط الصور للتجهيز والمعاينة فقط. صور Getty Images وAlamy ووكالات الأنباء والصور الرسمية للأندية محمية الحقوق؛ بعض الروابط تعرض معاينات مائية أو منخفضة الدقة. اطلب إذنًا مكتوبًا أو ترخيصًا مناسبًا من صاحب الحقوق قبل تنزيل النسخة الأصلية أو استخدامها في الفيديو، واحتفظ بنسبة المصور والناشر كما يطلب الترخيص. وجود رابط مباشر لا يمنح حق إعادة النشر.",
+  "editorial_checks": [
+    "في ترتيب الكرة الذهبية 2024، حلّ يامال في المركز الثامن، وفاز بجائزة كوبا لأول مرة. استخدم صورة من حفل 2024 عند ذكر هذه المعلومة، ولا تخلط بينها وبين حفل 2025.",
+    "في موسم 2024-2025، شارك يامال في 55 مباراة مع برشلونة وسجّل 18 هدفًا، وكان ضمن الفريق الذي فاز بالدوري الإسباني وكأس الملك والسوبر الإسباني. راجع أرقام المساهمات النهائية من مصدر النادي قبل النشر إذا أضفت أسيستات على الشاشة.",
+    "فاز برشلونة على ريال مدريد أربع مرات في مباريات رسمية خلال موسم 2024-2025: الدوري، وكأس السوبر الإسباني، ونهائي كأس الملك، والدوري مرة أخرى. اجعل الصورة من موسم 2024-2025 حتى لا توحي بلقاء من موسم آخر.",
+    "سجّل يامال أمام إنتر في ذهاب نصف نهائي دوري أبطال أوروبا يوم 30 أبريل 2025، وانتهت المباراة 3-3. أصبح أصغر هداف في تاريخ نصف نهائي البطولة بعمر 17 سنة و291 يومًا.",
+    "في الإياب يوم 6 مايو 2025، فاز إنتر 4-3 بعد وقت إضافي، وتأهل بمجموع 7-6. صورة يامال جالسًا على أرض الملعب مناسبة للحظة الخروج، وليست لقطة احتفال.",
+    "فاز باريس سان جيرمان بدوري أبطال أوروبا 2024-2025، وكان عثمان ديمبيلي ضمن الفريق. صورة ديمبيلي مع الكأس يجب أن تُستخدم هنا كصورة سياقية للبطولة، لا على أنها لقطة ليامال.",
+    "في حفل الكرة الذهبية يوم 22 سبتمبر 2025، أنهى يامال التصويت في المركز الثاني خلف ديمبيلي، وفاز بجائزة كوبا للمرة الثانية على التوالي.",
+    "في 16 يوليو 2025، تسلّم يامال قميص برشلونة رقم 10 من الرئيس خوان لابورتا. لكن هذا المشهد ينتهي بسؤال عن القميص؛ غطِّ الرقم والاسم في الصورتين الأخيرتين حتى لا تحرق إجابة الجزء السادس."
+  ],
+  "assets": [
+    {
+      "id": "p01",
+      "type": "photo",
+      "suggested_filename": "scene05_photo01_yamal_ballon_dor_2025_hook.jpg",
+      "description": "بورتريه لامين يامال ببدلة رسمية في أجواء حفل الكرة الذهبية 2025؛ يصلح لافتتاح سؤال المركز الذي سيحققه وهو في الثامنة عشرة.",
+      "image_url": "https://img.asmedia.epimg.net/resizer/v2/UKBXFMKMBBD2RJ3LKDOIIJB54E.JPG?auth=7a56034407d17282fc6afa94e6ac0519866738cb2ff6152e93b736a191ed83c4&focal=908%2C524&height=828&width=1472",
+      "source_page": "https://en.as.com/soccer/ousmane-dembele-sweeps-lamine-yamal-aside-in-2025-ballon-dor-voting-n/",
+      "credit": "AS؛ راجع صفحة المصدر لبيانات المصور والحقوق.",
+      "rights_status": "حقوق الناشر أو المصور محفوظة؛ يلزم إذن أو ترخيص قبل الاستخدام.",
+      "edit_note": "ابدأ بقص رأسي قريب على يامال، مع تعتيم خفيف حوله. لا تعرض المركز الثاني في أول فريم؛ اترك الرقم مخفيًا حتى لحظة الكشف."
+    },
+    {
+      "id": "p02",
+      "type": "photo",
+      "suggested_filename": "scene05_photo02_yamal_2024_ballon_dor_kopa.jpg",
+      "description": "يامال ببدلة سوداء يحمل جائزة كوبا في حفل الكرة الذهبية 2024؛ صورة مناسبة لذكر حصوله على المركز الثامن في أكتوبر 2024، مع توضيح أن الصورة من حفل ذلك العام.",
+      "image_url": "https://static-images.vnncdn.net/vps_images_publish/000001/000003/2024/10/29/lamine-yamal-6830.jpg?s=nJKPuhEz5_0J9D3i7-EdFQ&width=0",
+      "source_page": "https://vietnamnet.vn/lamine-yamal-doat-danh-hieu-cau-thu-tre-xuat-sac-kopa-trophy-2336618.html",
+      "credit": "VietnamNet؛ راجع بيانات الصورة في صفحة المصدر.",
+      "rights_status": "حقوق الناشر أو المصور محفوظة؛ يلزم إذن أو ترخيص قبل الاستخدام.",
+      "edit_note": "أضف رقم 8 كنص فوق الصورة. لا تكتب 2025؛ الصورة من حفل 2024."
+    },
+    {
+      "id": "p03",
+      "type": "photo",
+      "suggested_filename": "scene05_photo03_yamal_first_kopa_trophy_2024.jpg",
+      "description": "يامال أمام المنصة وهو يتسلم جائزة كوبا في حفل الكرة الذهبية 2024؛ زاوية مختلفة عن الصورة السابقة لتوضيح فوزه الأول بالجائزة.",
+      "image_url": "https://img2.rtve.es/n/16307847?w=1600",
+      "source_page": "https://www.rtve.es/deportes/20241029/lamine-yamal-premio-kopa-objetivo-balon-oro/16307847.shtml",
+      "credit": "RTVE؛ راجع صفحة المصدر لبيانات المصور.",
+      "rights_status": "حقوق RTVE أو المصور محفوظة؛ يلزم إذن أو ترخيص قبل الاستخدام.",
+      "edit_note": "استخدمها على جملة جائزة كوبا. حافظ على يامال والكأس في القص، ولا تستخدمها بدل صورة حفل 2025."
+    },
+    {
+      "id": "p04",
+      "type": "photo",
+      "suggested_filename": "scene05_photo04_barcelona_2024_25_three_trophies_team.jpg",
+      "description": "الصورة الرسمية لفريق برشلونة للرجال في موسم 2024-2025 مع كؤوس الدوري وكأس الملك والسوبر الإسباني؛ لقطة جماعية لإظهار الثلاثية المحلية.",
+      "image_url": "https://www.fcbarcelona.com/photo-resources/2025/05/30/3885c5c3-b2ad-4b97-a0ed-2188074a9a75/FCB-OFICIAL-1er-masc-2425-051_ALTA_LOGO.jpg?height=750&width=1200",
+      "source_page": "https://www.fcbarcelona.com/en/news/4275597/official-202425-team-photo",
+      "credit": "FC Barcelona.",
+      "rights_status": "صورة رسمية للنادي؛ حقوق إعادة النشر محفوظة. اطلب الإذن من FC Barcelona قبل الاستخدام.",
+      "edit_note": "الصورة لفريق الرجال. اعمل حركة زووم بطيئة على يامال والكؤوس الثلاثة، واكتب LIGA · COPA · SUPERCOPA."
+    },
+    {
+      "id": "p05",
+      "type": "photo",
+      "suggested_filename": "scene05_photo05_yamal_copa_del_rey_2025_trophy.jpg",
+      "description": "لامين يامال مع كأس ملك إسبانيا بعد فوز برشلونة في نهائي 2025؛ صورة فردية تربط إنجاز الموسم بإحدى البطولات الثلاث.",
+      "image_url": "https://cloudfront-eu-central-1.images.arcpublishing.com/prisa/PSKFTDOXYREZBOG7QOAZHZKK2Y.jpg",
+      "source_page": "https://elpais.com/deportes/futbol/2025-04-26/lamine-como-su-idolo-neymar.html",
+      "credit": "El País / PRISA؛ راجع صفحة المصدر لبيانات المصور.",
+      "rights_status": "حقوق صحفية محفوظة؛ اطلب الإذن أو الترخيص قبل الاستخدام.",
+      "edit_note": "قصّ رأسي على يامال والكأس، ثم أضف انتقالًا سريعًا إلى لقطة الفريق. لا تضع نتيجة مباراة غير مرتبطة بالصورة."
+    },
+    {
+      "id": "p06",
+      "type": "photo",
+      "suggested_filename": "scene05_photo06_yamal_2024_25_match_action_stats.jpg",
+      "description": "يامال يحتفل بهدف لبرشلونة في مباراة بالدوري خلال موسم 2024-2025؛ لقطة لعب حقيقية مناسبة لعرض أرقامه في الموسم: 55 مباراة و18 هدفًا.",
+      "image_url": "https://cloudfront-eu-central-1.images.arcpublishing.com/prisaradio/R7TS57VQX5AODLM7MQUDHU5EN4.jpg",
+      "source_page": "https://cadenaser.com/nacional/2024/08/24/lamine-yamal-explica-su-gol-ante-el-athletic-nico-no-es-muy-intenso-en-defensa-y-cuando-he-visto-un-hueco-he-chutado-cadena-ser/",
+      "credit": "Cadena SER / PRISA؛ راجع صفحة المصدر لبيانات المصور.",
+      "rights_status": "حقوق صحفية محفوظة؛ اطلب الإذن أو الترخيص قبل الاستخدام.",
+      "edit_note": "أبقِ اللاعب والملعب فقط في الكادر. اعرض 55 APPEARANCES ثم 18 GOALS كتتابع نصي بسيط."
+    },
+    {
+      "id": "p07",
+      "type": "photo",
+      "suggested_filename": "scene05_photo07_yamal_inter_semifinal_first_leg_goal.jpg",
+      "description": "يامال في لقطة لعب خلال ذهاب نصف نهائي دوري الأبطال أمام إنتر يوم 30 أبريل 2025؛ صورة من المواجهة التي سجل فيها هدفه التاريخي.",
+      "image_url": "https://img.europapress.es/fotoweb/fotonoticia_20250430195348_1200_v5.jpg",
+      "source_page": "https://www.europapress.es/deportes/futbol-00162/noticia-champions-league-semifinales-directo-fc-barcelona-inter-milan-20250430195348.html",
+      "credit": "Europa Press؛ راجع صفحة المصدر لبيانات المصور.",
+      "rights_status": "حقوق الوكالة أو المصور محفوظة؛ يلزم إذن أو ترخيص قبل الاستخدام.",
+      "edit_note": "استخدمها عند ذكر هدفه أمام إنتر. اكتب 30 APR 2025 و3-3 فقط إذا احتجت نتيجة الذهاب؛ تجنب أي قصّة تُظهر متفرجين في الخلفية."
+    },
+    {
+      "id": "p08",
+      "type": "photo",
+      "suggested_filename": "scene05_photo08_yamal_san_siro_semifinal_2025_solo.jpg",
+      "description": "صورة فردية ليامال بقميص برشلونة الفاتح خلال إياب نصف النهائي في سان سيرو يوم 6 مايو 2025؛ مناسبة للعدّاد 17 سنة و291 يومًا.",
+      "image_url": "https://c8.alamy.com/comp/3B852YN/lamine-yamal-of-barcelona-in-action-during-the-uefa-champions-league-20242025-semifinal-between-fc-internazionale-and-fc-barcelona-at-san-siro-stadium-in-milano-italy-may-6-2025-3B852YN.jpg",
+      "source_page": "https://www.alamy.com/lamine-yamal-of-barcelona-in-action-during-the-uefa-champions-league-20242025-semifinal-between-fc-internazionale-and-fc-barcelona-at-san-siro-stadium-in-milano-italy-may-6-2025-image676233705.html",
+      "credit": "Insidefoto عبر Alamy.",
+      "rights_status": "معاينة Alamy تحمل علامة مائية؛ الصورة متاحة للاستخدام التحريري وفق الترخيص. اشترِ أو اطلب الترخيص والنسخة الأصلية قبل الاستخدام.",
+      "edit_note": "الصورة رأسية وفردية، وتناسب عدّاد 17 YEARS · 291 DAYS. لا تستخدم معاينة Alamy المائية في النسخة النهائية؛ احصل على الملف المرخّص."
+    },
+    {
+      "id": "p09",
+      "type": "photo",
+      "suggested_filename": "scene05_photo09_yamal_inter_second_leg_duel_2025.jpg",
+      "description": "يامال محاصر بين لاعبين من إنتر خلال إياب نصف نهائي دوري الأبطال في سان سيرو؛ يظهر في الصورة لاعبون رجال فقط داخل أرض الملعب.",
+      "image_url": "https://c8.alamy.com/comp/3B7MKTB/barcelonas-lamine-yamal-in-action-between-ialessandro-bastoni-left-and-inter-milans-nicolo-barella-during-the-champions-league-semifinal-second-leg-soccer-match-between-inter-milan-and-barcelona-at-san-siro-stadium-in-milan-italy-tuesday-may-6-2025-ap-photoantonio-calanni-3B7MKTB.jpg",
+      "source_page": "https://www.alamy.com/barcelonas-lamine-yamal-in-action-between-ialessandro-bastoni-left-and-inter-milans-nicolo-barella-during-the-champions-league-semifinal-second-leg-soccer-match-between-inter-milan-and-barcelona-at-san-siro-stadium-in-milan-italy-tuesday-may-6-2025-ap-photoantonio-calanni-image675961563.html",
+      "credit": "Antonio Calanni / Associated Press عبر Alamy.",
+      "rights_status": "معاينة Alamy تحمل علامة مائية. حقوق AP مقيدة للاستخدام التحريري، وقد لا يغطي ترخيص Alamy الفيديو أو البث؛ تواصل مع AP للحصول على التصريح المناسب للفيديو.",
+      "edit_note": "استخدمها مع جملة أن يامال كان ثاني أصغر لاعب يبدأ نصف نهائي الأبطال. قصّ قريبًا على اللاعبين الثلاثة والكرة، واستبعد المدرجات بالكامل."
+    },
+    {
+      "id": "p10",
+      "type": "photo",
+      "suggested_filename": "scene05_photo10_yamal_inter_elimination_reaction.jpg",
+      "description": "يامال جالس على أرض الملعب بعد خروج برشلونة أمام إنتر في 6 مايو 2025؛ صورة هادئة تعبّر عن إحباط نهاية المشوار.",
+      "image_url": "https://telegrafi.com/media-library/256-barcelonas-spanish-forward-19-lamine-yamal-reacts-after-inter-milan-won-the-uefa-champions-league-semi-final-second-leg-football-match-between-inter-milan-and-fc-barcelona-at-the-san-siro-stadium-in-milan-on-may-6-2025-photo-by-marco-bertorello-afp.jpg?id=61385016",
+      "source_page": "https://telegrafi.com/en/Yamal-makes-an-emotional-statement-after-being-eliminated-by-Inter-to-keep-his-promise-and-bring-this-trophy-to-Barcelona/",
+      "credit": "Marco Bertorello / AFP بحسب إسناد الصورة في صفحة المصدر.",
+      "rights_status": "حقوق AFP والناشر محفوظة؛ اطلب الإذن أو الترخيص قبل الاستخدام.",
+      "edit_note": "ابدأ بلقطة واسعة قصيرة ثم اقترب من يامال. أضف 7-6 كمجموع المباراتين بعد التأكد من نتيجة الذهاب والإياب؛ استبعد المدرجات من القص."
+    },
+    {
+      "id": "p11",
+      "type": "photo",
+      "suggested_filename": "scene05_photo11_dembele_champions_league_trophy_2025.jpg",
+      "description": "عثمان ديمبيلي يقبّل كأس دوري أبطال أوروبا بعد فوز باريس سان جيرمان في نهائي 31 مايو 2025؛ لقطة سياقية للبطولة التي فاز بها باريس.",
+      "image_url": "https://media.gettyimages.com/id/2218004107/photo/paris-saint-germain-v-fc-internazionale-milano-uefa-champions-league-final-2025.jpg?c=78FpfvbIos8toIzzqcU6aE63kwUK5ZGxkGLBzK-c78E%3D&k=20&s=594x594&w=gi",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/ousmane-dembele-of-paris-saint-germain-kisses-the-uefa-news-photo/2218004107",
+      "credit": "Carl Recine / Getty Images.",
+      "rights_status": "معاينة Getty Images؛ حقوق تحريرية مُدارة وبقيود نشر. اطلب ترخيصًا مناسبًا للفيديو قبل الاستخدام.",
+      "edit_note": "ركّز على ديمبيلي والكأس، ولا تجعل الصورة تبدو كأنها لقطة من حفل الكرة الذهبية. تجنب الخلفية والجمهور عند القص."
+    },
+    {
+      "id": "p12",
+      "type": "photo",
+      "suggested_filename": "scene05_photo12_yamal_ballondor_2025_kopa_award.jpg",
+      "description": "يامال يتحدث بعد تسلّم جائزة كوبا في حفل الكرة الذهبية 2025 بباريس؛ لقطة مناسبة لذكر ليلة إعلان أفضل لاعب في العالم.",
+      "image_url": "https://i.eurosport.com/2025/09/22/image-ce9e640e-af05-4164-bc13-8285b51b1861-85-2560-1440.jpeg",
+      "source_page": "https://www.eurosport.fr/football/ballon-d-or/2025/ballon-dor-2025-i-lamine-yamal-barca-dauphin-de-dembele-et-plus-jeune-joueur-sur-le-podium-lamine-yamal-le-record-nappelle-que-la-couronne_sto23224470/story.shtml",
+      "credit": "Eurosport؛ راجع صفحة المصدر لبيانات المصور.",
+      "rights_status": "حقوق Eurosport أو المصور محفوظة؛ يلزم إذن أو ترخيص قبل الاستخدام.",
+      "edit_note": "اعرضها عند جملة سبتمبر 2025. قصّ على يامال فقط، وأخفِ أي نص يكشف ترتيبه قبل لحظة الإجابة."
+    },
+    {
+      "id": "p13",
+      "type": "photo",
+      "suggested_filename": "scene05_photo13_yamal_second_kopa_2025_award.jpg",
+      "description": "يامال يتسلم جائزة كوبا للمرة الثانية في حفل الكرة الذهبية يوم 22 سبتمبر 2025؛ صورة مرتبطة مباشرة بفوزه بالجائزة وبظهوره في الحفل.",
+      "image_url": "https://media.gettyimages.com/id/2236304380/photo/topshot-fbl-award-ballon-dor-2025.jpg?c=vfdMhzD1ENBTtkl_DVUHC7ku-w4JZMNvLZ-QQ7VBfQ%3D&k=20&s=594x594&w=gi",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/barcelonas-spanish-forward-lamine-yamal-receives-the-kopa-news-photo/2236304380",
+      "credit": "Franck FIFE / AFP عبر Getty Images.",
+      "rights_status": "معاينة Getty Images؛ حقوق AFP مُدارة ومخصصة للاستخدام التحريري. اطلب ترخيص الفيديو المناسب قبل الاستخدام.",
+      "edit_note": "اكشف رقم 2 مع لحظة استلام الكأس، ثم اكتب KOPA × 2. الصورة من 22 سبتمبر 2025 وليست من موسم 2024."
+    },
+    {
+      "id": "p14",
+      "type": "photo",
+      "suggested_filename": "scene05_photo14_yamal_laporta_number10_shirt_handover.jpg",
+      "description": "لامين يامال مع رئيس برشلونة خوان لابورتا أثناء تسليمه قميص الفريق الجديد في يوليو 2025؛ لقطة تمهيدية لسؤال القميص في نهاية الشورت.",
+      "image_url": "https://cdn-acn.watchity.net/acn/images/08d9aff7-fd78-49b7-9f8b-0c534f81cd7e/deec003e-621d-4885-ac46-b8246aac1064.jpg",
+      "source_page": "https://www.catalannews.com/sports/item/lamine-yamal-inherits-number-10-jersey",
+      "credit": "ACN / Catalan News؛ راجع صفحة المصدر لبيانات المصور.",
+      "rights_status": "حقوق الوكالة أو المصور محفوظة؛ اطلب الإذن أو الترخيص قبل الاستخدام.",
+      "edit_note": "الصورة تُظهر تسليم القميص، لذلك غطِّ الرقم والاسم في القميص بطبقة تعتيم أو قص مناسب. لا تكشف الرقم أو صاحب القميص السابق في هذا المشهد."
+    },
+    {
+      "id": "p15",
+      "type": "photo",
+      "suggested_filename": "scene05_photo15_yamal_barcelona_new_shirt_teaser.jpg",
+      "description": "يامال من الخلف بقميص برشلونة الجديد؛ صورة ختامية لتشويق المشاهد لمعرفة رقم القميص وصاحبه السابق، من دون كشفهما.",
+      "image_url": "https://en.nogomania.com/GetFile.ashx?id=288093",
+      "source_page": "https://en.nogomania.com/read/Lamine-Yamal-the-teenage-star-leading-Barcelonas-new-generation",
+      "credit": "Nogomania؛ راجع صفحة المصدر لبيانات المصور.",
+      "rights_status": "حقوق الناشر أو المصور محفوظة؛ اطلب الإذن أو الترخيص قبل الاستخدام.",
+      "edit_note": "استخدمها آخر لقطة، مع قناع بصري يغطي الرقم والاسم بالكامل. لا تكشف 10 أو Ansu Fati؛ اترك السؤال مفتوحًا حتى نهاية الصوت."
+    }
+  ],
+  "timeline": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 4.0,
+      "asset_id": "p01",
+      "script": "18 سنة، وداخل سباق الكرة الذهبية 2025. هيجيب المركز كام؟",
+      "edit_note": "Hook: بورتريه يامال ببدلته الرسمية، مع رقم المركز متغطي وعلامة استفهام واضحة."
+    },
+    {
+      "start_seconds": 4.0,
+      "end_seconds": 8.8,
+      "asset_id": "p02",
+      "script": "قبلها بسنة، في أكتوبر 2024، كان جاب المركز الثامن وهو عنده 17.",
+      "edit_note": "أظهر صورة حفل 2024، واكتب OCT 2024 ثم رقم 8. لا توحِ أن هذه صورة من حفل 2025."
+    },
+    {
+      "start_seconds": 8.8,
+      "end_seconds": 12.0,
+      "asset_id": "p03",
+      "script": "وخد جايزة كوبا لأحسن لاعب تحت 21 سنة.",
+      "edit_note": "زووم قصير على يامال والكأس، مع كتابة FIRST KOPA · 2024."
+    },
+    {
+      "start_seconds": 12.0,
+      "end_seconds": 16.4,
+      "asset_id": "p04",
+      "script": "وبرشلونة مع فليك كسب في موسم 2024-25 الدوري وكأس الملك والسوبر.",
+      "edit_note": "اعرض صورة الفريق والكؤوس الثلاثة، ثم ضع أسماء البطولات بالتتابع. تأكد أن الصورة لفريق الرجال فقط."
+    },
+    {
+      "start_seconds": 16.4,
+      "end_seconds": 20.4,
+      "asset_id": "p05",
+      "script": "وكسبوا ريال مدريد 4 مرات ورا بعض في موسم واحد.",
+      "edit_note": "استخدم لقطة كأس الملك كصورة من الموسم، واكتب 4 CLÁSICOS WON. لا تجعل الصورة تبدو من مباراة الكلاسيكو نفسها."
+    },
+    {
+      "start_seconds": 20.4,
+      "end_seconds": 23.2,
+      "asset_id": "p06",
+      "script": "وهو لعب 55 ماتش وسجّل 18 جون.",
+      "edit_note": "أظهر يامال في الملعب مع عدّادين واضحين: 55 MATCHES و18 GOALS."
+    },
+    {
+      "start_seconds": 23.2,
+      "end_seconds": 26.8,
+      "asset_id": "p07",
+      "script": "وفي الأبطال، سجّل قدام إنتر في نصف النهائي.",
+      "edit_note": "انتقل إلى لقطة مواجهة إنتر، ثم أضف INTER · SEMI-FINAL. هذه لقطة من الذهاب، لا الإياب."
+    },
+    {
+      "start_seconds": 26.8,
+      "end_seconds": 31.6,
+      "asset_id": "p08",
+      "script": "وبقى أصغر هداف في تاريخ نصف نهائي الأبطال، بـ17 سنة و291 يوم.",
+      "edit_note": "زووم على يامال، ثم أظهر 17 YEARS · 291 DAYS بالتزامن مع الجملة. استخدم النسخة المرخّصة غير المائية."
+    },
+    {
+      "start_seconds": 31.6,
+      "end_seconds": 35.6,
+      "asset_id": "p09",
+      "script": "وكان تاني أصغر لاعب يبدأ نصف نهائي أبطال، بعد دراكسلر.",
+      "edit_note": "لقطة المراوغة بين لاعبي إنتر، مع كتابة SECOND-YOUNGEST STARTER. قصّ على أرض الملعب واللاعبين الرجال فقط."
+    },
+    {
+      "start_seconds": 35.6,
+      "end_seconds": 38.8,
+      "asset_id": "p10",
+      "script": "بس إنتر عدّت 7-6 في المجموع، والحلم اتكسر.",
+      "edit_note": "اخفض الإيقاع والصوت، واعرض 7-6 AGGREGATE فوق لقطة يامال بعد صافرة النهاية."
+    },
+    {
+      "start_seconds": 38.8,
+      "end_seconds": 42.0,
+      "asset_id": "p11",
+      "script": "وكأس الأبطال راحت لباريس، وكان فيها ديمبلي.",
+      "edit_note": "انتقل إلى ديمبيلي مع كأس الأبطال. اجعلها لقطة سياقية مختلفة بوضوح عن صور يامال."
+    },
+    {
+      "start_seconds": 42.0,
+      "end_seconds": 46.4,
+      "asset_id": "p12",
+      "script": "وفي سبتمبر 2025، جه يوم إعلان أحسن لاعب في العالم.",
+      "edit_note": "ارجع إلى يامال في حفل الكرة الذهبية، واكتب SEPTEMBER 2025. لا تكشف المركز بعد."
+    },
+    {
+      "start_seconds": 46.4,
+      "end_seconds": 49.6,
+      "asset_id": "p13",
+      "script": "التاني! ورا ديمبلي بس، وخد كوبا للمرة التانية.",
+      "edit_note": "اكشف رقم 2 مع الكأس، ثم اكتب KOPA × 2. حافظ على القص حول يامال والكأس."
+    },
+    {
+      "start_seconds": 49.6,
+      "end_seconds": 54.0,
+      "asset_id": "p14",
+      "script": "وفي صيف 2025، الفريق اداله قميص عمره ما كان قميص عادي.",
+      "edit_note": "أظهر لحظة تسليم القميص من لابورتا، لكن غطِّ الرقم والاسم قبل ظهور الصورة."
+    },
+    {
+      "start_seconds": 54.0,
+      "end_seconds": 58.8,
+      "asset_id": "p15",
+      "script": "تخمّن القميص ده رقم كام، وكان بتاع مين؟ الإجابة في الجزء 6.",
+      "edit_note": "لقطة أخيرة من الخلف مع قناع يغطي الرقم والاسم بالكامل. اترك علامة استفهام، ولا تكشف الإجابة قبل انتهاء الصوت."
+    }
+  ]
+}
