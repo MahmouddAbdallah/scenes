@@ -1,0 +1,302 @@
+{
+  "scene_id": "scene04",
+  "file_name": "scene04_photos.json",
+  "scene_title": "تاني يوم ميلاده الـ17",
+  "project": "Yamal Journey",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 60.0,
+  "timing_note": "التوقيتات محسوبة بنفس طريقة scene03_photos.json: عدد كلمات السطر النظيف ÷ 2.5، مع إضافة 0.4 ثانية لكل [short pause]. مجموع التوقيتات 60.0 ثانية. لم أتمكن من قراءة ملف WAV نفسه للتحقق من نقاط القطع؛ راجع التوقيتات على موجة الصوت قبل التصدير النهائي.",
+  "visual_restrictions": {
+    "women": "ممنوع ظهور نساء أو فتيات في الصورة النهائية، بما في ذلك المدرجات أو الخلفية أو أطراف الكادر. استخدم قصّات ضيقة على اللاعبين الرجال وأرض الملعب فقط، وافحص النسخة الأصلية عالية الدقة قبل اعتمادها. إذا تعذر التأكد من خلو الكادر من النساء، استبدل الصورة.",
+    "nudity": "ممنوع العري أو أي محتوى غير مناسب.",
+    "review": "روابط بعض المصادر تعرض صورًا مصغرة أو صفحات ترخيص وليست الملف الأصلي كامل الدقة. افتح المصدر، ونزّل النسخة المصرّح بها، ثم افحص الصورة كاملة قبل المونتاج. لا تعتمد صورة لمجرد أن معاينتها لا تُظهر نساء.",
+    "graphics": "الاعتماد على الصور الفوتوغرافية الحقيقية فقط. مسموح إضافة نصوص بسيطة مثل العمر والنتيجة وعدد التمريرات الحاسمة فوق الصورة، من دون استبدال الصور برسوم أو لوحات جرافيك.",
+    "duplicates": "لا تكرر رابط الصورة نفسه في الخط الزمني. كل لقطة لها رابط صورة مختلف. بعض الصور من المباراة نفسها لكن بزوايا ولقطات مختلفة."
+  },
+  "rights_note": "روابط الصور للتجهيز والمعاينة فقط. صور AP وAFP وGetty ووكالات الأنباء والناشرين محفوظة الحقوق؛ وجود رابط مباشر لا يمنح حق إعادة النشر. اطلب إذنًا مكتوبًا أو ترخيصًا مناسبًا من صاحب الحقوق قبل النشر، واحتفظ بنسبة المصور والناشر كما يطلب الترخيص. صفحات Getty وAlamy مخصصة للترخيص وليست روابط تنزيل مجانية.",
+  "editorial_checks": [
+    "بدأ يامال يورو 2024 أمام كرواتيا يوم 15 يونيو 2024، وكان عمره 16 سنة و338 يومًا؛ أصبح أصغر لاعب يشارك في تاريخ البطولة. انتهت المباراة 3-0 لإسبانيا.",
+    "في نصف النهائي أمام فرنسا يوم 9 يوليو 2024، سجّل يامال هدف التعادل بعمر 16 سنة و362 يومًا، وأصبح أصغر هداف في تاريخ اليورو. فازت إسبانيا 2-1.",
+    "اختير هدف يامال أمام فرنسا رسميًا هدفًا للبطولة. لا تخلط بين صورة التسديدة وصورة الاحتفال؛ استخدم كل لقطة عند الجملة المناسبة.",
+    "رابيو قال قبل المباراة إن يامال عليه أن يقدم أكثر مما قدمه حتى ذلك الوقت إذا أراد الوصول إلى النهائي، لكن التصريح الكامل تضمن إشادة بموهبته ومحاولة لوضع الضغط عليه. لا تعرضه كإهانة مباشرة أو كأنه قال إن يامال لاعب سيئ.",
+    "أنهى يامال البطولة بأربع تمريرات حاسمة، وهو أعلى رصيد في يورو 2024. استخدم صورة لعب سياقية مع عدّاد 4؛ لا توحِ أن الصورة المعروضة تمثل التمريرات الأربع نفسها.",
+    "أتم يامال 17 سنة يوم 13 يوليو 2024، ثم لعب نهائي اليورو أمام إنجلترا يوم 14 يوليو. فازت إسبانيا 2-1، وصنع يامال هدف نيكو ويليامز الافتتاحي، ثم نال جائزة أفضل لاعب شاب في البطولة.",
+    "صورة الملعب الأولمبي في برلين في p01 لقطة مكانية للملعب وليست صورة موثقة من يوم النهائي. لا تقدّمها على أنها التُقطت في 14 يوليو 2024.",
+    "صور Getty في p09 وp12 وp13 وصورة AFP في p14 وصورة Eurosport في p15 تتطلب التحقق من الترخيص. روابط صفحات Getty ليست روابط تنزيل مجانية.",
+    "بعض روابط El País في p04–p06 تعرض معاينات بعرض 414 بكسل؛ استخدم صفحة المصدر للحصول على النسخة المرخصة عالية الدقة."
+  ],
+  "assets": [
+    {
+      "id": "p01",
+      "type": "photo",
+      "suggested_filename": "scene04_photo01_berlin_olympiastadion_teaser.jpg",
+      "description": "لقطة واسعة للملعب الأولمبي في برلين من دون أشخاص ظاهرين؛ تستخدم كتمهيد بصري للسؤال عن مكان المباراة التي جاءت بعد عيد ميلاده.",
+      "image_url": "https://media.trivela.com.br/main/2024/06/ICONSPORT_189040_0004.jpg",
+      "source_page": "https://trivela.com.br/europa/eurocopa/sede-euro/",
+      "credit": "Trivela / Icon Sport بحسب صفحة المصدر؛ تحقق من اسم المصور قبل النشر.",
+      "rights_status": "حقوق الصورة محفوظة أو غير مؤكدة؛ يلزم الحصول على إذن أو ترخيص من صاحب الحقوق.",
+      "edit_note": "ابدأ بكادر عمودي من أرض الملعب والمدرجات الخالية فقط. لا تكتب تاريخ النهائي على الصورة؛ هذه لقطة للمكان وليست توثيقًا ليوم المباراة."
+    },
+    {
+      "id": "p02",
+      "type": "photo",
+      "suggested_filename": "scene04_photo02_yamal_euro_debut_croatia.jpg",
+      "description": "لامين يامال بقميص إسبانيا رقم 19 في لقطة لعب أمام كرواتيا خلال مباراة افتتاح مشواره في يورو 2024.",
+      "image_url": "https://english.ahram.org.eg/Media/News/2024/6/15/2024-638540844022118126-211.jpg",
+      "source_page": "https://english.ahram.org.eg/NewsContentMulti/525604/Multimedia.aspx",
+      "credit": "AP عبر Ahram Online؛ راجع بيانات الصورة في صفحة المصدر.",
+      "rights_status": "صورة AP / حقوق صحفية محفوظة؛ اطلب ترخيصًا قبل إعادة النشر.",
+      "edit_note": "استخدمها مع جملة أول مباراة أمام كرواتيا. قصّ رأسيًا على يامال والمدافع والكرة فقط، واستبعد المدرجات تمامًا."
+    },
+    {
+      "id": "p03",
+      "type": "photo",
+      "suggested_filename": "scene04_photo03_yamal_youngest_euro_player.jpg",
+      "description": "يامال يراوغ مدافع كرواتيا في مباراة إسبانيا وكرواتيا؛ لقطة أخرى من بداية البطولة تصلح لشرح رقم 16 سنة و338 يومًا.",
+      "image_url": "https://www.irishexaminer.com/cms_media/module_img/8327/4163590_3_org_SOCCER_20Spain_20171707.jpg",
+      "source_page": "https://www.irishexaminer.com/sport/soccer/arid-41417101.html",
+      "credit": "Manu Fernandez / AP بحسب صفحة Irish Examiner.",
+      "rights_status": "AP / حقوق صحفية محفوظة؛ يلزم ترخيص أو إذن قبل الاستخدام.",
+      "edit_note": "اعمل crop قريبًا على يامال والكرة والمدافع فقط، ثم أظهر 16 YEARS · 338 DAYS. افحص أطراف الصورة واستبعد أي خلفية يظهر فيها أشخاص غير مرغوب فيهم."
+    },
+    {
+      "id": "p04",
+      "type": "photo",
+      "suggested_filename": "scene04_photo04_kolo_muani_france_opener.jpg",
+      "description": "لقطة هدف فرنسا المبكر أمام إسبانيا في نصف النهائي، حيث يسجل راندال كولو مواني بضربة رأس.",
+      "image_url": "https://imagenes.elpais.com/resizer/v2/4PG5TLXVRQEWTAPVHVKAEWDEBE.jpg?auth=06725a760717e0bf1a00ce42e5ced9ade4f8386136fd9ac52fa23b9795923f3a&width=414",
+      "source_page": "https://elpais.com/deportes/eurocopa-futbol/2024-07-09/espana-francia-el-partido-de-semifinales-de-la-eurocopa-2024-en-imagenes.html",
+      "credit": "El País؛ راجع تعليق الصورة لمعرفة وكالة الصورة والمصور بدقة.",
+      "rights_status": "حقوق صحفية محفوظة. الرابط الحالي معاينة منخفضة الدقة (414px)؛ اطلب النسخة المرخصة من الناشر أو الوكالة.",
+      "edit_note": "اعرض النتيجة 0-1 للحظة قصيرة. قصّ على اللاعبين الرجال داخل منطقة الجزاء، ولا تستخدم صورة المدرجات أو أي جزء خارج أرض الملعب."
+    },
+    {
+      "id": "p05",
+      "type": "photo",
+      "suggested_filename": "scene04_photo05_yamal_rabiot_matchup.jpg",
+      "description": "يامال يهرب بالكرة من أدريان رابيو في نصف نهائي إسبانيا وفرنسا؛ لقطة مواجهة داخل الملعب لتوضيح سياق التصريح قبل المباراة.",
+      "image_url": "https://imagenes.elpais.com/resizer/v2/BD62K3Q4MDJ4WZDOXTVQUKODVM.jpg?auth=49efe3dfd1a3166312b674b8d7936daf967c38f1b39c24a0e099962e5ad607ca&width=414",
+      "source_page": "https://elpais.com/deportes/eurocopa-futbol/2024-07-09/espana-francia-el-partido-de-semifinales-de-la-eurocopa-2024-en-imagenes.html",
+      "credit": "El País؛ راجع تعليق الصورة لمعرفة وكالة الصورة والمصور بدقة.",
+      "rights_status": "حقوق صحفية محفوظة. الرابط الحالي معاينة منخفضة الدقة (414px)؛ اطلب النسخة المرخصة من الناشر أو الوكالة.",
+      "edit_note": "هذه صورة مواجهة داخل المباراة وليست صورة من المؤتمر الصحفي لرابيو. استخدمها فقط مع سرد التصريح، مع الحفاظ على نبرته الكاملة وعدم تحويله إلى إهانة."
+    },
+    {
+      "id": "p06",
+      "type": "photo",
+      "suggested_filename": "scene04_photo06_yamal_equalizer_shot.jpg",
+      "description": "لحظة تسديد يامال الكرة من خارج منطقة الجزاء في نصف النهائي أمام فرنسا؛ اللقطة تسبق دخول الكرة المرمى.",
+      "image_url": "https://imagenes.elpais.com/resizer/v2/LBP24WTB4JFDTGS5QH6XDWMMHA.jpg?auth=365d2755712e2c00006aa6226817b51c70789f76447bcbd278c64e07c0334666&width=414",
+      "source_page": "https://elpais.com/deportes/eurocopa-futbol/2024-07-09/espana-francia-el-partido-de-semifinales-de-la-eurocopa-2024-en-imagenes.html",
+      "credit": "El País؛ راجع تعليق الصورة لمعرفة وكالة الصورة والمصور بدقة.",
+      "rights_status": "حقوق صحفية محفوظة. الرابط الحالي معاينة منخفضة الدقة (414px)؛ اطلب النسخة المرخصة من الناشر أو الوكالة.",
+      "edit_note": "استخدمها مع جملة خروج الكرة من قدمه. أضف حركة zoom بطيئة باتجاه الكرة، ولا تكتب النتيجة النهائية قبل لقطة الهدف التالية."
+    },
+    {
+      "id": "p07",
+      "type": "photo",
+      "suggested_filename": "scene04_photo07_yamal_france_equalizer_goal.jpg",
+      "description": "يامال يسدد الكرة في طريقها إلى الشباك أمام فرنسا؛ صورة صحفية من لحظة الهدف الذي أعاد إسبانيا للمباراة.",
+      "image_url": "https://laopinion.com/wp-content/uploads/sites/3/2024/07/AP24191700366981.jpg?w=2600",
+      "source_page": "https://laopinion.com/2024/07/09/lamine-yamal-anoto-un-golazo-para-mostrarle-a-espana-el-camino-a-la-final-de-la-eurocopa-2024/",
+      "credit": "Matthias Schrader / AP بحسب صفحة La Opinión.",
+      "rights_status": "AP / حقوق صحفية محفوظة؛ لا تستخدمها للنشر قبل الحصول على الترخيص.",
+      "edit_note": "هذه لقطة الهدف الأساسية. اعرضها عند كلمة «جوووون»، ثم أظهر 16 YEARS · 362 DAYS. لا تعكس الصورة أفقيًا ولا تغيّر اتجاه التسديدة."
+    },
+    {
+      "id": "p08",
+      "type": "photo",
+      "suggested_filename": "scene04_photo08_yamal_goal_celebration_france.jpg",
+      "description": "يامال يحتفل بعد هدفه أمام فرنسا في نصف النهائي؛ لقطة احتفال منفصلة عن صورة التسديدة.",
+      "image_url": "https://www.band.com.br/_next/image?q=75&url=https%3A%2F%2Fimg.band.uol.com.br%2Fimage%2F2024%2F07%2F09%2Flamine-yamal-em-espanha-x-franca-pela-eurocopa-191419.jpg&w=3840",
+      "source_page": "https://www.band.com.br/esportes/futebol/eurocopa/lamine-yamal-e-fa-de-funk-brasileiro-e-tem-neymar-como-idolo-202407091922",
+      "credit": "Band / راجع صفحة المصدر لمعرفة الوكالة أو المصور الأصلي.",
+      "rights_status": "حقوق الناشر أو الوكالة محفوظة وغير متحقق من الترخيص؛ اطلب الإذن قبل النشر.",
+      "edit_note": "استخدمها مع جملة قلب المباراة والفوز 2-1. اكتب النتيجة بعد لقطة الاحتفال، وقصّ الكادر على يامال واللاعبين الرجال فقط."
+    },
+    {
+      "id": "p09",
+      "type": "photo",
+      "suggested_filename": "scene04_photo09_yamal_semifinal_victory.jpg",
+      "description": "يامال يحتفل بعد نهاية نصف نهائي إسبانيا وفرنسا؛ صورة توثّق وصول إسبانيا إلى النهائي، وليست لقطة الهدف نفسه.",
+      "image_url": "https://www.gettyimages.co.uk/detail/news-photo/spains-forward-lamine-yamal-celebrates-at-the-end-of-the-news-photo/2160753836",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/spains-forward-lamine-yamal-celebrates-at-the-end-of-the-news-photo/2160753836",
+      "credit": "Miguel Medina / AFP عبر Getty Images بحسب صفحة الصورة.",
+      "rights_status": "AFP / Getty Images؛ صورة تحريرية بحقوق محفوظة، وتحتاج إلى ترخيص. استخدم صفحة Getty للحصول على النسخة المرخصة.",
+      "edit_note": "الصورة للاحتفال بالتأهل فقط. قصّ على يامال واللاعبين الرجال، وتجنب أي أشخاص في المدرجات أو خارج أرض الملعب."
+    },
+    {
+      "id": "p10",
+      "type": "photo",
+      "suggested_filename": "scene04_photo10_yamal_euro_assists_action.jpg",
+      "description": "يامال في لقطة لعب بقميص إسبانيا أمام إنجلترا في النهائي؛ صورة حركة سياقية لعرض حصيلته البالغة أربع تمريرات حاسمة في البطولة.",
+      "image_url": "https://www.goal.pl/wp-content/uploads/2024/07/Lamine-Yamal-oraz-Luke-Shaw-960x640.jpg",
+      "source_page": "https://www.goal.pl/artykuly/hiszpania-anglia-relacja-na-zywo-wynik-meczu-final-euro-2024-14072024/",
+      "credit": "Goal.pl؛ راجع صفحة المصدر لمعرفة صاحب الصورة الأصلي وبيانات الوكالة.",
+      "rights_status": "حقوق صحفية أو وكالة محفوظة / يلزم التحقق من الترخيص قبل إعادة النشر.",
+      "edit_note": "استخدمها مع جملة الأربع تمريرات الحاسمة، وأضف 4 ASSISTS · TOURNAMENT HIGH. الصورة لقطة لعب من النهائي وليست توثيقًا للتمريرات الأربع جميعها. قصّ على يامال والمدافع فقط."
+    },
+    {
+      "id": "p11",
+      "type": "photo",
+      "suggested_filename": "scene04_photo11_yamal_17th_birthday_cake.jpg",
+      "description": "يامال أمام كعكة عيد ميلاده السابع عشر في 13 يوليو 2024؛ الرقم 17 ظاهر في الصورة.",
+      "image_url": "https://www.aljazeera.net/wp-content/uploads/2024/07/17208022238290-1720876467.jpeg?quality=80&resize=1920%2C1280",
+      "source_page": "https://www.aljazeera.net/sport/2024/7/13/lamine-yamal-england-vs-spain",
+      "credit": "Al Jazeera؛ تحقّق من بيانات المصور أو المصدر الأصلي في صفحة الصورة.",
+      "rights_status": "حقوق صحفية محفوظة / مصدر الصورة الأصلي يحتاج مراجعة؛ اطلب الإذن قبل الاستخدام.",
+      "edit_note": "لقطة هادئة على الكعكة والرقم 17 ثم push-in على يامال. افحص الكادر الأصلي واستبعد أي أشخاص آخرين إذا ظهروا في الخلفية."
+    },
+    {
+      "id": "p12",
+      "type": "photo",
+      "suggested_filename": "scene04_photo12_yamal_nico_euro_final_lineup.jpg",
+      "description": "يامال ونيكو ويليامز ضمن تشكيلة إسبانيا قبل نهائي يورو 2024 أمام إنجلترا؛ لقطة تمهيدية من أرض الملعب.",
+      "image_url": "https://www.gettyimages.co.uk/detail/news-photo/esp8alamine-yamal-and-nico-williams-of-spain-line-up-during-news-photo/2162014679",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/esp8alamine-yamal-and-nico-williams-of-spain-line-up-during-news-photo/2162014679",
+      "credit": "Stu Forster / Getty Images بحسب صفحة الصورة.",
+      "rights_status": "Getty Images؛ صورة تحريرية بحقوق محفوظة وتتطلب ترخيصًا. رابط الصفحة ليس تنزيلًا مجانيًا.",
+      "edit_note": "استخدمها لكشف أن المباراة في برلين وأن يامال يشارك في النهائي. قصّ ضيقًا على يامال ونيكو واللاعبين الرجال، وافحص وجود أي مرافقين أو أشخاص في الخلفية."
+    },
+    {
+      "id": "p13",
+      "type": "photo",
+      "suggested_filename": "scene04_photo13_yamal_nico_final_goal_celebration.jpg",
+      "description": "نيكو ويليامز يحتفل بعد تسجيل هدف إسبانيا الأول في النهائي، مع يامال ضمن لحظة الاحتفال؛ صورة مرتبطة بالتمريرة الحاسمة.",
+      "image_url": "https://www.gettyimages.co.uk/detail/news-photo/nico-williams-of-spain-celebrates-scoring-his-teams-first-news-photo/2162025941",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/nico-williams-of-spain-celebrates-scoring-his-teams-first-news-photo/2162025941",
+      "credit": "Richard Pelham / Getty Images بحسب صفحة الصورة.",
+      "rights_status": "Getty Images؛ صورة تحريرية بحقوق محفوظة وتتطلب ترخيصًا قبل الاستخدام.",
+      "edit_note": "اربط الصورة بجملة صناعة يامال لهدف نيكو. لا تقدّم اللقطة على أنها لحظة التمريرة نفسها إذا كانت تظهر الاحتفال فقط. قصّ على اللاعبين الرجال واستبعد المدرجات."
+    },
+    {
+      "id": "p14",
+      "type": "photo",
+      "suggested_filename": "scene04_photo14_yamal_euro_young_player_trophy.jpg",
+      "description": "يامال يحمل جائزة أفضل لاعب شاب في يورو 2024؛ صورة حقيقية للجائزة بعد نهاية البطولة.",
+      "image_url": "https://img.asmedia.epimg.net/resizer/v2/ILLCPSGO2NBCRBK6VJQX74EIQQ.jpg?auth=c796c612ea08a576fd0a5db9c220794c86750f30e1c568a56e22637e380f70eb&focal=3207%2C1979&height=1200&width=1200",
+      "source_page": "https://as.com/futbol/eurocopa/lamine-asusta-mejor-joven-de-europa-a-los-17-anos-n/",
+      "credit": "Javier Soriano / AFP بحسب إسناد الصورة في AS.",
+      "rights_status": "AFP / AS؛ حقوق محفوظة وتتطلب ترخيصًا أو إذنًا قبل النشر.",
+      "edit_note": "استخدمها مع جملة جائزة أفضل لاعب شاب. اعمل crop على يامال والكأس فقط، وتجنب الأشخاص الآخرين أو الخلفية إذا لم تكن مطابقة لشرط عدم ظهور النساء."
+    },
+    {
+      "id": "p15",
+      "type": "photo",
+      "suggested_filename": "scene04_photo15_yamal_ballon_dor_2025_runner_up.jpg",
+      "description": "يامال في سياق حفل الكرة الذهبية 2025؛ صورة انتقالية للسؤال عن ترتيبه في الجائزة في العام التالي.",
+      "image_url": "https://i.eurosport.com/2025/09/22/image-ce9e640e-af05-4164-bc13-8285b51b1861-85-2560-1440.jpeg",
+      "source_page": "https://www.eurosport.fr/football/ballon-d-or/2025/ballon-dor-2025-i-lamine-yamal-barca-dauphin-de-dembele-et-plus-jeune-joueur-sur-le-podium-lamine-yamal-le-record-nappelle-que-la-couronne_sto23224470/story.shtml",
+      "credit": "Eurosport؛ راجع صفحة المصدر لمعرفة المصور والوكالة الأصلية.",
+      "rights_status": "حقوق Eurosport أو الوكالة الأصلية محفوظة / يلزم التحقق من الترخيص قبل النشر.",
+      "edit_note": "استخدم الصورة كسؤال تشويقي فقط ولا تكشف الترتيب في هذا المشهد؛ الإجابة مخصصة للمشهد التالي. قصّ على يامال وحده إذا ظهر أشخاص آخرون في النسخة الأصلية."
+    }
+  ],
+  "timeline": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 5.2,
+      "asset_id": "p01",
+      "script": "عيد ميلاده الـ17 كان السبت، والأحد كان في ماتش العالم كله مستنيه. فين؟",
+      "edit_note": "Hook: افتح بالملعب الأولمبي في برلين كإشارة للمكان، مع مساحة فارغة لعنصر التورتة/الرقم 17. لا تكشف اسم المدينة قبل نهاية السؤال."
+    },
+    {
+      "start_seconds": 5.2,
+      "end_seconds": 9.6,
+      "asset_id": "p02",
+      "script": "يونيو 2024، أول ماتش في اليورو قدام كرواتيا، وإسبانيا فازت 3-0.",
+      "edit_note": "اعرض لقطة يامال أمام كرواتيا واكتب SPAIN 3–0 CROATIA · 15 JUN 2024. قصّ المدرجات خارج الكادر."
+    },
+    {
+      "start_seconds": 9.6,
+      "end_seconds": 14.0,
+      "asset_id": "p03",
+      "script": "وبقى أصغر لاعب يلعب في تاريخ اليورو، 16 سنة و338 يوم.",
+      "edit_note": "زووم على يامال والكرة، ثم اكشف 16 YEARS · 338 DAYS. لا تخلط هذا الرقم بعمره وقت هدف فرنسا."
+    },
+    {
+      "start_seconds": 14.0,
+      "end_seconds": 17.6,
+      "asset_id": "p04",
+      "script": "في نصف النهائي قدام فرنسا، إسبانيا اتأخرت بهدف بدري.",
+      "edit_note": "اعرض لقطة هدف كولو مواني، ثم أظهر 0–1. اجعلها لحظة قصيرة ومتوترة."
+    },
+    {
+      "start_seconds": 17.6,
+      "end_seconds": 22.4,
+      "asset_id": "p05",
+      "script": "ولاعب فرنسا رابيو قال قبل الماتش إن يامال لسه عليه يثبت نفسه.",
+      "edit_note": "اعرض مواجهة رابيو ويامال داخل الملعب. أضف اسميهما فقط؛ تجنب صياغة التصريح كإهانة، لأنه جاء في سياق تحدٍّ مع إشادة بقدرات يامال."
+    },
+    {
+      "start_seconds": 22.4,
+      "end_seconds": 26.4,
+      "asset_id": "p06",
+      "script": "خد الكورة من برة الصندوق… ولفّها ناحية القائم البعيد.",
+      "edit_note": "حرّك الكادر ببطء مع اتجاه التسديدة من خارج المنطقة. اترك النتيجة غير مكشوفة حتى اللقطة التالية."
+    },
+    {
+      "start_seconds": 26.4,
+      "end_seconds": 30.4,
+      "asset_id": "p07",
+      "script": "جوووون! أصغر هداف في تاريخ اليورو، بـ16 سنة و362 يوم!",
+      "edit_note": "استخدم لقطة التسديدة عند كلمة «جوووون»، ثم اكشف 16 YEARS · 362 DAYS. هذه هي لحظة هدف التعادل أمام فرنسا."
+    },
+    {
+      "start_seconds": 30.4,
+      "end_seconds": 33.6,
+      "asset_id": "p08",
+      "script": "ومن الجون ده إسبانيا قلبت الماتش وكسبته 2-1.",
+      "edit_note": "انتقل إلى احتفال يامال، ثم أظهر SPAIN 2–1 FRANCE. لا تستخدمها كلقطة الهدف ذاتها؛ هي لقطة احتفال."
+    },
+    {
+      "start_seconds": 33.6,
+      "end_seconds": 36.0,
+      "asset_id": "p09",
+      "script": "واتختار أحسن جون في اليورو كله.",
+      "edit_note": "لقطة احتفال التأهل مع كتابة GOAL OF THE TOURNAMENT. الجائزة أُعلنت بعد المباراة؛ لا توحِ أن الصورة ملتقطة لحظة إعلان الجائزة."
+    },
+    {
+      "start_seconds": 36.0,
+      "end_seconds": 40.0,
+      "asset_id": "p10",
+      "script": "وفي البطولة كلها صنع 4 أهداف، أعلى رقم في اليورو.",
+      "edit_note": "اعرض لقطة لعب يامال في النهائي مع عدّاد 4 ASSISTS · TOURNAMENT HIGH. وضّح أنها صورة سياقية وليست لقطة للتمريرات الأربع كلها."
+    },
+    {
+      "start_seconds": 40.0,
+      "end_seconds": 42.8,
+      "asset_id": "p11",
+      "script": "وفي 13 يوليو، كمّل 17 سنة.",
+      "edit_note": "اعرض كعكة عيد الميلاد والرقم 17 بوضوح. خفّض الإيقاع لحظة قبل الانتقال للنهائي."
+    },
+    {
+      "start_seconds": 42.8,
+      "end_seconds": 48.0,
+      "asset_id": "p12",
+      "script": "في برلين، نهائي اليورو قدام إنجلترا! أصغر لاعب يلعب نهائي يورو أو مونديال.",
+      "edit_note": "اكشف BERLIN · EURO 2024 FINAL. قصّ على يامال ونيكو/لاعبي إسبانيا الرجال فقط."
+    },
+    {
+      "start_seconds": 48.0,
+      "end_seconds": 51.6,
+      "asset_id": "p13",
+      "script": "وهو اللي صنع الهدف الأول لنيكو ويليامز في النهائي.",
+      "edit_note": "اعرض احتفال نيكو ويليامز مع يامال بعد الهدف. لا تدّعِ أن صورة الاحتفال هي لحظة التمريرة نفسها."
+    },
+    {
+      "start_seconds": 51.6,
+      "end_seconds": 56.0,
+      "asset_id": "p14",
+      "script": "وإسبانيا كسبت 2-1، وهو خد جايزة أحسن لاعب شاب في البطولة.",
+      "edit_note": "أظهر كأس أفضل لاعب شاب مع نتيجة SPAIN 2–1 ENGLAND. استخدم لقطة الكأس عند ذكر الجائزة."
+    },
+    {
+      "start_seconds": 56.0,
+      "end_seconds": 60.0,
+      "asset_id": "p15",
+      "script": "تخمّن ترتيبه في الكرة الذهبية 2025؟ الإجابة في الجزء 5.",
+      "edit_note": "اختم بصورة يامال من سياق الكرة الذهبية، مع ترتيب مخفي بعلامة استفهام. لا تكشف المركز في هذا المشهد."
+    }
+  ]
+}
