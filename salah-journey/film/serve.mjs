@@ -1,11 +1,14 @@
 // سيرفر محلي صغير (اختياري) لو عايز التعديل على timeline.json يتقري مباشرة.
+// كمان بيحدّث جدول الشعارات (assets/crests) تلقائيًا في كل تحميل للصفحة: حط الـPNG واعمل Refresh وخلاص.
 // التشغيل من فولدر film:  node serve.mjs   وبعدها افتح http://localhost:8000/film/film.html
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { scanCrests, withCrests } from './crests.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const filmDir = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(filmDir, '..');
 const port = Number(process.env.PORT) || 8000;
 const types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.wav': 'audio/wav',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
@@ -23,6 +26,11 @@ http.createServer((req, res) => {
     if (err || !st.isFile()) { res.writeHead(404).end('not found'); return; }
     const head = { 'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream',
       'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store' };
+    if (file === path.join(filmDir, 'film.html')) {      // الفيلم نفسه: الجدول الحي للشعارات بدل المدمج
+      const html = withCrests(fs.readFileSync(file, 'utf8'), scanCrests(path.join(filmDir, 'assets', 'crests')));
+      res.writeHead(200, { ...head, 'Content-Length': Buffer.byteLength(html) }).end(html);
+      return;
+    }
     const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     if (m && (m[1] || m[2])) {
       const start = m[1] ? Number(m[1]) : Math.max(0, st.size - Number(m[2]));
