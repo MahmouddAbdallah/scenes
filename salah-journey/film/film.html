@@ -104,6 +104,12 @@ svg text{font-family:Cairo,sans-serif;fill:#f1e9dc}
 #gate h1{font-weight:500;font-size:84px;line-height:1.5}
 #gate p{font-weight:300;font-size:32px;color:#c3b9ac}
 #playbtn{margin-top:24px;font-family:Cairo;font-weight:500;font-size:36px;color:#161218;background:#eadfc8;border:0;border-radius:44px;padding:14px 70px;cursor:pointer}
+#gateLoad{font-size:26px;color:#c3b9ac;min-width:420px}
+#gateLoad .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden}
+#gateLoad .bar i{display:block;height:100%;width:0;background:#eadfc8;transition:width .15s}
+#playbtn:disabled{opacity:.35;cursor:default}
+#gate.loading{cursor:progress}
+#dbgHud{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:2001;background:rgba(0,0,0,.78);color:#ffd98a;font:600 18px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:4px 16px;border-radius:8px;direction:ltr;display:none;pointer-events:none;white-space:nowrap}
 #gateErr{font-size:26px;color:#f0b4a8;display:none;text-align:center;line-height:1.9}
 #debug{position:fixed;left:0;right:0;bottom:0;z-index:2000;background:rgba(0,0,0,.92);color:#eee;font:14px/1.7 Cairo,sans-serif;padding:8px 14px;direction:rtl;display:none}
 #debug button,#debug input{font:14px Cairo,sans-serif;padding:2px 10px;margin:0 2px}
@@ -130,14 +136,16 @@ svg text{font-family:Cairo,sans-serif;fill:#f1e9dc}
     </div>
   </div>
   <svg class="cursor" id="subCur" viewBox="0 0 14 18" style="display:none"><path d="M1 1v13.500l3.400-3 2.200 5.200 2.700-1.200-2.200-5 4.600-.200z" fill="#fff" stroke="#111" stroke-width="1"/></svg>
-  <div id="gate">
+  <div id="gate" class="loading">
     <img class="gbg" id="gateImg" alt="">
     <h1>رحلة محمد صلاح</h1>
     <p>فيلم وثائقي</p>
-    <button id="playbtn">ابدأ الفيلم</button>
+    <div id="gateLoad"><span id="gateLoadTxt">جاري التحميل…</span><div class="bar"><i id="gateLoadBar"></i></div></div>
+    <button id="playbtn" disabled>ابدأ الفيلم</button>
     <div id="gateErr">تعذّر تحميل ملف الصوت voice.wav — ضعه بجانب film.html<br>أو اختره من هنا: <input type="file" id="audioPick" accept="audio/*"></div>
   </div>
 </div>
+<div id="dbgHud"></div>
 <div id="debug">
   <input type="range" id="dbgSeek" min="0" max="1145.09" step="0.05" value="0">
   <div>
@@ -362,6 +370,12 @@ svg text{font-family:Cairo,sans-serif;fill:#f1e9dc}
 </script>
 <script>
 'use strict';
+/* ============ ضبط التزامن ============
+   SYNC_OFFSET بالثواني: الصورة = وقت الصوت + SYNC_OFFSET
+   قيمة موجبة (مثلًا 0.3)  → الصورة تظهر أبكر من الصوت بـ0.3 ثانية
+   قيمة سالبة (مثلًا -0.3) → الصورة تتأخر عن الصوت بـ0.3 ثانية
+   ساعة الفيلم الوحيدة هي audio.currentTime، وكل اللقطات بتتحسب منها في requestAnimationFrame. */
+const SYNC_OFFSET = 0;
 /* ============ إعدادات سهلة التعديل ============ */
 const CHANNEL_NAME = 'ما وراء التسعين';
 const CHANNEL_AVATAR = '';        // مسار صورة القناة، مثال: 'assets/avatar.png'
@@ -4230,10 +4244,12 @@ function sentenceAt(t) {
   for (const s of all) { if (t >= s.start - .03) c = s; else break; }
   return c;
 }
-function dbg(t) {
+function dbg(t, raw) {
   if (!DEBUG) return;
   const s = sentenceAt(t), seekEl = $('#dbgSeek');
-  if (document.activeElement !== seekEl) seekEl.value = t;
+  const si = shotAt(t);
+  $('#dbgHud').textContent = `audio ${raw.toFixed(2)}s | visual ${t.toFixed(2)}s (offset ${SYNC_OFFSET >= 0 ? '+' : ''}${SYNC_OFFSET}) | scene ${si + 1}/${SHOTS.length} | sentence ${s.n}/${TL.sentences.length}${au.paused ? ' | paused' : ''}${au.seeking ? ' | seeking' : ''}${au.readyState < 3 && !au.paused ? ' | buffering' : ''}`;
+  if (document.activeElement !== seekEl) seekEl.value = raw;
   $('#dbgTime').textContent = `${t.toFixed(2)} ثانية`;
   const sh = SHOTS[shotAt(t)];
   $('#dbgText').textContent = `جملة ${s.n} \u2066[${s.start.toFixed(2)} → ${s.end.toFixed(2)}]\u2069 \u2066(${sh.v})\u2069 : ${s.text}`;
@@ -4273,18 +4289,59 @@ async function loadTimeline() {
   } catch (e) { /* نستخدم النسخة المدمجة */ }
 }
 
+/* الحلقة الوحيدة: وقت الصوت (الساعة الرئيسية) + SYNC_OFFSET → كل اللقطات */
 function loop() {
-  const t = timeNow();
-  if (playing) vt = t;
+  const raw = timeNow();
+  if (playing) vt = raw;
+  const t = clamp(raw + SYNC_OFFSET, 0, total());
   render(t);
   clicks(t);
-  dbg(t);
+  dbg(t, raw);
   requestAnimationFrame(loop);
+}
+
+/* ============ تحميل مسبق: كل الصور (مع decode) + الصوت (canplaythrough) ============ */
+const KEEP = [];   // نمسك مراجع الصور المفكوكة علشان المتصفح ما يرميهاش
+function preloadImage(url) {
+  return new Promise(res => {
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = url;
+    KEEP.push(im);
+    const done = () => res();
+    im.decode().then(done, () => { im.onload = done; im.onerror = done; if (im.complete) done(); });
+  });
+}
+function audioReady() {
+  return new Promise(res => {
+    const ok = () => { au.removeEventListener('canplaythrough', ok); au.removeEventListener('error', ok); res(); };
+    if (au.readyState >= 4) return res();
+    au.addEventListener('canplaythrough', ok);
+    au.addEventListener('error', ok);   // لو الصوت مش لاقيه: الـgateErr بتظهر وبنكمّل
+    au.load();
+  });
+}
+async function preloadAll() {
+  const urls = new Set();
+  for (const k in PHOTOS) { urls.add(PHOTOS[k].f); if (PHOTOS[k].bg) urls.add(PHOTOS[k].bg); }
+  for (const k in CRESTS) urls.add(`assets/crests/${k}.png`);
+  const list = [...urls], total_ = list.length + 1;   // +1 للصوت
+  let done = 0;
+  const tick = () => {
+    done++;
+    $('#gateLoadBar').style.width = (100*done/total_).toFixed(1) + '%';
+    $('#gateLoadTxt').textContent = `جاري التحميل… ${Math.round(100*done/total_)}%`;
+  };
+  const jobs = list.map(u => preloadImage(u).then(tick));
+  jobs.push(audioReady().then(tick));
+  await Promise.all(jobs);
 }
 
 async function main() {
   fit();
   addEventListener('resize', fit);
+  au.preload = 'auto';
+  au.src = AUDIO_SRC;                       // نبدأ تحميل الصوت من أول لحظة، مش في آخر الـmain
   await loadTimeline();
   await Promise.all(['300', '500', '700'].map(w => document.fonts.load(`${w} 30px Cairo`, 'رحلة 257')));
   grainEl = $('#grain'); makeGrain();
@@ -4295,12 +4352,23 @@ async function main() {
   $('#subAv').innerHTML = CHANNEL_AVATAR ? `<img src="${CHANNEL_AVATAR}" alt="">` : 'م';
   $('#likeBtn').innerHTML = thumb(false);
   $('#gateImg').src = PHOTOS.film_first.f;
-  au.src = AUDIO_SRC;
-  au.addEventListener('error', () => { $('#gateErr').style.display = 'block'; });
-  $('#audioPick').addEventListener('change', e => { au.src = URL.createObjectURL(e.target.files[0]); $('#gateErr').style.display = 'none'; });
+  let ready = false;
+  const finishLoading = () => {
+    ready = true;
+    $('#gate').classList.remove('loading');
+    $('#gateLoad').style.display = 'none';
+    $('#playbtn').disabled = false;
+  };
+  au.addEventListener('error', () => { $('#gateErr').style.display = 'block'; finishLoading(); });
+  $('#audioPick').addEventListener('change', async e => {
+    ready = false; $('#playbtn').disabled = true;
+    au.src = URL.createObjectURL(e.target.files[0]); $('#gateErr').style.display = 'none';
+    await audioReady(); finishLoading();
+  });
   $('#audioPick').addEventListener('click', e => e.stopPropagation());
+  /* الفيلم ما يبدأ إلا بضغطة المستخدم وبعد ما كل حاجة تتحمّل — علشان الـautoplay ما يبوظش التوقيت */
   $('#gate').addEventListener('click', e => {
-    if (e.target.id === 'audioPick') return;
+    if (e.target.id === 'audioPick' || !ready) return;
     try { AC = AC || new AudioContext(); AC.resume(); } catch (err) { AC = null; }
     $('#gate').style.display = 'none';
     seek(0); play();
@@ -4310,8 +4378,9 @@ async function main() {
     if (e.code === 'Space') { e.preventDefault(); if ($('#gate').style.display === 'none') playing ? pause() : play(); }
     else if (e.key === 'ArrowRight') seek(timeNow() + 5);
     else if (e.key === 'ArrowLeft') seek(timeNow() - 5);
+    else if ((e.key === 'r' || e.key === 'R') && $('#gate').style.display === 'none') { seek(0); play(); }   // replay
   });
-  if (DEBUG) setupDebug();
+  if (DEBUG) { setupDebug(); $('#dbgHud').style.display = 'block'; }
   if (params.has('t')) { $('#gate').style.display = 'none'; vt = +params.get('t'); au.currentTime = Math.min(vt, TL.duration); }
   /* للتصوير الآلي */
   window.renderAt = async t => {
@@ -4321,8 +4390,11 @@ async function main() {
     render(t);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   };
-  window.__film = {get TL() { return TL; }, get SHOTS() { return SHOTS; }};
+  window.__film = {get TL() { return TL; }, get SHOTS() { return SHOTS; }, seek, play, pause, timeNow, au};
   loop();
+  /* الشاشة تفضل gate (تحميل) لحد ما كل الصور تتفك والصوت يبقى canplaythrough */
+  if (!params.has('t')) { await preloadAll(); finishLoading(); }
+  else finishLoading();
   window.__ready = true;
 }
 main();
