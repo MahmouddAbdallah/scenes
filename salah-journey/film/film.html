@@ -1256,7 +1256,7 @@ PH('mok_close', () => ({layout: 'frame', cap: ['bc', [I('الفريق الأول
 PH('mok_match', () => ({layout: 'left', cap: ['sr', [
   I('2010', 'num', Q(33, 'y')), I(row('الدوري المصري ' + flag('eg')), 'title', Q(33, 'y') + 1.2)]]}));
 PH('basel_lausanne', () => ({layout: 'right', cap: ['sl', [
-  I(card('basel'), '', S(36) + .7), I('2012', 'num', Q(36, 'y')),
+  I(crest('basel', 120), '', S(36) + .7), I('2012', 'num', Q(36, 'y')),
   I('احتراف في سويسرا', 'sub', Q(36, 'y') + .5)]]}));
 PH('basel_hook', () => ({layout: 'left', cap: ['sr', [
   I(row(flag('eg') + ' القاهرة'), 'title', S(38) + .5),
@@ -1332,7 +1332,7 @@ PH('action1920', () => ({layout: 'full', cap: ['bl', [
   I('<b>0</b> <span class="unit">هدف في الدوري</span>', 'num', Q(111, 'g'), 19)]]}));
 PH('empty_match', () => ({layout: 'full', cap: ['br', [
   I('25 يونيو 2020', 'big', Q(114, 'date')),
-  I(row(crest('chelsea', 90) + '<span class="sub">×</span>' + card('manchester-city', null, 1)), '', Q(115, 'che'))]]}));
+  I(row(crest('chelsea', 90) + '<span class="sub">×</span>' + crest('manchester-city', 90)), '', Q(115, 'che'))]]}));
 PH('trophy2020', () => ({layout: 'left', cap: ['sr', [
   I('<bdi dir="ltr">2019–2020</bdi>', 'kick', S(119) + .6), I('بطل الدوري الإنجليزي', 'title', S(119) + .9),
   I('أول دوري إنجليزي<br>في مسيرة صلاح', 'sub', Q(121, 'first')),
@@ -3304,7 +3304,7 @@ R.p.j_basel = (el, sh) => {
   const T0 = S(36), tY = T0 + 8.05;
   const v = camPhoto(el, 'basel_lausanne', {box: [90, 130, 1040, 683], cam: [[sh.t0, 1.0, .5, .5], [T0 + 3.0, 1.18, .6, .3], [T0 + 9.4, 1.42, .6, .36]]});
   shade(el, TXT_SHADE);
-  const c1 = T(el, '', `<div style="zoom:1.6">${card('basel')}</div>`, {r: 100, y: 105}); c1.style.opacity = 0;
+  const c1 = T(el, '', `<div>${crest('basel', 140)}</div>`, {r: 100, y: 105}); c1.style.opacity = 0;
   const cv = E('canvas', 'abs', el); cv.width = 1920; cv.height = 1080; const g = cv.getContext('2d');
   const fl = E('div', '', el); fl.style.cssText = 'position:absolute;left:90px;top:130px;width:1040px;height:683px;background:#fff;opacity:0;pointer-events:none';
   const L = LN(el, [
@@ -3560,7 +3560,7 @@ G('race', el => {
   const city = bar(384, '#7fb4dd'), liv = bar(560, '#c8323e');
   const L = lines(el, [
     {h: 'الدوري الإنجليزي · <bdi dir="ltr">2018–2019</bdi>', c: 'kick', cx: 960, y: 140, at: S(93) - .1},
-    {h: card('manchester-city'), c: '', r: 140, y: 370, at: S(94) + .6},
+    {h: row(crest('manchester-city', 120)), c: '', r: 140, y: 370, at: S(94) + .6},
     {h: row(crest('liverpool', 120)), c: '', r: 190, y: 525, at: S(93) + .2},
     {h: '<b>0</b> <span class="unit">نقطة</span>', c: 'num', r: 570, y: 630, at: Q(94, 'pts') - .2, count: 97, size: 130},
     {h: 'بفارق نقطة واحدة', c: 'big', l: 190, y: 440, at: Q(95, 'gap')}]);
@@ -3664,7 +3664,7 @@ G('thirty', el => {
 
 G('table97', el => {
   const L = lines(el, [{h: 'الدوري الإنجليزي · <bdi dir="ltr">2018–2019</bdi>', c: 'kick', cx: 960, y: 120, at: Q(109, 'y') - .3}]);
-  const a = panel(el, 510, 240, 900, 180, card('manchester-city', null, 1) + '<div class="note">البطل</div>');
+  const a = panel(el, 510, 240, 900, 180, crest('manchester-city', 130) + '<div class="note">البطل</div>');
   const b = panel(el, 510, 450, 900, 220, `<div class="row" style="gap:40px">${crest('liverpool', 130)}<span style="font-size:110px;font-weight:700"><b>0</b></span><span class="unit">نقطة</span></div>`);
   b.style.borderColor = 'var(--acc)';
   const n = b.querySelector('b'), num = [n.parentNode, b.querySelector('.unit')], cr = b.querySelector('.cr');
@@ -3693,7 +3693,7 @@ G('gap', el => {
 
 G('score21', el => {
   const up = scoreBoard(el, '25 يونيو 2020', S(116) + .1,
-    score(crest('chelsea', 230), 2, 1, `<div style="width:380px;text-align:center">${card('manchester-city', null, 1)}</div>`), 320);
+    score(crest('chelsea', 230), 2, 1, crest('manchester-city', 230)), 320);
   const L = lines(el, [{h: row(crest('liverpool', 150) + '<span>اللقب رسميًا لليفربول</span>'), c: 'title', cx: 960, y: 680, at: S(116) + 3.6}]);
   return t => { up(t); L(t); };
 });
