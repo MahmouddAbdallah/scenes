@@ -375,7 +375,9 @@ svg text{font-family:Cairo,sans-serif;fill:#f1e9dc}
    قيمة موجبة (مثلًا 0.3)  → الصورة تظهر أبكر من الصوت بـ0.3 ثانية
    قيمة سالبة (مثلًا -0.3) → الصورة تتأخر عن الصوت بـ0.3 ثانية
    ساعة الفيلم الوحيدة هي audio.currentTime، وكل اللقطات بتتحسب منها في requestAnimationFrame. */
-const SYNC_OFFSET = 0;
+/* الافتراضي 0.3 محسوب من voice.wav نفسه: أول صوت في كل جملة بيبدأ قبل start في الـtimeline بحوالي 0.27 ثانية (ثابت على طول الفيلم)،
+   فمن غيره كانت اللقطة الجديدة بتوصل 90% ظهور بعد بداية الكلام بحوالي 0.35 ثانية. زوّده لو لسه حاسس إن الصوت أسبق، وقلّله لو الصورة بقت أسبق. */
+const SYNC_OFFSET = 0.3;
 /* ============ إعدادات سهلة التعديل ============ */
 const CHANNEL_NAME = 'ما وراء التسعين';
 const CHANNEL_AVATAR = '';        // مسار صورة القناة، مثال: 'assets/avatar.png'
@@ -1045,6 +1047,7 @@ function ensure(sh) {
   if (!f) { console.warn('no renderer', sh.v); sh.up = () => {}; return; }
   SHOT_END = sh.end;
   sh.up = f(el, sh) || (() => {});
+  el.querySelectorAll('img').forEach(im => { if (im.decode) im.decode().catch(() => {}); });
 }
 
 function shotAt(t) {
@@ -1076,34 +1079,39 @@ function render(t) {
 
 /* ============ الساعة ============ */
 const au = $('#au');
-let playing = false, vt = 0, lastCT = -1, stamp = 0, tailFrom = null, lastT = 0;
-const total = () => TL.duration + CREDITS_LEN;
+let playing = false, vt = 0, lastCT = -1, stamp = 0, tailFrom = null, lastT = 0, moving = false;
+/* نهاية الصوت الفعلية: آخر جملة بتتقال لحد ~2.6 ثانية بعد TL.duration، فبناخد الأكبر */
+const endT = () => Math.max(TL.duration, isFinite(au.duration) ? au.duration : 0);
+const total = () => endT() + CREDITS_LEN;
+/* أي توقف/تحميل/seek → الساعة ما تتقدّمش لحد ما الصوت نفسه يتحرك فعلًا */
+['waiting', 'seeking', 'stalled', 'pause'].forEach(ev => au.addEventListener(ev, () => { moving = false; lastCT = -1; }));
 
 function timeNow() {
   if (!playing) return vt;
-  if (tailFrom != null) return Math.min(total(), TL.duration + (performance.now() - tailFrom)/1000);
-  const ct = au.currentTime;
-  if (ct !== lastCT) { lastCT = ct; stamp = performance.now(); }
+  if (tailFrom != null) return Math.min(total(), endT() + (performance.now() - tailFrom)/1000);
+  const ct = au.currentTime, now = performance.now();
+  if (ct !== lastCT) { if (lastCT !== -1 && ct > lastCT) moving = true; lastCT = ct; stamp = now; }
   let t = ct;
-  if (!au.paused && au.readyState > 2) t += Math.min(.25, (performance.now() - stamp)/1000)*au.playbackRate;
+  /* بنكمّل بين تحديثين للـcurrentTime بس بعد ما الصوت يبدأ يتحرك فعلًا (play() بيخلّي paused=false قبل أول عيّنة صوت بشوية) */
+  if (moving && !au.paused && !au.seeking && au.readyState > 2) t += Math.min(.25, (now - stamp)/1000)*au.playbackRate;
   if (t < lastT && lastT - t < .3) t = lastT;
   return lastT = t;
 }
 au.addEventListener('ended', () => { if (CREDITS_LEN > 0) tailFrom = performance.now(); });
 
 function seek(t) {
-  vt = clamp(t, 0, total()); lastCT = -1; lastT = 0;
-  if (vt < TL.duration) {
+  vt = clamp(t, 0, total()); lastCT = -1; lastT = 0; moving = false;
+  if (vt < endT()) {
     tailFrom = null;
     au.currentTime = vt;
     if (playing) au.play().catch(() => {});
-  } else { au.pause(); tailFrom = performance.now() - (vt - TL.duration)*1000; }
+  } else { au.pause(); tailFrom = performance.now() - (vt - endT())*1000; }
 }
 function play() {
   if (vt >= total() - .05) seek(0);
   playing = true;
   if (tailFrom == null) au.play().catch(audioError);
-  else tailFrom = performance.now() - (vt - TL.duration)*1000;
+  else tailFrom = performance.now() - (vt - endT())*1000;
 }
 function pause() { vt = timeNow(); playing = false; au.pause(); }
 function audioError() {
@@ -4026,7 +4034,7 @@ function buildJourney() {
   J.home.textContent = 'المطار';
 }
 function drawJourney(t) {
-  $('#journey').style.opacity = out((t - 1)/1.5)*(1 - out((t - TL.duration)/.8));
+  $('#journey').style.opacity = out((t - 1)/1.5)*(1 - out((t - endT())/.8));
   const LG = jlegs();
   let x = JX(0), k = -1;
   for (const l of LG) if (t >= l.t0) x = lerp(l.x0, l.x1, LEGE[l.st](clamp((t - l.t0)/l.dur)));
@@ -4215,7 +4223,7 @@ function overlays(t) {
   drawJourney(t);
   drawCarriers(t);
   drawSub(t);
-  const a = CREDITS_LEN > 0 ? out((t - TL.duration)/.9) : 0;
+  const a = CREDITS_LEN > 0 ? out((t - endT())/.9) : 0;
   credEl.style.opacity = a;
   credEl.style.visibility = a > 0 ? 'visible' : 'hidden';
   const k = Math.floor(t*12);
@@ -4249,6 +4257,7 @@ function dbg(t, raw) {
   const s = sentenceAt(t), seekEl = $('#dbgSeek');
   const si = shotAt(t);
   $('#dbgHud').textContent = `audio ${raw.toFixed(2)}s | visual ${t.toFixed(2)}s (offset ${SYNC_OFFSET >= 0 ? '+' : ''}${SYNC_OFFSET}) | scene ${si + 1}/${SHOTS.length} | sentence ${s.n}/${TL.sentences.length}${au.paused ? ' | paused' : ''}${au.seeking ? ' | seeking' : ''}${au.readyState < 3 && !au.paused ? ' | buffering' : ''}`;
+  seekEl.max = total();
   if (document.activeElement !== seekEl) seekEl.value = raw;
   $('#dbgTime').textContent = `${t.toFixed(2)} ثانية`;
   const sh = SHOTS[shotAt(t)];
