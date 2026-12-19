@@ -24,16 +24,22 @@ console.log(`تم تحديث film.html (${data.sentences.length} جملة، ${Ob
 // ---- تقرير الشعارات ----
 const block = /const CARDS = \{([\s\S]*?)\n\};/.exec(html);
 const want = block ? [...block[1].matchAll(/^\s*'([\w-]+)':\s*\[/gm)].map(m => m[1]) : [];
+// مفتاح الشعار في الفيلم ← اسم الملف الفعلي (CREST_FILE في film.html)؛ من غيره الاسم هو المفتاح نفسه
+const aliasBlock = /const CREST_FILE = \{([\s\S]*?)\n\};/.exec(html);
+const alias = {};
+if (aliasBlock) for (const m of aliasBlock[1].matchAll(/'([\w-]+)':\s*'([^']+)'/g)) alias[m[1]] = m[2];
+const file = k => alias[k] || k;
+const wantFiles = want.map(file);
 const have = Object.keys(manifest);
-const missing = want.filter(k => !manifest[k]), extra = have.filter(k => !want.includes(k));
+const missing = want.filter(k => !manifest[file(k)]), extra = have.filter(f => !wantFiles.includes(f));
 const MIN_H = 400;   // ارتفاع الجزء المرئي المناسب لـ1080p (أكبر شعار في الفيلم ~330px)؛ للـ4K يفضّل 700+
-const low = have.filter(k => want.includes(k) && manifest[k].bh*manifest[k].h < MIN_H);
+const low = want.filter(k => manifest[file(k)] && manifest[file(k)].bh*manifest[file(k)].h < MIN_H);
 const near = k => want.find(w => w.toLowerCase() === k.toLowerCase().replace(/[_ ]/g, '-')) || '';
 console.log(`\nالشعارات: ${want.length - missing.length}/${want.length} موجودة`);
 if (missing.length) console.log(`  ناقصة (هتظهر باسم النادي بألوانه لحد ما تتحط): ${missing.join(', ')}`);
 if (low.length) console.log(`  دقة منخفضة (أقل من ${MIN_H}px ارتفاع مرئي، هتبان مشوّشة لما تتكبّر): ` +
-  low.map(k => `${k}.png ${Math.round(manifest[k].bw*manifest[k].w)}×${Math.round(manifest[k].bh*manifest[k].h)}`).join(', '));
+  low.map(k => `${file(k)}.png ${Math.round(manifest[file(k)].bw*manifest[file(k)].w)}×${Math.round(manifest[file(k)].bh*manifest[file(k)].h)}`).join(', '));
 if (extra.length) console.log(`  ملفات اسمها مش مطابق لأي شعار في الفيلم (مش هتظهر): ` +
   extra.map(k => k + '.png' + (near(k) ? ` ← قصدك ${near(k)}.png؟` : '')).join(', '));
-const plated = have.filter(k => want.includes(k) && manifest[k].L != null && manifest[k].L < 0.11);
+const plated = want.filter(k => manifest[file(k)] && manifest[file(k)].L != null && manifest[file(k)].L < 0.11);
 if (plated.length) console.log(`  شعارات غامقة (هتقعد على plate فاتح تلقائيًا): ${plated.join(', ')}`);

@@ -99,6 +99,18 @@ function analyze(png) {
   return {w, h, bx: r4(x0/w), by: r4(y0/h), bw: r4(bw/w), bh: r4(bh/h), L: ws ? Math.round(ls/ws*1000)/1000 : null};
 }
 
+// ملف امتداده .png بس محتواه WebP (زي كأس دوري الأبطال): المتصفح بيعرضه عادي، فبنقرا أبعاده بس (من غير قص الهوامش)
+function sniffWebp(buf) {
+  if (buf.length < 30 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
+  const t = buf.toString('ascii', 12, 16);
+  let w, h;
+  if (t === 'VP8X') { w = 1 + buf.readUIntLE(24, 3); h = 1 + buf.readUIntLE(27, 3); }
+  else if (t === 'VP8L') { const b = buf.readUInt32LE(21); w = 1 + (b & 0x3fff); h = 1 + ((b >> 14) & 0x3fff); }
+  else if (t === 'VP8 ') { w = buf.readUInt16LE(26) & 0x3fff; h = buf.readUInt16LE(28) & 0x3fff; }
+  else return null;
+  return {w, h, bx: 0, by: 0, bw: 1, bh: 1, L: null};
+}
+
 const cache = new Map();   // ملف → نتيجة التحليل (بتتجدد لو الملف اتغيّر)
 export function scanCrests(dir) {
   const out = {};
@@ -111,8 +123,8 @@ export function scanCrests(dir) {
       let res;
       if (hit && hit.m === st.mtimeMs && hit.s === st.size) res = hit.res;
       else {
-        const png = parse(fs.readFileSync(file));
-        res = png ? analyze(png) : null;
+        const buf = fs.readFileSync(file), png = parse(buf);
+        res = png ? analyze(png) : sniffWebp(buf);
         cache.set(file, {m: st.mtimeMs, s: st.size, res});
       }
       if (res) out[f.replace(/\.png$/i, '')] = res;
