@@ -31,7 +31,7 @@ body{font-family:Cairo,sans-serif;color:#f1e9dc;-webkit-user-select:none;user-se
 .chip .w1{color:var(--c1,var(--acc))}.chip .w2{color:var(--c2,#eadfce)}
 .chip small{font-size:.55em;font-weight:500;color:#cfc4b4}
 .plate{position:absolute;left:50%;display:flex;align-items:center;justify-content:center;border-radius:30px;background:linear-gradient(155deg,rgba(252,247,238,.97),rgba(231,222,206,.94));box-shadow:0 22px 60px rgba(0,0,0,.5);transform-origin:50% 50%}
-.plate img{display:block;height:84%;width:auto}
+.plate img{display:block;height:84%;width:auto;max-width:88%;object-fit:contain}
 #hud{position:absolute;left:0;right:0;top:0;height:300px;z-index:400;pointer-events:none}
 #prog{position:absolute;left:0;top:0;height:6px;background:var(--acc,#d9c8a6);width:0;opacity:.9}
 #chap{position:absolute;right:64px;top:176px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:38px;color:var(--acc);text-shadow:0 2px 14px rgba(0,0,0,.8);opacity:0}
@@ -114,6 +114,15 @@ const CLUB = {   // اسم + لونين (للشعارات اللي مش عندن
   'tr':    ['طرابزون سبور',    '#c9485f', '#86c5e8'],
   'egy':   ['منتخب مصر',       '#e5384f', '#e9e1d3'],
 };
+const CREST_FILE = {   // مفتاح -> اسم الملف في assets/crests (من غير .png)
+  mok:   'egypt_al-mokawloon-al-arab_700x700.football-logos.cc',
+  basel: 'switzerland_basel_700x700.football-logos.cc',
+  fio:   'italy_fiorentina_700x700.football-logos.cc',
+  tr:    'turkey_trabzonspor_700x700.football-logos.cc',
+  afcon: 'AFCON trophy',
+  wc:    'FIFA World Cup Trophy on White',
+  ucl:   'UEFA Champions League trophy',
+};
 
 /* ============ كلام الصوت (التوقيت من short.wav) ============
    *كلمة* = لون مميز · ~كلمة~ = خط يتشطب */
@@ -181,45 +190,45 @@ const B = [
   {s: 1.80,  e: 7.95,  ch: 'nagrig', ph: 'microbus', mode: 'card', cardW: 900, tone: 'old', fx: 'ring'},
   {s: 7.95,  e: 9.34,  ch: 'nagrig', ph: 'pitch', mode: 'full', tone: 'dark', kb: 'in'},
   {s: 9.34,  e: 10.96, ch: 'nagrig', ph: 'station', mode: 'card', cardW: 920, tone: 'old', flash: 1},
-  {s: 10.96, e: 15.76, ch: 'nagrig', ph: 'pitch', mode: 'full', tone: 'warm', chip: ['text', 'نجريج', 'الغربية'], chipY: 330},
-  {s: 15.76, e: 16.88, ch: 'mokawloon', ph: 'mok_close', mode: 'card', cardW: 960, tone: 'old', chip: ['club', 'mok'], chipY: 330, flash: 1},
-  {s: 16.88, e: 18.38, ch: 'mokawloon', ph: 'mok_match', mode: 'card', cardW: 940, tone: 'old', chip: ['text', 'القاهرة', 'مصر'], chipY: 330},
-  {s: 18.38, e: 20.20, ch: 'basel', ph: 'basel_joy', mode: 'card', cardW: 960, chip: ['club', 'basel', 'سويسرا'], chipY: 330, flash: 1},
+  {s: 10.96, e: 15.76, ch: 'nagrig', ph: 'pitch', mode: 'full', tone: 'warm', chip: ['text', 'نجريج', 'الغربية'], chipY: 330, chipAt: 2.35},
+  {s: 15.76, e: 16.88, ch: 'mokawloon', ph: 'mok_close', mode: 'card', cardW: 960, tone: 'old', crest: 'mok', crestH: 345, crestSize: 220, chip: ['club', 'mok'], chipY: 535, flash: 1},
+  {s: 16.88, e: 18.38, ch: 'mokawloon', ph: 'mok_match', mode: 'card', cardW: 940, tone: 'old', chip: ['text', 'القاهرة', 'مصر'], chipY: 330, chipAt: .4},
+  {s: 18.38, e: 20.20, ch: 'basel', ph: 'basel_joy', mode: 'card', cardW: 960, crest: 'basel', crestH: 345, crestSize: 220, crestAt: .15, chip: ['club', 'basel', 'سويسرا'], chipY: 535, chipAt: .25, flash: 1},
   {s: 20.20, e: 22.70, ch: 'chelsea', ph: 'che_sign', mode: 'full', crest: 'chelsea', flash: 1},
-  {s: 22.70, e: 23.80, ch: 'chelsea', ph: 'bench', mode: 'full', tone: 'cold', big: {text: '0', unit: 'دقيقة', y: 1000, size: 230}},
-  {s: 23.80, e: 25.40, ch: 'italy', ph: 'fiorentina', mode: 'card', cardW: 800, chip: ['club', 'fio'], chipY: 330, flash: 1},
+  {s: 22.70, e: 23.80, ch: 'chelsea', ph: 'bench', mode: 'full', tone: 'cold', big: {text: '0', unit: 'دقيقة', y: 1000, size: 230, at: .3}},
+  {s: 23.80, e: 25.40, ch: 'italy', ph: 'fiorentina', mode: 'card', cardW: 800, crest: 'fio', crestH: 345, crestSize: 220, chip: ['club', 'fio'], chipY: 535, flash: 1},
   {s: 25.40, e: 27.30, ch: 'italy', ph: 'roma', mode: 'full', crest: 'roma', fx: 'punch', punchAt: 26.10},
-  {s: 27.30, e: 29.10, ch: 'liverpool', ph: 'liv_sign', mode: 'card', cardW: 940, big: {text: '2017', y: 330, size: 150, at: 0}, flash: 1},
+  {s: 27.30, e: 29.10, ch: 'liverpool', ph: 'liv_sign', mode: 'card', cardW: 940, big: {text: '2017', y: 330, size: 150, at: .4}, flash: 1},
   {s: 29.10, e: 30.20, ch: 'liverpool', ph: 'liv_joy', mode: 'full', crest: 'liverpool', flash: 1},
   {s: 30.20, e: 33.50, ch: 'liverpool', ph: 'kept', mode: 'full', big: {from: 0, to: 44, unit: 'هدف', y: 1010, size: 250, dur: 1.6}},
   {s: 33.50, e: 34.50, ch: 'liverpool', ph: 'boot', mode: 'card', cardW: 920, tone: 'warm', flash: 1},
-  {s: 34.50, e: 36.40, ch: 'liverpool', ph: 'congo_goal', mode: 'card', cardW: 860, big: {from: 90, to: 95, suffix: '′', y: 330, size: 230, dur: 1.0}},
+  {s: 34.50, e: 36.40, ch: 'liverpool', ph: 'congo_goal', mode: 'card', cardW: 860, big: {from: 90, to: 95, suffix: '′', y: 330, size: 230, at: .55, dur: .9}},
   {s: 36.40, e: 38.30, ch: 'liverpool', ph: 'congo', mode: 'card', cardW: 960, chip: ['club', 'egy', 'الكونغو'], chipY: 330, flash: 1},
-  {s: 38.30, e: 41.95, ch: 'liverpool', ph: 'egypt10', mode: 'full', big: {from: 0, to: 28, unit: 'سنة', y: 1010, size: 250, dur: 2.2}},
+  {s: 38.30, e: 41.95, ch: 'liverpool', ph: 'egypt10', mode: 'full', crest: 'wc', crestH: 345, crestSize: 220, crestAt: .6, big: {from: 0, to: 28, unit: 'سنة', y: 1010, size: 250, at: 1.9, dur: 1.0}},
   {s: 41.95, e: 44.45, ch: 'finals', ph: 'ramos', mode: 'full', tone: 'cold', chip: ['text', 'كييف', '2018'], chipY: 330, flash: 1},
   {s: 44.45, e: 45.40, ch: 'finals', ph: 'injury', mode: 'full', tone: 'cold', flash: 1},
   {s: 45.40, e: 46.47, ch: 'finals', ph: 'tears', mode: 'card', cardW: 820, tone: 'cold', flash: 1},
   {s: 46.47, e: 47.90, ch: 'finals', ph: 'defeat', mode: 'full', tone: 'cold', flash: 1},
   {s: 47.90, e: 49.15, ch: 'madrid', ph: 'applause', mode: 'full', tone: 'dark', fx: 'years'},
   {s: 49.15, e: 50.07, ch: 'madrid', ph: 'pen2019', mode: 'full', tone: 'dark', crest: 'real-madrid', crestH: 330, flash: 1},
-  {s: 50.07, e: 52.76, ch: 'madrid', ph: 'pen2019', mode: 'full', big: {from: 0, to: 2, suffix: '′', y: 1010, size: 230, dur: .8}, kb: 'in'},
+  {s: 50.07, e: 52.76, ch: 'madrid', ph: 'pen2019', mode: 'full', big: {from: 0, to: 2, suffix: '′', y: 1010, size: 230, at: 1.75, dur: .5}, kb: 'in'},
   {s: 52.76, e: 55.10, ch: 'madrid', ph: 'pltrophy', mode: 'full', flash: 1},
-  {s: 55.10, e: 58.80, ch: 'thirty', ph: 'trophy_hook', mode: 'full', big: {from: 0, to: 30, unit: 'سنة', y: 1010, size: 250, dur: 2.6}},
+  {s: 55.10, e: 58.80, ch: 'thirty', ph: 'trophy_hook', mode: 'full', crest: 'liverpool', crestH: 345, crestSize: 220, crestAt: 1.75, big: {from: 0, to: 30, unit: 'سنة', y: 1010, size: 250, at: 2.3, dur: 1.0}},
   {s: 58.80, e: 60.10, ch: 'peak', ph: 'trophy2020', mode: 'card', cardW: 980, tone: 'warm', flash: 1},
-  {s: 60.10, e: 62.90, ch: 'y2022', ph: 'wcq_wave', mode: 'full', tone: 'cold', big: {text: '2022', y: 1010, size: 250}},
-  {s: 62.90, e: 66.60, ch: 'y2022', ph: 'wcq_down', mode: 'full', tone: 'cold', big: {text: '3', unit: 'ضربات', y: 1010, size: 280, at: .15}, flash: 1},
-  {s: 66.60, e: 67.82, ch: 'y2022', ph: 'afcon_tears', mode: 'card', cardW: 800, tone: 'cold', chip: ['text', 'نهائي أفريقيا', '1 من 3'], chipY: 330, flash: 1},
-  {s: 67.82, e: 68.90, ch: 'y2022', ph: 'wcq_down', mode: 'card', cardW: 800, tone: 'cold', chip: ['text', 'كأس العالم', '2 من 3'], chipY: 330, flash: 1},
-  {s: 68.90, e: 70.30, ch: 'y2022', ph: 'paris_sad', mode: 'card', cardW: 800, tone: 'cold', chip: ['text', 'نهائي أوروبا', '3 من 3'], chipY: 330, flash: 1},
+  {s: 60.10, e: 62.90, ch: 'y2022', ph: 'wcq_wave', mode: 'full', tone: 'cold', big: {text: '2022', y: 1010, size: 250, at: .95}},
+  {s: 62.90, e: 66.60, ch: 'y2022', ph: 'wcq_down', mode: 'full', tone: 'cold', big: {text: '3', unit: 'ضربات', y: 1010, size: 280, at: .3}, flash: 1},
+  {s: 66.60, e: 67.82, ch: 'y2022', ph: 'afcon_tears', mode: 'card', cardW: 800, tone: 'cold', crest: 'afcon', crestH: 345, crestSize: 220, crestAt: .2, chip: ['text', 'نهائي أفريقيا', '1 من 3'], chipY: 535, chipAt: .2, flash: 1},
+  {s: 67.82, e: 68.90, ch: 'y2022', ph: 'wcq_down', mode: 'card', cardW: 800, tone: 'cold', crest: 'wc', crestH: 345, crestSize: 220, crestAt: .15, chip: ['text', 'كأس العالم', '2 من 3'], chipY: 535, chipAt: .15, flash: 1},
+  {s: 68.90, e: 70.30, ch: 'y2022', ph: 'paris_sad', mode: 'card', cardW: 800, tone: 'cold', crest: 'ucl', crestH: 345, crestSize: 220, crestAt: .2, chip: ['text', 'نهائي أوروبا', '3 من 3'], chipY: 535, chipAt: .2, flash: 1},
   {s: 70.30, e: 71.70, ch: 'peak', ph: 'action1920', mode: 'full', fx: 'streak', flash: 1},
   {s: 71.70, e: 73.60, ch: 'peak', ph: 'anfield_sunset', mode: 'full', kb: 'in', fy: .8},
-  {s: 73.60, e: 75.90, ch: 'peak', ph: 'selfie', mode: 'full', big: {from: 0, to: 47, unit: 'مساهمة تهديفية', y: 1010, size: 250, dur: 1.6}},
+  {s: 73.60, e: 75.90, ch: 'peak', ph: 'selfie', mode: 'full', big: {from: 0, to: 47, unit: 'مساهمة تهديفية', y: 1010, size: 250, at: .15, dur: 1.2}},
   {s: 75.90, e: 77.20, ch: 'peak', ph: 'lift2025', mode: 'full', flash: 1},
-  {s: 77.20, e: 78.90, ch: 'peak', ph: 'applause', mode: 'full', big: {from: 0, to: 9, unit: 'سنين', y: 1010, size: 270, dur: .8}},
-  {s: 78.90, e: 81.80, ch: 'peak', ph: 'gifts', mode: 'full', big: {from: 0, to: 257, unit: 'هدف', y: 1010, size: 270, dur: 1.5}},
+  {s: 77.20, e: 78.90, ch: 'peak', ph: 'applause', mode: 'full', big: {from: 0, to: 9, unit: 'سنين', y: 1010, size: 270, at: .45, dur: .6}},
+  {s: 78.90, e: 81.80, ch: 'peak', ph: 'gifts', mode: 'full', big: {from: 0, to: 257, unit: 'هدف', y: 1010, size: 270, at: .2, dur: 1.8}},
   {s: 81.80, e: 83.10, ch: 'trabzon', ph: 'tr_sign', mode: 'full', flash: 1},
   {s: 83.10, e: 84.50, ch: 'trabzon', ph: 'film_first', mode: 'full', fx: 'plane', flash: 1},
-  {s: 84.50, e: 86.10, ch: 'trabzon', ph: 'unveil', mode: 'full', chip: ['club', 'tr'], chipY: 330, flash: 1},
+  {s: 84.50, e: 86.10, ch: 'trabzon', ph: 'unveil', mode: 'full', crest: 'tr', crestH: 345, crestSize: 220, crestAt: .2, chip: ['club', 'tr'], chipY: 535, chipAt: .3, flash: 1},
   {s: 86.10, e: 93.20, ch: 'ending', ph: 'anfield_sunset', mode: 'full', tone: 'dark', fx: 'route'},
   {s: 93.20, e: 99.00, ch: 'ending', ph: 'pitch', mode: 'full', tone: 'dark', fx: 'cta'},
 ];
@@ -250,7 +259,7 @@ function crestPlate(el, key, y, h) {
   h = h || 250;
   const p = E('div', 'plate', el);
   css(p, {top: (y - h/2) + 'px', height: h + 'px', width: h*.82 + 'px', marginLeft: -h*.41 + 'px'});
-  const im = E('img', null, p); im.src = `assets/crests/${key}.png`; imgs.push(im);
+  const im = E('img', null, p); im.src = 'assets/crests/' + encodeURI(CREST_FILE[key] || key) + '.png'; imgs.push(im);
   return p;
 }
 function chipEl(el, spec, y) {
@@ -294,8 +303,8 @@ function buildBeat(b, idx) {
   if (tone.ov) { const t = E('div', 'tint', el); t.style.background = tone.ov; }
   E('div', 'scrimT', el); E('div', 'scrimB', el);
   // --- شعار / كارت ---
-  if (b.crest) { const p = crestPlate(el, b.crest, b.crestH || 360, b.crestSize); o.upd.push((u) => { const k = back((u - .08)/.5); css(p, {opacity: clamp(u/.15), transform: `scale(${.7 + .3*k})`}); }); }
-  if (b.chip) { const c = chipEl(el, b.chip, b.chipY || 330); o.upd.push((u) => { const k = back((u - .05)/.45); css(c, {opacity: clamp(u/.12), transform: `translateX(-50%) translateY(${(1 - k)*40}px) scale(${.9 + .1*k})`}); }); }
+  if (b.crest) { const p = crestPlate(el, b.crest, b.crestH || 360, b.crestSize); const ca = b.crestAt != null ? b.crestAt : .08; o.upd.push((u) => { const k = back((u - ca)/.5); css(p, {opacity: clamp((u - ca + .08)/.15), transform: `scale(${.7 + .3*k})`}); }); }
+  if (b.chip) { const c = chipEl(el, b.chip, b.chipY || 330); const ca = b.chipAt != null ? b.chipAt : .05; o.upd.push((u) => { const k = back((u - ca)/.45); css(c, {opacity: clamp((u - ca + .05)/.12), transform: `translateX(-50%) translateY(${(1 - k)*40}px) scale(${.9 + .1*k})`}); }); }
   // --- رقم كبير / عدّاد ---
   if (b.big) {
     const g = b.big, d = E('div', 'big', el); d.style.top = (g.y - g.size*.6) + 'px'; d.style.fontSize = g.size + 'px';
@@ -330,7 +339,7 @@ FX.ring = (el, b, ch) => {
     <text x="${cx}" y="${cy + 78}" text-anchor="middle" font-size="34" font-weight="500" fill="#eadfce">ساعات</text></svg>`;
   const rg = wrap.querySelector('#rg'), rn = wrap.querySelector('#rn');
   return (u, d, t) => {
-    const p = clamp((t - 2.0)/5.4), k = back((u - .1)/.5);
+    const p = clamp((t - 2.5)/1.0), k = back((u - .1)/.5);
     rg.style.strokeDashoffset = C*(1 - ease(p)); rn.textContent = Math.min(4, Math.floor(p*4.2 + .15));
     wrap.style.opacity = clamp(u/.15); wrap.style.transformOrigin = `${cx}px ${cy}px`; wrap.style.transform = `scale(${.8 + .2*k})`;
   };
@@ -361,8 +370,8 @@ FX.plane = (el) => {
   return (u, d) => { const k = ease((u - .05)/1.25); p.style.transform = `translateX(${1250 - 1500*k}px) translateY(${-40*Math.sin(k*Math.PI)}px) rotate(-90deg)`; p.style.opacity = u < .05 ? 0 : 1; };
 };
 FX.route = (el, b, ch) => {
-  const pts = [[230, 1130, 'نجريج'], [430, 990, 'القاهرة'], [700, 880, 'بازل'], [400, 760, 'تشيلسي'], [690, 640, 'روما'], [470, 500, 'ليفربول']];
-  const tm = [86.5, 87.0, 87.55, 88.05, 88.55, 89.05];
+  const pts = [[230, 1130, 'نجريج'], [430, 990, 'القاهرة'], [700, 880, 'بازل'], [400, 760, 'تشيلسي'], [690, 640, 'روما'], [470, 500, 'أنفيلد']];
+  const tm = [87.30, 87.52, 87.74, 87.96, 88.18, 88.40];
   let dpath = `M${pts[0][0]},${pts[0][1]}`;
   for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)]; const c1 = [p1[0] + (p2[0] - p0[0])/6, p1[1] + (p2[1] - p0[1])/6], c2 = [p2[0] - (p3[0] - p1[0])/6, p2[1] - (p3[1] - p1[1])/6]; dpath += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`; }
   const wrap = E('div', 'abs', el); wrap.style.cssText = 'inset:0';
@@ -376,7 +385,7 @@ FX.route = (el, b, ch) => {
   const plate = E('div', 'abs', el); plate.style.cssText = 'left:90px;right:90px;top:640px;padding:46px 30px 50px;border-radius:44px;background:rgba(14,10,13,.93);border:2px solid rgba(230,0,35,.55);box-shadow:0 30px 80px rgba(0,0,0,.6);text-align:center;opacity:0';
   plate.innerHTML = `<div style="display:flex;justify-content:center;margin-bottom:22px"><div style="width:150px;height:106px;border-radius:30px;background:#e60023;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="64" height="64"><path fill="#fff" d="M8 5v14l11-7z"/></svg></div></div><div style="font-size:78px;font-weight:700;line-height:1.3;color:#fff3df">رحلة محمد صلاح</div><div style="font-size:40px;font-weight:500;color:#cfc4b4;margin-top:8px">الفيلم الوثائقي الكامل</div><div style="font-size:46px;font-weight:700;color:${ch.acc};margin-top:20px">${CHANNEL_NAME}</div>`;
   return (u, d, t) => {
-    const p = clamp((t - 86.45)/(89.35 - 86.45)); path.style.strokeDashoffset = len*(1 - ease(p));
+    const p = clamp((t - 87.30)/(88.45 - 87.30)); path.style.strokeDashoffset = len*(1 - ease(p));
     const pt = path.getPointAtLength(len*ease(p)); ball.setAttribute('cx', pt.x); ball.setAttribute('cy', pt.y);
     nodes.forEach((n, i) => { const k = back((t - tm[i])/.4); n.style.opacity = clamp((t - tm[i])/.12); n.style.transformOrigin = `${pts[i][0]}px ${pts[i][1]}px`; n.style.transform = `scale(${.6 + .4*k})`; });
     const q = ease((t - 89.9)/.45), r = ease((t - 92.6)/.4);
