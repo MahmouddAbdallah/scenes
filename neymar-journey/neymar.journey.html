@@ -1,0 +1,2430 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>رحلة نيمار: من سانتوس للعالم</title>
+    <meta name="theme-color" content="#060a14">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060a14'/%3E%3Ctext x='16' y='23' font-size='18' font-weight='900' text-anchor='middle' fill='%23e8c15a'%3E10%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #060a14;
+            --p: #0c1430;
+            --p2: #101a3b;
+            --l: #1f2b4d;
+            --t: #f4f6fc;
+            --m: #9aa6c2;
+            --g: #e8c15a;
+            --g2: #f6dd94;
+            --b: #8db4ff;
+            --r: #ff8173;
+            --e: var(--b)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse 70% 40% at 50% -5%, rgba(232, 193, 90, .13), transparent 70%), radial-gradient(ellipse 60% 50% at 100% 10%, rgba(60, 90, 200, .18), transparent 70%), var(--bg);
+            background-attachment: fixed;
+            color: var(--t);
+            font-family: Cairo, Tahoma, sans-serif;
+            line-height: 1.85
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: auto;
+            padding: 0 20px
+        }
+
+        button {
+            font: inherit;
+            color: var(--t);
+            cursor: pointer
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--g);
+            outline-offset: 2px
+        }
+
+        header {
+            padding: 44px 0 10px;
+            animation: rise .9s ease both
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--g);
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: .04em;
+            border: 1px solid rgba(232, 193, 90, .4);
+            border-radius: 99px;
+            padding: 0 14px
+        }
+
+        h1 {
+            font-size: clamp(34px, 6.4vw, 64px);
+            line-height: 1.2;
+            margin: 14px 0 10px;
+            font-weight: 900
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, var(--g2), var(--g));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .sub {
+            color: var(--m);
+            max-width: 760px;
+            margin: 0 0 20px;
+            font-size: 17px
+        }
+
+        .mt {
+            display: flex;
+            gap: 8px;
+            margin: 0 0 18px
+        }
+
+        .mt button {
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-radius: 12px;
+            padding: 6px 20px;
+            font-weight: 600
+        }
+
+        .mt button.on {
+            border-color: var(--g);
+            background: var(--p2);
+            color: var(--g2)
+        }
+
+        .rules {
+            background: linear-gradient(180deg, var(--p2), var(--p));
+            border: 1px solid var(--l);
+            border-radius: 20px;
+            padding: 20px 22px;
+            margin: 8px 0 22px
+        }
+
+        .rules h2 {
+            margin: 0 0 10px;
+            font-size: 19px;
+            color: var(--g2)
+        }
+
+        .rg {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px
+        }
+
+        .rg div {
+            background: rgba(6, 10, 20, .55);
+            border: 1px solid var(--l);
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: #cfd8ef
+        }
+
+        .rg b {
+            display: block;
+            color: var(--g);
+            font-size: 15px
+        }
+
+        .idx {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 10px;
+            margin: 0 0 10px
+        }
+
+        .chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: start;
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-inline-start: 4px solid var(--e);
+            border-radius: 14px;
+            padding: 6px 12px;
+            transition: transform .25s, border-color .25s, background .25s
+        }
+
+        .chip:hover,
+        .chip.cur {
+            background: var(--p2);
+            border-color: var(--e);
+            transform: translateY(-2px)
+        }
+
+        .chip i {
+            font-style: normal;
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--e);
+            color: #060a14;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 14px
+        }
+
+        .chip b {
+            display: block;
+            font-size: 14.5px;
+            line-height: 1.5;
+            font-weight: 600
+        }
+
+        .chip small {
+            color: var(--e);
+            font-size: 12px
+        }
+
+        .legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: var(--m);
+            font-size: 13px;
+            margin: 6px 0 0
+        }
+
+        .legend span:before {
+            content: "";
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--c);
+            margin-inline-end: 6px
+        }
+
+        [data-e="فضول"] {
+            --e: #8db4ff
+        }
+
+        [data-e="وجع"] {
+            --e: #ff8173
+        }
+
+        [data-e="انتصار"] {
+            --e: #e8c15a
+        }
+
+        .card {
+            position: relative;
+            background: linear-gradient(180deg, var(--p2), var(--p) 40%);
+            border: 1px solid var(--l);
+            border-top: 4px solid var(--e);
+            border-radius: 24px;
+            padding: 26px;
+            margin: 34px 0;
+            scroll-margin-top: 14px;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, .4);
+            transition: box-shadow .5s
+        }
+
+        .card.cur {
+            box-shadow: 0 22px 60px rgba(0, 0, 0, .4), 0 0 0 1px var(--e)
+        }
+
+        .top {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .badge {
+            background: var(--e);
+            color: #060a14;
+            font-weight: 600;
+            font-size: 13px;
+            border-radius: 99px;
+            padding: 0 14px
+        }
+
+        .tag {
+            color: var(--e);
+            border: 1px solid var(--e);
+            border-radius: 99px;
+            font-size: 13px;
+            padding: 0 12px
+        }
+
+        .yr {
+            margin-inline-start: auto;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--e);
+            direction: ltr
+        }
+
+        .card h2 {
+            font-size: clamp(25px, 3.8vw, 38px);
+            line-height: 1.3;
+            margin: 8px 0 18px;
+            font-weight: 900
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            gap: 30px;
+            align-items: start
+        }
+
+        .side {
+            position: sticky;
+            top: 14px
+        }
+
+        .phone {
+            position: relative;
+            aspect-ratio: 9/16;
+            border-radius: 32px;
+            border: 6px solid #0a0f22;
+            background: #04070f;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px var(--l), 0 18px 40px rgba(0, 0, 0, .55)
+        }
+
+        .phone:before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 7px;
+            border-radius: 9px;
+            background: #04070f;
+            z-index: 5
+        }
+
+        .bg {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at 25% 15%, color-mix(in srgb, var(--e) 38%, transparent), transparent 58%), linear-gradient(165deg, #13204a, #070b18 70%)
+        }
+
+        .bgy {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--e);
+            direction: ltr;
+            opacity: .85
+        }
+
+        .bgt {
+            font-size: 17px;
+            font-weight: 600;
+            color: #dfe6f7;
+            max-width: 210px
+        }
+
+        .bgm {
+            font-size: 11px;
+            color: var(--m);
+            margin-top: 10px
+        }
+
+        .pic {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 28%;
+            z-index: 1
+        }
+
+        .shade {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(4, 7, 15, .72), transparent 38%, transparent 62%, rgba(4, 7, 15, .7));
+            pointer-events: none
+        }
+
+        .ov {
+            position: absolute;
+            inset-inline: 14px;
+            top: 11%;
+            z-index: 3;
+            text-align: center;
+            font-weight: 900;
+            font-size: 23px;
+            line-height: 1.65
+        }
+
+        .ov span {
+            background: var(--g);
+            color: #060a14;
+            padding: 2px 12px;
+            border-radius: 8px;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone
+        }
+
+        .cap {
+            position: absolute;
+            bottom: 10px;
+            inset-inline: 10px;
+            z-index: 3;
+            font-size: 10.5px;
+            color: #dbe4fa;
+            background: rgba(4, 7, 15, .78);
+            border-radius: 99px;
+            padding: 1px 10px;
+            line-height: 1.7;
+            text-align: center
+        }
+
+        .cap:empty {
+            display: none
+        }
+
+        .cap a {
+            color: var(--g2)
+        }
+
+        .pbtn {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .pbtn button,
+        .pbtn label {
+            flex: 1;
+            text-align: center;
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-radius: 12px;
+            padding: 3px 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .pbtn button:hover,
+        .pbtn label:hover {
+            border-color: var(--g)
+        }
+
+        .pbtn .x {
+            flex: none;
+            color: var(--m)
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2px;
+            border-bottom: 1px solid var(--l);
+            margin-bottom: 16px;
+            overflow-x: auto
+        }
+
+        .tab {
+            background: none;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            padding: 6px 16px;
+            font-weight: 600;
+            color: var(--m);
+            white-space: nowrap;
+            transition: color .25s, border-color .25s
+        }
+
+        .tab:hover {
+            color: var(--t)
+        }
+
+        .tab[aria-selected=true] {
+            color: var(--g2);
+            border-color: var(--g)
+        }
+
+        .panel {
+            animation: fade .35s ease both
+        }
+
+        .stats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 0 14px
+        }
+
+        .stats span {
+            background: rgba(6, 10, 20, .6);
+            border: 1px solid var(--l);
+            border-radius: 99px;
+            font-size: 13.5px;
+            padding: 0 14px;
+            color: #cfd8ef
+        }
+
+        .stats b {
+            color: var(--g2)
+        }
+
+        .box {
+            background: rgba(6, 10, 20, .55);
+            border: 1px solid var(--l);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 14px
+        }
+
+        .box h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: var(--g);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .box p {
+            margin: 0
+        }
+
+        .lab {
+            display: block;
+            font-size: 12.5px;
+            color: var(--m);
+            margin: 8px 0 0
+        }
+
+        .hk {
+            font-size: 22px;
+            font-weight: 900;
+            line-height: 1.6
+        }
+
+        .cp {
+            margin-inline-start: auto;
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-radius: 9px;
+            padding: 0 14px;
+            font-size: 13px
+        }
+
+        .cp:hover {
+            border-color: var(--g)
+        }
+
+        .tl {
+            display: flex;
+            height: 9px;
+            border-radius: 99px;
+            overflow: hidden;
+            gap: 2px;
+            margin: 6px 0 6px
+        }
+
+        .tl i {
+            display: block;
+            background: var(--l)
+        }
+
+        .tl .k0 {
+            background: var(--b)
+        }
+
+        .tl .kr {
+            background: var(--g)
+        }
+
+        .tl .ka {
+            background: #7be0a4
+        }
+
+        .tl .ke {
+            background: var(--r)
+        }
+
+        .lg2 {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 12.5px;
+            color: var(--m);
+            margin-bottom: 10px
+        }
+
+        .lg2 span:before {
+            content: "";
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 3px;
+            background: var(--c);
+            margin-inline-end: 6px
+        }
+
+        .ln {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            padding: 7px 12px;
+            border-radius: 12px;
+            font-size: 18px
+        }
+
+        .ln .tm {
+            flex: none;
+            min-width: 58px;
+            font-size: 12px;
+            color: var(--m);
+            direction: ltr;
+            text-align: start
+        }
+
+        .ln .bd {
+            flex: none;
+            margin-inline-start: auto;
+            font-size: 11.5px;
+            font-weight: 600;
+            border-radius: 99px;
+            padding: 0 10px;
+            background: var(--c);
+            color: #060a14
+        }
+
+        .ln.k0 {
+            background: rgba(141, 180, 255, .1)
+        }
+
+        .ln.kr {
+            background: rgba(232, 193, 90, .13)
+        }
+
+        .ln.ka {
+            background: rgba(123, 224, 164, .1)
+        }
+
+        .ln.ke {
+            background: rgba(255, 129, 115, .1)
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 12px 0 0
+        }
+
+        .btn {
+            background: var(--p);
+            border: 1px solid var(--l);
+            border-radius: 11px;
+            padding: 3px 16px;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        .btn:hover {
+            border-color: var(--g)
+        }
+
+        .btn.gold {
+            background: linear-gradient(90deg, var(--g), var(--g2));
+            color: #060a14;
+            border-color: transparent
+        }
+
+        pre.ai {
+            margin: 0;
+            white-space: pre-wrap;
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.95;
+            color: #dfe6f7
+        }
+
+        .tags {
+            color: var(--m);
+            font-size: 13px;
+            margin-top: 8px
+        }
+
+        .cut {
+            display: flex;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--l);
+            align-items: baseline
+        }
+
+        .cut:last-child {
+            border: 0
+        }
+
+        .cut .tm {
+            flex: none;
+            min-width: 70px;
+            color: var(--g2);
+            font-weight: 600;
+            direction: ltr;
+            text-align: start;
+            font-size: 14px
+        }
+
+        .cut .ln2 {
+            font-size: 14px;
+            color: var(--m)
+        }
+
+        .cut .nt {
+            font-size: 16px
+        }
+
+        .cut em {
+            font-style: normal;
+            font-size: 12px;
+            color: var(--r);
+            margin-inline-start: 8px
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .chips a {
+            color: var(--g2);
+            border: 1px solid var(--l);
+            border-radius: 99px;
+            padding: 0 12px;
+            font-size: 13px;
+            text-decoration: none;
+            background: var(--p)
+        }
+
+        .chips a:hover {
+            border-color: var(--g)
+        }
+
+        .soon {
+            text-align: center;
+            padding: 70px 20px
+        }
+
+        .soon h2 {
+            font-size: 44px;
+            margin: 0;
+            color: var(--g2)
+        }
+
+        #tp {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            background: #000;
+            display: none;
+            flex-direction: column
+        }
+
+        #tp.on {
+            display: flex
+        }
+
+        .tpbar {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 10px 18px;
+            background: var(--p);
+            border-bottom: 1px solid var(--l);
+            font-size: 14px
+        }
+
+        #tpb {
+            flex: 1;
+            overflow-y: scroll;
+            padding: 40vh 8vw 80vh;
+            font-size: 46px;
+            line-height: 1.9;
+            font-weight: 600
+        }
+
+        #tpb p {
+            margin: 0 0 1em
+        }
+
+        footer {
+            border-top: 1px solid var(--l);
+            margin-top: 40px;
+            padding: 26px 0 60px;
+            color: var(--m);
+            font-size: 14px
+        }
+
+        footer h3 {
+            color: var(--g2);
+            margin: 0 0 6px;
+            font-size: 17px
+        }
+
+        footer a {
+            color: var(--g2);
+            word-break: break-all
+        }
+
+        footer ul {
+            padding-inline-start: 20px;
+            margin: 0 0 20px
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0
+            }
+        }
+
+        @media(max-width:860px) {
+            .cols {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                position: static;
+                width: min(300px, 80vw);
+                margin: 0 auto
+            }
+
+            .card {
+                padding: 16px;
+                border-radius: 20px
+            }
+
+            .ln {
+                font-size: 16.5px
+            }
+
+            .hk {
+                font-size: 20px
+            }
+
+            .wrap {
+                padding: 0 14px
+            }
+
+            .ln {
+                flex-wrap: wrap
+            }
+        }
+
+        @media(max-width:520px) {
+            .idx {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px
+            }
+
+            .chip {
+                padding: 4px 8px;
+                gap: 7px
+            }
+
+            .chip b {
+                font-size: 13px;
+                line-height: 1.4
+            }
+
+            .chip small {
+                display: none
+            }
+
+            .chip i {
+                width: 26px;
+                height: 26px;
+                font-size: 13px
+            }
+
+            .rules {
+                padding: 14px
+            }
+
+            .rg {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="wrap">
+        <span class="eyebrow">16 شورتس · رحلة نيمار من سانتوس للعالم</span>
+        <h1>رحلة نيمار: <span>من سانتوس للعالم</span></h1>
+        <p class="sub">16 شورت مستقلين، كل واحد بهوك واضح وبلهجة مصرية كروية. كل كارت فيه السكريبت، توجيه الأداء الصوتي، خطة المونتاج، والنشر، مع ربط نهاية كل جزء ببداية الجزء اللي بعده.</p>
+        <div class="mt"><button class="on" data-main="shorts">Shorts</button><button data-main="film">الفيلم</button>
+        </div>
+        <div class="rules" id="rulesbox">
+            <h2>إزاي تقلّل الـ swipe away في الشورتات</h2>
+            <div class="rg">
+                <div><b>أول 3 ثواني</b>الهوك منطوق ومكتوب على الشاشة من أول فريم. من غير مقدمة ولا لوجو.</div>
+                <div><b>فجوة الفضول</b>الإجابة ماتتقالش قبل نص الشورت، سواء إجابة الهوك أو إجابة سؤال الشورت اللي فات.
+                </div>
+                <div><b>إعادة الشد</b>جملة في نص الشورت تجدد الفضول. وغيّر الصورة أو الزووم كل 2-3 ثواني.</div>
+                <div><b>سؤال للي بعده</b>آخر جملة سؤال محدد يتخمّن، بالصوت ومكتوب على الشاشة، وبعده «الإجابة في الجزء…».
+                    من غير ما يتحرق، ومن غير لوب.</div>
+                <div><b>الطول حوالي دقيقة</b>انشر الهوك الأساسي، وجرّب البديل في شورت تاني، وقارن Viewed vs swiped away
+                    في YouTube Studio.</div>
+            </div>
+        </div>
+    </header>
+    <main class="wrap" id="shorts">
+        <nav class="idx" id="nav" aria-label="فهرس الشورتات"></nav>
+        <div class="legend"><span style="--c:#8db4ff">فضول</span><span style="--c:#ff8173">وجع</span><span
+                style="--c:#e8c15a">انتصار</span></div>
+        <div id="list"></div>
+    </main>
+    <main class="wrap" id="film" hidden>
+        <div class="card" data-e="انتصار">
+            <div class="soon">
+                <h2>قريبًا</h2>
+            </div>
+        </div>
+    </main>
+    <div id="tp">
+        <div class="tpbar"><button class="btn" id="tpp">▶ ابدأ</button><label>السرعة <input type="range" id="tps"
+                    min="1" max="12" value="4"></label><label>حجم الخط <input type="range" id="tpf" min="28" max="80"
+                    value="46"></label><button class="btn" id="tpx">✕ إغلاق</button></div>
+        <div id="tpb"></div>
+    </div>
+    <footer class="wrap" id="foot"></footer>
+    <script>
+        /* بيانات الشورتات (دي اللي تعدّل فيها)
+         t=العنوان y=السنة e=الإحساس (فضول/وجع/انتصار) tx=نص أول فريم h2=هوك بديل للاختبار v=توجيه الصوت pin=التعليق المثبّت
+         a=رقم لقطة الإجابة r=رقم لقطة إعادة الشد (من 0) src=أرقام المصادر q=بحث الصور في Commons
+         beats=[[السطر بتاجز الأداء، لقطة المونتاج]]: أول سطر هو الهوك، وآخر سطر سؤال إجابته في الشورت اللي بعده
+         ans=[رقم اللقطة، أول كلمة في الإجابة] على سؤال الشورت اللي فات · film=إجابة سؤال شورت 10
+         المدة=عدد الكلمات ÷ 2.5 ثانية (+0.4 ثانية لكل [short pause]) والمونتاج بيتقسم على نفس الأسطر */
+        const S = [
+    {
+        "t": "منين بدأ نيمار؟",
+        "y": "1992–2003",
+        "e": "فضول",
+        "tx": "موجي داس كروزيس · البرازيل",
+        "h2": "قبل برشلونة وباريس.. نيمار بدأ من مدينة صغيرة جنب ساو باولو.",
+        "v": "ابدأ كأنك بتحكي سر عن نجم عالمي. نبرة دافية وهادية، وبعدها زوّد الفضول عند ذكر سانتوس.",
+        "pin": "تفتكر أنهي نادي برازيلي شاف نيمار وهو عنده 11 سنة وقرر يضمه؟ اكتب توقعك.. والإجابة في الجزء 2 👇",
+        "a": 8,
+        "r": 7,
+        "src": [
+            0,
+            1
+        ],
+        "q": [
+            "Neymar childhood Mogi das Cruzes",
+            "Neymar Santos young academy",
+            "Neymar Brazil childhood"
+        ],
+        "beats": [
+            [
+                "[intrigued] نيمار بدأ من قمة أوروبا… ولا من مدينة صغيرة جنب ساو باولو؟",
+                "خريطة البرازيل مع علامة استفهام"
+            ],
+            [
+                "الحكاية بدأت في موجي داس كروزيس، يوم 5 فبراير سنة 1992.",
+                "خريطة موجي داس كروزيس"
+            ],
+            [
+                "اسمه نيمار دا سيلفا سانتوس جونيور، والناس عرفته بعدين باسم نيمار.",
+                "صورة طفولة نيمار"
+            ],
+            [
+                "من وهو صغير، الكورة كانت واخدة مساحة كبيرة من يومه.",
+                "طفل بيلعب كورة في شارع برازيلي"
+            ],
+            [
+                "كان عنده حلم واضح: يبقى لاعب محترف، مش مجرد موهبة في الحارة.",
+                "كرة قدم قديمة على أرضية أسفلت"
+            ],
+            [
+                "أبوه نيمار الأب كان لاعب كرة، وبقى سند مهم في مشواره.",
+                "صورة نيمار مع والده"
+            ],
+            [
+                "الموهبة ظهرت بدري، ومعاها مهارة في المراوغة وجرأة في مواجهة المدافعين.",
+                "لقطات مهارات نيمار الشاب"
+            ],
+            [
+                "بس عشان الحلم يكبر، كان لازم يلاقي نادي يديه فرصة حقيقية.",
+                "مدخل أكاديمية كرة قدم"
+            ],
+            [
+                "الفرصة دي ما كانتش في أوروبا، ولا في أكبر أندية العالم.",
+                "خريطة أوروبا تتلاشى"
+            ],
+            [
+                "كانت في البرازيل، في نادي عنده تاريخ كبير في صناعة النجوم.",
+                "شعار سانتوس يظهر تدريجيًا"
+            ],
+            [
+                "وفي 2003، وهو لسه عنده 11 سنة، دخل مرحلة جديدة.",
+                "رقم 11 فوق صورة نيمار الصغير"
+            ],
+            [
+                "[short pause] النادي ده راهن على الطفل قبل ما العالم كله يعرف اسمه.",
+                "باب ملعب بيتفتح"
+            ],
+            [
+                "تخمّن النادي اللي ضم نيمار وهو عنده 11 سنة؟ الإجابة في الجزء 2.",
+                "شعار متغطي وعلامة استفهام"
+            ]
+        ]
+    },
+    {
+        "t": "11 سنة.. سانتوس شافه بدري",
+        "y": "2003–2008",
+        "e": "انتصار",
+        "tx": "سانتوس · أكاديمية الناشئين",
+        "h2": "نادي سانتوس ضم نيمار وهو عنده 11 سنة.. قبل الشهرة بسنين.",
+        "v": "نبرة فيها فخر وهدوء. ركّز على فكرة إن الموهبة احتاجت سنين شغل قبل الظهور.",
+        "pin": "تفتكر نيمار ظهر مع الفريق الأول لسانتوس وهو عنده كام سنة؟ الإجابة في الجزء 3 👇",
+        "a": 7,
+        "r": 6,
+        "src": [
+            0,
+            1,
+            5
+        ],
+        "q": [
+            "Neymar Santos academy youth",
+            "Neymar Santos training 2007",
+            "Neymar Santos 2008 young"
+        ],
+        "ans": [
+            1,
+            "سانتوس"
+        ],
+        "beats": [
+            [
+                "[excited] سانتوس.. النادي اللي راهن على طفل عنده 11 سنة.",
+                "شعار سانتوس واسم النادي"
+            ],
+            [
+                "انضم نيمار لأكاديمية سانتوس سنة 2003، ولسه قدامه سنين قبل الأضواء.",
+                "صورة أكاديمية سانتوس"
+            ],
+            [
+                "في الناشئين، اتعلم يتحرك بين الخطوط ويواجه مدافعين أكبر منه.",
+                "تدريب ناشئين في ملعب"
+            ],
+            [
+                "كان بيستلم على الطرف، يواجه لاعب، ويغيّر اتجاهه في لحظة.",
+                "لقطة مراوغة لنيمار الصغير"
+            ],
+            [
+                "الموهبة كانت واضحة، لكن الطريق للفريق الأول محتاج صبر وشغل.",
+                "نيمار في تدريبات سانتوس"
+            ],
+            [
+                "فيفا بتذكر إنه انضم لسانتوس وعنده 11 سنة، سنة 2003.",
+                "رقم 11 مع تاريخ 2003"
+            ],
+            [
+                "وبعدها كمل في فرق النادي السنية، لحد ما قرب من الكبار.",
+                "ممر غرفة ملابس سانتوس"
+            ],
+            [
+                "المدربين شافوا لاعب عنده لمسة مختلفة، وسرعة في اتخاذ القرار.",
+                "لقطة تمرير ومراوغة"
+            ],
+            [
+                "ومع كل موسم، اسمه كان بيقرب أكتر من الفريق الأول.",
+                "قميص سانتوس معلّق"
+            ],
+            [
+                "الجمهور ماكانش يعرف لسه إن الولد ده هيبقى نجم عالمي.",
+                "مدرجات سانتوس"
+            ],
+            [
+                "لكن في 2009، اللحظة اللي استناها سنين وصلت أخيرًا.",
+                "تقويم بيتقلب إلى 2009"
+            ],
+            [
+                "الطفل اللي دخل الأكاديمية بقى جاهز يلبس قميص الفريق الأول.",
+                "نيمار بقميص سانتوس"
+            ],
+            [
+                "ظهر مع الكبار وهو عنده كام سنة؟ الإجابة في الجزء 3.",
+                "رقم متغطي فوق شعار سانتوس"
+            ]
+        ]
+    },
+    {
+        "t": "17 سنة.. أول خطوة مع الكبار",
+        "y": "2009",
+        "e": "فضول",
+        "tx": "أول ظهور · سانتوس",
+        "h2": "نيمار ظهر مع الفريق الأول لسانتوس وهو عنده 17 سنة بس.",
+        "v": "إيقاع سريع كأننا بنرجع لأول لقطة في فيلم. خلي جملة 17 سنة واضحة ومسموعة.",
+        "pin": "إيه أول بطولة كبيرة كسبها نيمار مع سانتوس سنة 2010؟ الإجابة في الجزء 4 👇",
+        "a": 10,
+        "r": 8,
+        "src": [
+            0,
+            1,
+            4
+        ],
+        "q": [
+            "Neymar Santos debut 2009",
+            "Neymar Santos 2009 match",
+            "Neymar Santos first goal 2009"
+        ],
+        "ans": [
+            0,
+            "17"
+        ],
+        "beats": [
+            [
+                "[intrigued] 17 سنة.. واسم نيمار بقى على تذكرة الفريق الأول.",
+                "رقم 17 على خلفية ملعب"
+            ],
+            [
+                "أول ظهور رسمي ليه مع سانتوس كان سنة 2009.",
+                "نيمار في أول موسم مع سانتوس"
+            ],
+            [
+                "كان لسه مراهق، لكن لعب من غير خوف من أسماء أكبر منه.",
+                "لقطة نيمار بيواجه مدافع"
+            ],
+            [
+                "استلم الكورة وواجه المدافعين بنفس الجرأة اللي عرفناه بيها بعدين.",
+                "مراوغة في الدوري البرازيلي"
+            ],
+            [
+                "أول هدف مع الفريق الأول جه بسرعة، وفتح باب الثقة.",
+                "احتفال نيمار بهدف مبكر"
+            ],
+            [
+                "الجمهور بدأ يستنى لمسته، حتى قبل ما الكورة توصله.",
+                "مدرجات بتتابع نيمار"
+            ],
+            [
+                "كان فيه سرعة ومهارة، لكن كمان شخصية بتحب تحسم اللعب.",
+                "لقطات مراوغة وتسديد"
+            ],
+            [
+                "وسانتوس بدأ يقدمه للجمهور باعتباره وش المستقبل.",
+                "قميص سانتوس رقم 11"
+            ],
+            [
+                "في البرازيل، اسمه بقى يتكرر في الصحف والبرامج الرياضية.",
+                "عناوين صحف برازيلية"
+            ],
+            [
+                "لكن النجم الجديد كان محتاج يثبت إن المهارة ممكن تتحول لبطولات.",
+                "كأس بطولة على منصة"
+            ],
+            [
+                "وفي 2010، سانتوس كسب بطولة مهمة وكان نيمار جزء أساسي من المشوار.",
+                "احتفال سانتوس بالكأس"
+            ],
+            [
+                "كأس البرازيل كانت أول علامة كبيرة إن الحكاية أكبر من استعراض مهارات.",
+                "كأس البرازيل"
+            ],
+            [
+                "وبعدها، هدف واحد في 2011 هيخلي العالم كله يتفرج عليه.",
+                "لقطة ملعب مع سؤال"
+            ],
+            [
+                "الهدف الشهير ده كان قدام مين؟ الإجابة في الجزء 4.",
+                "اسم المنافس متغطي"
+            ]
+        ]
+    },
+    {
+        "t": "هدف فلامنجو اللي خطف العالم",
+        "y": "2011",
+        "e": "انتصار",
+        "tx": "سانتوس × فلامنجو",
+        "h2": "هدف واحد قدام فلامنجو خلّى نيمار يكسب جائزة بوشكاش.",
+        "v": "ارفع الحماس تدريجيًا مع وصف المراوغات، وسيب لحظة دخول الكرة للشباك تاخد مساحة.",
+        "pin": "إيه البطولة القارية اللي سانتوس كسبها في نفس السنة ورجع بيها للقمة؟ الإجابة في الجزء 5 👇",
+        "a": 6,
+        "r": 5,
+        "src": [
+            2,
+            3,
+            0
+        ],
+        "q": [
+            "Neymar Santos Flamengo 2011 Puskas goal",
+            "Neymar Puskas award 2011",
+            "Neymar Santos 2011 Flamengo"
+        ],
+        "ans": [
+            1,
+            "فلامنجو"
+        ],
+        "beats": [
+            [
+                "[excited] قدام فلامنجو.. نيمار عمل هدف كأنه لعبة فيديو.",
+                "لقطة نيمار بقميص سانتوس"
+            ],
+            [
+                "27 يوليو 2011، سانتوس في مواجهة فلامنجو بالدوري البرازيلي.",
+                "لوحة نتيجة المباراة"
+            ],
+            [
+                "استلم الكرة، وبدأ يعدّي لاعب ورا لاعب.",
+                "إعادة تمثيل خط سير المراوغة"
+            ],
+            [
+                "مراوغات متتالية، تغيير اتجاه، ولمسة أخيرة هادية.",
+                "لقطات متتابعة للمراوغات"
+            ],
+            [
+                "الكرة دخلت الشباك بعد لقطة اتكررت في كل مكان.",
+                "لحظة تسديد واحتفال"
+            ],
+            [
+                "[short pause] الهدف ماكانش مجرد استعراض؛ كان لحظة إعلان عن موهبة عالمية.",
+                "تجميد الصورة على نيمار"
+            ],
+            [
+                "وفي آخر السنة، كسب جائزة بوشكاش لأجمل هدف في العالم.",
+                "جائزة بوشكاش"
+            ],
+            [
+                "الجائزة خلت اسمه حاضر وسط أكبر نجوم اللعبة.",
+                "نيمار مع الجائزة"
+            ],
+            [
+                "لكن نيمار نفسه كان بيطارد حاجة أكبر من جائزة فردية.",
+                "نيمار بيرجع لمركز الملعب"
+            ],
+            [
+                "سانتوس كان عنده فرصة يرجع لمنصة القارة بعد غياب طويل.",
+                "كأس ليبرتادوريس"
+            ],
+            [
+                "والطريق للنهائي كان مليان ضغط ومباريات صعبة.",
+                "لقطات من مشوار سانتوس"
+            ],
+            [
+                "في الإياب، نيمار كان ليه دور حاسم في ليلة ما تتنسيش.",
+                "نيمار في نهائي 2011"
+            ],
+            [
+                "اسم البطولة اللي رجّع سانتوس للعرش القاري إيه؟ الإجابة في الجزء 5.",
+                "كأس متغطي"
+            ]
+        ]
+    },
+    {
+        "t": "ليبرتادوريس.. سانتوس يرجع للقمة",
+        "y": "2011",
+        "e": "انتصار",
+        "tx": "نهائي ليبرتادوريس · 2011",
+        "h2": "نيمار قاد سانتوس للقب القاري اللي النادي استناه من أيام بيليه.",
+        "v": "نبرة معلّق كورة في ليلة نهائي. خلي الجملة الخاصة بهدف النهائي والكأس هي الذروة.",
+        "pin": "إيه أول لقب كبير حققه نيمار مع منتخب البرازيل الأول؟ الإجابة في الجزء 6 👇",
+        "a": 7,
+        "r": 5,
+        "src": [
+            0,
+            3,
+            1
+        ],
+        "q": [
+            "Neymar Santos Copa Libertadores 2011 final",
+            "Santos Penarol 2011 final Neymar",
+            "Neymar Libertadores trophy 2011"
+        ],
+        "ans": [
+            1,
+            "ليبرتادوريس"
+        ],
+        "beats": [
+            [
+                "[excited] ليبرتادوريس.. اللقب اللي رجّع سانتوس لقمة أمريكا الجنوبية.",
+                "كأس ليبرتادوريس"
+            ],
+            [
+                "في 2011، نيمار كان واحد من أهم أسباب المشوار ده.",
+                "نيمار بقميص سانتوس في 2011"
+            ],
+            [
+                "سانتوس وصل النهائي قدام بينارول الأوروجوياني.",
+                "شعار سانتوس وبينارول"
+            ],
+            [
+                "ماتش الذهاب انتهى بالتعادل، والقرار اتأجل لملعب فيلا بيلميرو.",
+                "ملعب فيلا بيلميرو"
+            ],
+            [
+                "في الإياب، نيمار سجل هدف التقدم وفتح الطريق للكأس.",
+                "هدف نيمار في النهائي"
+            ],
+            [
+                "سانتوس كسب 2-1، ورفع الكأس القارية وسط جماهيره.",
+                "احتفال لاعبي سانتوس"
+            ],
+            [
+                "ده كان أول لقب ليبرتادوريس للنادي من سنة 1963.",
+                "1963 يتحول إلى 2011"
+            ],
+            [
+                "نيمار ما بقاش مجرد نجم شاب؛ بقى بطل قاري.",
+                "نيمار رافع الكأس"
+            ],
+            [
+                "الجمهور شافه وريث لحكاية كروية كبيرة بدأت مع بيليه.",
+                "صورة بيليه ثم نيمار"
+            ],
+            [
+                "وبعدها، اهتمام أوروبا بقى أقوى، لكن منتخب البرازيل كان مستنيه.",
+                "قميص البرازيل"
+            ],
+            [
+                "الظهور الدولي الأول جه في 2010، وبعدها بقى النجم الأول في جيله.",
+                "نيمار مع منتخب البرازيل"
+            ],
+            [
+                "وفي 2013، قاد الفريق للقب كبير على أرضه.",
+                "ماراكانا ممتلئ بالجمهور"
+            ],
+            [
+                "إيه البطولة اللي البرازيل كسبتها سنة 2013 ونيمار خد فيها أفضل لاعب؟ الإجابة في الجزء 6.",
+                "كأس متغطي"
+            ]
+        ]
+    },
+    {
+        "t": "البرازيل.. من أول هدف للقب القارات",
+        "y": "2010–2013",
+        "e": "انتصار",
+        "tx": "البرازيل · كأس القارات",
+        "h2": "نيمار سجل في أول مباراة دولية.. وبعدها قاد البرازيل للقب قدام إسبانيا.",
+        "v": "نبرة وطنية وحماسية من غير مبالغة. ركز على انتقاله من موهبة شابة لقائد هجوم المنتخب.",
+        "pin": "في صيف 2013، نيمار راح أنهي نادي أوروبي؟ الإجابة في الجزء 7 👇",
+        "a": 7,
+        "r": 5,
+        "src": [
+            3,
+            4,
+            5
+        ],
+        "q": [
+            "Neymar Brazil 2010 debut",
+            "Neymar Confederations Cup 2013 final Spain",
+            "Neymar Brazil 2013 trophy"
+        ],
+        "ans": [
+            0,
+            "كأس القارات"
+        ],
+        "beats": [
+            [
+                "[excited] كأس القارات 2013.. أول تتويج كبير لنيمار مع المنتخب الأول.",
+                "كأس القارات 2013"
+            ],
+            [
+                "نيمار ظهر لأول مرة مع البرازيل في أغسطس 2010، وكان عنده 18 سنة.",
+                "صورة نيمار بقميص البرازيل"
+            ],
+            [
+                "المباراة كانت ودية قدام أمريكا، وسجّل في الفوز بهدفين لصفر.",
+                "لقطة الهدف الأول الدولي"
+            ],
+            [
+                "من اللحظة دي، القميص الأصفر بقى مسؤولية كبيرة.",
+                "القميص الأصفر رقم 11"
+            ],
+            [
+                "وفي 2013، البرازيل استضافت كأس القارات قبل المونديال بعام.",
+                "خريطة البرازيل وكأس القارات"
+            ],
+            [
+                "نيمار سجل أربعة أهداف في خمس مباريات خلال البطولة.",
+                "عداد 4 أهداف"
+            ],
+            [
+                "وفي النهائي، البرازيل واجهت إسبانيا على ملعب ماراكانا.",
+                "إسبانيا ضد البرازيل"
+            ],
+            [
+                "البرازيل كسبت 3-0، ونيمار سجل هدف في النهائي.",
+                "نتيجة 3-0"
+            ],
+            [
+                "وخد الكرة الذهبية كأفضل لاعب في البطولة.",
+                "جائزة أفضل لاعب"
+            ],
+            [
+                "الجمهور شاف نجم جاهز يقود جيل كامل.",
+                "نيمار يحتفل مع زملائه"
+            ],
+            [
+                "لكن فيه خطوة كانت مستنياه: إنه يختبر نفسه في أوروبا.",
+                "خريطة البرازيل إلى أوروبا"
+            ],
+            [
+                "سانتوس كان بيودّع نجمه، وبرشلونة بيجهز يقدمه للعالم.",
+                "شعارا سانتوس وبرشلونة"
+            ],
+            [
+                "في صيف 2013، سافر نيمار على أنهي نادي؟ الإجابة في الجزء 7.",
+                "اسم النادي متغطي"
+            ]
+        ]
+    },
+    {
+        "t": "برشلونة.. بداية الحلم الأوروبي",
+        "y": "2013",
+        "e": "فضول",
+        "tx": "كامب نو · 2013",
+        "h2": "نيمار ساب سانتوس وهو عنده 21 سنة.. وبدأ يلعب جنب ميسي.",
+        "v": "إحساس انتقال كبير. ابدأ بهدوء لحظة الوصول، وارفع الإيقاع مع ذكر أسماء النجوم.",
+        "pin": "في أول مونديال ليه سنة 2014، إيه اللي وقف رحلة نيمار؟ الإجابة في الجزء 8 👇",
+        "a": 8,
+        "r": 6,
+        "src": [
+            5,
+            8,
+            1
+        ],
+        "q": [
+            "Neymar Barcelona presentation 2013",
+            "Neymar Barcelona debut 2013",
+            "Neymar Barcelona Messi 2013"
+        ],
+        "ans": [
+            0,
+            "برشلونة"
+        ],
+        "beats": [
+            [
+                "[intrigued] برشلونة.. الخطوة اللي نقلت نيمار لمسرح عالمي.",
+                "شعار برشلونة ولقطة كامب نو"
+            ],
+            [
+                "في مايو 2013، أعلن برشلونة اتفاقه مع سانتوس لضم اللاعب.",
+                "خبر انتقال نيمار"
+            ],
+            [
+                "نيمار كان عنده 21 سنة، وبيبدأ أول تجربة أوروبية.",
+                "نيمار في تقديمه ببرشلونة"
+            ],
+            [
+                "وصل كامب نو وسط استقبال ضخم من الجماهير.",
+                "مدرجات كامب نو"
+            ],
+            [
+                "كان عارف إنه هيلعب جنب لاعيبة كان بيتفرج عليهم وهو صغير.",
+                "نيمار يتدرب بجانب نجوم برشلونة"
+            ],
+            [
+                "ميسي، تشافي، وإنييستا.. أسماء من أعلى مستوى.",
+                "ميسي وتشافي وإنييستا مع نيمار"
+            ],
+            [
+                "أول موسم احتاج يتأقلم مع سرعة اللعب والمساحات الضيقة.",
+                "لقطة مباراة برشلونة"
+            ],
+            [
+                "لكن مهارته بدأت تظهر في الدوري ودوري الأبطال.",
+                "مراوغة نيمار بقميص برشلونة"
+            ],
+            [
+                "في برشلونة اتعلم إن مش كل كرة لازم تتحول لاستعراض.",
+                "لقطة تمرير سريع"
+            ],
+            [
+                "ومع الوقت، بقى جزء من فريق بيحاول يرجع قمة أوروبا.",
+                "برشلونة في دوري الأبطال"
+            ],
+            [
+                "لكن قبل ما يلمع في أوروبا، كان قدامه أول مونديال على أرض بلده.",
+                "ملعب كأس العالم 2014"
+            ],
+            [
+                "البرازيل كلها كانت مستنية نيمار يقود الحلم لآخره.",
+                "نيمار وسط منتخب البرازيل"
+            ],
+            [
+                "إيه اللي وقف رحلته في مونديال 2014؟ الإجابة في الجزء 8.",
+                "صورة نيمار وعلامة استفهام"
+            ]
+        ]
+    },
+    {
+        "t": "مونديال 2014.. الحلم اتوقف بظهره",
+        "y": "2014",
+        "e": "وجع",
+        "tx": "البرازيل · ربع النهائي",
+        "h2": "نيمار كان شايل حلم البرازيل.. لكن إصابة واحدة أنهت المونديال بالنسبة له.",
+        "v": "ابدأ بحماس جمهور البلد، وبعدها اهدى فجأة عند لحظة الإصابة. خليك مؤثر من غير موسيقى كلامية مبالغ فيها.",
+        "pin": "بعد مونديال 2014، نيمار اتحد مع ميسي وسواريز في ثلاثي مشهور.. اسمه إيه؟ الإجابة في الجزء 9 👇",
+        "a": 4,
+        "r": 3,
+        "src": [
+            6,
+            12,
+            8
+        ],
+        "q": [
+            "Neymar Brazil 2014 World Cup Colombia injury",
+            "Neymar Brazil Colombia quarter final 2014",
+            "Neymar 2014 World Cup Brazil"
+        ],
+        "ans": [
+            4,
+            "ظهره"
+        ],
+        "beats": [
+            [
+                "[intrigued] ظهره.. إصابة واحدة أنهت مونديال نيمار 2014.",
+                "نيمار على أرض الملعب"
+            ],
+            [
+                "البرازيل كانت مستضيفة كأس العالم، ونيمار كان نجمها الأول.",
+                "جماهير البرازيل في المدرجات"
+            ],
+            [
+                "في أول أربع مباريات، سجل أربعة أهداف وساعد الفريق يتقدم.",
+                "عداد أربعة أهداف"
+            ],
+            [
+                "ووصلت البرازيل لربع النهائي قدام كولومبيا.",
+                "شعار البرازيل وكولومبيا"
+            ],
+            [
+                "[short pause] في آخر الماتش، تدخل قوي أصابه في ظهره.",
+                "لقطة صامتة لملعب فارغ"
+            ],
+            [
+                "التشخيص كان كسر في فقرة، والبطولة انتهت بالنسبة له.",
+                "تقرير طبي رمزي مع رقم 1"
+            ],
+            [
+                "ما قدرش يلعب نصف النهائي، وشاف البرازيل تخسر 7-1 من ألمانيا.",
+                "نتيجة 7-1"
+            ],
+            [
+                "الحلم اللي بدأ على أرض البرازيل اتقفل بدموع وإصابة.",
+                "جمهور حزين في المدرجات"
+            ],
+            [
+                "لكن مع برشلونة، كان قدامه جيل هجومي هيغيّر شكل الفريق.",
+                "نيمار في تدريبات برشلونة"
+            ],
+            [
+                "ميسي كان موجود، وسواريز انضم، والثلاثة بدأوا يصنعوا الفارق.",
+                "صور الثلاثي معًا"
+            ],
+            [
+                "موسم 2014-15 قرب، وبرشلونة كان داخل على تحدي كبير.",
+                "تقويم الموسم الجديد"
+            ],
+            [
+                "والثلاثي ده هيسجل أرقام ويفوز بكل البطولات الممكنة.",
+                "ثلاث قمصان برشلونة"
+            ],
+            [
+                "اسم الثلاثي اللي ضم نيمار وميسي وسواريز إيه؟ الإجابة في الجزء 9.",
+                "حروف متفرقة على الشاشة"
+            ]
+        ]
+    },
+    {
+        "t": "MSN.. ثلاثي أرعب أوروبا",
+        "y": "2014–2015",
+        "e": "انتصار",
+        "tx": "ميسي · سواريز · نيمار",
+        "h2": "122 هدف في موسم واحد.. وثلاثي برشلونة كتب تاريخ جديد.",
+        "v": "إيقاع سريع وحماسي. خلي الأرقام قصيرة وواضحة، وانفجر عند هدف النهائي في برلين.",
+        "pin": "إيه الميدالية اللي نيمار جابها للبرازيل لأول مرة في كرة القدم للرجال؟ الإجابة في الجزء 10 👇",
+        "a": 4,
+        "r": 3,
+        "src": [
+            7,
+            8,
+            1
+        ],
+        "q": [
+            "Neymar Messi Suarez MSN Barcelona 2015",
+            "Neymar Champions League final Juventus 2015",
+            "Barcelona treble 2015 Neymar"
+        ],
+        "ans": [
+            0,
+            "MSN"
+        ],
+        "beats": [
+            [
+                "[excited] MSN.. ميسي وسواريز ونيمار، ثلاثي أرعب أوروبا.",
+                "صورة الثلاثي معًا"
+            ],
+            [
+                "موسم 2014-15 كان موسم الانفجار بالنسبة لبرشلونة.",
+                "شعار برشلونة مع 2015"
+            ],
+            [
+                "الثلاثي سجل 122 هدف في كل البطولات خلال الموسم.",
+                "الرقم 122 يظهر"
+            ],
+            [
+                "برشلونة كسب الدوري الإسباني وكأس الملك ودوري أبطال أوروبا.",
+                "ثلاث كؤوس تظهر"
+            ],
+            [
+                "نيمار سجّل في نهائي برلين قدام يوفنتوس.",
+                "هدف نيمار في نهائي 2015"
+            ],
+            [
+                "وأنهى دوري الأبطال هدافًا بالتساوي مع ميسي ورونالدو، بعشرة أهداف.",
+                "عداد 10 بجوار الأسماء"
+            ],
+            [
+                "دي كانت ثلاثية تاريخية، وأكتر فترة متكاملة في مشواره الأوروبي.",
+                "لقطات احتفالات التتويج"
+            ],
+            [
+                "لكن نيمار كان لسه عنده حلم مختلف مع منتخب بلده.",
+                "قميص البرازيل"
+            ],
+            [
+                "في 2012، البرازيل خسرت نهائي الأولمبياد قدام المكسيك.",
+                "لقطة أولمبياد لندن"
+            ],
+            [
+                "وبعد أربع سنين، البطولة رجعت لبلده.. والنهائي كان في ماراكانا.",
+                "ملعب ماراكانا"
+            ],
+            [
+                "نيمار كان قائد الفريق، والخصم ألمانيا.",
+                "البرازيل ضد ألمانيا 2016"
+            ],
+            [
+                "المباراة وصلت لركلات الترجيح، واللحظة الأخيرة كانت عنده.",
+                "نيمار يستعد للتسديد"
+            ],
+            [
+                "إيه الميدالية اللي البرازيل كسبتها لأول مرة في كرة القدم للرجال؟ الإجابة في الجزء 10.",
+                "ميدالية متغطي لونها"
+            ]
+        ]
+    },
+    {
+        "t": "ريو 2016.. دموع الذهب",
+        "y": "2016",
+        "e": "انتصار",
+        "tx": "ماراكانا · الميدالية الذهبية",
+        "h2": "نيمار سجّل الركلة الأخيرة.. والبرازيل أخيرًا كسبت ذهب الأولمبياد.",
+        "v": "خلي الأداء تصاعدي من ذكر خسارة 2012 لحد ركلة الترجيح الأخيرة. الوقفة قبل التسديد مهمة.",
+        "pin": "في 2017، إيه اللي عمله نيمار في ليلة ريمونتادا باريس؟ الإجابة في الجزء 11 👇",
+        "a": 10,
+        "r": 8,
+        "src": [
+            9,
+            3,
+            8
+        ],
+        "q": [
+            "Neymar Rio 2016 Olympic gold medal final Germany",
+            "Neymar penalty Brazil Germany Olympic final 2016",
+            "Neymar Olympic gold Maracana 2016"
+        ],
+        "ans": [
+            0,
+            "الذهبية"
+        ],
+        "beats": [
+            [
+                "[excited] الذهبية.. أخيرًا البرازيل كسبت أول ذهب أولمبي في تاريخها الكروي.",
+                "ميدالية ذهبية مع علم البرازيل"
+            ],
+            [
+                "في لندن 2012، نيمار خسر النهائي قدام المكسيك.",
+                "صورة نيمار في أولمبياد لندن"
+            ],
+            [
+                "بعدها بأربع سنين، الأولمبياد بقت في ريو وعلى أرض البرازيل.",
+                "خريطة ريو وملعب ماراكانا"
+            ],
+            [
+                "نيمار كان قائد المنتخب الأولمبي، والضغط كله على أصحاب الأرض.",
+                "نيمار بشارة القيادة"
+            ],
+            [
+                "النهائي جمع البرازيل بألمانيا، في ملعب ماراكانا الأسطوري.",
+                "البرازيل وألمانيا في النهائي"
+            ],
+            [
+                "نيمار سجل من ضربة حرة، لكن ألمانيا رجعت في النتيجة.",
+                "لقطة الركلة الحرة"
+            ],
+            [
+                "المباراة وصلت لركلات الترجيح، وكل تسديدة بقت مصيرية.",
+                "لاعبون على نقطة الجزاء"
+            ],
+            [
+                "[short pause] آخر ركلة كانت عند نيمار، والملعب كله ساكت.",
+                "نيمار قبل التسديد"
+            ],
+            [
+                "سدد.. وسجل.. والبرازيل أخدت الذهب لأول مرة في تاريخها.",
+                "احتفال نيمار بعد الركلة"
+            ],
+            [
+                "وقع على الأرض من الفرحة، وبعدها دموعه سبقت كلامه.",
+                "نيمار بالعلم والميدالية"
+            ],
+            [
+                "اللحظة دي خلت اسمه مرتبط بواحد من أعظم انتصارات المنتخب.",
+                "لقطة رفع الكأس"
+            ],
+            [
+                "لكن في 2017، كان مستنيه مشهد تاني في دوري الأبطال.",
+                "شعار دوري الأبطال"
+            ],
+            [
+                "مشهد رجّع برشلونة من بعيد قدام باريس.. وعمل ريمونتادا تاريخية.",
+                "نتيجة متغطيّة 6-1"
+            ]
+        ]
+    },
+    {
+        "t": "ريمونتادا 6-1.. ليلة نيمار",
+        "y": "2017",
+        "e": "انتصار",
+        "tx": "برشلونة 6–1 باريس",
+        "h2": "نيمار سجل هدفين وصنع الأخير.. في واحدة من أعظم ليالي دوري الأبطال.",
+        "v": "أداء سريع ومشحون. استخدم وقفة بعد هدف كافاني، وبعدها ارفع الطاقة مع هدفي نيمار والتمريرة الأخيرة.",
+        "pin": "بعد ليلة 6-1، نيمار انتقل لباريس في صفقة قياسية.. قيمتها كام؟ الإجابة في الجزء 12 👇",
+        "a": 8,
+        "r": 7,
+        "src": [
+            10,
+            8,
+            5
+        ],
+        "q": [
+            "Neymar Barcelona PSG 6-1 comeback 2017",
+            "Neymar free kick penalty Sergi Roberto 2017",
+            "Barcelona 6-1 PSG Neymar celebration"
+        ],
+        "ans": [
+            0,
+            "ريمونتادا"
+        ],
+        "beats": [
+            [
+                "[excited] ريمونتادا.. نيمار كان بطل آخر دقائق ليلة 6-1 التاريخية.",
+                "لقطة نيمار يحتفل"
+            ],
+            [
+                "برشلونة خسر الذهاب قدام باريس سان جيرمان بأربعة أهداف لصفر.",
+                "نتيجة مباراة الذهاب 4-0"
+            ],
+            [
+                "وفي الإياب، كان محتاج معجزة عشان يكمل في دوري الأبطال.",
+                "كامب نو قبل المباراة"
+            ],
+            [
+                "برشلونة سجل بدري، وبعدين ميسي زوّد الأمل من ركلة جزاء.",
+                "لقطة هدف ميسي"
+            ],
+            [
+                "لكن هدف كافاني خلّى المهمة تبدو مستحيلة من جديد.",
+                "نتيجة 3-1"
+            ],
+            [
+                "الساعة قربت تخلص، وبرشلونة محتاج ثلاثة أهداف في دقائق.",
+                "عداد الوقت يتسارع"
+            ],
+            [
+                "[short pause] نيمار سجل من ضربة حرة في الدقيقة 88.",
+                "هدف نيمار من الركلة الحرة"
+            ],
+            [
+                "وبعدها سجل ركلة جزاء، ورجع الأمل للمدرجات.",
+                "نيمار من نقطة الجزاء"
+            ],
+            [
+                "وفي آخر لحظة، رفع الكرة لسيرجي روبرتو اللي سجل السادس.",
+                "تمريرة نيمار وهدف سيرجي روبرتو"
+            ],
+            [
+                "برشلونة كسب 6-1 وتأهل بعد واحدة من أعظم عودات البطولة.",
+                "نتيجة 6-1"
+            ],
+            [
+                "نيمار كان صاحب اللمسة الحاسمة في الدقائق الأخيرة.",
+                "لقطة احتفال نيمار"
+            ],
+            [
+                "لكن الصيف ده حمل قرار ضخم غيّر سوق الانتقالات كله.",
+                "شاشة انتقالات صيف 2017"
+            ],
+            [
+                "باريس دفع كام عشان يضم نيمار؟ الإجابة في الجزء 12.",
+                "مبلغ مالي متغطي"
+            ]
+        ]
+    },
+    {
+        "t": "222 مليون.. أغلى صفقة في التاريخ",
+        "y": "2017",
+        "e": "فضول",
+        "tx": "برشلونة ← باريس",
+        "h2": "باريس دفع 222 مليون يورو.. عشان يجيب نيمار من برشلونة.",
+        "v": "نبرة صدمة عند الرقم، وبعدها اشرح التحدي الرياضي في باريس من غير ما تحوّل القصة لإعلان.",
+        "pin": "إيه أكبر إنجاز أوروبي وصل له نيمار مع باريس قبل ما يسيب النادي؟ الإجابة في الجزء 13 👇",
+        "a": 6,
+        "r": 5,
+        "src": [
+            11,
+            8,
+            10
+        ],
+        "q": [
+            "Neymar PSG presentation 2017",
+            "Neymar Paris Saint Germain 2018",
+            "Neymar PSG 2020 Champions League"
+        ],
+        "ans": [
+            2,
+            "222"
+        ],
+        "beats": [
+            [
+                "[intrigued] 222 مليون يورو.. الرقم اللي قلب سوق الانتقالات.",
+                "222 مليون يورو على الشاشة"
+            ],
+            [
+                "في أغسطس 2017، باريس سان جيرمان أعلن ضم نيمار من برشلونة.",
+                "نيمار بقميص باريس"
+            ],
+            [
+                "قيمة الصفقة وصلت لرقم قياسي عالمي: 222 مليون يورو.",
+                "خبر الصفقة وعنوان قياسي"
+            ],
+            [
+                "الهدف كان واضح: باريس عايز يبقى قوة أوروبية ويكسب دوري الأبطال.",
+                "شعار باريس وكأس الأبطال"
+            ],
+            [
+                "نيمار بقى قائد المشروع الهجومي، ولعب بحرية أكبر في الملعب.",
+                "نيمار يقود هجمة باريس"
+            ],
+            [
+                "معاه أسماء كبيرة، لكن الضغط كان أكبر من أي وقت فات.",
+                "نجوم باريس في غرفة الملابس"
+            ],
+            [
+                "في فرنسا، كسب بطولات محلية كتير، وسجل وصنع لحظات مهمة.",
+                "احتفالات باريس بالدوري والكؤوس"
+            ],
+            [
+                "لكن الإصابات بدأت تقطع إيقاع مواسمه، وتحرمه من مباريات حاسمة.",
+                "نيمار خارج الملعب"
+            ],
+            [
+                "وفي 2020، وصل باريس لأول نهائي دوري أبطال في تاريخه الحديث.",
+                "ملعب نهائي دوري الأبطال 2020"
+            ],
+            [
+                "النهائي كان قدام بايرن ميونخ، وباريس خسر بهدف لصفر.",
+                "بايرن ضد باريس"
+            ],
+            [
+                "نيمار كان قريب من الحلم الأوروبي، لكنه ما رفعش الكأس.",
+                "نيمار بعد صافرة النهاية"
+            ],
+            [
+                "وبعدها بسنين، تجربة باريس قربت من نهايتها.",
+                "نيمار بقميص باريس في موسم أخير"
+            ],
+            [
+                "إيه أكبر محطة وصل لها مع باريس في دوري الأبطال؟ الإجابة في الجزء 13.",
+                "كأس متغطي"
+            ]
+        ]
+    },
+    {
+        "t": "المونديال.. حلم كل مرة يتأجل",
+        "y": "2018–2022",
+        "e": "وجع",
+        "tx": "روسيا · قطر · البرازيل",
+        "h2": "ثلاث كؤوس عالم.. ونيمار كل مرة يقرب من الحلم وبعدين يخرج.",
+        "v": "احكي بإحساس متزن، من غير تهويل. خلي محطات 2018 و2022 واضحة، خصوصًا هدف كرواتيا والخروج بركلات الترجيح.",
+        "pin": "بعد مونديال قطر، نيمار راح الهلال في 2023.. إيه الإصابة اللي قلبت الرحلة؟ الإجابة في الجزء 14 👇",
+        "a": 8,
+        "r": 7,
+        "src": [
+            12,
+            13,
+            4
+        ],
+        "q": [
+            "Neymar Brazil 2018 World Cup",
+            "Neymar Brazil Croatia 2022 World Cup injury",
+            "Neymar Brazil World Cup 2022 Croatia goal"
+        ],
+        "ans": [
+            0,
+            "كرواتيا"
+        ],
+        "beats": [
+            [
+                "[slow] كرواتيا.. المنتخب اللي وقف حلم البرازيل في مونديال قطر.",
+                "شعار كرواتيا والبرازيل"
+            ],
+            [
+                "بعد 2014، نيمار لعب كأس العالم 2018 في روسيا.",
+                "نيمار في مونديال روسيا"
+            ],
+            [
+                "سجل قدام كوستاريكا والمكسيك، لكن البرازيل خرجت قدام بلجيكا.",
+                "نتيجة البرازيل وبلجيكا"
+            ],
+            [
+                "في 2021، وصل مع البرازيل نهائي كوبا أمريكا على ماراكانا.",
+                "نيمار في نهائي كوبا أمريكا"
+            ],
+            [
+                "لكن الأرجنتين كسبت بهدف، واللقب راح لميسي ورفاقه.",
+                "نتيجة النهائي"
+            ],
+            [
+                "قطر 2022 كانت فرصته الثالثة، والكل مستني إنه يقود البرازيل.",
+                "نيمار في مونديال قطر"
+            ],
+            [
+                "اتصاب في أول مباراة، ورجع بعد غياب لمرحلة خروج المغلوب.",
+                "نيمار على مقاعد البدلاء"
+            ],
+            [
+                "قدام كوريا الجنوبية، رجع وسجل، والبرازيل كسبت بأربعة أهداف.",
+                "نيمار يحتفل بهدفه"
+            ],
+            [
+                "وفي ربع النهائي قدام كرواتيا، سجل هدف في الوقت الإضافي.",
+                "هدف نيمار أمام كرواتيا"
+            ],
+            [
+                "كان على بعد دقائق من التأهل، لكن كرواتيا تعادلت في النهاية.",
+                "لوحة نتيجة 1-1"
+            ],
+            [
+                "وبعدها البرازيل خرجت بركلات الترجيح، ونيمار ما لحقش يسدد.",
+                "لاعبو البرازيل بعد المباراة"
+            ],
+            [
+                "ثلاث مشاركات في كأس العالم، وثلاث نهايات صعبة على نفس الحلم.",
+                "ثلاث صور للمونديال"
+            ],
+            [
+                "وفي 2023، كان قدامه فصل جديد في السعودية.. لكنه اتقلب بإصابة.",
+                "طائرة تتجه إلى السعودية"
+            ]
+        ]
+    },
+    {
+        "t": "الهلال.. إصابة غيّرت الطريق",
+        "y": "2023–2025",
+        "e": "وجع",
+        "tx": "الهلال · الرباط الصليبي",
+        "h2": "نيمار راح الهلال في صفقة كبيرة.. وبعدها الإصابة حبسته بعيد عن الملعب.",
+        "v": "ابدأ بتقديم الانتقال كخطوة جديدة، وبعدها خفّض الإيقاع عند الإصابة وفترة الغياب الطويلة.",
+        "pin": "بعد نهاية رحلته مع الهلال، نيمار رجع لأي نادي في يناير 2025؟ الإجابة في الجزء 15 👇",
+        "a": 7,
+        "r": 6,
+        "src": [
+            13,
+            4,
+            14
+        ],
+        "q": [
+            "Neymar Al Hilal 2023",
+            "Neymar ACL injury Brazil Uruguay 2023",
+            "Neymar Al Hilal injury return"
+        ],
+        "ans": [
+            1,
+            "الرباط الصليبي"
+        ],
+        "beats": [
+            [
+                "[intrigued] الرباط الصليبي.. الإصابة اللي قلبت مسار نيمار في السعودية.",
+                "نيمار بقميص الهلال"
+            ],
+            [
+                "في أغسطس 2023، نيمار انتقل للهلال السعودي بعد سنين في أوروبا.",
+                "تقديم نيمار في الهلال"
+            ],
+            [
+                "كانت خطوة جديدة، وجمهور الهلال استقبله بحفاوة كبيرة.",
+                "مدرجات الهلال"
+            ],
+            [
+                "لكن في أكتوبر، وهو بيلعب مع البرازيل، حصلت الإصابة الأخطر.",
+                "مباراة البرازيل وأوروجواي"
+            ],
+            [
+                "قطع في الرباط الصليبي، ومعاه إصابة في الغضروف الهلالي للركبة.",
+                "توضيح تشريحي مبسط للركبة"
+            ],
+            [
+                "الغياب طال، ورحلة العودة كانت أصعب من المتوقع.",
+                "تدريبات تأهيل داخل صالة"
+            ],
+            [
+                "مع الهلال، شارك في سبع مباريات بس بسبب الإصابات المتكررة.",
+                "رقم 7 على خلفية الهلال"
+            ],
+            [
+                "وفي يناير 2025، الناديين أنهوا التعاقد بالتراضي.",
+                "خبر إنهاء التعاقد"
+            ],
+            [
+                "كانت محطة قصيرة جدًا مقارنة بحجم الصفقة والانتظارات.",
+                "قميص الهلال بيتطوي"
+            ],
+            [
+                "لكن نيمار كان عارف إن فيه مكان مستنيه من أول يوم.",
+                "لقطة لجمهور سانتوس"
+            ],
+            [
+                "مكان بدأ منه، واتحول فيه من طفل لموهبة عالمية.",
+                "ملعب فيلا بيلميرو"
+            ],
+            [
+                "قرر يرجع البرازيل، ويبدأ من جديد قدام الجمهور اللي عرفه أولًا.",
+                "طائرة تهبط في البرازيل"
+            ],
+            [
+                "رجع لمين في يناير 2025؟ الإجابة في الجزء 15.",
+                "شعار نادي متغطي"
+            ]
+        ]
+    },
+    {
+        "t": "العودة للبيت.. نيمار يرجع سانتوس",
+        "y": "2025",
+        "e": "انتصار",
+        "tx": "رجوع إلى فيلا بيلميرو",
+        "h2": "بعد 12 سنة بعيد، نيمار رجع للنادي اللي صنع اسمه.. سانتوس.",
+        "v": "نبرة حنين ودفء. خليك قريب من إحساس الجمهور، وبعدها ركز على إن العودة كانت بداية طريق مش نهاية.",
+        "pin": "في 2026، إيه القرار اللي أخده نيمار بعد خروج البرازيل من كأس العالم؟ الإجابة في الجزء 16 👇",
+        "a": 8,
+        "r": 6,
+        "src": [
+            14,
+            4,
+            0
+        ],
+        "q": [
+            "Neymar Santos return 2025 presentation",
+            "Neymar Santos return February 2025 Botafogo",
+            "Neymar Santos fans 2025"
+        ],
+        "ans": [
+            0,
+            "سانتوس"
+        ],
+        "beats": [
+            [
+                "[excited] سانتوس.. نيمار رجع للمكان اللي بدأ منه كل شيء.",
+                "شعار سانتوس وملعب فيلا بيلميرو"
+            ],
+            [
+                "في يناير 2025، أعلن رجوعه للنادي بعد 12 سنة بعيد.",
+                "خبر عودة نيمار"
+            ],
+            [
+                "من هنا خرج لأوروبا، ومن هنا قرر يبدأ محاولة جديدة.",
+                "صورة نيمار القديم والجديد"
+            ],
+            [
+                "الجمهور استقبله كأنه راجع لبيته، مش مجرد صفقة جديدة.",
+                "مدرجات سانتوس تهتف لنيمار"
+            ],
+            [
+                "وأول ظهور بعد العودة جه في يوم عيد ميلاده الـ33.",
+                "رقم 33 وتاريخ 5 فبراير"
+            ],
+            [
+                "نزل بديل قدام بوتافوجو، والمباراة انتهت بالتعادل 1-1.",
+                "لقطة نيمار في مباراة العودة"
+            ],
+            [
+                "كانت أول مباراة ليه بعد غياب طويل بسبب إصابة الركبة.",
+                "نيمار يدخل الملعب"
+            ],
+            [
+                "ماكانش مطلوب منه يرجع في يوم وليلة؛ كان محتاج وقت ومباريات.",
+                "تدريبات استشفاء"
+            ],
+            [
+                "لكن مجرد رجوعه غير إحساس جمهور سانتوس بالنادي.",
+                "جمهور يرفع قميص رقم 10"
+            ],
+            [
+                "في 2025، بدأ يحاول يستعيد الإيقاع ويقود فريقه من جديد.",
+                "نيمار بقميص سانتوس"
+            ],
+            [
+                "والحكاية ما وقفتش عند العودة؛ كان لسه قدامه تحدي كبير.",
+                "تقويم يتحول إلى 2026"
+            ],
+            [
+                "في الصيف اللي بعده، رجع يظهر مع منتخب البرازيل في كأس العالم.",
+                "نيمار مع منتخب البرازيل 2026"
+            ],
+            [
+                "لكن نهاية رحلته الدولية كانت أقرب مما الناس كانت متخيلة.",
+                "قميص البرازيل مع علامة استفهام"
+            ]
+        ]
+    },
+    {
+        "t": "الفصل الدولي الأخير.. ولسه الحكاية مكملة",
+        "y": "2026–2027",
+        "e": "وجع",
+        "tx": "80 هدف دولي · سانتوس حتى 2027",
+        "h2": "نيمار ودّع منتخب البرازيل في 2026.. لكنه اختار يكمل مع سانتوس.",
+        "v": "نبرة مؤثرة في وداع المنتخب، ثم اختم بأمل هادي عند تجديد عقد سانتوس. لا تقدّم المستقبل كأنه مضمون.",
+        "pin": "إيه أكتر لحظة في رحلة نيمار فضلت في ذاكرتك؟ اكتبها في التعليقات 👇",
+        "a": 8,
+        "r": 6,
+        "src": [
+            15,
+            16,
+            17,
+            14
+        ],
+        "q": [
+            "Neymar Santos 2026 season",
+            "Neymar Brazil 2026 World Cup farewell",
+            "Neymar Santos contract 2027"
+        ],
+        "ans": [
+            3,
+            "اعتزل"
+        ],
+        "film": "سانتوس جدّد عقد نيمار لحد 31 ديسمبر 2027، بعد موسم 2026 ساهم فيه بـ22 هدفًا وصناعة في 33 مباراة. الفصل القادم لسه ما اتكتبش.",
+        "beats": [
+            [
+                "[slow] اعتزل اللعب الدولي.. لكن نيمار ما قالش إن قصته مع الكورة انتهت.",
+                "نيمار بقميص البرازيل"
+            ],
+            [
+                "في كأس العالم 2026، رجع لقائمة البرازيل بعد غياب طويل عن المنتخب.",
+                "نيمار في تدريبات المنتخب"
+            ],
+            [
+                "شارك في مباراتين، وكانت مواجهة النرويج آخر ظهور دولي ليه.",
+                "البرازيل ضد النرويج"
+            ],
+            [
+                "بعد الخروج، قال إن رحلته مع المنتخب انتهت.",
+                "نيمار بعد صافرة النهاية"
+            ],
+            [
+                "أنهى مشواره بـ80 هدف دولي في 130 مباراة، كأكبر هداف للبرازيل.",
+                "80 هدفًا و130 مباراة"
+            ],
+            [
+                "من أول هدف ضد أمريكا سنة 2010، لحد آخر هدف في مونديال 2026.",
+                "خط زمني 2010–2026"
+            ],
+            [
+                "لكن على مستوى الأندية، كان لسه عنده مشروع مع سانتوس.",
+                "نيمار بقميص سانتوس"
+            ],
+            [
+                "في موسم 2026، ساهم في 22 هدفًا خلال 33 مباراة.",
+                "عداد 22 مساهمة و33 مباراة"
+            ],
+            [
+                "وساعد الفريق يرجع للمشاركة في كوبا ليبرتادوريس.",
+                "كأس ليبرتادوريس وشعار سانتوس"
+            ],
+            [
+                "وفي ديسمبر 2026، أعلن سانتوس تجديد عقده حتى نهاية 2027.",
+                "خبر تجديد العقد"
+            ],
+            [
+                "إجمالي رصيده مع سانتوس وصل إلى 162 هدفًا في 291 مباراة.",
+                "162 هدفًا و291 مباراة"
+            ],
+            [
+                "[short pause] رجع للنادي اللي بدأ منه، وودّع المنتخب، ولسه بيحاول يكتب فصل جديد.",
+                "نيمار وسط جمهور سانتوس"
+            ],
+            [
+                "تفتكر فصل نيمار القادم هيكون فيه لقب قاري جديد؟ الإجابة في الفيلم الكامل.",
+                "كأس ليبرتادوريس وعلامة استفهام"
+            ]
+        ]
+    }
+];
+        const L = [
+    [
+        "FIFA: نيمار وأكاديمية سانتوس",
+        "https://www.fifa.com/en/articles/santos-academy-pele-pepe-clodoaldo-neymar-rodrygo-best-graduates"
+    ],
+    [
+        "Neymar Jr: السيرة والمسيرة الرسمية",
+        "https://www.neymarjr.com/en/football/career"
+    ],
+    [
+        "FIFA Puskás: هدف نيمار أمام فلامنجو 2011",
+        "https://www.fifa.com/en/member-associations/france/articles/fifa-puskas-award-winners-ronaldo-zlatan-son-neymar-salah-the-best"
+    ],
+    [
+        "FIFA: نيمار وكأس القارات وأولمبياد ريو",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/neymar-anniversary-highlights-stats-trivia"
+    ],
+    [
+        "CBF: تسجيل نيمار ومسيرته مع البرازيل",
+        "https://www.cbf.com.br/selecao-brasileira/noticias/convocacoes-selecao-masculina/a/neymar-e-registrado-no-bid-da-cbf"
+    ],
+    [
+        "UEFA: انتقال نيمار إلى برشلونة 2013",
+        "https://www.uefa.com/uefachampionsleague/news/0209-0e84f9ac0f8c-8b0abdbf30ce-1000--barcelona-to-tie-up-neymar-deal/"
+    ],
+    [
+        "FIFA: إصابة نيمار في مونديال 2014",
+        "https://inside.fifa.com/tournaments/mens/worldcup/2014brazil/news/worldcupathome-brazil-colombia-2014-neymar-3072768"
+    ],
+    [
+        "UEFA: نهائي برشلونة ويوفنتوس 2015",
+        "https://www.uefa.com/uefachampionsleague/news/0252-0cd2c6a4864d-8c8d00efd1bd-1000--barcelona-see-off-juventus-/"
+    ],
+    [
+        "UEFA: أرقام نيمار ومسيرته مع برشلونة",
+        "https://www.uefa.com/news/024e-0e99612f5f48-479aef8e2056-1000--neymar-at-30-how-great-is-he/"
+    ],
+    [
+        "FIFA: ذهبية نيمار في أولمبياد ريو 2016",
+        "https://inside.fifa.com/tournaments/mens/mensolympic/rio2016/news/neymar-s-golden-touch-illuminates-maracana-2823218"
+    ],
+    [
+        "UEFA: ريمونتادا برشلونة أمام باريس 2017",
+        "https://www.uefa.com/uefachampionsleague/news/0237-0e966c1b69f6-14f87a701fd9-1000--report-barca-s-historic-comeback/"
+    ],
+    [
+        "BBC: انتقال نيمار إلى باريس مقابل 222 مليون يورو",
+        "https://bbc.com.im/sport/football/40762417"
+    ],
+    [
+        "FIFA: مشاركات نيمار في كأس العالم 2014 و2018 و2022",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/last-dance-star-players"
+    ],
+    [
+        "AFC: الهلال ينهي تعاقده مع نيمار",
+        "https://www.the-afc.com/en/more/domestic_leagues.html/news/al-hilal-part-ways-with-neymar"
+    ],
+    [
+        "Reuters: عودة نيمار إلى سانتوس في فبراير 2025",
+        "https://www.reuters.com/sports/soccer/neymar-makes-lacklustre-santos-return-1-1-draw-with-botafogo-2025-02-06/"
+    ],
+    [
+        "FIFA: وداع نيمار للمنتخب بعد مونديال 2026",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/stars-retiring-neymar-neuer-ochoa-deschamps"
+    ],
+    [
+        "BBC: نيمار يعلن نهاية مشواره مع البرازيل",
+        "https://www.bbc.com/sport/football/articles/clyww4w1rl8o"
+    ],
+    [
+        "Reuters: نيمار يجدد عقده مع سانتوس حتى 2027",
+        "https://www.reuters.com/sports/soccer/neymar-extends-santos-contract-through-2027-2026-12-22/"
+    ]
+];        const $ = id => document.getElementById(id);
+        const FE = { "فضول": "#8db4ff", "وجع": "#ff8173", "انتصار": "#e8c15a" };
+        const clean = s => s.replace(/\[[^\]]*\]\s*/g, "").trim();
+        const wc = s => clean(s).split(/\s+/).filter(w => /[0-9A-Za-z\u0600-\u06FF]/.test(w)).length;
+        const bd = b => wc(b[0]) / 2.5 + (b[0].match(/\[short pause\]/g) || []).length * 0.4;
+        S.forEach(s => {
+            let t = 0; s.tm = s.beats.map(b => { const d = bd(b), o = { a: t, b: t + d }; t += d; return o }); s.T = Math.round(t); s.W = s.beats.reduce((n, b) => n + wc(b[0]), 0); s.cl = s.beats.map(b => clean(b[0])); s.full = s.beats.map(b => b[0]); s.tot = t; s.hw = wc(s.beats[0][0]);
+            s.ap = Math.round(s.tm[s.a].a / t * 100)
+        });
+        const R = x => Math.round(x);
+        const lastLn = s => s.cl[s.cl.length - 1];
+        const ask = s => lastLn(s).split(" الإجابة في ")[0];
+        const part = i => i < S.length - 1 ? `الإجابة في الجزء ${i + 2}` : "الإجابة في الفيلم الكامل";
+        const ansAt = s => { const [k, w] = s.ans; return s.tm[k].a + (s.full[k].match(/\[short pause\]/g) || []).length * 0.4 + wc(s.cl[k].slice(0, s.cl[k].indexOf(w))) / 2.5 };
+        const link = i => { const s = S[i], n = S[i + 1]; return n ? n.cl[n.ans[0]] : s.film };
+        const kls = (s, k) => k === 0 ? "k0" : k === s.r ? "kr" : k === s.a ? "ka" : k === s.beats.length - 1 ? "ke" : "";
+        const LAB = { k0: ["هوك", "#8db4ff"], kr: ["إعادة شد", "#e8c15a"], ka: ["الإجابة", "#7be0a4"], ke: ["سؤال للي بعده", "#ff8173"] };
+        const TABS = [["s", "السكريبت"], ["v", "الصوت"], ["m", "المونتاج"], ["p", "النشر"]];
+        $("nav").innerHTML = S.map((s, i) => `<button class="chip" data-go="${i}" data-e="${s.e}"><i>${i + 1}</i><span><b>${s.t}</b><small>${s.e} · ${s.y}</small></span></button>`).join("");
+        function card(s, i) {
+            const nx = S[i + 1];
+            const lines = s.beats.map((b, k) => { const c = kls(s, k), l = LAB[c]; const lb = l && c === "ke" && !nx ? "سؤال الفيلم" : l && l[0]; return `<div class="ln ${c}"><span class="tm">${R(s.tm[k].a)}–${R(s.tm[k].b)}s</span><span>${s.cl[k]}</span>${l ? `<span class="bd" style="--c:${l[1]}">${lb}</span>` : ""}</div>` }).join("");
+            const tl = s.beats.map((b, k) => `<i class="${kls(s, k) ? "k" + (kls(s, k) === "k0" ? "0" : kls(s, k) === "kr" ? "r" : kls(s, k) === "ka" ? "a" : "e") : ""}" style="flex:${(s.tm[k].b - s.tm[k].a).toFixed(2)}"></i>`).join("");
+            const cuts = s.beats.map((b, k) => { const d = s.tm[k].b - s.tm[k].a; return `<div class="cut"><span class="tm">${R(s.tm[k].a)}–${R(s.tm[k].b)}s</span><div><div class="nt">${k === s.beats.length - 1 ? `مكتوب على الشاشة: «${ask(s)}» وتحته «${part(i)}» · الخلفية: ` : ""}${b[1]}${d > 5.5 ? "<em>لقطة طويلة: قسّمها لقطتين</em>" : ""}</div><div class="ln2">${s.cl[k]}</div></div></div>` }).join("");
+            const src = s.src.map(n => `<a href="${L[n][1]}" target="_blank" rel="noopener">${L[n][0]}</a>`).join("");
+            return `<article class="card" id="s${i}" data-e="${s.e}" data-i="${i}">
+<div class="top"><span class="badge">Short ${i + 1} من ${S.length}</span><span class="tag">${s.e}</span><span class="yr">${s.y}</span></div>
+<h2>${s.t}</h2>
+<div class="cols"><div class="side"><div class="phone"><div class="bg"><div class="bgy">${s.y.replace(/^.*?(\d{4}).*$/, "$1")}</div><div class="bgt">${s.t}</div><div class="bgm">9:16 · حط صورتك بزرار «غيّر الصورة»</div></div><img class="pic" alt="" hidden><div class="shade"></div><div class="ov"><span>${s.tx}</span></div><div class="cap"></div></div>
+<div class="pbtn"><label>📷 غيّر الصورة<input type="file" accept="image/*" data-file="${i}" hidden></label><button class="x" data-rm="${i}" hidden>إزالة</button></div></div>
+<div class="main"><div class="tabs" role="tablist">${TABS.map((t, k) => `<button class="tab" role="tab" id="t${i}${t[0]}" aria-selected="${k === 0}" aria-controls="p${i}${t[0]}" data-tab="${i}:${t[0]}">${t[1]}</button>`).join("")}</div>
+<section class="panel" role="tabpanel" id="p${i}s" aria-labelledby="t${i}s">
+<div class="stats"><span>⏱ المدة <b>${s.T} ثانية</b></span><span>📝 <b>${s.W}</b> كلمة</span><span>الهوك <b>${s.hw}</b> كلمة</span><span>الإجابة عند <b>${s.ap}%</b></span></div>
+<div class="box"><h3>الهوك الأساسي (أول 3 ثواني)</h3><p class="hk">${s.cl[0]}</p><span class="lab">بديل للاختبار (A/B)</span><p>${s.h2}</p><span class="lab">النص على الشاشة من أول فريم</span><p>${s.tx}</p></div>
+<div class="box"><h3>السكريبت النضيف<button class="cp" data-c="${i}:cl">نسخ</button></h3>
+<div class="tl" aria-hidden="true">${tl}</div><div class="lg2"><span style="--c:#8db4ff">هوك</span><span style="--c:#e8c15a">إعادة شد</span><span style="--c:#7be0a4">الإجابة</span><span style="--c:#ff8173">سؤال في الآخر</span></div>
+${lines}<span class="lab">مكتوب على الشاشة في آخر لقطة</span><p>${ask(s)}<br><b style="color:var(--g2)">${part(i)}</b></p><div class="row"><button class="btn gold" data-tp="${i}">▶ وضع التلقين</button></div></div></section>
+<section class="panel" role="tabpanel" id="p${i}v" aria-labelledby="t${i}v" hidden>
+<div class="box"><h3>الأداء الصوتي</h3><p>${s.v}</p><span class="lab">الإيقاع: حوالي ${(s.W / s.T).toFixed(1)} كلمة في الثانية، والمدة ${s.T} ثانية</span></div>
+<div class="box"><h3>نسخة Google AI Studio (بالتاجز)<button class="cp" data-c="${i}:ai">نسخ</button></h3><pre class="ai">${s.full.join("\n")}</pre><div class="tags">التاجز بين [ ] بتتشال تلقائي من النسخة النضيفة. [short pause] بتزوّد 0.4 ثانية على المدة.</div></div></section>
+<section class="panel" role="tabpanel" id="p${i}m" aria-labelledby="t${i}m" hidden>
+<div class="box"><h3>خطة المونتاج (${s.beats.length} لقطات على ${s.T} ثانية)</h3>${cuts}<span class="lab">التوقيت محسوب من عدد كلمات كل سطر. غيّر الصورة أو الزووم كل 2-3 ثواني حتى جوه اللقطة الواحدة.</span></div></section>
+<section class="panel" role="tabpanel" id="p${i}p" aria-labelledby="t${i}p" hidden>
+<div class="box"><h3>التعليق المثبّت<button class="cp" data-c="${i}:pin">نسخ</button></h3><p>${s.pin}</p><span class="lab">${nx ? `بيشوّق للشورت ${i + 2}: «${nx.t}» من غير ما يحرق إجابته` : "آخر شورت: بيفتح النقاش وبيشوّق للفيلم الكامل"}</span></div>
+<div class="box"><h3>فحص الوصلة<button class="cp" data-c="${i}:link">نسخ</button></h3><span class="lab">السؤال في آخر شورت ${i + 1}</span><p><b style="color:var(--r)">${ask(s)}</b></p><span class="lab">${nx ? `الإجابة في شورت ${i + 2}` : "الإجابة اللي لازم تتقال في الفيلم"}</span><p><b style="color:var(--b)">${link(i)}</b></p><span class="lab">${nx ? `بتتقال عند الثانية ${R(ansAt(nx))} من ${nx.T}، يعني بعد ${Math.floor(ansAt(nx) / nx.tot * 100)}% من الشورت.` : "الفيلم لسه ماتعملش، فخلّي الإجابة دي في نصه التاني."}</span></div>
+<div class="box"><h3>مصادر الشورت</h3><div class="chips">${src}</div></div></section>
+</div></div></article>`}
+        $("list").innerHTML = S.map(card).join("");
+        $("foot").innerHTML = `<h3>المصادر (راجع الروابط قبل النشر)</h3><ul>${L.map(l => `<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join("")}</ul>
+<h3>ملاحظات قبل التسجيل</h3><ul>
+<li>مسار سانتوس: انضم نيمار للأكاديمية سنة 2003 وعنده 11 سنة، وظهر مع الفريق الأول سنة 2009 وعنده 17 سنة. في فترته الأولى مع سانتوس، لعب 225 مباراة وسجل 136 هدفًا حسب FIFA.</li>
+<li>هدف فلامنجو الشهير كان يوم 27 يوليو 2011، وفاز بجائزة بوشكاش. راجع مصدر FIFA قبل استخدام لقطة الهدف أو أرقامه.</li>
+<li>نيمار سجل أربعة أهداف في خمس مباريات بكأس القارات 2013، وسجل في النهائي أمام إسبانيا، وفاز بالكرة الذهبية كأفضل لاعب.</li>
+<li>في ربع نهائي مونديال 2014 أمام كولومبيا، تعرض لإصابة في الظهر أنهت مشاركته في البطولة. لم يشارك في نصف النهائي أمام ألمانيا.</li>
+<li>في موسم 2014-15، سجل نيمار في نهائي دوري الأبطال أمام يوفنتوس، وأنهى البطولة بعشرة أهداف بالتساوي مع ميسي ورونالدو.</li>
+<li>في نهائي أولمبياد ريو 2016، سجل نيمار ركلة الترجيح الحاسمة أمام ألمانيا، ليحرز منتخب البرازيل أول ذهبية أولمبية له في كرة القدم للرجال.</li>
+<li>في ريمونتادا 6-1 أمام باريس يوم 8 مارس 2017، سجل نيمار هدفين وصنع تمريرة الهدف الأخير لسيرجي روبرتو.</li>
+<li>انتقال نيمار إلى باريس كان مقابل 222 مليون يورو، وهي قيمة الشرط الجزائي التي دفعتها باريس حسب التغطية وقتها.</li>
+<li>في أكتوبر 2023، تعرض لقطع في الرباط الصليبي وإصابة في الغضروف الهلالي مع منتخب البرازيل. الهلال أعلن إنهاء التعاقد بالتراضي في يناير 2025 بعد سبع مشاركات فقط.</li>
+<li>عاد إلى سانتوس في يناير 2025، ولعب أول مباراة بعد العودة يوم 5 فبراير 2025 أمام بوتافوجو.</li>
+<li>في 2026، أعلن نيمار انتهاء مشواره الدولي بعد خروج البرازيل أمام النرويج. أنهى مسيرته الدولية بـ80 هدفًا في 130 مباراة وفق التغطية المنشورة بعد البطولة.</li>
+<li>في 22 ديسمبر 2026، أعلن سانتوس تجديد عقده حتى ديسمبر 2027. أرقام النادي المنشورة: 162 هدفًا في 291 مباراة مع سانتوس عبر الفترتين، و22 مساهمة تهديفية في 33 مباراة خلال 2026.</li>
+<li>الصور بتتحمّل تلقائيًا من Wikimedia Commons بشرط إن اسم الصورة أو وصفها يحتوي على Neymar، ومن غير تكرار داخل الصفحة. لو صورة مناسبة ما ظهرتش، تقدر تضيف صورتك بزرار «غيّر الصورة»؛ الصور اللي ترفعها بتتحفظ محليًا في المتصفح.</li>
+</ul>`;
+
+        /* النسخ */
+        const get = (i, k) => ({ cl: S[i].cl.join("\n"), ai: S[i].full.join("\n"), pin: S[i].pin, link: ask(S[i]) + "\n" + link(i) })[k];
+        function fb(t) { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand("copy") } catch (e) { } a.remove(); return ok }
+        async function copy(t) { try { await navigator.clipboard.writeText(t); return true } catch (e) { return fb(t) } }
+        /* الأحداث */
+        function setTab(i, k) { TABS.forEach(t => { const on = t[0] === k; $("t" + i + t[0]).setAttribute("aria-selected", on); $("p" + i + t[0]).hidden = !on }) }
+        document.addEventListener("click", async e => {
+            const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+            if (d.main) { ["shorts", "film"].forEach(x => $(x).hidden = x !== d.main); $("rulesbox").hidden = d.main !== "shorts"; document.querySelectorAll("[data-main]").forEach(x => x.classList.toggle("on", x === b)) }
+            if (d.go !== undefined) $("s" + d.go).scrollIntoView();
+            if (d.tab) { const p = d.tab.split(":"); setTab(p[0], p[1]) }
+            if (d.c) { const p = d.c.split(":"), ok = await copy(get(p[0], p[1])); b.textContent = ok ? "اتنسخ ✓" : "تعذر النسخ"; setTimeout(() => b.textContent = "نسخ", 1500) }
+            if (d.tp !== undefined) { tb.innerHTML = S[d.tp].cl.map(x => `<p>${x}</p>`).join(""); $("tp").classList.add("on"); tb.scrollTop = pos = 0 }
+            if (d.rm !== undefined) { try { localStorage.removeItem("nlj" + d.rm) } catch (x) { } custom.delete(+d.rm); b.hidden = true; resetPic(+d.rm); loadAuto(+d.rm) }
+            if (b.id === "tpx") closeTp();
+            if (b.id === "tpp") { if (pr) stop(); else { b.textContent = "⏸ وقف"; pos = tb.scrollTop; run() } }
+        });
+        /* التلقين */
+        const tb = $("tpb"); let pr = 0, pos = 0;
+        function run() { pos += +$("tps").value / 6; tb.scrollTop = pos; pr = requestAnimationFrame(run) }
+        function stop() { cancelAnimationFrame(pr); pr = 0; $("tpp").textContent = "▶ ابدأ" }
+        function closeTp() { stop(); $("tp").classList.remove("on") }
+        $("tpf").oninput = e => tb.style.fontSize = e.target.value + "px";
+        document.addEventListener("keydown", e => { if (e.key === "Escape" && $("tp").classList.contains("on")) closeTp() });
+        /* الصور */
+        const custom = new Set(), used = new Set();
+        const card_ = i => $("s" + i), pic = i => card_(i).querySelector(".pic"), cap = i => card_(i).querySelector(".cap");
+        function resetPic(i) { const im = pic(i); im.hidden = true; im.removeAttribute("src"); cap(i).textContent = "" }
+        function showPic(i, src, html) { const im = pic(i); im.onload = () => { im.hidden = false }; im.onerror = () => { im.hidden = true; cap(i).textContent = "" }; im.src = src; cap(i).innerHTML = html || "" }
+        const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        const strip = h => (h || "").replace(/<[^>]*>/g, "").trim();
+        async function api(q) {
+            const r = await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=" + encodeURIComponent(q)); const j = await r.json();
+            return Object.values((j.query || {}).pages || {}).filter(p => p.imageinfo && p.imageinfo[0]).sort((a, b) => (a.index || 0) - (b.index || 0))
+        }
+        function okp(p) {
+            const x = p.imageinfo[0], m = x.extmetadata || {}, txt = norm(p.title + " " + strip((m.ImageDescription || {}).value) + " " + strip((m.ObjectName || {}).value));
+            return /neymar/.test(txt) && /\.(jpe?g|png|webp)$/i.test(p.title) && !used.has(p.title)
+        }
+        async function findImg(i) { for (const q of S[i].q) { let r; try { r = (await api(q)).find(okp) } catch (e) { return null } if (r) { used.add(r.title); return r } } return null }
+        async function loadAuto(i) {
+            if (custom.has(i)) return; const p = await findImg(i); if (!p || custom.has(i)) return; const x = p.imageinfo[0], m = x.extmetadata || {};
+            showPic(i, x.thumburl || x.url, `<a href="${x.descriptionurl}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${strip((m.Artist || {}).value).slice(0, 40)} · ${strip((m.LicenseShortName || {}).value)}`)
+        }
+        function userPic(i, url, save) { custom.add(i); showPic(i, url, "صورتك"); card_(i).querySelector("[data-rm]").hidden = false; if (save) { try { localStorage.setItem("nlj" + i, url) } catch (e) { } } }
+        document.addEventListener("change", e => {
+            const f = e.target.dataset.file; if (f === undefined || !e.target.files[0]) return; const i = +f, fr = new FileReader();
+            fr.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); userPic(i, c.toDataURL("image/jpeg", .82), true) }; im.src = fr.result }; fr.readAsDataURL(e.target.files[0]); e.target.value = ""
+        });
+        (async () => {
+            for (let i = 0; i < S.length; i++) { let u = null; try { u = localStorage.getItem("nlj" + i) } catch (e) { } if (u) userPic(i, u, false) }
+            for (let i = 0; i < S.length; i++)await loadAuto(i)
+        })();
+        /* الفهرس: الكارت الحالي */
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const i = en.target.dataset.i; document.querySelectorAll(".card.cur,.chip.cur").forEach(x => x.classList.remove("cur")); en.target.classList.add("cur"); const c = document.querySelector(`.chip[data-go="${i}"]`); if (c) c.classList.add("cur") } }), { rootMargin: "-35% 0px -55% 0px" });
+            document.querySelectorAll("#list .card").forEach(c => io.observe(c))
+        }
+    </script>
+</body>
+
+</html>
