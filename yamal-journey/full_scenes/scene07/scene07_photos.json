@@ -1,0 +1,333 @@
+{
+  "scene_id": "scene07",
+  "file_name": "scene07_photos.json",
+  "scene_title": "فين يامال؟ في الشباك",
+  "project": "Yamal Journey",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 59,
+  "timing_note": "التوقيتات محسوبة من beats الخاصة بالشورت السابع في yamal-journey/yamal-journey.html بنفس طريقة المشروع: حذف تاجز الأداء بين [ ]، ثم عدد الكلمات ÷ 2.5، مع إضافة 0.4 ثانية لكل [short pause]. المدة الحسابية 59.2 ثانية. ملف scene07.wav موجود في المستودع، لكن هذه التوقيتات محسوبة من السكريبت وليست تحليلًا لموجة الصوت؛ راجع نقاط القطع على التسجيل قبل التصدير. تم تقسيم beat مقارنة يامال ببيليه إلى صورتين مختلفتين حتى يظهر الاثنان من دون تكرار رابط صورة.",
+  "visual_restrictions": {
+    "women": "ممنوع ظهور نساء أو فتيات في أي صورة أو لقطة نهائية، بما في ذلك المدرجات أو الجمهور أو الخلفيات أو الصور المؤطرة أو أطراف الكادر. افحص الصورة الأصلية كاملة وعالية الدقة قبل اعتمادها. إذا ظهر شخص لا يمكن التأكد من كونه رجلًا، استبدل الصورة؛ لا تعتمد على القص وحده لإخفائه.",
+    "nudity": "ممنوع العري أو أي محتوى غير مناسب.",
+    "review": "صور المعاينة أو الصور المصغرة لا تكفي لضمان خلو النسخة الأصلية من النساء. كل صورة Getty أو RFEF أو صورة مباراة يجب مراجعة نسختها الأصلية كاملة قبل التنزيل والمونتاج. صور الملعب والكرة الخالية من الأشخاص أقل مخاطرة، لكنها تظل بحاجة لفحص الملف الأصلي.",
+    "graphics": "صور فوتوغرافية فقط. مسموح كتابة التاريخ أو النتيجة أو عبارة قصيرة فوق الصورة، لكن لا تستبدل الصور ببوسترات أو رسوم أو بطاقات إحصائية. صورة غلاف Pelé من El Gráfico صورة فوتوغرافية مطبوعة؛ قصّها لإزالة اسم المجلة والنصوص إذا أردت صورة فوتوغرافية صافية.",
+    "crowds": "لا تستخدم لقطات جماهير أو مدرجات في beat هتاف «فين يامال؟». استخدم صورة الملعب الخالي مع صوت الهتاف أو النص فقط؛ هذا اختيار مقصود لتجنب ظهور نساء في الجمهور.",
+    "duplicates": "لا تكرر رابط الصورة نفسه في التايملاين النهائي. كل asset في التايملاين له رابط صورة مختلف.",
+    "spoilers": "لا تعرض نتيجة مباراة إسبانيا وفرنسا أو عدد أهداف مبابي ضد إسبانيا في هذا المشهد. صور مبابي في آخر لقطتين بورتريهات محايدة فقط؛ لا تستخدم صور احتفال أو نتيجة أو لقطة هدف تكشف إجابة سؤال الجزء التالي."
+  },
+  "rights_note": "الروابط للتجهيز والمعاينة وتحديد الصورة فقط، ولا تمنح حق إعادة النشر. صور Getty وFC Barcelona وRFEF وbeIN وAS وCLAD وغيرها محفوظة الحقوق أو تخضع لترخيص؛ اطلب الإذن/الترخيص المناسب قبل استخدامها على YouTube، واحتفظ باسم المصور والوكالة كما يطلب الترخيص. صفحة RFEF تنص صراحةً على منع إعادة إنتاج صورها من دون تصريح. صورة Pelé من Wikimedia Commons موسومة بأنها ضمن الملكية العامة في الأرجنتين؛ تحقق من وضع الحقوق في بلد النشر قبل الاعتماد عليها. بعض assets لا تحتوي image_url مباشرًا لأن صفحة المصدر هي مسار الحصول على النسخة المرخصة.",
+  "editorial_checks": [
+    "الافتتاحية: المقصود أول هدف ليامال في كأس العالم، وكان أمام السعودية في أتلانتا يوم 21 يونيو 2026. أعلن موقع برشلونة أن الهدف افتتح فوز إسبانيا 4-0 وأن عمره كان 18 سنة و343 يومًا. المصدر: https://www.fcbarcelona.com/en/football/first-team/news/4523396/lamine-yamal-opens-his-goalscoring-account-in-the-world-cup",
+    "راجع صياغة جملة بيليه قبل التسجيل النهائي: برشلونة يذكر أن يامال أصبح ثاني أصغر لاعب يسجل في كأس العالم وبطولة قارية دولية، لكنه يذكر أيضًا أنه ثامن أصغر هداف في تاريخ كأس العالم تحديدًا، خلف بيليه وجافي وقبل ميسي. لا تختصرها إلى «ثاني أصغر هداف في تاريخ كأس العالم»؛ الصياغة الحالية في السكريبت ممكن تُفهم بالشكل ده.",
+    "صورة Spain 2010 مرتبطة بجملة أن إسبانيا لم تتجاوز دور الـ16 منذ لقب 2010. اختَر صورة احتفال المنتخب الأول للرجال فقط، وافحص كامل الإطار قبل الاستخدام.",
+    "صورة تدريب يامال p05 من 20 يونيو 2026، قبل مباراة السعودية بيوم، لذلك تناسب جملة عودته من الإصابة قبل المباراة. لا تستخدم صورة تدريب يوليو التي تسبق نصف النهائي بدلًا منها؛ ستكون خارج ترتيب السرد.",
+    "في مباراة السعودية يوم 21 يونيو، يامال افتتح التسجيل في الدقيقة العاشرة تقريبًا؛ صورة p09 من تقرير برشلونة الرسمي عن هدفه. افحص الشخص غير الواضح البعيد عند الطرف الأيمن في النسخة الأصلية؛ إذا تعذر التأكد أنه رجل، استبدل اللقطة بصورة مرخصة أخرى لا يظهر فيها أشخاص غير محددين.",
+    "نتيجة إسبانيا أمام البرتغال 1-0 كانت في دور الـ16، ثم فازت إسبانيا على بلجيكا 2-1 في ربع النهائي. صورة ميرينو p12 بورتريه للاعب وليست لقطة من لحظة الهدف؛ استخدمها كصورة تعريفية فقط مع كتابة النتيجة كنص بسيط.",
+    "صورة أوناي سيمون p13 بورتريه رسمي للاعب، وليست لقطة تصدٍ في مباراة. استخدمها لتجسيد خط الدفاع/حارس المرمى عند جملة الهدف الوحيد الذي دخل مرمى إسبانيا، ولا تصفها بأنها لقطة تصدٍ.",
+    "جملة «فرنسا لازم تخاف من إسبانيا» تُنسب إلى يامال بعد الفوز على بلجيكا. استخدم صورة المؤتمر الصحفي أو بورتريه يامال، وليس صورة جماهير أو صورة مباراة مختلطة. مصدر الحوار: https://www.mundodeportivo.com/en/20260711/1004205275/lamine-yamal-if-france-has-to-fear-anyone-it-s-us.html",
+    "رقم مبابي 8 أهداف في beat ما قبل نصف النهائي هو رصيد لحظة كتابة السؤال قبل مواجهة إسبانيا؛ لا تستخدم أرقام الحصيلة النهائية للبطولة هنا ولا تُظهر ما حدث في نصف النهائي. صورة مبابي p15 وp16 من جلسة بورتريه قبل البطولة، وليستا دليلًا على نتيجة المواجهة.",
+    "مدة كل beat تقريبية مبنية على عدد الكلمات، وليست توقيتًا مستخرجًا من الملف الصوتي. طابقها مع scene07.wav في المونتاج، خصوصًا عند لقطة الهدف والعد التنازلي."
+  ],
+  "assets": [
+    {
+      "id": "p01",
+      "type": "photo",
+      "suggested_filename": "scene07_photo01_yamal_world_cup_portrait_teaser.jpg",
+      "description": "بورتريه منفرد للامين يامال بقميص إسبانيا الرسمي للمونديال؛ افتتاح بصري محايد للسؤال عن أول هدف له في كأس العالم.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/lamine-yamal-of-spain-poses-for-a-portrait-during-the-news-photo/2280945761",
+      "credit": "Karl Bridgeman - FIFA / FIFA via Getty Images؛ جلسة بورتريه رسمية يوم 9 يونيو 2026.",
+      "rights_status": "Getty Images rights-managed؛ يلزم ترخيص قبل الاستخدام.",
+      "download_note": "افتح صفحة Getty واطلب النسخة عالية الدقة. اختَر الإطار الفردي الذي يظهر فيه يامال وحده.",
+      "edit_note": "لقطة هوك: لقطة قريبة على يامال، من غير إضافة اسم السعودية أو نتيجة المباراة. افحص النسخة الكاملة قبل اعتمادها."
+    },
+    {
+      "id": "p02",
+      "type": "photo",
+      "suggested_filename": "scene07_photo02_spain_2010_world_cup_winners.jpg",
+      "description": "صورة فوتوغرافية لمنتخب إسبانيا للرجال في حقبة كأس العالم 2010، لتوضيح آخر مرة فازت فيها إسبانيا باللقب قبل مونديال 2026.",
+      "image_url": "https://prod-media.beinsports.com/image/Spain%20World%20Cup%202010.3840.JPG?ver=03-06-2025",
+      "source_page": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/xavi-hern%C3%A1ndez-hails-lamine-yamal-ahead-of-spain-vs-argentina-in-the-2026-world-cup-final-2026-07-17",
+      "credit": "beIN SPORTS؛ راجع صفحة المصدر لمعرفة المصور/الوكالة بدقة.",
+      "rights_status": "حقوق الناشر أو المصور/الوكالة محفوظة؛ يلزم إذن أو ترخيص.",
+      "edit_note": "استخدم لقطة الفريق فقط. افحص كل الوجوه والأطراف للتأكد من عدم ظهور نساء أو أشخاص غير محددي النوع. أضف 2010 كنص بسيط فوق الصورة."
+    },
+    {
+      "id": "p03",
+      "type": "photo",
+      "suggested_filename": "scene07_photo03_yamal_fifa_portrait_responsibility.jpg",
+      "description": "بورتريه رسمي آخر للامين يامال من جلسة FIFA 2026، يصلح لجملة الضغط والمسؤولية وعمره 18 سنة.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/lamine-yamal-of-spain-poses-for-a-portrait-during-the-news-photo/2281069811",
+      "credit": "Johnnie Izquierdo - FIFA / FIFA via Getty Images؛ جلسة بورتريه يوم 9 يونيو 2026.",
+      "rights_status": "Getty Images rights-managed؛ يلزم ترخيص قبل الاستخدام.",
+      "download_note": "اطلب النسخة المرخصة من صفحة Getty؛ لا تستخدم معاينة الموقع منخفضة الدقة كنسخة نهائية.",
+      "edit_note": "لقطة رأس وكتفين. يمكن كتابة 18 سنة بجانب الصورة؛ لا تضف إحصاءات غير موجودة في السكريبت."
+    },
+    {
+      "id": "p04",
+      "type": "photo",
+      "suggested_filename": "scene07_photo04_yamal_rfef_press_portrait.jpg",
+      "description": "صورة منفردة ليامال في المؤتمر الصحفي مع منتخب إسبانيا، بملابس التدريب الرسمية وخلفية الاتحاد الإسباني.",
+      "image_url": "https://rfef.es/sites/default/files/styles/noticias_image_content/public/n/2026-07-13_rp_lamine_yamal_0029.png.webp?itok=IhG0pnvo",
+      "source_page": "https://rfef.es/es/noticias/lamine-yamal-sera-un-dia-muy-especial",
+      "credit": "RFEF؛ صورة المؤتمر الصحفي قبل نصف نهائي كأس العالم يوم 14 يوليو 2026.",
+      "rights_status": "RFEF تنص على أن إعادة إنتاج الصور ممنوعة دون تصريح صريح؛ اطلب الإذن قبل الاستخدام.",
+      "edit_note": "استخدمها كصورة توضيحية لكلام يامال، ولا تدّعِ أن الصورة من مقابلة مختلفة. الصورة تظهر يامال وحده في المعاينة؛ افحص الأصل كاملًا."
+    },
+    {
+      "id": "p05",
+      "type": "photo",
+      "suggested_filename": "scene07_photo05_yamal_spain_training_june20_2026.jpg",
+      "description": "لامين يامال أثناء تدريب إسبانيا في أتلانتا يوم 20 يونيو 2026، قبل مواجهة السعودية بيوم؛ صورة مناسبة لعودته من الإصابة والاستعداد للمباراة.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.at/detail/nachrichtenfoto/lamine-yamal-of-spainreacts-during-the-training-and-nachrichtenfoto/2282499464",
+      "credit": "Florencia Tan Jun / Getty Images؛ تدريب ومؤتمر إسبانيا يوم 20 يونيو 2026.",
+      "rights_status": "Getty Images rights-managed؛ يلزم ترخيص قبل الاستخدام.",
+      "download_note": "اطلب النسخة الأصلية من Getty. توجد صور متعددة من نفس جلسة التدريب؛ اختَر إطارًا لا تظهر فيه أي امرأة أو شخص غير واضح.",
+      "edit_note": "هذه اللقطة تسبق مباراة السعودية بيوم، لذلك تحافظ على ترتيب القصة. لا تستبدلها بصورة تدريب من يوليو بعد مباريات دور المجموعات."
+    },
+    {
+      "id": "p06",
+      "type": "photo",
+      "suggested_filename": "scene07_photo06_mercedes_benz_stadium_atlanta_inside.jpg",
+      "description": "لقطة فوتوغرافية واسعة للملعب الداخلي في أتلانتا، دون جمهور أو أشخاص ظاهرين، لتحديد مكان المباراة.",
+      "image_url": "https://www.leisureopportunities.co.uk/images/HIGH28222_336690.jpg",
+      "source_page": "https://www.cladglobal.com/CLADnews/architecture-design/Work-completed-on-Mercedes-Benz-Stadiums-unique-retractable-roof-/338506",
+      "credit": "CLADglobal؛ صورة Mercedes-Benz Stadium في أتلانتا.",
+      "rights_status": "حقوق الصورة/الناشر محفوظة؛ يلزم التأكد من الترخيص قبل إعادة النشر.",
+      "edit_note": "لقطة establishing للملعب. اكتب Atlanta · 21 June 2026 كنص بسيط. الصورة المعاينة تظهر مدرجات خالية ولا أشخاصًا."
+    },
+    {
+      "id": "p07",
+      "type": "photo",
+      "suggested_filename": "scene07_photo07_atlanta_stadium_second_angle.jpg",
+      "description": "زاوية فوتوغرافية ثانية لملعب Mercedes-Benz في أتلانتا ومدرجاته الخالية؛ بديل بصري آمن نسبيًا لجملة هتاف الجماهير من دون عرض جمهور مختلط.",
+      "image_url": "https://cloudfront-eu-central-1.images.arcpublishing.com/diarioas/HMPNWNZYYNEBDAJ5655MSS3ZGI.jpg",
+      "source_page": "https://en.as.com/soccer/inside-mercedes-benz-stadium-the-busiest-stadium-in-america-f202605-n/",
+      "credit": "Diario AS؛ صورة داخلية للملعب في أتلانتا.",
+      "rights_status": "حقوق Diario AS أو المصور محفوظة؛ يلزم إذن/ترخيص قبل الاستخدام.",
+      "edit_note": "ضع عبارة «فين يامال؟» كنص مؤقت فوق صورة الملعب، واترك صوت الهتاف في التعليق. لا تضف صور مشجعين أو مدرجات مأهولة؛ شرط المشروع يمنع ظهور النساء."
+    },
+    {
+      "id": "p08",
+      "type": "photo",
+      "suggested_filename": "scene07_photo08_trionda_world_cup_ball_closeup.jpg",
+      "description": "صورة فوتوغرافية مقربة لكرة Trionda الرسمية لمونديال 2026 على أرض الملعب؛ مناسبة للعد التنازلي قبل رد يامال.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/the-official-world-cup-2026-match-ball-by-adidas-on-may-1-news-photo/2276226223",
+      "credit": "Visionhaus / Getty Images؛ صورة كرة كأس العالم 2026.",
+      "rights_status": "Getty Images rights-managed؛ الصورة موسومة للاستخدام التحريري فقط ويلزم ترخيص.",
+      "download_note": "اطلب النسخة المرخصة من Getty. الصورة الموصوفة لقطة مقربة للكرة ولا يظهر فيها أشخاص.",
+      "edit_note": "استخدم زوومًا بطيئًا على الكرة، ثم أضف عداد 10 دقائق كنص فقط. لا تستخدم عدادًا كجرافيك مستقل بدل الصورة."
+    },
+    {
+      "id": "p09",
+      "type": "photo",
+      "suggested_filename": "scene07_photo09_yamal_first_world_cup_goal_saudi.jpg",
+      "description": "لامين يامال يسدد الكرة في لقطة هدفه الأول في كأس العالم أمام السعودية يوم 21 يونيو 2026؛ صورة المباراة الأساسية في المشهد.",
+      "image_url": "https://www.fcbarcelona.com/photo-resources/2026/06/21/5d38d091-39a6-41fc-9dc0-4ab6b1bb3d8a/2282633103.jpg?height=750&width=1200",
+      "source_page": "https://www.fcbarcelona.com/en/football/first-team/news/4523396/lamine-yamal-opens-his-goalscoring-account-in-the-world-cup",
+      "credit": "FC Barcelona؛ لقطة هدف يامال أمام السعودية في 21 يونيو 2026.",
+      "rights_status": "حقوق FC Barcelona أو المصور محفوظة؛ يلزم تصريح صريح قبل إعادة الاستخدام أو التعديل.",
+      "edit_note": "الصورة تعرض يامال ومدافع السعودية والحارس. افحص النسخة الأصلية كاملة؛ يوجد شخص بعيد وغير واضح قرب الطرف الأيمن في المعاينة. إذا لم تستطع التأكد أنه رجل، لا تستخدمها واستبدلها بلقطة مرخصة يظهر فيها اللاعبون فقط."
+    },
+    {
+      "id": "p10",
+      "type": "photo",
+      "suggested_filename": "scene07_photo10_pele_portrait_1958.jpg",
+      "description": "بورتريه فوتوغرافي قريب لبيليه من غلاف مجلة El Gráfico في أكتوبر 1958؛ يظهر بيليه وحده دون جمهور أو أشخاص آخرين.",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Pel%C3%A9_octubre_1958.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Pel%C3%A9_octubre_1958.JPG",
+      "credit": "El Gráfico، العدد 2038؛ المصور غير معروف بحسب صفحة Wikimedia Commons.",
+      "rights_status": "Wikimedia Commons يضع الصورة ضمن الملكية العامة في الأرجنتين بسبب انتهاء مدة حماية الصورة هناك؛ تحقق من الوضع القانوني في بلد النشر.",
+      "edit_note": "اعرض صورة بيليه أولًا خلال نصف جملة المقارنة. قصّ الكادر لإزالة شعار El Gráfico والسعر والنصوص المطبوعة، مع الحفاظ على كونها صورة فوتوغرافية لا تصميمًا جديدًا."
+    },
+    {
+      "id": "p11",
+      "type": "photo",
+      "suggested_filename": "scene07_photo11_yamal_fifa_portrait_record_comparison.jpg",
+      "description": "بورتريه فوتوغرافي منفرد ليامال من جلسة FIFA الرسمية، يظهر بعد صورة بيليه لإكمال المقارنة البصرية.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/lamine-yamal-of-spain-poses-for-a-portrait-during-the-news-photo/2281069089",
+      "credit": "Karl Bridgeman - FIFA / FIFA via Getty Images؛ جلسة بورتريه رسمية يوم 9 يونيو 2026؛ صورة مختلفة عن p01 وp03.",
+      "rights_status": "Getty Images rights-managed؛ يلزم ترخيص قبل الاستخدام.",
+      "download_note": "اطلب النسخة المرخصة من صفحة Getty، واستخدم الإطار رقم 2281069089 لا الإطارين الموجودين في p01 أو p03.",
+      "edit_note": "اعمل cut من بيليه إلى يامال، ويمكن وضعهما جنبًا إلى جنب للحظة قصيرة. لا تكتب أن يامال ثاني أصغر هداف في تاريخ كأس العالم؛ راجع editorial_checks."
+    },
+    {
+      "id": "p12",
+      "type": "photo",
+      "suggested_filename": "scene07_photo12_mikel_merino_spain_portrait.jpg",
+      "description": "بورتريه منفرد لمikel ميرينو بقميص إسبانيا، لتوضيح اللاعب الذي سجل هدفي إسبانيا المتأخرين أمام بلجيكا.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/mikel-merino-of-spain-poses-for-a-portrait-during-the-news-photo/2280945534",
+      "credit": "Karl Bridgeman - FIFA / FIFA via Getty Images؛ جلسة بورتريه رسمية يوم 9 يونيو 2026.",
+      "rights_status": "Getty Images rights-managed؛ يلزم ترخيص قبل الاستخدام.",
+      "download_note": "افتح صفحة Getty واطلب النسخة المرخصة؛ اختَر صورة البورتريه الفردية التي لا يظهر فيها لاعبون أو أشخاص بالخلفية.",
+      "edit_note": "هذه صورة تعريفية لميرينو وليست لقطة من المباراة. أظهر النتيجة 1-0 للبرتغال ثم 2-1 لبلجيكا كنص صغير فوق الصورة أو بين اللقطات."
+    },
+    {
+      "id": "p13",
+      "type": "photo",
+      "suggested_filename": "scene07_photo13_unai_simon_spain_goalkeeper_portrait.jpg",
+      "description": "بورتريه رسمي منفرد للحارس أوناي سيمون بقميص حارس إسبانيا وقفازيه، لتوضيح سجل إسبانيا الدفاعي.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/unai-simon-of-spain-poses-for-a-portrait-during-the-news-photo/2280945918",
+      "credit": "Karl Bridgeman - FIFA / FIFA via Getty Images؛ جلسة بورتريه رسمية يوم 9 يونيو 2026.",
+      "rights_status": "Getty Images rights-managed؛ يلزم ترخيص قبل الاستخدام.",
+      "download_note": "اطلب النسخة عالية الدقة من Getty؛ الصورة المحددة بورتريه للحارس وحده.",
+      "edit_note": "لا تقدّمها كلقطة تصدٍ. أضف رقم 1 فقط مع الجملة التي تقول إن مرمى إسبانيا استقبل هدفًا واحدًا حتى هذه المرحلة."
+    },
+    {
+      "id": "p14",
+      "type": "photo",
+      "suggested_filename": "scene07_photo14_yamal_press_conference_france_quote.jpg",
+      "description": "يامال يتحدث في المؤتمر الصحفي قبل مواجهة فرنسا في نصف نهائي كأس العالم؛ لقطة مناسبة لاقتباسه بعد الفوز على بلجيكا.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/lamine-yamal-of-spain-speaks-to-the-media-during-a-spain-news-photo/2285936686",
+      "credit": "Hector Vivas - FIFA / FIFA via Getty Images؛ مؤتمر إسبانيا الصحفي يوم 13 يوليو 2026.",
+      "rights_status": "Getty Images rights-managed؛ يلزم ترخيص قبل الاستخدام.",
+      "download_note": "اطلب النسخة المرخصة من Getty. المعاينة تعرض يامال في المؤتمر الصحفي؛ افحص أي خلفية أو أشخاص إضافيين في الأصل.",
+      "edit_note": "استخدمها مع جملة «فرنسا لازم تخاف من إسبانيا». لا تعرض نتيجة نصف النهائي أو أي لقطة تكشف ما حدث بعد ذلك."
+    },
+    {
+      "id": "p15",
+      "type": "photo",
+      "suggested_filename": "scene07_photo15_kylian_mbappe_world_cup_portrait_8_goals.jpg",
+      "description": "بورتريه رسمي منفرد لكيليان مبابي بقميص فرنسا رقم 10 من جلسة FIFA قبل البطولة، لذكره ضمن صدارة الهدافين قبل نصف النهائي.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-of-france-poses-for-a-portrait-during-the-news-photo/2281286125",
+      "credit": "Maddie Meyer - FIFA / FIFA via Getty Images؛ جلسة بورتريه يوم 11 يونيو 2026.",
+      "rights_status": "Getty Images rights-managed؛ يلزم ترخيص قبل الاستخدام.",
+      "download_note": "اطلب النسخة المرخصة. الصورة بورتريه استوديو بخلفية محايدة، ولا تظهر فيها نساء أو جمهور في المعاينة.",
+      "edit_note": "أظهر مبابي وحده مع رقم 8 كنص بسيط، مع التنبيه أن الرقم هو رصيده قبل نصف النهائي وليس حصيلته النهائية في البطولة."
+    },
+    {
+      "id": "p16",
+      "type": "photo",
+      "suggested_filename": "scene07_photo16_mbappe_final_question_portrait.jpg",
+      "description": "بورتريه فوتوغرافي آخر لمبابي من جلسة FIFA نفسها، مختلف عن الصورة السابقة، لإغلاق المشهد بسؤال الجزء الثامن.",
+      "image_url": null,
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/kylian-mbappe-of-france-poses-for-a-portrait-during-the-news-photo/2281286329",
+      "credit": "Carmen Mandato - FIFA / FIFA via Getty Images؛ جلسة بورتريه يوم 11 يونيو 2026.",
+      "rights_status": "Getty Images rights-managed؛ يلزم ترخيص قبل الاستخدام.",
+      "download_note": "اطلب النسخة المرخصة من Getty؛ استخدم هذا الإطار بدلًا من p15 حتى لا يتكرر رابط الصورة.",
+      "edit_note": "نهاية تشويقية: لقطة قريبة لمبابي فقط، مع إخفاء أي نتيجة أو عدد أهداف أمام إسبانيا. اترك السؤال مفتوحًا للجزء 8."
+    }
+  ],
+  "timeline": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 3.6,
+      "asset_id": "p01",
+      "script": "أول جون ليه في كأس العالم… قدام مين؟ وإمتى؟",
+      "edit_note": "هوك: بورتريه يامال. لا تكشف اسم السعودية ولا النتيجة في أول فريم."
+    },
+    {
+      "start_seconds": 3.6,
+      "end_seconds": 8.0,
+      "asset_id": "p02",
+      "script": "إسبانيا داخلة المونديال بطلة أوروبا، لكن من 2010 ماعدتش دور الـ16.",
+      "edit_note": "اعرض صورة منتخب إسبانيا الفائز بكأس العالم 2010. أضف 2010 فقط؛ افحص الصورة الأصلية بحثًا عن أي امرأة أو جمهور غير واضح."
+    },
+    {
+      "start_seconds": 8.0,
+      "end_seconds": 11.6,
+      "asset_id": "p03",
+      "script": "والكل شايل يامال المسؤولية، وهو لسه عنده 18 سنة.",
+      "edit_note": "انتقل إلى بورتريه يامال الرسمي. يمكن كتابة 18 سنة بشكل بسيط بجوار الصورة."
+    },
+    {
+      "start_seconds": 11.6,
+      "end_seconds": 15.6,
+      "asset_id": "p04",
+      "script": "وقال إن ماحدش يتوقع منه أكتر مما بيتوقع من نفسه.",
+      "edit_note": "استخدم لقطة المؤتمر الصحفي لتوضيح حديثه عن الضغط والتوقعات. لا تضف اقتباسًا مكتوبًا كأنه نص حرفي إذا لم يكن موثقًا."
+    },
+    {
+      "start_seconds": 15.6,
+      "end_seconds": 19.6,
+      "asset_id": "p05",
+      "script": "وهو راجع من إصابة، والكل بيسأل: هيقدر يفرق ولا لأ؟",
+      "edit_note": "لقطة تدريب 20 يونيو قبل مواجهة السعودية بيوم. اجعلها انتقالًا بصريًا من الإصابة إلى الاستعداد، ولا تستخدم صور تدريب من يوليو."
+    },
+    {
+      "start_seconds": 19.6,
+      "end_seconds": 22.8,
+      "asset_id": "p06",
+      "script": "تاني ماتش في الجروب، 21 يونيو في أتلانتا.",
+      "edit_note": "لقطة واسعة للملعب الخالي. أظهر التاريخ والمكان بخط بسيط؛ لا تضف جمهورًا أو أشخاصًا إلى الصورة."
+    },
+    {
+      "start_seconds": 22.8,
+      "end_seconds": 26.4,
+      "asset_id": "p07",
+      "script": "وقبلها بيوم، جماهير الخصم هتفت في الشارع: فين يامال؟",
+      "edit_note": "استخدم زاوية الملعب الخالي مع صوت الهتاف أو عبارة «فين يامال؟» على الشاشة. لا تستخدم صورة شارع أو جمهور لا يمكن التحقق من خلوه من النساء."
+    },
+    {
+      "start_seconds": 26.4,
+      "end_seconds": 30.0,
+      "asset_id": "p08",
+      "script": "والرد جه بسرعة… في أقل من 10 دقايق.",
+      "edit_note": "لقطة مقربة للكرة الرسمية مع عداد بسيط من 10 دقائق. لا تجعل العداد جرافيكًا مستقلًا بدل الصورة."
+    },
+    {
+      "start_seconds": 30.0,
+      "end_seconds": 33.6,
+      "asset_id": "p09",
+      "script": "جون قدام السعودية! أول جون له في كأس العالم.",
+      "edit_note": "كشف لقطة التسديدة من تقرير برشلونة. زووم سريع على يامال والكرة؛ راجع الشخص البعيد غير الواضح قرب الطرف الأيمن قبل الاستخدام."
+    },
+    {
+      "start_seconds": 33.6,
+      "end_seconds": 36.2,
+      "asset_id": "p10",
+      "script": "وبقى تاني لاعب بعد بيليه يفتتح التسجيل في مونديال بسن 18 أو أقل.",
+      "edit_note": "ابدأ بصورة بيليه 1958. استخدم القص الفوتوغرافي فقط، مع حذف نص غلاف المجلة."
+    },
+    {
+      "start_seconds": 36.2,
+      "end_seconds": 38.8,
+      "asset_id": "p11",
+      "script": "وبقى تاني لاعب بعد بيليه يفتتح التسجيل في مونديال بسن 18 أو أقل.",
+      "edit_note": "اقطع إلى بورتريه يامال لتكتمل المقارنة. الصياغة الدقيقة للرقم موجودة في editorial_checks؛ تجنب كتابة ترتيب غير صحيح على الشاشة."
+    },
+    {
+      "start_seconds": 38.8,
+      "end_seconds": 42.8,
+      "asset_id": "p12",
+      "script": "وفي الإقصائيات: البرتغال 1-0، وبلجيكا 2-1، بهدفين متأخرين من ميرينو.",
+      "edit_note": "صورة تعريفية لميرينو؛ اعرض نتيجتي البرتغال وبلجيكا بالتتابع كنصوص صغيرة فوق الصورة. لا توحِ أن البورتريه لقطة تسجيل الهدف."
+    },
+    {
+      "start_seconds": 42.8,
+      "end_seconds": 46.4,
+      "asset_id": "p13",
+      "script": "وماتدخلش على إسبانيا في البطولة كلها غير هدف واحد.",
+      "edit_note": "بورتريه أوناي سيمون مع قفازيه. أضف الرقم 1، ولا تستخدم الصورة كأنها لقطة تصدٍ من المباراة."
+    },
+    {
+      "start_seconds": 46.4,
+      "end_seconds": 50.4,
+      "asset_id": "p14",
+      "script": "وبعد بلجيكا، يامال قال إن فرنسا لازم تخاف من إسبانيا.",
+      "edit_note": "لقطة يامال في المؤتمر الصحفي قبل نصف النهائي. أظهر الاقتباس القصير فقط، ولا تكشف نتيجة المواجهة."
+    },
+    {
+      "start_seconds": 50.4,
+      "end_seconds": 54.0,
+      "asset_id": "p15",
+      "script": "وفرنسا فيها مبابي، مشترك في صدارة الهدافين بـ8 أهداف.",
+      "edit_note": "بورتريه مبابي بخلفية محايدة. أظهر 8 كرصيد قبل نصف النهائي، وليس رصيده النهائي في البطولة."
+    },
+    {
+      "start_seconds": 54.0,
+      "end_seconds": 59.2,
+      "asset_id": "p16",
+      "script": "تخمّن مبابي سجّل كام قدام إسبانيا في نصف النهائي؟ الإجابة في الجزء 8.",
+      "edit_note": "نهاية تشويقية ببورتريه مبابي الثاني. لا تعرض لقطة المباراة أو النتيجة أو الإجابة؛ اترك السؤال مفتوحًا للجزء 8."
+    }
+  ]
+}
