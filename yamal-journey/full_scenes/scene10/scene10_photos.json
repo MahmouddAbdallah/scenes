@@ -1,0 +1,496 @@
+{
+  "scene_id": "scene10",
+  "file_name": "scene10_photos.json",
+  "scene_title": "رقم مبابي اتكسر",
+  "project": "Lamine Yamal Journey",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 57.2,
+  "script_source": "https://github.com/MahmouddAbdallah/scenes/blob/main/yamal-journey/yamal-journey.html",
+  "audio_source": "https://github.com/MahmouddAbdallah/scenes/blob/main/yamal-journey/full_scenes/scene10/scene10.wav",
+  "asset_directory": "yamal-journey/full_scenes/assets/photos/",
+  "timing_note": "التوقيتات تقريبية محسوبة من ترتيب beats في صفحة المشروع: عدد الكلمات بعد حذف تاجز الأداء ÷ 2.5، مع إضافة 0.4 ثانية عند [short pause]. المدة الحسابية 57.2 ثانية. ملف scene10.wav موجود، لكن لا توجد نسخة scene10.html في مجلد المشهد حاليًا؛ راجع التوقيتات على الصوت قبل المونتاج النهائي.",
+  "visual_restrictions": {
+    "women": "ممنوع ظهور نساء أو فتيات في أي صورة أو لقطة نهائية، بما في ذلك الجمهور والمدرجات والخلفيات والانعكاسات وأطراف الكادر. الصور التي يظهر فيها جمهور معلّمة للفحص الإجباري؛ إذا ظهرت أي امرأة أو فتاة في النسخة الكاملة، أو تعذّر التأكد، استبدل الصورة بالكامل ولا تعتمد على القص لإخفائها.",
+    "nudity": "ممنوع العري أو أي محتوى غير مناسب.",
+    "style": "صور فوتوغرافية حقيقية فقط. مسموح بعناوين قصيرة وأرقام بسيطة فوق الصورة، لكن لا تستبدل الصور ببوسترات أو رسومات أو إنفوجراف.",
+    "duplicates": "لا تكرر رابط الصورة نفسه في التايملاين. عند الحاجة إلى أكثر من لقطة، استخدم صورة مختلفة فعلًا وليس إعادة قص لنفس الملف.",
+    "review": "روابط المعاينة لا تكفي لضمان خلو الصورة الأصلية من النساء. افحص النسخة الكاملة عالية الدقة قبل إدخال أي أصل إلى المونتاج."
+  },
+  "rights_and_download_notes": [
+    "روابط Reuters Connect وGetty أدناه معاينات أو صور منخفضة الدقة؛ لا تمنح حق النشر ولا تصلح بالضرورة كملفات نهائية. اطلب النسخة النظيفة والترخيص من صاحب الحقوق.",
+    "صور Getty/AFP وReuters غالبًا تحريرية وحقوقها مُدارة. اسأل تحديدًا عن ترخيص استخدام YouTube، والفيديو المربح، والنطاق الجغرافي العالمي، وإمكانية القص وإضافة النصوص.",
+    "الأصول الموجودة مسبقًا في مجلد المشروع لا تصبح مباحة تلقائيًا لمجرد أنها موجودة في GitHub؛ احتفظ ببيانات المصور والوكالة وتحقق من الترخيص الأصلي.",
+    "اعتمد صورة Simeone على أنها صورة توضيحية من مؤتمر سابق فقط، وليست توثيقًا بصريًا للاقتباس بعد المباراة. راجع التسجيل أو المصدر النصي للاقتباس قبل نسبته إليه.",
+    "إذا لم تجتز أي صورة شرط عدم ظهور النساء أو الفتيات، لا تستخدمها واستبدلها بصورة رجل منفرد على خلفية معزولة أو صورة من مؤتمر صحفي بعد فحصها.",
+    "كل عنصر في photos موسوم بأنه مرشح فقط حتى يتم فحص النسخة الكاملة بصريًا؛ لا يوجد ادعاء بأن كل الصور اجتازت بالفعل شرط خلو الإطار الكامل من النساء."
+  ],
+  "research_checks": [
+    {
+      "claim": "ترتيب الكرة الذهبية 2026 للرجال: هاري كين أولًا، كيليان مبابي ثانيًا، ولامين يامال ثالثًا. وفاز يامال بجائزة أفضل موهبة شابة للعام الثالث على التوالي.",
+      "source": "https://ballondor.com/news/posts/who-won-the-ballon-dor-2026-and-all-the-ranking-points-reactions",
+      "note": "المصدر الرسمي ينشر الترتيب الكامل؛ لا تخلط بين المركز الثالث في الجائزة الرئيسية وجائزة أفضل موهبة شابة التي فاز بها."
+    },
+    {
+      "claim": "42 هدفًا ليامال في 116 مباراة بالدوري الإسباني مقابل 41 لمبابي في 79 مباراة بالدوري قبل بلوغه 21 عامًا؛ وبذلك أصبح الأعلى تسجيلًا تحت 20 سنة في الدوريات الأوروبية الخمسة الكبرى خلال القرن 21.",
+      "source": "https://ballondor.com/news/posts/ballon-dor-podium-finisher-lamine-yamal-surpasses-kylian-mbappe-in-barcelonas-2-1-win-over-atletico-madrid",
+      "note": "هذا هو نطاق المقارنة كما يورده المصدر؛ حافظ على توصيف الرقم كأهداف في الدوريات الأوروبية الخمسة الكبرى، ولا تحوله إلى مجموع أهداف كل المسابقات."
+    },
+    {
+      "claim": "في 3 ديسمبر 2026، كان يامال قد سجل 15 هدفًا وصنع 15 هدفًا في 19 ظهورًا بموسم 2026/27 حتى ذلك الوقت.",
+      "source": "https://www.reuters.com/sports/soccer/lamine-yamal-turns-dazzling-talent-into-decisive-output-barcelona-2026-12-03/",
+      "note": "السكريبت يذكر 15 هدفًا في 19 مباراة؛ يمكن إضافة 15 أسيست فقط إذا كان التعليق أو الشاشة سيذكرها."
+    },
+    {
+      "claim": "سيميوني قال بعد مباراة برشلونة وأتلتيكو إنهم لا يعانون من مواجهة يامال بل يستمتعون بمشاهدته، ووصفه بأنه لاعب استثنائي يستطيع قلب المباراة بلحظة.",
+      "source": "https://www.reuters.com/sports/soccer/lamine-yamal-turns-dazzling-talent-into-decisive-output-barcelona-2026-12-03/",
+      "note": "الصورة المقترحة لسيميوني من كامب نو بعد المباراة، وليست لقطة صوتية أو فيديو للاقتباس نفسه."
+    },
+    {
+      "claim": "إصابة يامال في العضلة الخلفية أمام أتلتيكو يوم 2 ديسمبر 2026، وإعلانه الغياب حتى نهاية 2026.",
+      "source": "https://www.channelnewsasia.com/sport/lamine-miss-man-city-clash-and-rest-2026-hamstring-injury-6602706",
+      "note": "استخدم صورة الإصابة من المباراة نفسها فقط، ولا توحِ أن الإصابة حدثت في مباراة مختلفة."
+    }
+  ],
+  "photos": [
+    {
+      "id": "p01",
+      "type": "photo",
+      "filename": "scene10_photo01_yamal_atletico_goal_action_hook.jpg",
+      "beat_numbers": [
+        1
+      ],
+      "start_sec": 0.0,
+      "end_sec": 3.6,
+      "narration": "يامال كسر رقم لمبابي في ديسمبر 2026… رقم إيه؟",
+      "visual_description": "لقطة حركة للامين يامال مع برشلونة في مباراة أتلتيكو مدريد يوم 2 ديسمبر 2026. افتح بها السؤال عن الرقم القياسي بدل صورة عامة أو لقطة من موسم قديم.",
+      "image_url": "https://dam.mediacorp.sg/image/upload/s--Wwr1Hxx8--/c_fill%2Cg_center%2Ch_598%2Cw_747/fl_relative%2Cg_south_east%2Cl_mediacorp%3Acna%3Awatermark%3A2024-04%3Areuters_1%2Cw_0.1/f_auto%2Cq_auto/v1/one-cms/core/2026-12-03T142215Z_1_LYNXMPEMB21BU_RTROPTP_3_SOCCER-SPAIN-BAR-ATM.JPG?itok=rq5OPehp",
+      "source": "Reuters via CNA",
+      "source_url": "https://www.channelnewsasia.com/sport/lamine-miss-man-city-clash-and-rest-2026-hamstring-injury-6602706",
+      "photographer": "Nacho Doce",
+      "credit": "REUTERS/Nacho Doce",
+      "license_required": true,
+      "preview_watermarked": true,
+      "rights_status": "معاينة صحفية تحمل علامة مائية؛ اطلب ترخيصًا من صاحب الحقوق قبل النشر.",
+      "women_check": "الصورة من مباراة وقد تتضمن مدرجات. افحص الملف الأصلي كاملًا؛ إذا ظهرت أي امرأة أو فتاة في الخلفية أو الأطراف فلا تستخدمها.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p02",
+      "type": "photo",
+      "filename": "scene10_photo02_yamal_ballondor_young_talent_2026.jpg",
+      "beat_numbers": [
+        2,
+        3,
+        4
+      ],
+      "start_sec": 3.6,
+      "end_sec": 14.4,
+      "narration": "الأول نرجع لأكتوبر: حفل الكرة الذهبية 2026 في لندن. ولا مراهق في تاريخ الجايزة، 70 سنة، كسبها قبل كده. ويامال قال إنه يستاهلها، وإن مبابي منافسه الوحيد.",
+      "visual_description": "لامين يامال يتحدث بعد فوزه بجائزة أفضل موهبة شابة في حفل الكرة الذهبية بلندن في 26 أكتوبر 2026. الصورة مرتبطة مباشرة بالحفل وبحديثه عن الجائزة.",
+      "image_url": "https://media.gettyimages.com/id/2301692478/photo/topshot-fbl-award-ballon-dor-2026.jpg?c=yjCgHdmYx50r41LK-Q7hOm9iX0KJrbiIJdEolFFW6Y4%3D&k=20&s=594x594&w=gi",
+      "source": "AFP via Getty Images",
+      "source_url": "https://www.gettyimages.co.uk/detail/news-photo/spain-and-barcelona-forward-lamine-yamal-speaks-after-news-photo/2301692478",
+      "photographer": "FRANCK FIFE",
+      "credit": "FRANCK FIFE / AFP via Getty Images",
+      "license_required": true,
+      "preview_watermarked": true,
+      "rights_status": "صورة تحريرية بحقوق مُدارة؛ يلزم ترخيص من Getty/AFP. المعاينة المصغرة ليست ملف النشر.",
+      "women_check": "الوصف يحدد يامال على منصة الحفل. راجع النسخة الكاملة والحواف وخلفية المسرح قبل الاستخدام.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p03",
+      "type": "photo",
+      "filename": "scene10_photo03_yamal_world_cup_trophy_existing_asset.jpg",
+      "use_existing_asset": true,
+      "existing_asset_url": "https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/yamal-journey/full_scenes/assets/photos/scene09_photo07_yamal_with_world_cup_trophy.jpg",
+      "beat_numbers": [
+        5
+      ],
+      "start_sec": 14.4,
+      "end_sec": 15.2,
+      "narration": "وكان معاه كأس عالم، ولقب الدوري، والسوبر الإسباني.",
+      "visual_description": "استخدم صورة يامال مع كأس العالم الموجودة بالفعل في أصول المشروع؛ هذه أول لقطة ضمن مونتاج الألقاب الثلاثة.",
+      "image_url": "https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/yamal-journey/full_scenes/assets/photos/scene09_photo07_yamal_with_world_cup_trophy.jpg",
+      "source": "Existing project asset",
+      "source_url": "https://github.com/MahmouddAbdallah/scenes/blob/main/yamal-journey/full_scenes/assets/photos/scene09_photo07_yamal_with_world_cup_trophy.jpg",
+      "photographer": "Hannah McKay",
+      "credit": "REUTERS/Hannah McKay (راجع بيانات الأصل والترخيص)",
+      "license_required": true,
+      "preview_watermarked": false,
+      "rights_status": "ملف موجود داخل المشروع؛ وجوده في المستودع لا يمنح حق النشر. راجع ترخيص الأصل.",
+      "women_check": "افحص الصورة الأصلية كاملة، بما فيها الجمهور والحواف. استبدلها إذا ظهر أي نساء أو فتيات.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p04",
+      "type": "photo",
+      "filename": "scene10_photo04_yamal_laliga_trophy_existing_asset.jpg",
+      "use_existing_asset": true,
+      "existing_asset_url": "https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/yamal-journey/full_scenes/assets/photos/scene06_photo06_yamal_laliga_title_trophy_2025.jpg",
+      "beat_numbers": [
+        5
+      ],
+      "start_sec": 15.2,
+      "end_sec": 16.4,
+      "narration": "وكان معاه كأس عالم، ولقب الدوري، والسوبر الإسباني.",
+      "visual_description": "يامال مع كأس الدوري الإسباني في احتفال برشلونة بلقب موسم 2024/25. استخدمها لتوضيح لقب الدوري، ولا تقدّمها على أنها صورة من موسم 2026/27.",
+      "image_url": "https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/yamal-journey/full_scenes/assets/photos/scene06_photo06_yamal_laliga_title_trophy_2025.jpg",
+      "source": "Existing project asset / Getty Images",
+      "source_url": "https://www.gettyimages.co.uk/detail/news-photo/lamine-yamal-of-fc-barcelona-lifts-the-la-liga-ea-sports-news-photo/2215766900",
+      "photographer": "Florencia Tan Jun",
+      "credit": "Florencia Tan Jun / Getty Images",
+      "license_required": true,
+      "preview_watermarked": false,
+      "rights_status": "صورة Getty editorial rights-managed؛ الملف المحلي لا يحل محل الترخيص.",
+      "women_check": "راجع النسخة الكاملة قبل الاستخدام وتأكد من عدم ظهور نساء أو فتيات في المدرجات أو الخلفية.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p05",
+      "type": "photo",
+      "filename": "scene10_photo05_yamal_supercopa_trophy_existing_asset.jpg",
+      "use_existing_asset": true,
+      "existing_asset_url": "https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/yamal-journey/full_scenes/assets/photos/scene06_photo09_barcelona_2026_supercopa_trophy_yamal.jpg",
+      "beat_numbers": [
+        5
+      ],
+      "start_sec": 16.4,
+      "end_sec": 17.6,
+      "narration": "وكان معاه كأس عالم، ولقب الدوري، والسوبر الإسباني.",
+      "visual_description": "صورة احتفال برشلونة بكأس السوبر الإسباني 2026، ويظهر يامال مع زملائه. استخدمها كلقطة ثالثة قصيرة لإكمال مونتاج الألقاب.",
+      "image_url": "https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/yamal-journey/full_scenes/assets/photos/scene06_photo09_barcelona_2026_supercopa_trophy_yamal.jpg",
+      "source": "Existing project asset / GaliciaPress",
+      "source_url": "https://www.galiciapress.es/articulo/deportes/2026-01-11/5730337-barcelona-reina-final-supercopa-doblegar-3-2-real-madrid-clasico-eterno",
+      "photographer": "راجع صفحة المصدر",
+      "credit": "GaliciaPress (راجع بيانات المصور الأصلية)",
+      "license_required": true,
+      "preview_watermarked": false,
+      "rights_status": "حقوق الناشر أو المصور محفوظة؛ يلزم ترخيص قبل إعادة النشر.",
+      "women_check": "افحص المشهد الكامل والجمهور؛ لا تعتمد الصورة إذا ظهرت أي امرأة أو فتاة.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p06",
+      "type": "photo",
+      "filename": "scene10_photo06_harry_kane_ballondor_2026.jpg",
+      "beat_numbers": [
+        6
+      ],
+      "start_sec": 17.6,
+      "end_sec": 20.0,
+      "narration": "النتيجة: التالت، ورا هاري كين ومبابي.",
+      "visual_description": "هاري كين على المسرح بعد استلام الكرة الذهبية 2026. أظهر ترتيبًا نصيًا بسيطًا فوق الصورة: 1 كين، 2 مبابي، 3 يامال. لا تستخدم صورة ترتيب مصممة بدل الصورة الفوتوغرافية.",
+      "image_url": "https://media.gettyimages.com/id/2301705401/photo/fbl-award-ballon-dor-2026.jpg?c=rKBrhYIleznt9jjop5etoYUHus0HUmh8_M4K56sRjGw%3D&k=20&s=594x594&w=gi",
+      "source": "AFP via Getty Images",
+      "source_url": "https://www.gettyimages.co.uk/detail/news-photo/england-and-bayern-munich-forward-harry-kane-kisses-the-news-photo/2301705401",
+      "photographer": "FRANCK FIFE",
+      "credit": "FRANCK FIFE / AFP via Getty Images",
+      "license_required": true,
+      "preview_watermarked": true,
+      "rights_status": "صورة تحريرية بحقوق مُدارة؛ يلزم ترخيص من Getty/AFP. الاستخدام التحريري فقط وفق صفحة الأصل.",
+      "women_check": "الوصف يذكر كين على المسرح؛ راجع الخلفية الكاملة قبل الاعتماد.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p07",
+      "type": "photo",
+      "filename": "scene10_photo07_yamal_kopa_award_2025_existing_asset.jpg",
+      "use_existing_asset": true,
+      "existing_asset_url": "https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/yamal-journey/full_scenes/assets/photos/scene05_photo13_yamal_second_kopa_2025_award.jpg",
+      "beat_numbers": [
+        7
+      ],
+      "start_sec": 20.0,
+      "end_sec": 23.6,
+      "narration": "وكسب كوبا لأحسن لاعب شاب 3 سنين ورا بعض.",
+      "visual_description": "استخدم صورة يامال مع جائزة كوبا لعام 2025 من أصول المشروع. ضعها مع ذكر سلسلة الجوائز الثلاث، من دون تحويلها إلى كارت إحصائي.",
+      "image_url": "https://raw.githubusercontent.com/MahmouddAbdallah/scenes/main/yamal-journey/full_scenes/assets/photos/scene05_photo13_yamal_second_kopa_2025_award.jpg",
+      "source": "Existing project asset / Getty Images",
+      "source_url": "https://www.gettyimages.co.uk/detail/news-photo/fc-barcelona-v-real-sociedad-laliga-ea-sports/2237940855",
+      "photographer": "Manuel Queimadelos / Quality Sport Images",
+      "credit": "Manuel Queimadelos / Quality Sport Images / Getty Images",
+      "license_required": true,
+      "preview_watermarked": false,
+      "rights_status": "حقوق Getty محفوظة؛ تحقق من الترخيص الخاص بالأصل قبل استخدامه مجددًا.",
+      "women_check": "افحص الصورة الأصلية كاملة قبل اعتمادها.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p08",
+      "type": "photo",
+      "filename": "scene10_photo08_yamal_atletico_match_action_stats.jpg",
+      "beat_numbers": [
+        8
+      ],
+      "start_sec": 23.6,
+      "end_sec": 27.6,
+      "narration": "وموسم 2026/27 بدأ بيه بقوة: 15 جون في 19 ماتش.",
+      "visual_description": "يامال يحتفل بتسجيل الهدف الثاني أمام أتلتيكو يوم 2 ديسمبر 2026، في لقطة مختلفة عن صور الهوك والهدف. استخدمها مع إظهار 15 هدفًا / 19 مباراة كنص صغير؛ الصورة من المباراة نفسها.",
+      "image_url": "https://www.reutersconnect.com/_next/image?q=75&url=https%3A%2F%2Fcdn1.agency.thomsonreuters.com%2Fwatermark%2Ftag%3Areuters.com%2C2026%3Anewsml_UP1EMC21OS1UZ%3A1637238847%2Ftag%3Areuters.com%2C2026%3Abinary_UP1EMC21OS1UZ-VIEWIMAGE%2F800x800%3Fpartner%3Dfalse%26Expires%3D2113666664%26Signature%3DLD0Pv4MfRCbFzN8-WQ2~ra7nhpyqrnT8F24yYCY7g3VfH9GcNsbsZgcCR9jQzt70WKBq4r1xRfcIsm9xodILAO71OBzBeJWJ3E5uRgPA2at9aNXbcJpTSw85C0qsWWd7lKHN7lpY3Ay0vrpOz6ls~~W-EbiHqdSHfPzGqyRYkxvL4yD3Oqc3o58CHkfvciEfy6BCQOFJOs~cezZQhsBw1q787nbup3pGsuhB5VN~Mp7I7WfEMkgtJNuGhuo9EDlqThaWeqEoHpAwM46b4L~f8bKnpupaeCImQKaoX0cGy3MdYTBVTXSPd5SsWeKLxNAI2YHAWx0PzuGbXgBDvjbUiw__%26Key-Pair-Id%3DAPKAJ7VIBMO3UCTTZSWQ&w=3840",
+      "source": "Reuters Connect",
+      "source_url": "https://www.reutersconnect.com/item/laliga-fc-barcelona-v-atletico-madrid/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1VQMUVNQzIxT1MxVVo",
+      "photographer": "Nacho Doce",
+      "credit": "REUTERS/Nacho Doce",
+      "license_required": true,
+      "preview_watermarked": true,
+      "rights_status": "معاينة Reuters Connect بعلامة مائية؛ احصل على الترخيص والنسخة النظيفة قبل النشر.",
+      "women_check": "تظهر مدرجات في خلفية لقطة الاحتفال؛ افحص النسخة الأصلية كاملة، وإذا ظهر أي امرأة أو فتاة فلا تستخدمها.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p09",
+      "type": "photo",
+      "filename": "scene10_photo09_yamal_scores_second_goal_vs_atletico.jpg",
+      "beat_numbers": [
+        9
+      ],
+      "start_sec": 27.6,
+      "end_sec": 32.0,
+      "narration": "2 ديسمبر، قدام أتلتيكو مدريد، كسب ضربة جزاء وسجّل الجون التاني.",
+      "visual_description": "يامال يسجل الهدف الثاني لبرشلونة أمام أتلتيكو، والكرة تتجاوز الحارس يان أوبلاك. هذه لقطة الحدث نفسه وليست مجرد صورة للاعب في مباراة أخرى.",
+      "image_url": "https://www.reutersconnect.com/_next/image?q=75&url=https%3A%2F%2Fcdn1.agency.thomsonreuters.com%2Fwatermark%2Ftag%3Areuters.com%2C2026%3Anewsml_UP1EMC21OEZU8%3A1876059464%2Ftag%3Areuters.com%2C2026%3Abinary_UP1EMC21OEZU8-VIEWIMAGE%2F800x800%3Fpartner%3Dfalse%26Expires%3D2113666664%26Signature%3DTJPSEQfSpz8YKCTZFKrM6opl6oNO7ZE5UknGcnVdgQ0biZu5dagAJLvgrQ9joTyCexuM0yO7rqc5vaFjMYc7A1NddFrgz5fIP6DutQTqc6f~5-yCG3sXq0PSeccJCXuCOruesLk10ukGXMM5EExrQ-3OfQpPFT-TyQ7xKHBlWczDLS1LC~dsechGXpE1h4p2ZEVkJSVc6CdvWpCKwYj3dCCN-v2BeZAYTMiosdUEYUr1IePrLajCXdnxDJ1SKfR~-HLdIkZRWX4wI531kEnSiIyWNE7QJf-4~gbI6MP~CzN2mQ~Es5HC9zTu0XhZFXr~sg0EEI1zpnVEBK0KWOzItQ__%26Key-Pair-Id%3DAPKAJ7VIBMO3UCTTZSWQ&w=3840",
+      "source": "Reuters Connect",
+      "source_url": "https://www.reutersconnect.com/item/laliga-fc-barcelona-v-atletico-madrid/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1VQMUVNQzIxT0VaVTg",
+      "photographer": "Albert Gea",
+      "credit": "REUTERS/Albert Gea",
+      "license_required": true,
+      "preview_watermarked": true,
+      "rights_status": "معاينة صحفية بعلامة مائية؛ اطلب ترخيص Reuters Connect للنسخة النظيفة.",
+      "women_check": "تظهر مدرجات في خلفية لقطة المباراة؛ افحص كامل الصورة، وإذا ظهرت امرأة أو فتاة فلا تستخدمها.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p10",
+      "type": "photo",
+      "filename": "scene10_photo10_yamal_raphinha_goal_celebration.jpg",
+      "beat_numbers": [
+        10,
+        11
+      ],
+      "start_sec": 32.0,
+      "end_sec": 39.2,
+      "narration": "والجون ده ماكانش جون عادي. رقم أكتر مراهق سجّل في الدوريات الكبرى: 42 جون، قدام 41 لمبابي!",
+      "visual_description": "يامال يحتفل بعد الهدف مع زميله رافينيا. ابدأ بقطع أسود قصير عند beat 10، ثم أظهر الصورة مع عبارة 42 مقابل 41 عند beat 11.",
+      "image_url": "https://www.reutersconnect.com/_next/image?q=75&url=https%3A%2F%2Fcdn1.agency.thomsonreuters.com%2Fwatermark%2Ftag%3Areuters.com%2C2026%3Anewsml_UP1EMC21OW8VG%3A1614212406%2Ftag%3Areuters.com%2C2026%3Abinary_UP1EMC21OW8VG-VIEWIMAGE%2F800x800%3Fpartner%3Dfalse%26Expires%3D2113666664%26Signature%3DHySmaSBQVLgVy-ZcgBcKEl2V~gVf7W9CCP7sRKt2uH4X~UtJfef5ea0jizccaT9LwfdMI-2-XVatFBj1uQfPQurBPO5zpTYWUzCAo097zNsvvSpM7fVAiD4zPqOF~fbufngOo3MoTmBO0M7gh9aYNJAIF7MEMGOkNcCwYvcV3~pJmESUH1qNo6e~6EvpveX59Ke3OTUMKnGzlMP7WaIMRlptc9WYbbvn5-xwQ4sdYF0~RtLEd4XeC~pHyEitjyPkLuhL3idcMEui0Gqaq1-PWtZVYC9YgfMURWcg2fHruF4XFSGYfvlv2T69nEDRZ4WYynOZv9OTgBKc21lXB5M-og__%26Key-Pair-Id%3DAPKAJ7VIBMO3UCTTZSWQ&w=3840",
+      "source": "Reuters Connect",
+      "source_url": "https://www.reutersconnect.com/item/laliga-fc-barcelona-v-atletico-madrid/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1VQMUVNQzIxT1c4Vkc",
+      "photographer": "Nacho Doce",
+      "credit": "REUTERS/Nacho Doce",
+      "license_required": true,
+      "preview_watermarked": true,
+      "rights_status": "معاينة Reuters Connect بعلامة مائية؛ يلزم الترخيص قبل النشر.",
+      "women_check": "تظهر مدرجات في الخلفية؛ افحص النسخة الكاملة، ولا تعتمد الصورة إذا ظهرت نساء أو فتيات.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p11",
+      "type": "photo",
+      "filename": "scene10_photo11_yamal_goal_celebration_second_angle.jpg",
+      "beat_numbers": [
+        12
+      ],
+      "start_sec": 39.2,
+      "end_sec": 44.4,
+      "narration": "بس الأمانة: مبابي وصل 41 في 79 ماتش، ويامال 42 في 116 ماتش.",
+      "visual_description": "زاوية فوتوغرافية ثانية لاحتفال يامال ورافينيا بعد هدف أتلتيكو. أظهر 41 هدفًا / 79 مباراة لمبابي مقابل 42 / 116 ليامال، مع الحفاظ على الصورة كخلفية حقيقية لا كإنفوجراف.",
+      "image_url": "https://www.reutersconnect.com/_next/image?q=75&url=https%3A%2F%2Fcdn1.agency.thomsonreuters.com%2Fwatermark%2Ftag%3Areuters.com%2C2026%3Anewsml_UP1EMC21OFSUA%3A52424187%2Ftag%3Areuters.com%2C2026%3Abinary_UP1EMC21OFSUA-VIEWIMAGE%2F800x800%3Fpartner%3Dfalse%26Expires%3D2113666663%26Signature%3DavG9aAoft2Gy-bdQKBauk3fonVVezYeLgbzb3ua89EsYguy9ZEVST7LG7A~0N7Z~N5BvCyIjcm-7zHHEJHwh7rl7kS68ACA71J-uYfjGGlr9iE7q6xzFxzb2M6N6~UHkjJT9TVu01ShzSkdqcFrIR-EqMfqQGAgqkx9XKS-h1h3ivo9~yYwiYuCJkjMkol3wlE~MGCqkx0tXUX7MPOo0gq0zzheN8GSM1VQBbeXpgNP2Y0bVdIb0DwUW7AIsM8nuAvsmdgcs7N5sOKJ6ZLHcyQIy8M~Qcd6zZSr5fTOH~Kvpj-bbyK7tZQ56yiyaReoLL~fd4iJNdv9c9to2HZXuxxw__%26Key-Pair-Id%3DAPKAJ7VIBMO3UCTTZSWQ&w=3840",
+      "source": "Reuters Connect",
+      "source_url": "https://www.reutersconnect.com/item/laliga-fc-barcelona-v-atletico-madrid/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1VQMUVNQzIxT0ZTVUE",
+      "photographer": "Albert Gea",
+      "credit": "REUTERS/Albert Gea",
+      "license_required": true,
+      "preview_watermarked": true,
+      "rights_status": "معاينة Reuters Connect بعلامة مائية؛ اطلب الترخيص والنسخة النظيفة قبل النشر.",
+      "women_check": "تظهر مدرجات في الخلفية؛ افحص الصورة الأصلية كاملة وتأكد من خلوها من النساء والفتيات.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p12",
+      "type": "photo",
+      "filename": "scene10_photo12_simeone_after_barcelona_atletico_december_2026.jpg",
+      "beat_numbers": [
+        13
+      ],
+      "start_sec": 44.4,
+      "end_sec": 47.6,
+      "narration": "وسيميوني مدرب أتلتيكو قال: بنستمتع بيه، مش بنتعذب.",
+      "visual_description": "صورة قريبة لدييجو سيميوني في كامب نو، منشورة في تغطية ما بعد مباراة برشلونة وأتلتيكو بتاريخ 2 ديسمبر 2026؛ مناسبة بصريًا مع الاقتباس الذي قاله عقب المباراة.",
+      "image_url": "https://album.mediaset.es/eimg/2026/12/02/diego-pablo-simeone-en-el-camp-nou-16-9-aspect-ratio-default-0_da39.png",
+      "source": "Europa Press via ElDesmarque",
+      "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20261202/simeone-barcelona-atletico-madrid-pide-lamine-yamal-reflexion_18_020881117.html",
+      "photographer": "راجع بيانات Europa Press في صفحة المصدر",
+      "credit": "Europa Press via ElDesmarque",
+      "license_required": true,
+      "preview_watermarked": false,
+      "rights_status": "الصورة منشورة لدى ElDesmarque مع إسناد Europa Press؛ يلزم إذن من صاحب الحقوق قبل إعادة النشر.",
+      "women_check": "المعاينة تظهر سيميوني منفردًا بخلفية غير مزدحمة؛ افحص الملف الأصلي كاملًا قبل الاستخدام.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p13",
+      "type": "photo",
+      "filename": "scene10_photo13_yamal_hamstring_injury_december_2026.jpg",
+      "beat_numbers": [
+        14
+      ],
+      "start_sec": 47.6,
+      "end_sec": 52.0,
+      "narration": "وبعدها جت الإصابة: شد في العضلة الخلفية، وهيغيب لحد آخر السنة.",
+      "visual_description": "يامال بعد تعرضه لإصابة في العضلة الخلفية خلال مباراة برشلونة وأتلتيكو في 2 ديسمبر 2026، في لقطة الاستبدال/الخروج من الملعب. استخدمها مع جملة الغياب حتى نهاية السنة.",
+      "image_url": "https://dam.mediacorp.sg/image/upload/s--9O4X2iWV--/c_fill%2Cg_center%2Ch_598%2Cw_747/fl_relative%2Cg_south_east%2Cl_mediacorp%3Acna%3Awatermark%3A2024-04%3Areuters_1%2Cw_0.1/f_auto%2Cq_auto/v1/one-cms/core/2026-12-03T142215Z_1_LYNXMPEMB21BI_RTROPTP_3_SOCCER-SPAIN-BAR-ATM.JPG?itok=aIxQe1nx",
+      "source": "Reuters via CNA",
+      "source_url": "https://www.channelnewsasia.com/sport/lamine-miss-man-city-clash-and-rest-2026-hamstring-injury-6602706",
+      "photographer": "Nacho Doce",
+      "credit": "REUTERS/Nacho Doce",
+      "license_required": true,
+      "preview_watermarked": true,
+      "rights_status": "معاينة صحفية بعلامة مائية؛ يلزم ترخيص Reuters قبل النشر.",
+      "women_check": "قد تظهر المدرجات أو أشخاص عند أطراف الصورة؛ لا تستخدمها إلا بعد التأكد من خلو النسخة الكاملة من النساء والفتيات.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    },
+    {
+      "id": "p14",
+      "type": "photo",
+      "filename": "scene10_photo14_neymar_barcelona_portrait.jpg",
+      "beat_numbers": [
+        15
+      ],
+      "start_sec": 52.0,
+      "end_sec": 57.2,
+      "narration": "تخمّن عدد أسيستات نيمار اللي يامال عدّاه في برشلونة؟ الإجابة في الفيلم الكامل.",
+      "visual_description": "بورتريه فوتوغرافي لنيمار بقميص برشلونة، يُستخدم لتقديم سؤال الأسيستات في النهاية. اترك الرقم مخفيًا ولا تكشف الإجابة في هذا المشهد.",
+      "image_url": "https://media.gettyimages.com/id/825503002/photo/neymar-soccer.jpg?c=Q0WCqEfja7kgxV90aTXyJJgqTMsIdxjirp4Iy6M2GII%3D&k=20&s=594x594&w=gi",
+      "source": "Sports Illustrated via Getty Images",
+      "source_url": "https://www.gettyimages.co.uk/detail/news-photo/portrait-of-fc-barcelona-and-brazil-national-team-forward-news-photo/825503002",
+      "photographer": "Robert Beck",
+      "credit": "Robert Beck / Sports Illustrated via Getty Images",
+      "license_required": true,
+      "preview_watermarked": true,
+      "rights_status": "صورة تحريرية بحقوق مُدارة؛ اطلب ترخيص Getty. هذه معاينة منخفضة الدقة وليست نسخة النشر.",
+      "women_check": "بورتريه فردي لنيمار؛ راجع النسخة الكاملة قبل الاستخدام للتأكد من الخلفية والحواف.",
+      "visual_clearance_status": "candidate_only_pending_full_resolution_review",
+      "review_requirement": "لا تعتبر الصورة معتمدة لمجرد أن المعاينة تبدو مناسبة؛ افحص الأصل كاملًا وتأكد من عدم ظهور نساء أو فتيات في أي موضع."
+    }
+  ],
+  "timeline": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 3.6,
+      "asset_id": "p01",
+      "script": "يامال كسر رقم لمبابي في ديسمبر 2026… رقم إيه؟",
+      "edit_note": "هوك بصري سريع: لقطة يامال في مواجهة أتلتيكو، مع إبقاء الرقم مجهولًا."
+    },
+    {
+      "start_seconds": 3.6,
+      "end_seconds": 14.4,
+      "asset_id": "p02",
+      "script": "الأول نرجع لأكتوبر: حفل الكرة الذهبية 2026 في لندن. ولا مراهق في تاريخ الجايزة، 70 سنة، كسبها قبل كده. ويامال قال إنه يستاهلها، وإن مبابي منافسه الوحيد.",
+      "edit_note": "استمر على صورة يامال في الحفل مع حركة زووم بطيئة؛ لا توحِ أنه فاز بالكرة الذهبية الرئيسية، الصورة لجائزة أفضل موهبة شابة."
+    },
+    {
+      "start_seconds": 14.4,
+      "end_seconds": 15.2,
+      "asset_id": "p03",
+      "script": "وكان معاه كأس عالم، ولقب الدوري، والسوبر الإسباني.",
+      "edit_note": "لقطة سريعة لكأس العالم، من أصل موجود في المشروع."
+    },
+    {
+      "start_seconds": 15.2,
+      "end_seconds": 16.4,
+      "asset_id": "p04",
+      "script": "وكان معاه كأس عالم، ولقب الدوري، والسوبر الإسباني.",
+      "edit_note": "لقطة ثانية لكأس الدوري؛ وضّح بصريًا أنها من تتويج 2024/25."
+    },
+    {
+      "start_seconds": 16.4,
+      "end_seconds": 17.6,
+      "asset_id": "p05",
+      "script": "وكان معاه كأس عالم، ولقب الدوري، والسوبر الإسباني.",
+      "edit_note": "لقطة ثالثة للسوبر الإسباني 2026. لا تكرر صورة كأس الدوري."
+    },
+    {
+      "start_seconds": 17.6,
+      "end_seconds": 20.0,
+      "asset_id": "p06",
+      "script": "النتيجة: التالت، ورا هاري كين ومبابي.",
+      "edit_note": "صورة كين وهو يتسلم الكرة الذهبية؛ اعرض ترتيبًا نصيًا صغيرًا: 1 Kane · 2 Mbappé · 3 Yamal. لا تستخدمها لتوحي أن كين ويامال في لقطة واحدة."
+    },
+    {
+      "start_seconds": 20.0,
+      "end_seconds": 23.6,
+      "asset_id": "p07",
+      "script": "وكسب كوبا لأحسن لاعب شاب 3 سنين ورا بعض.",
+      "edit_note": "صورة يامال مع جائزة كوبا 2025؛ يمكن إضافة ثلاث علامات صغيرة للدلالة على ثلاث مرات، من دون إنشاء بوستر أو رسم بديل للصورة."
+    },
+    {
+      "start_seconds": 23.6,
+      "end_seconds": 27.6,
+      "asset_id": "p08",
+      "script": "وموسم 2026/27 بدأ بيه بقوة: 15 جون في 19 ماتش.",
+      "edit_note": "لقطة لعب من مباراة أتلتيكو نفسها. أظهر 15 هدفًا / 19 مباراة بنص بسيط، وتحقق من الرقم قبل النشر النهائي."
+    },
+    {
+      "start_seconds": 27.6,
+      "end_seconds": 32.0,
+      "asset_id": "p09",
+      "script": "2 ديسمبر، قدام أتلتيكو مدريد، كسب ضربة جزاء وسجّل الجون التاني.",
+      "edit_note": "استخدم لقطة تسديد/تسجيل الهدف أمام أوبلاك؛ تأكد أن القص لا يخفي هوية الحدث أو يغير معناه."
+    },
+    {
+      "start_seconds": 32.0,
+      "end_seconds": 34.4,
+      "asset_id": null,
+      "script": "والجون ده ماكانش جون عادي.",
+      "edit_note": "انتقال أسود قصير 0.4–0.8 ثانية ثم ادخل على احتفال الهدف؛ لا حاجة لصورة جديدة في الوقفة."
+    },
+    {
+      "start_seconds": 34.4,
+      "end_seconds": 39.2,
+      "asset_id": "p10",
+      "script": "رقم أكتر مراهق سجّل في الدوريات الكبرى: 42 جون، قدام 41 لمبابي!",
+      "edit_note": "صورة احتفال بعد الهدف. أظهر 42 مقابل 41 بحجم واضح، مع الحفاظ على الصورة الفوتوغرافية كعنصر رئيسي."
+    },
+    {
+      "start_seconds": 39.2,
+      "end_seconds": 44.4,
+      "asset_id": "p11",
+      "script": "بس الأمانة: مبابي وصل 41 في 79 ماتش، ويامال 42 في 116 ماتش.",
+      "edit_note": "استخدم زاوية مختلفة من الاحتفال ولا تعِد نفس الملف السابق؛ أظهر 41/79 مقابل 42/116. الأرقام تشير إلى مقارنة أهداف ومباريات تحت 20 عامًا في الدوريات الكبرى، راجع نص المصدر قبل التصدير."
+    },
+    {
+      "start_seconds": 44.4,
+      "end_seconds": 47.6,
+      "asset_id": "p12",
+      "script": "وسيميوني مدرب أتلتيكو قال: بنستمتع بيه، مش بنتعذب.",
+      "edit_note": "صورة سيميوني في مؤتمر صحفي سابق كصورة توضيحية فقط. لا تقدّمها على أنها صورة لحظة الاقتباس. راجع الصياغة الأصلية للاقتباس قبل وضعه على الشاشة أو نسبته إليه."
+    },
+    {
+      "start_seconds": 47.6,
+      "end_seconds": 52.0,
+      "asset_id": "p13",
+      "script": "وبعدها جت الإصابة: شد في العضلة الخلفية، وهيغيب لحد آخر السنة.",
+      "edit_note": "لقطة خروجه بعد الإصابة في مباراة أتلتيكو. لا تستخدم صورة إصابة من مباراة أو موسم مختلف."
+    },
+    {
+      "start_seconds": 52.0,
+      "end_seconds": 57.2,
+      "asset_id": "p14",
+      "script": "تخمّن عدد أسيستات نيمار اللي يامال عدّاه في برشلونة؟ الإجابة في الفيلم الكامل.",
+      "edit_note": "بورتريه نيمار لقطة ختامية. لا تكشف رقم 60 أو تفاصيل الإجابة؛ خلّي السؤال مفتوحًا للفيلم الكامل."
+    }
+  ]
+}
