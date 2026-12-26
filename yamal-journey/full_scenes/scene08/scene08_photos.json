@@ -1,0 +1,286 @@
+{
+  "scene_id": "scene08",
+  "file_name": "scene08_photos.json",
+  "scene_title": "صفر قدام مبابي",
+  "project": "Yamal Journey",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 56.4,
+  "timing_note": "التوقيتات محسوبة من beats الخاصة بالشورت الثامن في yamal-journey/yamal-journey.html حسب معادلة المشروع: عدد كلمات السطر بعد حذف وسوم الأداء ÷ 2.5 ثانية، مع إضافة 0.4 ثانية لكل [short pause]. المجموع الحسابي 56.4 ثانية. راجع طول scene08.wav ومزامنة الصوت الفعلية قبل التصدير النهائي؛ مدة الحساب ليست بديلًا عن فحص ملف الصوت.",
+  "visual_restrictions": {
+    "women": "ممنوع ظهور نساء أو فتيات في أي صورة أو لقطة أو كادر خلفية. الاختيارات تركز على اللاعبين الرجال أو الملعب. الصور الواسعة التي تحتوي جمهورًا بعيدًا لا يمكن ضمان خلو كل بكسلات خلفيتها من النساء؛ افحص النسخة الكاملة واعمل crop ضيقًا على اللاعبين فقط، واستبدل أي صورة يظهر فيها وجه امرأة بوضوح.",
+    "nudity": "ممنوع العري أو أي صورة ذات إيحاء غير مناسب.",
+    "review": "راجع كل صورة بالحجم الكامل قبل اعتمادها، وليس الـthumbnail فقط، خصوصًا أطراف الكادر والمدرجات وخلفية أرض الملعب. إذا ظهر أي شخص غير مرغوب فيه، استخدم crop مناسبًا أو استبدل الصورة.",
+    "graphics": "الأساس صور فوتوغرافية حقيقية. مسموح فقط بعناوين بسيطة ونتائج وأرقام وتواريخ فوق الصور؛ لا تستبدل الصور بجرافيك أو رسوم مولدة.",
+    "duplicates": "يمكن إعادة استخدام p01 وp09 بعمل crop أو zoom مختلف لخدمة الهوك/السؤال/النتيجة، بشرط ألا يبدو التكرار كأنه لقطة مباراة مختلفة. لقطة p11 إلى p14 مخصصة لمونتاج المواجهات السابقة، ولا تنسب أي صورة إلى بطولة غير البطولة المكتوبة في وصفها."
+  },
+  "rights_note": "روابط الصور للتجهيز والمعاينة فقط، وليست تصريحًا بإعادة النشر. صور AFP وReuters وAP وEPA وGetty ووكالات/ناشرين آخرين صور تحريرية محمية غالبًا؛ يلزم الحصول على إذن أو ترخيص من صاحب الحقوق قبل النشر. ذكر المصدر وحده لا يمنح حق الاستخدام. راجع صفحة كل صورة للتأكد من المصور والائتمان وشروط الترخيص قبل استخدامها.",
+  "editorial_checks": [
+    "تصحيح توقيت لقطة الخطأ: ركلة الجزاء احتُسبت في الدقيقة 20 بعد تدخل لوكاس دينيه على يامال؛ الدقيقة 22 هي توقيت تسجيل أويارزابال للركلة. لذلك لا تجعل beat الخطأ يقول إن الخطأ نفسه حدث في الدقيقة 22. المصدر: The Guardian، سجل المباراة بتاريخ 14 يوليو 2026.",
+    "تصحيح عبارة أول تسديدة لمبابي: التغطية الحية في The Guardian تسجل محاولة له في الدقيقة 64، ثم محاولة أخرى في الدقيقة 67؛ لذلك عبارة «أول تسديدة في الدقيقة 67» غير دقيقة وفق هذا السجل. الأفضل قول «أول محاولة واضحة له جاءت قرابة الدقيقة 64» أو حذف الرقم.",
+    "هدف يامال الملغي بسبب التسلل جاء في الدقيقة 61 بحسب سجل The Guardian (وتسميه بعض التغطيات الدقيقة 62 بسبب التقريب). لا تضف رقمًا دقيقًا في التعليق إلا بعد توحيد مرجع التوقيت.",
+    "إحصائية المواجهات الست صحيحة عندما تُعرّف بأنها ست مباريات إقصائية من مباراة واحدة، على مستوى المنتخب والأندية؛ لا تخلط بينها وبين مواجهة ربع نهائي دوري أبطال أوروبا 2024 التي امتدت لمباراتين. L'Équipe تسرد المواجهات الست والبطولات.",
+    "النتيجة النهائية للمباراة كانت فرنسا 0–2 إسبانيا يوم 14 يوليو 2026؛ سجل أويارزابال من ركلة جزاء في الدقيقة 22، وبيدرو بورو في الدقيقة 58."
+  ],
+  "assets": [
+    {
+      "id": "p01",
+      "type": "photo",
+      "suggested_filename": "scene08_photo01_yamal_mbappe_world_cup_duel.jpg",
+      "description": "لامين يامال وكيليان مبابي في لقطة متقاربة خلال نصف نهائي كأس العالم 2026؛ اللاعبان وحدهما هما محور الصورة.",
+      "image_url": "https://pictures.tribuna.com/image/a2e14a72-c3dc-4188-a277-e705621ebb75?quality=70&width=1920",
+      "source_page": "https://tribuna.com/en/blogs/lamine-yamal-maintains-impressive-record-over-kylian-mbappe/",
+      "credit": "Tribuna.com؛ اسم المصور الأصلي غير واضح في صفحة النتيجة، فتحقق منه قبل النشر.",
+      "rights_status": "حقوق الناشر/المصور غير متحققة؛ اطلب الإذن قبل الاستخدام.",
+      "edit_note": "الصورة الأساسية للهوك: اعرض اللاعبين في كادر رأسي مع إظهار الزيين، واكتب 8 GOALS? بجوار مبابي. استخدم crop مختلفًا منها لاحقًا لمواجهة يامال ومبابي أو عدّاد المواجهات، ولا تقدّمها على أنها لقطة هدف أو تدخل بعينه."
+    },
+    {
+      "id": "p02",
+      "type": "photo",
+      "suggested_filename": "scene08_photo02_arlington_stadium.jpg",
+      "description": "لقطة واسعة لاستاد أرلينغتون قبل مباراة فرنسا وإسبانيا في كأس العالم 2026.",
+      "image_url": "https://cf-images.assettype.com/newindianexpress/2026-07-14/1528bfbs/AP26195686385500.jpg?ar=40%3A21&auto=format%2Ccompress&enlarge=true&mode=crop&ogImage=true&overlay=false&overlay_position=bottom&overlay_width=100&w=1200",
+      "source_page": "https://www.newindianexpress.com/live/2026/Jul/14/live-fifa-world-cup-2026-day-32-mbappe-yamal-in-focus-as-france-face-spain-in-blockbuster-semi-final",
+      "credit": "AP Photo / The New Indian Express؛ راجع التسمية الأصلية للمصور في صفحة المصدر.",
+      "rights_status": "حقوق AP/الناشر؛ الترخيص غير متحقق، ويجب طلب الإذن.",
+      "edit_note": "استخدمها كـ establishing shot من 5.2 إلى 8.4 ثانية. اعمل push-in بسيطًا على الملعب واكتب Arlington, Texas · 14 July 2026. لا تعرضها كأنها صورة لحظة لعب محددة. افحص المدرجات عند القص لتجنب ظهور نساء بوضوح."
+    },
+    {
+      "id": "p03",
+      "type": "photo",
+      "suggested_filename": "scene08_photo03_digne_foul_yamal_penalty.jpg",
+      "description": "لوكاس دينيه يرتكب الخطأ على لامين يامال داخل منطقة الجزاء؛ لقطة من واقعة ركلة الجزاء في نصف النهائي.",
+      "image_url": "https://i.guim.co.uk/img/media/bb734f57282abf578b563af19f4566c518e900a8/0_0_3899_2630/master/3899.jpg?crop=none&dpr=1&s=none&width=465",
+      "source_page": "https://www.theguardian.com/football/live/2026/jul/14/france-v-spain-world-cup-2026-semi-final-live",
+      "credit": "Lee Smith / Reuters، بحسب تعليق The Guardian للصورة.",
+      "rights_status": "حقوق Reuters/الناشر؛ الترخيص غير متحقق ويجب طلبه.",
+      "edit_note": "استخدم crop قريبًا على يامال ودينيه لحظة الاحتكاك، مع إظهار حدود منطقة الجزاء إن كانت واضحة. صحح التعليق الصوتي/النصي: الخطأ واحتساب الركلة في الدقيقة 20، وليس الدقيقة 22."
+    },
+    {
+      "id": "p04",
+      "type": "photo",
+      "suggested_filename": "scene08_photo04_oyarzabal_penalty_goal.jpg",
+      "description": "ميكيل أويارزابال يسدد ركلة الجزاء التي منحت إسبانيا التقدم 1–0.",
+      "image_url": "https://i.guim.co.uk/img/media/903132dae96abb16d9bc4578da498d1fe0f6adec/0_0_2681_1519/master/2681.jpg?crop=none&dpr=1&s=none&width=465",
+      "source_page": "https://www.theguardian.com/football/live/2026/jul/14/france-v-spain-world-cup-2026-semi-final-live",
+      "credit": "Kai Pfaffenbach / Reuters، بحسب تعليق The Guardian للصورة.",
+      "rights_status": "حقوق Reuters/الناشر؛ الترخيص غير متحقق ويجب طلبه.",
+      "edit_note": "استخدمها مع جملة تحويل الركلة، وأظهر النتيجة 1–0. هذه لقطة تنفيذ الركلة/الهدف وليست لقطة الخطأ نفسه."
+    },
+    {
+      "id": "p05",
+      "type": "photo",
+      "suggested_filename": "scene08_photo05_oyarzabal_goal_celebration.jpg",
+      "description": "أويارزابال يحتفل بهدف التقدم لإسبانيا بعد ركلة الجزاء.",
+      "image_url": "https://i.guim.co.uk/img/media/9d50c86e2c5832344a00c7ed002e0b0370245a47/0_0_4687_3125/master/4687.jpg?crop=none&dpr=1&s=none&width=465",
+      "source_page": "https://www.theguardian.com/football/live/2026/jul/14/france-v-spain-world-cup-2026-semi-final-live",
+      "credit": "Jessica Tobias / AP، بحسب تعليق The Guardian للصورة.",
+      "rights_status": "حقوق AP/الناشر؛ الترخيص غير متحقق ويجب طلبه.",
+      "edit_note": "لقطة احتفال سريعة بعد النتيجة 1–0. يمكن استخدام crop على أويارزابال فقط إذا كانت الخلفية مزدحمة."
+    },
+    {
+      "id": "p06",
+      "type": "photo",
+      "suggested_filename": "scene08_photo06_pedro_porro_second_goal.jpg",
+      "description": "بيدرو بورو يسجل الهدف الثاني لإسبانيا بعد التمريرة الثنائية مع داني أولمو.",
+      "image_url": "https://i.guim.co.uk/img/media/8734085773cbc3acecd6d7cebef85fb17c36b682/0_0_2965_1970/master/2965.jpg?crop=none&dpr=1&s=none&width=465",
+      "source_page": "https://www.theguardian.com/football/live/2026/jul/14/france-v-spain-world-cup-2026-semi-final-live",
+      "credit": "David Ramos / Getty Images، بحسب تعليق The Guardian للصورة.",
+      "rights_status": "Getty Images Rights-managed؛ الترخيص مطلوب.",
+      "edit_note": "استخدمها مع جملة الدقيقة 58، ثم اعرض 2–0 بوضوح. تجنب استخدام صورة احتفال عامة بدل لحظة التسديد إذا كانت هذه الصورة متاحة."
+    },
+    {
+      "id": "p07",
+      "type": "photo",
+      "suggested_filename": "scene08_photo07_yamal_disallowed_offside_goal.jpg",
+      "description": "لامين يامال يسدد الكرة في اللقطة التي انتهت بهدف ملغي بداعي التسلل في الشوط الثاني.",
+      "image_url": "https://media.gettyimages.com/id/2286107692/photo/semi-final-fifa-world-cup-2026.jpg?c=9RPo-pnamiHRVCwO-z2xegpZThN8ZuX87pMBSvmji8w%3D&k=20&s=594x594&w=gi",
+      "source_page": "https://www.gettyimages.ie/detail/news-photo/lamine-yamal-of-spain-scores-a-goal-that-was-disallowed-due-news-photo/2286107692",
+      "credit": "David Ramos / Getty Images.",
+      "rights_status": "Getty Images Rights-managed؛ يلزم شراء الترخيص المناسب أو الحصول على إذن مباشر.",
+      "edit_note": "استخدم صورة التسديدة مع خط تسلل بسيط فوق الصورة. سجل The Guardian اللقطة عند الدقيقة 61؛ لا تضف توقيت 62 إلا إذا كنت توحّد التقريب مع مصدر آخر. افحص المدرجات وقص الكادر على يامال والكرة."
+    },
+    {
+      "id": "p08",
+      "type": "photo",
+      "suggested_filename": "scene08_photo08_unai_simon_clearance_against_mbappe.jpg",
+      "description": "أوناي سيمون يخرج من مرماه ويتدخل لإبعاد الكرة أمام كيليان مبابي في لقطة من الشوط الأول.",
+      "image_url": "https://i.guim.co.uk/img/media/46ea944361ab5b371e8293d6541a569727e6e780/280_0_2804_2243/master/2804.jpg?crop=none&dpr=1&s=none&width=465",
+      "source_page": "https://www.theguardian.com/football/live/2026/jul/14/france-v-spain-world-cup-2026-semi-final-live",
+      "credit": "Jessica Tobias / AP، بحسب تعليق The Guardian للصورة.",
+      "rights_status": "حقوق AP/الناشر؛ الترخيص غير متحقق. اطلب الإذن قبل النشر.",
+      "edit_note": "استخدم crop يظهر سيمون ومبابي والكرة في نفس الكادر، ثم zoom على خروج الحارس. هذه اللقطة من الدقيقة 42 تقريبًا، فلا تقدّمها على أنها حدث متكرر في كل هجمة."
+    },
+    {
+      "id": "p09",
+      "type": "photo",
+      "suggested_filename": "scene08_photo09_mbappe_after_defeat.jpg",
+      "description": "كيليان مبابي يبدو محبطًا بعد صافرة نهاية مباراة فرنسا وإسبانيا.",
+      "image_url": "https://i.guim.co.uk/img/media/33fd64e40366fd44e1112e71d7a09e4ef97ab517/0_0_3919_2613/master/3919.jpg?crop=none&dpr=1&s=none&width=465",
+      "source_page": "https://www.theguardian.com/football/live/2026/jul/14/france-v-spain-world-cup-2026-semi-final-live",
+      "credit": "Kevin C Cox / Getty Images، بحسب تعليق The Guardian.",
+      "rights_status": "Getty Images Rights-managed؛ الترخيص مطلوب.",
+      "edit_note": "استخدمها مع سؤال «ومبابي؟ فين راح مبابي؟» ثم أعد استخدامها بcrop أضيق مع رقم 0 وعبارة NO GOALS. لا تضف علامة صفر على صورة لاعب آخر."
+    },
+    {
+      "id": "p10",
+      "type": "photo",
+      "suggested_filename": "scene08_photo10_messi_yamal_world_cup_final_teaser.jpg",
+      "description": "ليونيل ميسي ولامين يامال في مواجهة نهائي كأس العالم 2026؛ لقطة تمهيدية للسؤال الختامي عن صاحب هدف النهائي.",
+      "image_url": "https://hermes.media.static.aol.com/media/2026/09/15/1aa29b1e-606f-331d-971d-f1b3abe313c3/f3928bb3-1a5d-4343-a856-dc595ae88d1d.jpg",
+      "source_page": "https://www.aol.com/articles/report-lionel-messi-set-argentina-174410000.html",
+      "credit": "Carl Recine / Getty Images بحسب صفحة AOL؛ تحقق من الائتمان الأصلي.",
+      "rights_status": "Getty Images Rights-managed؛ اطلب ترخيصًا قبل الاستخدام.",
+      "edit_note": "استخدم crop للاعبين فقط في آخر 4.4 ثانية، مع تغطية اسم صاحب الهدف أو وضع علامة استفهام. لا تكشف الإجابة في هذا المشهد."
+    },
+    {
+      "id": "p11",
+      "type": "photo",
+      "suggested_filename": "scene08_photo11_yamal_euro_2024_france_semifinal.jpg",
+      "description": "لامين يامال بقميص إسبانيا بعد الفوز على فرنسا في نصف نهائي يورو 2024؛ لقطة من البطولة المذكورة في مونتاج المواجهات السابقة.",
+      "image_url": "https://apicms.thestar.com.my/uploads/images/2024/07/10/2792875.webp",
+      "source_page": "https://www.thestar.com.my/sport/football/2024/07/10/soccer-reaction-to-spains-2-1-win-over-france-at-euro-2024",
+      "credit": "AP / The Star؛ تأكد من المصور والاعتماد النهائي في صفحة المصدر.",
+      "rights_status": "حقوق AP/الناشر؛ الترخيص غير متحقق، اطلب الإذن.",
+      "edit_note": "لقطة سريعة ضمن مونتاج البطولات السابقة. اكتب EURO 2024 فقط، ولا توحِ أن الصورة من مباراة كأس العالم 2026."
+    },
+    {
+      "id": "p12",
+      "type": "photo",
+      "suggested_filename": "scene08_photo12_yamal_mbappe_nations_league_2025.jpg",
+      "description": "لامين يامال وكيليان مبابي يلتقيان خلال نصف نهائي دوري الأمم الأوروبية في يونيو 2025.",
+      "image_url": "https://cloudfront-eu-central-1.images.arcpublishing.com/diarioas/547YVV5BWJO4QHBVANSNF62DGA.jpg",
+      "source_page": "https://as.com/futbol/primera/quien-es-mejor-futbolista-ahora-mismo-lamine-yamal-o-mbappe-f202510-d/",
+      "credit": "Annegret Hilse / Reuters، كما ورد في تعليق الصورة على AS.com.",
+      "rights_status": "حقوق Reuters/AS.com؛ الترخيص غير متحقق ويجب طلبه.",
+      "edit_note": "استخدمها في مونتاج دوري الأمم واكتب NATIONS LEAGUE 2025. الصورة لحظة لقاء/تبادل تحية بين اللاعبين وليست لقطة هدف."
+    },
+    {
+      "id": "p13",
+      "type": "photo",
+      "suggested_filename": "scene08_photo13_yamal_copa_del_rey_2025.jpg",
+      "description": "لامين يامال يحتفل بعد فوز برشلونة بكأس ملك إسبانيا أمام ريال مدريد في 26 أبريل 2025.",
+      "image_url": "https://media.gettyimages.com/id/2212198874/photo/barcelona-v-real-madrid-copa-del-rey-final.jpg?c=j6sYRPGhOzq1Cb5R5YhHcz_ICuHxLJ0G_2kyoS6Gnvs%3D&k=20&s=594x594&w=gi",
+      "source_page": "https://www.gettyimages.ae/detail/news-photo/lamine-yamal-of-fc-barcelona-celebrates-after-winning-the-news-photo/2212198874",
+      "credit": "Fran Santiago / Getty Images.",
+      "rights_status": "Getty Images Rights-managed وStrictly Editorial Use Only؛ الترخيص مطلوب.",
+      "edit_note": "اعرضها مع عنوان COPA DEL REY 2025. قص الصورة على يامال إذا ظهر أشخاص غير مرغوب فيهم بالخلفية."
+    },
+    {
+      "id": "p14",
+      "type": "photo",
+      "suggested_filename": "scene08_photo14_yamal_mbappe_supercopa_2026.jpg",
+      "description": "يامال ومبابي في مواجهة خلال نهائي كأس السوبر الإسباني 2026؛ صورة مناسبة لآخر مواجهة في السلسلة المذكورة.",
+      "image_url": "https://imagenes.elpais.com/resizer/v2/OK534S44ONEWFOGB246UPIVHBM.jpg?auth=d1ce488d582683f9b424434e69fec1ed93fa13314ef50bad6dfcd12d7c03ae1e&height=980&smart=true&width=980",
+      "source_page": "https://elpais.com/deportes/futbol/2026-01-11/el-regreso-del-capitan-araujo-inspiro-a-sus-companeros-nos-emociono-con-su-discurso.html",
+      "credit": "EL PAÍS؛ راجع اسم المصور في صفحة المصدر قبل النشر.",
+      "rights_status": "حقوق EL PAÍS/المصور؛ الترخيص غير متحقق ويجب طلبه.",
+      "edit_note": "استخدمها مع عنوان SUPERCOPA 2026. لا تستخدمها لتوضيح نسخة 2025؛ هي صورة من نهائي 2026 حسب وصف المصدر."
+    }
+  ],
+  "timeline": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 5.2,
+      "asset_id": "p01",
+      "script": "[intrigued] مبابي داخل نصف النهائي في صدارة الهدافين بـ8 أهداف… هيسجّل كام قدام إسبانيا؟",
+      "edit_note": "Hook: استخدم crop رأسي قريب للاعبين، واجعل رقم 8 بجوار مبابي مع علامة استفهام. لا تكشف نتيجة المباراة بعد."
+    },
+    {
+      "start_seconds": 5.2,
+      "end_seconds": 8.4,
+      "asset_id": "p02",
+      "script": "14 يوليو في أرلينغتون، تكساس، ماتش يستاهل نهائي.",
+      "edit_note": "لقطة establishing للملعب، ثم كتابة Arlington · 14 July 2026."
+    },
+    {
+      "start_seconds": 8.4,
+      "end_seconds": 12.0,
+      "asset_id": "p01",
+      "script": "فرنسا ومبابي في ناحية، وإسبانيا ويامال في الناحية التانية.",
+      "edit_note": "ارجع إلى p01 بcrop مختلف: مبابي ناحية ويامال ناحية، وأظهر علمي فرنسا وإسبانيا كنص/رمزين صغيرين فقط. التكرار مقصود."
+    },
+    {
+      "start_seconds": 12.0,
+      "end_seconds": 17.2,
+      "asset_id": "p03",
+      "script": "الدقيقة 22، يامال بيدخل بالكورة، ومدافع فرنسا ديني بيعمل عليه خطأ… ضربة جزاء.",
+      "edit_note": "اعرض واقعة الخطأ من p03. تنبيه: الدقيقة 22 تخص تسجيل الركلة؛ الخطأ واحتساب ركلة الجزاء كانا في الدقيقة 20. يفضل تعديل أول الجملة إلى «الدقيقة 20»."
+    },
+    {
+      "start_seconds": 17.2,
+      "end_seconds": 19.6,
+      "asset_id": "p04",
+      "script": "وأويارزابال بيحوّلها جون، وإسبانيا بتتقدم 1-0.",
+      "edit_note": "اعرض p04 ثم النتيجة 1–0. لا تخلط بين صورة المخالفة وصورة تسجيل الركلة."
+    },
+    {
+      "start_seconds": 19.6,
+      "end_seconds": 22.4,
+      "asset_id": "p05",
+      "script": "وفرنسا بتتأخر لأول مرة في البطولة كلها.",
+      "edit_note": "استخدم احتفال أويارزابال p05 مع كتابة FIRST TIME TRAILING، ولا تضف إحصائية أخرى غير موجودة في السكريبت."
+    },
+    {
+      "start_seconds": 22.4,
+      "end_seconds": 26.8,
+      "asset_id": "p06",
+      "script": "[short pause] الدقيقة 58: بورو وأولمو في تمريرة سريعة… جون تاني، 2-0.",
+      "edit_note": "اعرض تسديدة بورو p06 مع سهم حركة بسيط أو خط تمرير، ثم النتيجة 2–0. اكتب الدقيقة 58."
+    },
+    {
+      "start_seconds": 26.8,
+      "end_seconds": 30.4,
+      "asset_id": "p07",
+      "script": "ويامال كان حاطط جون تالت، بس اتلغى بأوفسايد ضيّق.",
+      "edit_note": "اعرض التسديدة ثم خط التسلل. اللقطة سجلت في الدقيقة 61 لدى The Guardian؛ لا يلزم وضع وقت المباراة على الشاشة."
+    },
+    {
+      "start_seconds": 30.4,
+      "end_seconds": 35.6,
+      "asset_id": "p08",
+      "script": "وحارس إسبانيا أوناي سيمون كان بيخرج لمبابي برة المنطقة كل ما تيجي كورة.",
+      "edit_note": "لقطة خروج سيمون أمام مبابي في الشوط الأول؛ اعمل crop واضحًا على الحارس والمهاجم والكرة. تجنب صياغة «كل مرة» بصريًا؛ هي لقطة واحدة موثقة."
+    },
+    {
+      "start_seconds": 35.6,
+      "end_seconds": 38.8,
+      "asset_id": "p09",
+      "script": "[short pause] ومبابي؟ فين راح مبابي في الماتش ده؟",
+      "edit_note": "هبّط الصوت والصورة تدريجيًا إلى لقطة مبابي بعد الخسارة، ثم وقفة قصيرة قبل كشف الرقم."
+    },
+    {
+      "start_seconds": 38.8,
+      "end_seconds": 42.8,
+      "asset_id": "p09",
+      "script": "[excited] صفر! ولا هدف… وأول تسديدة له جت في الدقيقة 67.",
+      "edit_note": "اعمل freeze على p09 مع رقم 0 كبير. ملاحظة تحريرية مهمة: التغطية الحية في The Guardian تذكر محاولة لمبابي عند الدقيقة 64، ثم محاولة أخرى عند 67؛ لذلك «أول تسديدة 67» غير دقيقة. استبدلها بـ«أول محاولة واضحة قرابة الدقيقة 64» أو احذف التوقيت."
+    },
+    {
+      "start_seconds": 42.8,
+      "end_seconds": 47.2,
+      "asset_id": "p01",
+      "script": "ودي الهزيمة السادسة ورا بعض لمبابي قدام يامال في ماتشات الإقصاء.",
+      "edit_note": "ارجع إلى p01 بcrop أوسع قليلًا، واعرض عدّاد 6 علامات تحقق مع عبارة SIX SINGLE-LEG KNOCKOUT MATCHES. الإحصائية تخص ست مواجهات إقصائية من مباراة واحدة؛ استثنِ مواجهة ربع نهائي دوري الأبطال 2024 ذات المباراتين."
+    },
+    {
+      "start_seconds": 47.2,
+      "end_seconds": 52.0,
+      "asset_id": "p11",
+      "asset_ids": [
+        "p11",
+        "p12",
+        "p13",
+        "p14"
+      ],
+      "script": "يورو 2024، سوبر وكأس الملك 2025، دوري الأمم، سوبر 2026… ودلوقتي المونديال.",
+      "edit_note": "مونتاج سريع من 4 صور: p11 مع EURO 2024، p12 مع NATIONS LEAGUE 2025، p13 مع COPA DEL REY 2025، p14 مع SUPERCOPA 2026. استخدم قصات خاطفة متتالية ولا تنسب صورة p14 إلى نسخة 2025."
+    },
+    {
+      "start_seconds": 52.0,
+      "end_seconds": 56.4,
+      "asset_id": "p10",
+      "script": "[intrigued] تخمّن مين سجّل جون النهائي قدام ميسي؟ الإجابة في الجزء 9.",
+      "edit_note": "اختم بصورة ميسي ويامال p10 مع تغطية اسم صاحب الهدف أو علامة استفهام. اقطع قبل كشف الإجابة، واترك آخر فريم للسؤال."
+    }
+  ]
+}
