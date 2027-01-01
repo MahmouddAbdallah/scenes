@@ -1,0 +1,231 @@
+{
+  "scene_id": "scene09",
+  "file_name": "scene09_photos.json",
+  "scene_title": "MSN.. ثلاثي أرعب أوروبا",
+  "project": "Neymar Journey",
+  "aspect_ratio": "9:16",
+  "audio_file": "scene09.wav",
+  "duration_seconds": 31.18,
+  "timing_note": "تم التحقق من ملف scene09.wav على GitHub: WAV أحادي القناة، 24 kHz، PCM 16-bit، ومدته الفعلية 31.18 ثانية. توزيع التوقيتات هنا موزع تناسبيًا حسب طول جمل المشهد الـ13؛ حساب السكريبت النظري في صفحة HTML يعطي 46.4 ثانية، لذلك لا تستخدم هذا الحساب النظري بدل ملف الصوت. التوقيتات نقاط بداية للمونتاج ويجب ضبط حدود كل جملة بالاستماع إلى الصوت قبل التصدير.",
+  "visual_restrictions": {
+    "women": "ممنوع ظهور نساء أو فتيات كموضوع للصورة أو بوضوح في الخلفية. اخترت لقطات تتمحور حول لاعبين رجال، واستخدم قصّات ضيقة على اللاعبين والكرة والكؤوس. صور الملاعب أو الاحتفالات قد تحتوي أشخاصًا بعيدين في الخلفية؛ افحص كل صورة بالحجم الكامل قبل اعتمادها، واقصّ أو استبدل أي كادر تظهر فيه امرأة أو فتاة بوضوح.",
+    "nudity": "ممنوع العري أو أي صور ذات إيحاء غير مناسب.",
+    "review": "افحص الصورة الأصلية بالحجم الكامل، لا المعاينة المصغرة فقط، بما في ذلك أطراف الكادر والمدرجات وخلفية أرض الملعب. لا يمكن ضمان خلو كل بكسلات الصور الصحفية الواسعة من أشخاص غير مرغوب فيهم؛ استخدم crop قريبًا أو استبدل الصورة عند الحاجة.",
+    "graphics": "الأساس صور فوتوغرافية حقيقية. استخدم الجرافيك فقط كطبقة نصية بسيطة للأرقام والتواريخ والنتائج، مثل 122 و10 GOALS و2014–15؛ لا تستبدل الصور الفوتوغرافية برسوم أو صور مولدة.",
+    "duplicates": "إعادة استخدام p01 أو p05 في موضع آخر مسموحة بقصّة أو تقريب مختلف، بشرط ألا توحي بأنها مباراة أو لحظة أخرى. صور 2012 و2016 يجب أن تبقى مرتبطة ببطولتها الصحيحة، ولا تخلط بين نهائي لندن 2012 ونهائي ريو 2016."
+  },
+  "rights_note": "روابط الصور للتجهيز والمعاينة فقط وليست تصريحًا بإعادة النشر. صور Getty Images وAFP وReuters وCorbis ووسائل النشر الأخرى محمية غالبًا بحقوق نشر أو بترخيص تحريري/مقيد. يجب الحصول على الإذن أو الترخيص المناسب من صاحب الحقوق قبل استخدامها في الفيديو المنشور؛ ذكر المصور أو المصدر وحده لا يمنح حق الاستخدام. راجع صفحة كل صورة للتأكد من الائتمان وشروط الترخيص الحالية.",
+  "editorial_checks": [
+    "إحصائية 122 هدفًا تخص ثلاثي برشلونة في موسم 2014–15 عبر كل المسابقات: ميسي 58، نيمار 39، وسواريز 25. مصدر مرجعي: UEFA — https://www.uefa.com/uefachampionsleague/news/0237-0e966c1b69f6-14f87a701fd9-1000--report-barca-s-historic-comeback/ (راجع الأرقام والسياق عند إعداد النسخة النهائية).",
+    "نيمار أنهى دوري أبطال أوروبا 2014–15 بعشرة أهداف، بالتساوي مع ليونيل ميسي وكريستيانو رونالدو. مصدر UEFA: https://www.uefa.com/uefachampionsleague/news/0252-0cd2c6a4864d-6fcf927ecffc-1000--neymar-messi-and-ronaldo-top-scoring-charts/.",
+    "نهائي دوري الأبطال 2015 في برلين انتهى بفوز برشلونة 3–1 على يوفنتوس، وسجل نيمار الهدف الثالث في الوقت بدل الضائع. مصدر UEFA: https://www.uefa.com/uefachampionsleague/news/0252-0cd2c6a4864d-8c8d00efd1bd-1000--barcelona-see-off-juventus-to-claim-fifth-title/.",
+    "نهائي أولمبياد لندن 2012 كان أمام المكسيك وانتهى بخسارة البرازيل 1–2؛ لا تستخدم أي صورة من ريو 2016 لتوضيح هذه المباراة.",
+    "نهائي ريو 2016 أمام ألمانيا انتهى 1–1 بعد الوقت الإضافي، ثم فازت البرازيل 5–4 بركلات الترجيح. نيمار سجل الركلة الحاسمة، ومنح البرازيل أول ذهبية أولمبية لها في كرة القدم للرجال. مصدر FIFA: https://inside.fifa.com/en/news/neymar-s-golden-penalty-sees-brazil-to-victory-2823069.",
+    "في اللقطة الأخيرة، لا تكشف لون الميدالية بوضوح قبل انتقال المشهد التالي؛ يمكن تغطيتها أو قص الصورة على وجه نيمار مع إبقاء السؤال مفتوحًا."
+  ],
+  "assets": [
+    {
+      "id": "p01",
+      "type": "photo",
+      "suggested_filename": "scene09_photo01_msn_trio_barcelona_2015.jpg",
+      "description": "ليونيل ميسي ونيمار ولويس سواريز معًا بقميص برشلونة في لقطة احتفال من فترة ثلاثي MSN.",
+      "image_url": "https://legacymedia.sportsplatform.io/img/images/photos/003/547/294/hi-res-70a2c21d3b4c9ceefcb541125c1509d0_crop_north.jpg?1448019319=&h=2000&w=3800",
+      "source_page": "https://bleacherreport.com/articles/2591274-hristo-stoichkov-talks-el-clasico-lionel-messi-neymar-luis-suarez-and-more",
+      "credit": "Bleacher Report / Sportsplatform؛ تحقق من المصور والائتمان الأصلي في صفحة المصدر.",
+      "rights_status": "حقوق الناشر/المصور غير متحققة؛ يلزم الحصول على إذن قبل النشر.",
+      "edit_note": "الصورة الرئيسية للهوك. استخدم crop رأسيًا قريبًا يجمع ميسي وسواريز ونيمار فقط، وابتعد عن المدرجات قدر الإمكان. لا تضع أي عنوان يوحي بأنها لقطة من نهائي دوري الأبطال تحديدًا."
+    },
+    {
+      "id": "p02",
+      "type": "photo",
+      "suggested_filename": "scene09_photo02_msn_three_players_2015.jpg",
+      "description": "صورة أخرى للثلاثي ميسي ونيمار وسواريز في فترة برشلونة 2014–15، مناسبة لتأكيد هوية MSN دون تحويل المشهد إلى لوحة إحصائية فقط.",
+      "image_url": "https://d3.harvard.edu/platform-rctom/wp-content/uploads/sites/4/2015/12/barc3a7a-3-1-atletico-suarez-neymar-and-messi-2015.jpg",
+      "source_page": "https://d3.harvard.edu/platform-rctom/submission/fc-barcelona-mes-que-un-club/",
+      "credit": "Harvard Business School — Platform for Research on Technology and Media؛ تحقق من مصدر الصورة الأصلي واسم المصور.",
+      "rights_status": "حقوق الصورة الأصلية غير متحققة؛ لا تفترض أن ظهورها على صفحة تعليمية يجعلها مجانية الاستخدام.",
+      "edit_note": "استخدمها مع سنة 2014–15 أو مع رقم 122. قص اللاعبين الثلاثة في المقدمة، ولا تمدد الصورة أو تضف عناصر توحي بمباراة مختلفة."
+    },
+    {
+      "id": "p03",
+      "type": "photo",
+      "suggested_filename": "scene09_photo03_barcelona_three_trophies_2015.jpg",
+      "description": "احتفال برشلونة بثلاثة كؤوس موسم 2014–15 خلال موكب الفريق بعد الفوز بدوري الأبطال؛ تظهر الكؤوس الثلاثة بوضوح في المشهد.",
+      "image_url": "https://media.gettyimages.com/id/476267692/photo/fbl-eur-c1-barcelona-celebrations.jpg?c=uAEP4jo7RR3RF-wOSfQejuEdY3ODRg1xGLlq_GQrqQw%3D&k=20&s=594x594&w=gi",
+      "source_page": "https://www.gettyimages.ae/detail/news-photo/barcelonas-uruguayan-forward-luis-suarez-and-barcelonas-news-photo/476267692",
+      "credit": "QUIQUE GARCIA / AFP via Getty Images.",
+      "rights_status": "Getty Images / AFP — Rights-managed وStrictly Editorial Use Only؛ الترخيص مطلوب. رابط الصورة المعروض معاينة مصغرة.",
+      "edit_note": "استخدمها مع جملة الدوري والكأس ودوري الأبطال. اجعل الكؤوس هي مركز الصورة، واقصّ الأشخاص في الخلفية إذا ظهر أي شخص غير مرغوب فيه. بسبب دقة المعاينة المنخفضة، افتح صفحة Getty للحصول على النسخة المرخصة عالية الدقة بدل تكبير هذه النسخة."
+    },
+    {
+      "id": "p04",
+      "type": "photo",
+      "suggested_filename": "scene09_photo04_neymar_goal_champions_league_final_2015.jpg",
+      "description": "نيمار يسدد الكرة في نهائي دوري أبطال أوروبا 2015 أمام يوفنتوس؛ لقطة مرتبطة بهدفه الثالث في نهائي برلين.",
+      "image_url": "https://tntsports.com.br/export/sites/esporteinterativo/img/2023/07/20/gettyimages-476211998_-_neymar_juve_x_barxa_2015.jpg_327025857.jpg",
+      "source_page": "https://tntsports.com.br/craques/Neymar-faz-32-anos-relembre-trajetoria-e-numeros-do-craque-brasileiro-na-carreira-20240205-0006.html",
+      "credit": "Getty Images بحسب تسمية الصورة على TNT Sports؛ راجع اسم المصور الأصلي في المصدر.",
+      "rights_status": "حقوق Getty Images؛ يلزم ترخيص مناسب قبل النشر.",
+      "edit_note": "هذه لقطة التسديد في النهائي، وليست صورة احتفال عامة. اعمل crop على نيمار والمدافع والكرة، ثم أظهر BERLIN 2015 كنص صغير."
+    },
+    {
+      "id": "p05",
+      "type": "photo",
+      "suggested_filename": "scene09_photo05_neymar_champions_league_trophy_2015.jpg",
+      "description": "نيمار يحتفل بكأس دوري أبطال أوروبا بعد تتويج برشلونة في 2015.",
+      "image_url": "https://4.bp.blogspot.com/-bWvSA-VotTk/VXNxi7V0KWI/AAAAAAAAdRs/uS4sU49uKEc/s1600/imagenes-barcelona-campeon-champions-league-2015-11.jpg",
+      "source_page": "https://www.neogol.com/2015/06/el-festejo-de-la-quinta-champions-league-barcelona-imagenes-2015.html",
+      "credit": "NeoGol؛ اسم المصور الأصلي غير واضح في الصفحة، فتحقق منه قبل الاستخدام.",
+      "rights_status": "حقوق الصورة غير متحققة؛ اطلب الإذن من صاحب الصورة أو ابحث عن نسخة مرخصة.",
+      "edit_note": "استخدم الصورة مع عداد 10 GOALS بجوار اسم Neymar / Messi / Ronaldo. لا تقدّمها على أنها صورة لحظة تسديد الهدف. يمكن إعادة استخدامها في beat الاحتفال بقصّة أوسع."
+    },
+    {
+      "id": "p06",
+      "type": "photo",
+      "suggested_filename": "scene09_photo06_neymar_brazil_national_team.jpg",
+      "description": "نيمار بقميص منتخب البرازيل الأصفر في مباراة دولية، لقطة انتقالية للحديث عن حلمه مع المنتخب.",
+      "image_url": "https://static.independent.co.uk/s3fs-public/thumbnails/image/2013/06/20/11/Neymar.jpg",
+      "source_page": "https://www.independent.co.uk/sport/football/international/confederations-cup-neymar-inspires-brazil-to-place-in-last-four-8666284.html",
+      "credit": "The Independent؛ راجع المصور/وكالة الصورة في صفحة المقال.",
+      "rights_status": "حقوق The Independent / وكالة الصورة؛ الترخيص غير متحقق ويجب طلبه.",
+      "edit_note": "استخدمها كجسر بصري من برشلونة إلى منتخب البرازيل، لا على أنها صورة من أولمبياد 2016. قصّ على نيمار والقميص الأصفر وتجنب الجمهور في الخلفية."
+    },
+    {
+      "id": "p07",
+      "type": "photo",
+      "suggested_filename": "scene09_photo07_neymar_brazil_mexico_london_2012.jpg",
+      "description": "نيمار بقميص البرازيل في مباراة نهائي كرة القدم للرجال أمام المكسيك في أولمبياد لندن 2012.",
+      "image_url": "https://media.gettyimages.com/id/528789222/photo/soccer-brazil-vs-mexico-gold-medal-football-match-london-olympics-2012-neymar.jpg?c=UZhqAqm8G5hpnKV8PoLCcHGFr4FHXy-vq_TbQANlfsI%3D&k=20&s=594x594&w=gi",
+      "source_page": "https://www.gettyimages.co.uk/detail/news-photo/brazils-neymar-da-silva-santos-junior-during-play-against-news-photo/528789222",
+      "credit": "Steve Christo / Corbis via Getty Images.",
+      "rights_status": "Getty Images / Corbis — Rights-managed؛ لا استخدام تجاري دون إذن. رابط الصورة المعروض معاينة مصغرة.",
+      "edit_note": "خصصها لجملة خسارة نهائي 2012 أمام المكسيك. قصّ قريبًا على نيمار ومدافع المكسيك؛ لا تضع علم ألمانيا أو ماراكانا على هذه الصورة. افتح صفحة Getty للنسخة المرخصة عالية الدقة."
+    },
+    {
+      "id": "p08",
+      "type": "photo",
+      "suggested_filename": "scene09_photo08_maracana_stadium_empty.jpg",
+      "description": "لقطة واسعة لملعب ماراكانا من دون جمهور؛ صورة تأسيسية للمكان الذي استضاف نهائي أولمبياد ريو 2016.",
+      "image_url": "https://nossofla.com.br/wp-content/uploads/2022/08/maracana.jpg",
+      "source_page": "https://nossofla.com.br/noticias-do-flamengo/gramado-do-maracana-sofre-e-passa-por-revitalizacao-e-se-prepara-para-sequencia-de-jogos/",
+      "credit": "NossoFla؛ اسم المصور وشروط إعادة الاستخدام بحاجة إلى تحقق.",
+      "rights_status": "حقوق الصورة غير متحققة؛ اطلب الإذن قبل النشر.",
+      "edit_note": "استخدمها للملعب فقط مع عنوان MARACANÃ · RIO 2016. هذه صورة توضيحية للملعب وليست صورة موثقة من يوم النهائي نفسه، كما أنها فارغة لتجنب ظهور نساء في المدرجات."
+    },
+    {
+      "id": "p09",
+      "type": "photo",
+      "suggested_filename": "scene09_photo09_neymar_penalty_brazil_germany_rio_2016.jpg",
+      "description": "نيمار يستعد لتسديد ركلة الترجيح الحاسمة في نهائي أولمبياد ريو 2016 أمام ألمانيا.",
+      "image_url": "https://s.hdnux.com/photos/51/16/17/10806211/4/1920x0.jpg",
+      "source_page": "https://www.sfgate.com/news/article/Neymar-kicks-for-gold-and-Brazil-s-pride-in-win-9175330.php",
+      "credit": "SFGate؛ راجع وكالة الصورة واسم المصور في صفحة المقال قبل النشر.",
+      "rights_status": "حقوق SFGate / وكالة الصورة غير متحققة؛ يلزم الحصول على الترخيص.",
+      "edit_note": "استخدمها مع جملة ركلات الترجيح، ثم اعمل zoom على نيمار والكرة في الجملة التالية. راجع أطراف الصورة والمدرجات واقصصها على اللاعبين فقط."
+    },
+    {
+      "id": "p10",
+      "type": "photo",
+      "suggested_filename": "scene09_photo10_neymar_olympic_medal_2016.jpg",
+      "description": "نيمار يحتفل بعد الفوز بالميدالية الأولمبية في ريو 2016؛ لقطة قريبة تركز على وجه اللاعب وفرحته.",
+      "image_url": "https://cdn.tuttosport.com/images/2016/08/21/015445768-d9cda6ea-65dd-4389-a7c3-521c169abfd7.jpg",
+      "source_page": "https://www.tuttosport.com/foto/olimpiadi/2016/08/21-14615361/neymar_lacrime_di_gioia_il_brasile_medaglia_doro",
+      "credit": "Tuttosport؛ تحقق من الائتمان الأصلي ووكالة الصورة.",
+      "rights_status": "حقوق Tuttosport / وكالة الصورة غير متحققة؛ الإذن مطلوب قبل النشر.",
+      "edit_note": "هذه للصورة الختامية فقط. قصّ على وجه نيمار، وغطِّ الميدالية أو اطمسها حتى لا تكشف إجابة سؤال الجزء 10 قبل الانتقال للمشهد التالي."
+    }
+  ],
+  "timeline": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 1.88,
+      "asset_id": "p01",
+      "script": "MSN.. ميسي وسواريز ونيمار، ثلاثي أرعب أوروبا.",
+      "edit_note": "هوك سريع: crop رأسي قريب للثلاثي، مع كتابة MSN بخط واضح. ابدأ بالصورة فورًا دون مقدمة طويلة."
+    },
+    {
+      "start_seconds": 1.88,
+      "end_seconds": 3.76,
+      "asset_id": "p02",
+      "script": "موسم 2014-15 كان موسم الانفجار بالنسبة لبرشلونة.",
+      "edit_note": "انتقل إلى صورة ثانية للثلاثي مع كتابة 2014–15؛ لا تستخدم صورة من موسم آخر مع تاريخ هذا الموسم."
+    },
+    {
+      "start_seconds": 3.76,
+      "end_seconds": 6.18,
+      "asset_id": "p01",
+      "script": "الثلاثي سجل 122 هدف في كل البطولات خلال الموسم.",
+      "edit_note": "أعد استخدام p01 بcrop مختلف، واعرض 122 كبيرًا. يمكن كتابة التفصيل 58 Messi · 39 Neymar · 25 Suárez بخط أصغر إذا أردت إسناد الرقم."
+    },
+    {
+      "start_seconds": 6.18,
+      "end_seconds": 8.6,
+      "asset_id": "p03",
+      "script": "برشلونة كسب الدوري الإسباني وكأس الملك ودوري أبطال أوروبا.",
+      "edit_note": "اعرض صورة الكؤوس الثلاثة مع أسماء La Liga / Copa del Rey / Champions League. استخدم نسخة Getty عالية الدقة بعد الترخيص، لا تكبّر المعاينة المصغرة."
+    },
+    {
+      "start_seconds": 8.6,
+      "end_seconds": 10.48,
+      "asset_id": "p04",
+      "script": "نيمار سجّل في نهائي برلين قدام يوفنتوس.",
+      "edit_note": "لقطة التسديد الفعلية من نهائي 6 يونيو 2015، مع عنوان BERLIN · 2015. لا تضف نتيجة المباراة قبل الجملة التالية إن كنت تريد تصاعدًا بصريًا."
+    },
+    {
+      "start_seconds": 10.48,
+      "end_seconds": 13.17,
+      "asset_id": "p05",
+      "script": "وأنهى دوري الأبطال هدافًا بالتساوي مع ميسي ورونالدو، بعشرة أهداف.",
+      "edit_note": "استخدم صورة نيمار مع الكأس كخلفية، واعرض 10 GOALS بجوار Neymar / Messi / Ronaldo. لا توحِ أن الصورة تجمع الثلاثة في لقطة واحدة."
+    },
+    {
+      "start_seconds": 13.17,
+      "end_seconds": 15.86,
+      "asset_id": "p05",
+      "script": "دي كانت ثلاثية تاريخية، وأكتر فترة متكاملة في مشواره الأوروبي.",
+      "edit_note": "استعمل p05 مرة ثانية بقصّة أوسع أو zoom مختلف، مع كتابة TREBLE 2015. لا تكرر نفس الحركة أو نفس crop حرفيًا."
+    },
+    {
+      "start_seconds": 15.86,
+      "end_seconds": 18.55,
+      "asset_id": "p06",
+      "script": "لكن نيمار كان لسه عنده حلم مختلف مع منتخب بلده.",
+      "edit_note": "انتقال لوني من ألوان برشلونة إلى الأصفر البرازيلي. وضّح أنها لقطة لمنتخب البرازيل وليست من أولمبياد ريو."
+    },
+    {
+      "start_seconds": 18.55,
+      "end_seconds": 20.7,
+      "asset_id": "p07",
+      "script": "في 2012، البرازيل خسرت نهائي الأولمبياد قدام المكسيك.",
+      "edit_note": "اعرض لقطة لندن 2012 مع كتابة LONDON 2012 · BRAZIL vs MEXICO. لا تعرض نتيجة أو صورة من نهائي 2016 هنا."
+    },
+    {
+      "start_seconds": 20.7,
+      "end_seconds": 23.39,
+      "asset_id": "p08",
+      "script": "وبعد أربع سنين، البطولة رجعت لبلده.. والنهائي كان في ماراكانا.",
+      "edit_note": "لقطة تأسيسية للملعب الفارغ، مع كتابة RIO 2016 · MARACANÃ. لا تدّعِ أنها لقطة مأخوذة يوم النهائي؛ إنها صورة توضيحية للمكان."
+    },
+    {
+      "start_seconds": 23.39,
+      "end_seconds": 25.0,
+      "asset_id": "p09",
+      "script": "نيمار كان قائد الفريق، والخصم ألمانيا.",
+      "edit_note": "اعرض لقطة نهائي البرازيل وألمانيا 2016، وركز على نيمار بقميص البرازيل. أضف BRAZIL vs GERMANY دون إظهار أشخاص آخرين بوضوح."
+    },
+    {
+      "start_seconds": 25.0,
+      "end_seconds": 27.15,
+      "asset_id": "p09",
+      "script": "المباراة وصلت لركلات الترجيح، واللحظة الأخيرة كانت عنده.",
+      "edit_note": "استخدم p09 مرة ثانية مع crop أقرب على نيمار والكرة. أظهر ركلات الترجيح كنص، لكن اترك لحظة التسديد نفسها للانتقال التالي."
+    },
+    {
+      "start_seconds": 27.15,
+      "end_seconds": 31.18,
+      "asset_id": "p10",
+      "script": "إيه الميدالية اللي البرازيل كسبتها لأول مرة في كرة القدم للرجال؟ الإجابة في الجزء 10.",
+      "edit_note": "خاتمة تشويقية: اعرض وجه نيمار وفرحته فقط، وغطِّ الميدالية أو اطمسها. اترك السؤال ظاهرًا حتى آخر فريم ولا تكشف لون الميدالية. اقطع مباشرة إلى المشهد 10."
+    }
+  ]
+}
