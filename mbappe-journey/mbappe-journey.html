@@ -1131,6 +1131,7 @@
     </main>
     <main class="wrap" id="film" hidden>
         <section class="rules" id="fhead"></section>
+        <section class="box" id="faudio" aria-label="الصوت الكامل للفيلم"></section>
         <nav class="idx" id="fnav" aria-label="فهرس فصول الفيلم"></nav>
         <div id="fmap"></div>
         <div id="flist"></div>
@@ -2553,7 +2554,7 @@ ${lines}<span class="lab">مكتوب على الشاشة في آخر لقطة</s
 
         /* ===== الفيلم الكامل (المرحلة 1: النص) =====
            بيانات الفيلم فوق في FILM (دي اللي تعدّل فيها). الزمن بيتحسب من عدد الكلمات بمعايرة صوتك الحقيقي (FILM.cal). */
-        const FC = FILM.cal, FTABS = [["s", "السكريبت"], ["v", "الصوت (AI Studio)"], ["m", "المشاهد والصور"]];
+        const FC = FILM.cal, FTABS = [["s", "السكريبت"], ["m", "المشاهد والصور"]];
         const fm = x => { x = Math.round(x); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0") };
         const fd = l => (wc(l) ? wc(l) / FC.wps + FC.gap : 0) + (l.match(/\[short pause\]/g) || []).length * FC.pause;
         let FT = 0, FW = 0, FN = 0;
@@ -2590,8 +2591,6 @@ ${lines}<span class="lab">مكتوب على الشاشة في آخر لقطة</s
 <div class="box"><h3>السكريبت النضيف<button class="cp" data-fc="${i}:cl">نسخ</button></h3>
 <div class="tl" aria-hidden="true">${tl}</div><div class="lg2"><span style="--c:#e8c15a">ذروة</span><span style="--c:#ff8173">جسر / ختام</span><span style="--c:#8db4ff">Lower Third</span></div>
 ${lines}<span class="lab">الأزمنة (دقيقة:ثانية) من بداية الفيلم، بمعايرة صوتك: ${FC.wps} كلمة/ثانية + ${FC.gap} ثانية فاصل بين الجمل + ${FC.pause} ثانية لكل [short pause].</span><div class="row"><button class="btn gold" data-ftp="${i}">▶ وضع التلقين</button></div></div></section>
-<section class="panel" role="tabpanel" id="fp${i}v" aria-labelledby="ft${i}v" hidden>
-<div class="box"><h3>نسخة Google AI Studio (بالتاجز)<button class="cp" data-fc="${i}:ai">نسخ</button></h3><pre class="ai">${c.ln.join("\n")}</pre><div class="tags">التاجز بين [ ] بتتشال تلقائي من النسخة النضيفة. [short pause] بتزوّد ${FC.pause} ثانية. جملة في كل سطر.</div></div></section>
 <section class="panel" role="tabpanel" id="fp${i}m" aria-labelledby="ft${i}m" hidden>
 <div class="box"><h3>المشاهد والرسومات المقترحة</h3><p>${c.v}</p>${ltm}<span class="lab">الصور حقيقية بس من مجلد ../assets (من غير صور مولّدة، ومن غير ظهور لنساء أو عُري). أي صورة ناقصة في الـJSON بتتبدّل بأقرب صورة موجودة، والشعارات الناقصة (باريس، موناكو، ريال مدريد) بتتضاف لـassets/crests. التنفيذ في المرحلتين 2 و3.</span></div></section>
 </article>`
@@ -2603,8 +2602,13 @@ ${lines}<span class="lab">الأزمنة (دقيقة:ثانية) من بداية
 <div class="stats"><span>⏱ المدة المقدّرة <b>${fm(FT)}</b></span><span>📝 <b>${FW}</b> كلمة</span><span><b>${FN}</b> جملة</span><span><b>${FILM.ch.length}</b> فصل</span></div>
 <div class="fbar" role="group" aria-label="خريطة الفيلم بالزمن">${FILM.ch.map((c, i) => `<button data-e="${c.e}" data-fgo="${i}" style="flex:${c.T.toFixed(1)} 1 0" title="${i}. ${c.t} · ${fm(c.T)}">${i}</button>`).join("")}</div>
 <div class="legend"><span style="--c:#8db4ff">فضول</span><span style="--c:#ff8173">وجع</span><span style="--c:#e8c15a">انتصار</span></div>
-<div class="row"><button class="btn gold" data-ftp="all">▶ تلقين الفيلم كله</button><button class="btn" data-fc="all:cl" data-lbl="نسخ النص كله (نضيف)">نسخ النص كله (نضيف)</button><button class="btn" data-fc="all:ai" data-lbl="نسخ النص كله (بالتاجز)">نسخ النص كله (بالتاجز)</button></div>
 <div class="rg">${FILM.rg.map(x => `<div><b>${x[0]}</b>${x[1]}</div>`).join("")}</div>`;
+        $("faudio").innerHTML = `<h3>الصوت الكامل للفيلم — متصل من البداية للنهاية <button class="cp" data-fc="all:ai" data-lbl="نسخ الصوت بالتاجز">نسخ الصوت بالتاجز</button></h3>
+<p class="lab">ده نص التعليق الصوتي كاملًا في مكان واحد، بنفس ترتيب الفصول، وجملة في كل سطر، وجاهز للنسخ في Google AI Studio.</p>
+<pre class="ai">${FILM.ch.map(c => c.ln.join("\n")).join("\n\n")}</pre>
+<div class="row"><button class="btn" data-fc="all:cl" data-lbl="نسخ النص النضيف">نسخ النص النضيف</button><button class="btn" data-ftp="all">▶ تلقين الفيلم كله</button></div>
+<details class="fd"><summary>عرض النسخة النظيفة بدون تاجز</summary><pre class="ai">${fget("all", "cl")}</pre></details>
+<div class="tags">التاجز بين [ ] لتوجيه الأداء وبتتشال من النسخة النظيفة. كل محتوى الصوت هنا خاص بالفيلم، والشورتات لم تتغير.</div>`;
         $("fnav").innerHTML = FILM.ch.map((c, i) => `<button class="chip" data-fgo="${i}" data-e="${c.e}"><i>${i}</i><span><b>${c.t}</b><small>${fm(c.T)} · ${c.w}</small></span></button>`).join("");
         $("fmap").innerHTML = `<h2>اللي غيّرته في خريطتك، وليه</h2><ol>${FILM.map.map(x => `<li>${x}</li>`).join("")}</ol>`;
         $("flist").innerHTML = FILM.ch.map(fcard).join("");
@@ -2615,7 +2619,7 @@ ${ftab(["#", "الوقت", "الفصل", "يظهر مع الجملة", "ليه �
 <details class="fd" open><summary>اللي مش متأكد منه واللي اتصحّح عن الشورتات</summary><h3 class="fsec">محتاج انتباه</h3><ol class="fmap">${FILM.unsure.map(x => `<li>${x}</li>`).join("")}</ol><h3 class="fsec">اتصحّح أو اتشال مقارنة بالشورتات</h3>${ftab(["في الشورتات", "اللي عملته في الفيلم"], FILM.fix)}</details>
 <details class="fd"><summary>التحقق: الأرقام والتواريخ فصل بفصل (${FILM.facts.length} بند)</summary><p class="lab">✅ اتأكد من مصدر مذكور · ⚠️ محتاج انتباه (التفاصيل في القسم اللي فوق).</p>${ftab(["فصل", "المعلومة", "الحالة", "المصدر"], FILM.facts)}</details>
 <details class="fd"><summary>مصادر الفيلم</summary><p class="lab">الروابط اللي رجعت من البحث أثناء الشغل، مقسّمة بالموضوع. لو عاوز كل رقم مربوط برابط بعينه قولّي.</p>${FILM.src.map(g => `<h3 class="fsec">${g[0]}</h3><div class="chips">${g[1].map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div>`).join("")}</details>
-<details class="fd"><summary>النص الكامل للصق في Google AI Studio</summary><div class="box"><h3>الفيلم كله بالتاجز<button class="cp" data-fc="all:ai" data-lbl="نسخ">نسخ</button></h3><pre class="ai">${FILM.ch.map(c => c.ln.join("\n")).join("\n\n")}</pre></div></details>`;
+`;
         /* الأحداث */
         document.addEventListener("click", async e => {
             const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
